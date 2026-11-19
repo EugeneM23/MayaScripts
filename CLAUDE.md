@@ -18745,3 +18745,15 @@ Proof (replayed headless from captured inputs, `docs/superpowers/plans/walkparam
 taking the reach change Overlap makes (the hand rides the chest 1.95 frames late, so its bob trails the
 shoulder's by ~1.2 cm): Overlap 0 takes it to under the source's, Shoulder 0 hands it to the elbow (at the
 source's own wobble). It is h2-h3 of the stride, not noise. **Not seen in a GUI Maya.**
+
+**…and the weapon's track is smoothed** (the same day, the animator on batch 01: «оружие в руках ведет себя
+дергано ... в box и diamond»). Measured on the review scene and replayed headless: the sword sat rigid in the hand
+(weapon_r in hand_r 0.000 deg), and the hand under the grip was already smoother than the source; what shook was the
+CHEST the hand rides (`in_chest @ chest(out)`) - a mocap chest moves 1-2 deg frame to frame, and the 116 cm blade
+makes that 3-12 cm at the tip. `wholeclip.smoothed(frames, sigma)` (centred Gaussian, turns by a Karcher step,
+places by the mean, the ends POINT-reflected - an even reflection pulled a running chest's first frame 10-12 cm
+back): the whole wanted right-hand track is smoothed (`WEAPON_SMOOTH` 2 frames) before the arms reach it by IK, the
+left hand still on its hold. Tip high frequencies (rms / max, cm): Box_F_LR_Rfoot 1.01 / 3.11 -> 0.58 / 1.97,
+Box_LL_F_Rfoot 1.55 / 5.73 -> 0.95 / 4.05, Box_F_RL_Lfoot 1.01 / 2.87 -> 0.61 / 2.33 (the source clips 3.2-3.5 rms);
+the hand moves ~1 cm rms, its largest moves on the source's own spikes. Tests `WeaponSmooth`; the two grip
+exactness tests run `unsmoothed()`. **Not seen in a GUI Maya**; batches 01-02 were built and exported before it.

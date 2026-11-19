@@ -39,7 +39,8 @@ PACE_POINTS = ("pelvis", "spine_05", "head")
 LEGS = ("thigh", "calf", "foot")
 ARMS = ("upperarm", "lowerarm", "hand")
 GRIP_DIST = 30.0           # cm: two hands this near each other, holding still against each other, hold one thing
-GRIP_STILL = 0.5           # cm: how little the two hands may move against each other in the walk to count as held
+WEAPON_SMOOTH = 2.0        # frames: the Gaussian the chest a two-handed weapon rides is smoothed by (smoothed)
+GRIP_STILL = 0.5          # cm: how little the two hands may move against each other in the walk to count as held
 RATE_FREE = 1.1            # a stride this much faster than the clip's own walking pace still takes the whole change
 
 
@@ -504,6 +505,42 @@ def _chest(clip):
     return clip.parents[j]
 
 
+def smoothed(worlds, sigma):
+    """(F, 4, 4) rigid frames with their high frequencies taken off: each frame's turn the Gaussian mean (one
+    Karcher step about the frame itself) of its neighbours' within 3 sigma, its place the Gaussian mean of theirs;
+    the ends reflected, so a hold stays where it is and nothing lags (the kernel is centred). Scale kept."""
+    w = np.asarray(worlds)
+    F = len(w)
+    r = int(math.ceil(3.0 * sigma))
+    if F < 3 or sigma <= 0.0 or r < 1:
+        return w.copy()
+    k = np.exp(-0.5 * (np.arange(-r, r + 1) / float(sigma)) ** 2)
+    k /= k.sum()
+    out = w.copy()
+    rots = _rots(w)
+    # the frames past each end reflected through the end frame (its motion carried on, not mirrored back): an even
+    # reflection holds a moving chest still at the end and pulls the mean 10 cm back on a run's first frame
+    rr = min(r, F - 1)
+    ext_r = np.zeros((F + 2 * rr, 3, 3))
+    ext_p = np.zeros((F + 2 * rr, 3))
+    ext_r[rr:rr + F], ext_p[rr:rr + F] = rots, w[:, 3, :3]
+    for d in range(1, rr + 1):
+        for end, inside, slot in ((0, d, rr - d), (F - 1, F - 1 - d, rr + F - 1 + d)):
+            ext_r[slot] = rots[end] @ (rots[end].T @ rots[inside]).T
+            ext_p[slot] = 2.0 * w[end, 3, :3] - w[inside, 3, :3]
+    for f in range(F):
+        acc = np.zeros(3)
+        place = np.zeros(3)
+        for wt, i in zip(k, range(-r, r + 1)):
+            g = rr + min(max(f + i, -rr), F - 1 + rr)
+            acc += wt * ss.log_rot(rots[f].T @ ext_r[g])
+            place += wt * ext_p[g]
+        scale = np.linalg.norm(w[f][:3, :3], axis=1)[:, None]
+        out[f, :3, :3] = (rots[f] @ ss.exp_rot(acc)) * scale
+        out[f, 3, :3] = place
+    return out
+
+
 def grip_hold(result, names):
     """The left hand in the right hand's frame (4x4, rigid) when Walk Builder's loop holds the two hands together -
     near each other and still against each other on every frame (a pose's two-handed grip) - else None."""
@@ -699,16 +736,28 @@ def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=
         hand_r = raw.index["hand_r"]
         chest = _chest(raw)
         widx = dict((n, i) for i, n in enumerate(result.names))
+        # the weapon's track with its high frequencies taken off (2026-11-19, the animator: "the weapon in the hands
+        # is jerky in the Box clips"): the hand rides the clip's chest, which a mocap take shakes 1-2 deg frame to
+        # frame, and the loop's hold read at each frame's phase; the 116 cm blade turned that into 3-12 cm at the tip.
+        # The whole wanted track is smoothed (smoothed: centred, ends carried on) and the arms reach it by IK
+        wants = None
+        if chest is not None:
+            wants = np.zeros((F, 4, 4))
+            for f in range(F):
+                # the weapon where the walk carries it against the chest (its Hold, Inherit, Overlap...), the
+                # stance's where the body stands: the clip's own arm swing under the difference must not reach it
+                walk = 1.0 - float(still[f]) if stance is not None else 1.0
+                wants[f] = _rigid(out[hand_r, f])
+                if walk > 0.0:
+                    R = result_cycle.sample(phases[f])
+                    in_chest = _rigid(R[widx["hand_r"]]) @ np.linalg.inv(_rigid(R[widx[raw.names[chest]]]))
+                    wants[f] = _mix(wants[f], in_chest @ _rigid(out[chest, f]), walk)
+            wants = smoothed(wants, WEAPON_SMOOTH)
         for f in range(F):
-            # the weapon where the walk carries it against the chest (its Hold, Inherit, Overlap...), the stance's
-            # where the body stands: the clip's own arm swing under the difference must not reach it
-            walk = 1.0 - float(still[f]) if stance is not None else 1.0
-            if walk > 0.0 and chest is not None:
-                R = result_cycle.sample(phases[f])
-                in_chest = _rigid(R[widx["hand_r"]]) @ np.linalg.inv(_rigid(R[widx[raw.names[chest]]]))
-                want = _mix(_rigid(out[hand_r, f]), in_chest @ _rigid(out[chest, f]), walk)
+            if wants is not None:
+                want = wants[f].copy()
                 scale = np.linalg.norm(out[hand_r, f][:3, :3], axis=1)
-                want[:3, :3] = want[:3, :3] * scale[:, None]
+                want[:3, :3] = ss.orthonormal(want) * scale[:, None]
                 grip_short = max(grip_short, _arm_fix(raw, out[:, f], want, ["%s_r" % b for b in ARMS], 1.0))
             target = hold @ out[hand_r, f]
             scale = np.linalg.norm(out[raw.index["hand_l"], f][:3, :3], axis=1)

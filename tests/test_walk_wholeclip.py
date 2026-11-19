@@ -1,5 +1,6 @@
 """maya_walk.wholeclip: Walk Builder on a whole clip - a standing start, three strides of a loop, a stop. The
 synthetic walker of test_walkmodel, tiled; the walk's "result" a changed copy of the loop. Runs under mayapy."""
+import math
 import unittest
 
 import numpy as np
@@ -137,6 +138,16 @@ class Legs(unittest.TestCase):
         self.assertLess(out[pelvis, f, 3, 1], raw.worlds[pelvis, f, 3, 1] - 3.0)
 
 
+class unsmoothed(object):
+    """The weapon's track left unfiltered (WEAPON_SMOOTH 0): a test of where the grip puts the hand frame by frame."""
+
+    def __enter__(self):
+        self.old, wcl.WEAPON_SMOOTH = wcl.WEAPON_SMOOTH, 0.0
+
+    def __exit__(self, *exc):
+        wcl.WEAPON_SMOOTH = self.old
+
+
 def gripped(loop):
     """The loop with its left hand held where it stands against the right one at frame 0, on every frame (a pose's
     two-handed grip in the walk's result)."""
@@ -180,7 +191,8 @@ class Grip(unittest.TestCase):
         raw = tiled(before=0, after=0)
         loop = loop_clip()
         res, _hold = gripped(loop)
-        out, info = wcl.build(raw, loop, res)
+        with unsmoothed():
+            out, info = wcl.build(raw, loop, res)
         r, c = raw.index["hand_r"], raw.index["clavicle_r"]
         chest = raw.parents[c]
         rc = ss.Cycle(res)
@@ -278,7 +290,8 @@ class GripArms(unittest.TestCase):
         res, _hold = gripped(bent(loop, "lowerarm_l", -60.0))
         raw = tiled(before=0, after=0)
         raw = bent(bent(raw, "lowerarm_l", -100.0, range(0, 40)), "lowerarm_r", 100.0, range(0, 40))
-        out, info = wcl.build(raw, loop, res)
+        with unsmoothed():
+            out, info = wcl.build(raw, loop, res)
         self.assertTrue(info["grip"])
         rc = ss.Cycle(res)
         for f in range(raw.F):
@@ -304,6 +317,65 @@ class GripArms(unittest.TestCase):
         got = set(loop.names[j] for j in wcl.absolute_arms(loop))
         self.assertEqual(got, {"clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "index_01_l",
                                "clavicle_r", "upperarm_r", "lowerarm_r", "hand_r", "index_01_r"})
+
+
+class WeaponSmooth(unittest.TestCase):
+    """2026-11-19, the TwoHand batch: the weapon in the hands shook in the Box clips - the hand rode the clip's
+    mocap chest (1-2 deg frame to frame) and the 116 cm blade made it centimetres at the tip."""
+
+    def frames(self, F=30):
+        w = np.zeros((F, 4, 4))
+        for f in range(F):
+            w[f, :3, :3] = ss.exp_rot(np.array([0.0, 0.05 * f, 0.02 * f])) * np.array([[1.0], [2.0], [1.0]])
+            w[f, 3, :3] = [3.0 * f, 100.0, 0.5 * f]
+            w[f, 3, 3] = 1.0
+        return w
+
+    def test_a_steady_motion_is_kept_to_its_ends(self):
+        w = self.frames()
+        np.testing.assert_allclose(wcl.smoothed(w, wcl.WEAPON_SMOOTH), w, atol=1e-9)
+
+    def test_frame_to_frame_shake_is_taken_off(self):
+        w = self.frames()
+        shaken = w.copy()
+        sign = np.where(np.arange(len(w)) % 2, 1.0, -1.0)
+        for f in range(len(w)):
+            shaken[f, :3, :3] = ss.exp_rot(np.array([0.0, 0.0, math.radians(1.5) * sign[f]])) @ w[f, :3, :3]
+            shaken[f, 3, :3] += [0.0, 1.0 * sign[f], 0.0]
+        out = wcl.smoothed(shaken, wcl.WEAPON_SMOOTH)
+        for f in range(6, len(w) - 6):            # past the kernel's reach of the ends
+            self.assertLess(abs(out[f, 3, 1] - w[f, 3, 1]), 0.05)
+            turn = ss.orthonormal(out[f]) @ ss.orthonormal(w[f]).T
+            self.assertLess(math.degrees(np.linalg.norm(ss.log_rot(turn))), 0.1)
+
+    def test_the_gripped_hand_does_not_take_the_chests_shake(self):
+        loop = loop_clip()
+        res, _hold = gripped(loop)
+        raw = tiled()
+        w = raw.worlds.copy()
+        chest = wcl._chest(raw)
+        under = wcl._under(raw, chest)
+        for f in range(raw.F):
+            turn = ss.exp_rot(np.array([0.0, math.radians(1.5) * (1 if f % 2 else -1), 0.0]))
+            pivot = w[chest, f, 3, :3].copy()
+            for j in under:
+                w[j, f, :3, :3] = w[j, f, :3, :3] @ turn
+                w[j, f, 3, :3] = (w[j, f, 3, :3] - pivot) @ turn + pivot
+        raw = ss.Clip(raw.names, raw.parents, w, raw.fps, "shaken")
+        hand = raw.index["hand_r"]
+
+        def shake(sigma):
+            old = wcl.WEAPON_SMOOTH
+            wcl.WEAPON_SMOOTH = sigma
+            try:
+                out, info = wcl.build(raw, loop, res)
+            finally:
+                wcl.WEAPON_SMOOTH = old
+            self.assertTrue(info["grip"])
+            p = out[hand, :, 3, :3]
+            return float(np.abs(p[2:] - 2 * p[1:-1] + p[:-2]).max())
+
+        self.assertLess(shake(wcl.WEAPON_SMOOTH), 0.5 * shake(0.0))
 
 
 if __name__ == "__main__":
