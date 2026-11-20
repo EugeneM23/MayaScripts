@@ -1380,6 +1380,26 @@ def _whole_knobs(knobs):
     return out
 
 
+def held_still(walk, knobs, pose, weapons):
+    """{side: share}: how still the Weapon tab holds each hand (2026-11-20) - its Hold on and the hand held (the
+    additive pose holds that arm, or with no pose the scene gives it a weapon: model.Walk.rigid_sides' rule), the
+    share the larger of 1 - Inherit and 1 - Aim target: 0 rides the walk as before, 1 stands still."""
+    k = wm.knobs(**knobs)
+    ks = wm.sided(k)
+    posed = pose is not None and float(k.get("pose", 0.0)) > 0.0
+    inside = pose.get("arm_sides") if posed else None
+    out = {}
+    for s in walk._arm_chains():
+        if inside is not None and s not in inside:
+            continue
+        if float(ks[s].get("weapon_hold", 0.0)) <= 0.5 or not (posed or s in (weapons or {})):
+            continue
+        share = max(1.0 - float(ks[s].get("weapon_inherit", 1.0)), 1.0 - float(ks[s].get("weapon_aim", 1.0)))
+        if share > 1e-6:
+            out[s] = min(share, 1.0)
+    return out
+
+
 def animate(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, pose_card=None, params=None,
             with_steps=False, whole=False):
     """The walker `root`'s animation of the saved walk `walk_name` (an Animation), nothing written: the walk read
@@ -1435,7 +1455,10 @@ def animate(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, pose_c
             moving = base.worlds
         else:
             moving, rw, steps, layer_note = kp.on_result(walk, base.worlds, keys)
-            if not kp.is_empty(keys):      # the layer turns each arm on its own: a two-handed hold kept (2026-11-19)
+            if not kp.is_empty(keys):
+                # a hand the Weapon tab holds still stays still under the layer (2026-11-20), then a two-handed
+                # hold kept (the layer turns each arm on its own, 2026-11-19)
+                moving = kp.keep_still_hands(walk, base.worlds, moving, held_still(walk, knobs, pose, weapons))
                 moving, _carrier = kp.keep_hold(walk, base.worlds, moving, weapons)
         if snap:            # Snap weapon (2026-11-11): last of everything, the rig pose's layer under it
             moving, done = sw.apply(walk, moving, snap)

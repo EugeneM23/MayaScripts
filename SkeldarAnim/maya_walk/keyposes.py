@@ -883,6 +883,51 @@ def keep_hold(walk, before, after, weapons=None):
     return out, carrier
 
 
+def keep_still_hands(walk, before, after, still):
+    """(worlds): a hand the Weapon tab holds still kept still through the rig pose's layer (2026-11-20, the
+    animator: «при обнулении ручки aim target кончик меча гуляет ... меч вообще не статичный при нулевой
+    инерции»). The layer turns the spine, the arms and the hands in their parents' frames, so its edit rides the
+    body's own motion and swung a hand Inherit 0 and Aim target 0 had held still (the model's hand 0.00 cm, the
+    keys 6-10 cm). `still` {side: share}: the share of each held hand's own motion the layer must not add to - the
+    layer's change of that hand is laid on as its MEAN over the cycle by that share, so the rig pose still moves the
+    hand where it was posed, and a share of 0 leaves the layer as it is. The arm is rebuilt by IK."""
+    idx, chains = walk.index, walk._arm_chains()
+    still = dict((s, float(v)) for s, v in (still or {}).items() if s in chains and float(v) > 1e-6
+                 and "hand_" + s in idx)
+    if not still:
+        return after
+    before = np.asarray(before, float)
+    after = np.asarray(after, float)
+    n = after.shape[1] - 1
+    hands = {}
+    for s, share in still.items():
+        h = idx["hand_" + s]
+        # the change in the hand's own frame (row vectors: after = delta . before) - the walk's travel in the
+        # world places must not be turned about the origin
+        deltas = np.array([after[h, f] @ np.linalg.inv(before[h, f]) for f in range(n + 1)])
+        mean = _mean_rigid(deltas)
+        track = []
+        for f in range(n + 1):
+            want = mean @ before[h, f]
+            if share < 1.0:
+                own = after[h, f]
+                a, b = wm.orthonormal(own[:3, :3]), wm.orthonormal(want[:3, :3])
+                rot = a @ wm.exp_rot(share * wm.log_rot(a.T @ b))
+                m = np.eye(4)
+                m[:3, :3] = rot * np.linalg.norm(own[:3, :3], axis=1)[:, None]
+                m[3, :3] = own[3, :3] + share * (want[3, :3] - own[3, :3])
+                want = m
+            else:
+                want = np.array(want)
+                want[:3, :3] = wm.orthonormal(want[:3, :3]) * np.linalg.norm(after[h, f][:3, :3], axis=1)[:, None]
+            track.append(want)
+        hands[s] = np.array(track)
+    kin, out = after.copy(), after.copy()
+    new = walk._arm_to_hand(kin, n, dict((s, chains[s]) for s in hands), hands)
+    walk._reattach(out, kin, new)
+    return out
+
+
 def in_place(worlds, walk, amount):
     """The model's In place on `worlds` (J, n+1, 4, 4): every joint moved back by the root's progress along the walk
     and by the line's climb, x `amount` (model.Walk._in_place, for frames edited after the evaluation)."""
