@@ -11,6 +11,10 @@ the four key poses'), Fix posture, Snap weapon and Head aim (`edits`, scene.dump
 Applied, they replace the working walkers' own edits. Never the walk cycle: a preset is a look, put on whatever
 cycle is active. A preset saved before keeps no `edits` and leaves a walker's own alone.
 
+Since 2026-11-20 the params may carry `directions` ({"fwd"|"back"|"left"|"right": {key: [kind, x]}}): the
+parameters a travel direction sets for itself over the base (scene.direction_params). A preset saved before reads as
+the base alone; an older build reading a new preset ignores the field and uses the base (and drops it if it saves the preset again).
+
 The file is `<walks folder>/presets.json` - the walks folder, outside the plugin folder an install replaces:
 
     {"version": 1, "presets": {"<name>": {"params": {...}, "parts": [...], "pose_card": "<rel>"}}}

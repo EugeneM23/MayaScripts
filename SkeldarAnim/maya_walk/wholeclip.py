@@ -42,10 +42,171 @@ GRIP_DIST = 30.0           # cm: two hands this near each other, holding still a
 WEAPON_SMOOTH = 2.0        # frames: the Gaussian the chest a two-handed weapon rides is smoothed by (smoothed)
 GRIP_STILL = 0.5          # cm: how little the two hands may move against each other in the walk to count as held
 RATE_FREE = 1.1            # a stride this much faster than the clip's own walking pace still takes the whole change
+# the travel directions against the body (2026-11-20): the angle of the floor velocity from the body's front, toward
+# its left. A diagonal is its two neighbours half and half (direction_weights), so it needs no set of its own.
+DIRECTION_ANGLES = (("fwd", 0.0), ("left", 90.0), ("back", 180.0), ("right", -90.0))
+DIR_SIGMA = 4.0            # frames: the travel velocity smoothed before its direction is read
+DIR_WEIGHT_SIGMA = 3.0     # frames: the directions' weights spread (a turn a jolt-free hand-over, never a switch)
+DIR_MOVING = 0.35          # a frame moving slower than this share of the clip's own walking speed keeps the direction
+                           # of the nearest moving frame (a stop's last frames, a start's first, a pause at a corner)
 
 
 class Refusal(Exception):
     pass
+
+
+# ---- the travel direction ----
+
+def _blur_ends(x, sigma):
+    """`x` (F, ...) Gaussian-smoothed along its first axis, its ends held (ss._blur on each column)."""
+    x = np.asarray(x, float)
+    if sigma <= 0.0 or len(x) < 2:
+        return x.copy()
+    pad = int(3 * sigma) + 1
+    flat = x.reshape(len(x), -1)
+    out = np.empty_like(flat)
+    for c in range(flat.shape[1]):
+        col = np.concatenate([np.full(pad, flat[0, c]), flat[:, c], np.full(pad, flat[-1, c])])
+        out[:, c] = ss._blur(col, sigma)[pad:pad + len(x)]
+    return out.reshape(x.shape)
+
+
+def body_left(raw, up=(0.0, 1.0, 0.0)):
+    """(F, 3) the body's left along the floor, unit: the ROOT's own axis that runs nearest the hips' line over the
+    clip (thigh_r to thigh_l), turned with the root on every frame. The root carries a motion-matching clip's facing;
+    the hips turn 30-60 deg into a strafe (a Box clip's side step read 45-70 deg off the hips where the root's facing
+    makes it 90), so they only say which root axis is the left. A root standing nearly upright along that axis
+    (no floor component) falls back to the hips' line itself."""
+    up = np.asarray(up, float)
+    w = np.asarray(raw.worlds, float)
+    top = raw.parents.index(-1)
+    hip = w[raw.index["thigh_l"], :, 3, :3] - w[raw.index["thigh_r"], :, 3, :3]
+    hip = hip - np.outer(hip @ up, up)
+    hip /= np.maximum(np.linalg.norm(hip, axis=1), 1e-9)[:, None]
+    rows = ss._batch_orthonormal(w[top, :, :3, :3])            # (F, 3, 3): the root's axes in world, one a row
+    best, score = None, 0.0
+    for axis in range(3):
+        for sign in (1.0, -1.0):
+            d = sign * rows[:, axis]
+            d = d - np.outer(d @ up, up)
+            flat = np.linalg.norm(d, axis=1)
+            if float(np.min(flat)) < 0.5:
+                continue
+            got = float(np.mean(np.sum(d / flat[:, None] * hip, axis=1)))
+            if got > score:
+                best, score = d / flat[:, None], got
+    if best is None or score < 0.5:
+        best = _blur_ends(hip, DIR_SIGMA)
+        best /= np.maximum(np.linalg.norm(best, axis=1), 1e-9)[:, None]
+    return best
+
+
+def travel_angles(raw, up=(0.0, 1.0, 0.0)):
+    """((F,) the travel's angle against the body, degrees from its front toward its left; (F,) bool: whether the
+    frame moves) of the clip `raw` (ss.Clip, Y up). The travel is the root's floor velocity (the pelvis's when the
+    root does not travel - an in-place clip), smoothed over DIR_SIGMA frames; the body's front is its left
+    (body_left) turned a quarter about up (a UE skeleton's left on +X faces +Z). A frame moving slower than
+    DIR_MOVING of the clip's walking speed (its upper quartile) takes the angle of the nearest frame that moves."""
+    up = np.asarray(up, float)
+    w = np.asarray(raw.worlds, float)
+    F = w.shape[1]
+    top = raw.parents.index(-1)
+    place = w[top, :, 3, :3]
+    if float(np.linalg.norm(place[-1] - place[0])) < 1.0 and "pelvis" in raw.index:
+        place = w[raw.index["pelvis"], :, 3, :3]
+    vel = np.gradient(_blur_ends(place, DIR_SIGMA), axis=0) if F > 1 else np.zeros((F, 3))
+    vel = vel - np.outer(vel @ up, up)
+    speed = np.linalg.norm(vel, axis=1)
+    left = body_left(raw, up)
+    front = np.cross(left, up)
+    angles = np.degrees(np.arctan2(np.sum(vel * left, axis=1), np.sum(vel * front, axis=1)))
+    walking = float(np.percentile(speed, 75)) if F else 0.0
+    moving = speed >= DIR_MOVING * max(walking, 1e-6)
+    if not moving.any():
+        return np.zeros(F), moving
+    idx = np.flatnonzero(moving)
+    near = idx[np.clip(np.searchsorted(idx, np.arange(F)), 0, len(idx) - 1)]
+    before = idx[np.clip(np.searchsorted(idx, np.arange(F)) - 1, 0, len(idx) - 1)]
+    pick = np.where(np.abs(before - np.arange(F)) < np.abs(near - np.arange(F)), before, near)
+    return np.where(moving, angles, angles[pick]), moving
+
+
+def angle_weights(angle):
+    """{direction: weight} for a travel angle (degrees from the front toward the left): the two neighbouring
+    directions shared linearly, a diagonal half and half; the weights sum to 1."""
+    a = (float(angle) + 180.0) % 360.0 - 180.0
+    out = dict((d, 0.0) for d, _ in DIRECTION_ANGLES)
+    for d, at in DIRECTION_ANGLES:
+        gap = abs((a - at + 180.0) % 360.0 - 180.0)
+        if gap < 90.0:
+            out[d] = 1.0 - gap / 90.0
+    total = sum(out.values()) or 1.0
+    return dict((d, v / total) for d, v in out.items())
+
+
+def direction_weights(raw, up=(0.0, 1.0, 0.0)):
+    """{direction: (F,) weight} of the clip `raw`: each frame's travel against the body (travel_angles) shared over
+    its two neighbouring directions, the weights spread over DIR_WEIGHT_SIGMA frames (a turn is a hand-over, never a
+    switch) and summing to 1 on every frame."""
+    angles, _moving = travel_angles(raw, up)
+    raw_w = np.array([[angle_weights(a)[d] for d, _ in DIRECTION_ANGLES] for a in angles]).reshape(len(angles), -1)
+    soft = np.clip(_blur_ends(raw_w, DIR_WEIGHT_SIGMA), 0.0, None)
+    soft /= np.maximum(soft.sum(axis=1), 1e-12)[:, None]
+    return dict((d, soft[:, i]) for i, (d, _) in enumerate(DIRECTION_ANGLES))
+
+
+def dominant(weights):
+    """The direction holding the most weight over the clip (a plain loop keys its set whole)."""
+    return max(weights, key=lambda d: float(np.sum(weights[d])))
+
+
+def set_weights(weights, groups):
+    """(K, F) the weights of the K parameter sets: `groups` a list of the directions each set serves (the base the
+    directions with no set of their own), each set's weight the sum of its directions'."""
+    F = len(next(iter(weights.values())))
+    return np.array([np.sum([weights[d] for d in group], axis=0) if group else np.zeros(F) for group in groups])
+
+
+class Mixture(object):
+    """Walk Builder's loop as a frame of the whole clip sees it: one or several evaluated results (ss.Cycle each, the
+    same loop under the base and a direction's parameters), mixed at each frame by their weights (K, F) - locals
+    blended (turns slerped, offsets lerped at their lengths), the first set's scales. A frame whose weight is one
+    set's whole reads that set's sample exactly, so one set (or the defaults) is the result as it always was."""
+
+    def __init__(self, clip, cycles, weights=None):
+        self.clip, self.cycles = clip, list(cycles)
+        self.weights = None if weights is None or len(self.cycles) < 2 else np.asarray(weights, float)
+
+    def at(self, f, phase):
+        if self.weights is None:
+            return self.cycles[0].sample(phase)
+        w = self.weights[:, f]
+        live = [i for i in range(len(self.cycles)) if w[i] > 1e-9]
+        if len(live) == 1:
+            return self.cycles[live[0]].sample(phase)
+        first = self.cycles[live[0]].sample(phase)
+        lr, lo = _locals(self.clip, first)
+        total = float(w[live[0]])
+        for i in live[1:]:
+            ir, io = _locals(self.clip, self.cycles[i].sample(phase))
+            total += float(w[i])
+            lr, lo = _blend(lr, lo, ir, io, float(w[i]) / total)
+        return _fk(self.clip, lr, lo, _scales(first))
+
+    def mean(self, loop_cycle, f, means):
+        """The change's cycle mean (change_mean) at frame f: the sets' means mixed by their weights."""
+        if self.weights is None:
+            return means[0]
+        w = self.weights[:, f]
+        live = [i for i in range(len(self.cycles)) if w[i] > 1e-9]
+        turns, offsets = means[live[0]]
+        total = float(w[live[0]])
+        for i in live[1:]:
+            total += float(w[i])
+            t = float(w[i]) / total
+            turns = np.array([ss.slerp(a, b, t) for a, b in zip(turns, means[i][0])])
+            offsets = (1.0 - t) * offsets + t * means[i][1]
+        return turns, offsets
 
 
 # ---- reading ----
@@ -243,28 +404,35 @@ def change_mean(loop_cycle, result_cycle):
     return np.array([ss.mean_rot(turns[:, j]) for j in range(turns.shape[1])]), np.mean(offsets, axis=0)
 
 
-def walk_difference(raw, loop_cycle, result_cycle, phases, names_raw, names_walk, share=None, absolute=()):
+def walk_difference(raw, loop_cycle, result_cycle, phases, names_raw, names_walk, share=None, absolute=(),
+                    mixture=None):
     """(J, F) local turns and offsets of the raw clip with the walk's change at each frame's phase laid over: the
     change is the result's local against the loop's own (each joint's turn in its own frame, its offset in its
     parent's; the top joint's place turned from the loop's heading onto the clip's). `share` (F,) (change_share):
     where it is under 1 the change's motion about its cycle mean is taken that much, its mean whole. A joint in
     `absolute` (raw indices) takes the result's own turn at the phase instead - an arm the walk holds in a pose's
-    grip, which is the pose's arm and not a change to the clip's (absolute_arms)."""
+    grip, which is the pose's arm and not a change to the clip's (absolute_arms). `mixture` (Mixture): the result
+    read at each frame from the travel directions' sets mixed by their weights (2026-11-20); None: `result_cycle`."""
     J, F = raw.worlds.shape[:2]
     idx = dict((n, i) for i, n in enumerate(names_walk))
     lr = np.zeros((J, F, 3, 3))
     lo = np.zeros((J, F, 3))
     loop_clip = loop_cycle.clip
-    mean = None
+    mean = means = None
     if share is not None and float(np.min(share)) < 1.0:
-        mean = change_mean(loop_cycle, result_cycle)
+        if mixture is None:
+            mean = change_mean(loop_cycle, result_cycle)
+        else:
+            means = [change_mean(loop_cycle, c) for c in mixture.cycles]
     for f in range(F):
         rl, ro = _locals(raw, raw.worlds[:, f])
         S = loop_cycle.sample(phases[f])
-        R = result_cycle.sample(phases[f])
+        R = result_cycle.sample(phases[f]) if mixture is None else mixture.at(f, phases[f])
+        if means is not None:
+            mean = mixture.mean(loop_cycle, f, means)
         sl, so = _locals(loop_clip, S)
         rr, rro = _locals(loop_clip, R)
-        a = 1.0 if mean is None else float(share[f])
+        a = 1.0 if (mean is None and means is None) else float(share[f])
         for j, name in enumerate(names_raw):
             w = idx.get(name)
             if w is None:
@@ -614,13 +782,15 @@ def _carry(clip, worlds, before, new):
             worlds[j] = changed[j]
 
 
-def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=None):
+def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=None, sets=None):
     """(worlds (J, F, 4, 4), info): the raw clip (ss.Clip, every frame) edited by the walk's change and the stance.
 
     `loop` the clean loop the walk was read from and `result` Walk Builder's evaluated loop (ss.Clip each, the
     walk's joint order, with their closing frames); `statics` the raw skeleton's rest ({leaf: parent, canonical,
     rest}) and `bones` the pose card's bones (None: no pose - the stance stays the clip's own); `parts` the pose's
-    parts (walk Builder's names), `share` its share; `k` Start/Stop's knobs for the stance."""
+    parts (walk Builder's names), `share` its share; `k` Start/Stop's knobs for the stance. `sets` (2026-11-20): the
+    travel directions' own results beside `result` - [(result clip, (F,) weight)], `result`'s weight what they leave -
+    mixed at each frame (Mixture); None or [] keeps `result` alone, exactly as before."""
     raw_a = ss.Analysis(raw)
     # the clip's own standing frames stand in the pose whatever the body does there: a start begins in it, a stop
     # ends in it (Unreal's starts move from frame 0, 2026-11-17)
@@ -628,6 +798,13 @@ def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=
     loop_a = ss.Analysis(loop)
     loop_cycle = ss.Cycle(loop)
     result_cycle = ss.Cycle(result)
+    mixture = None
+    if sets:
+        extra = np.array([np.asarray(w, float) for _clip, w in sets])
+        weights = np.vstack([np.clip(1.0 - extra.sum(axis=0), 0.0, 1.0)[None], extra])
+        mixture = Mixture(loop, [result_cycle] + [ss.Cycle(c) for c, _w in sets], weights)
+        if mixture.weights is None:
+            mixture = None
     # how many strides the loop holds: its period against the raw clip's own stride
     raw_strikes = _strikes(raw_a)
     lengths = np.diff(raw_strikes) if len(raw_strikes) > 1 else np.array([loop_cycle.period])
@@ -637,7 +814,7 @@ def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=
     hold = grip_hold(result, raw.index) if grip_hold(loop, raw.index) is None else None
     share_of_change = change_share(phases, walking)
     lr, lo = walk_difference(raw, loop_cycle, result_cycle, phases, raw.names, loop.names, share_of_change,
-                             absolute_arms(raw) if hold is not None else ())
+                             absolute_arms(raw) if hold is not None else (), mixture)
     F, J = raw.F, raw.J
     # the stance: Start/Stop Builder's model on the same clip with the same pose, its run the clip's own, standing
     # where the body is slower than the walk
@@ -672,7 +849,7 @@ def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=
         out[:, f] = _fk(raw, flr, flo, scales)
     # the legs: each contact moved by one rigid motion, the swing carried between, the hips sunk where a planted
     # foot is out of reach
-    asked = asked_width(raw, loop, result, loop_cycle, result_cycle, phases, stance, still)
+    asked = asked_width(raw, loop, result, loop_cycle, result_cycle, phases, stance, still, mixture)
     targets, widths = _placed_feet(raw, raw_a, out, asked)
     # how straight a leg may come: the clip's own straightest, eased into over its last SOFT share
     # of the leg - a knee near straight turns tens of degrees for a centimetre of reach (trap 266), and a leg pinned
@@ -749,7 +926,7 @@ def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=
                 walk = 1.0 - float(still[f]) if stance is not None else 1.0
                 wants[f] = _rigid(out[hand_r, f])
                 if walk > 0.0:
-                    R = result_cycle.sample(phases[f])
+                    R = result_cycle.sample(phases[f]) if mixture is None else mixture.at(f, phases[f])
                     in_chest = _rigid(R[widx["hand_r"]]) @ np.linalg.inv(_rigid(R[widx[raw.names[chest]]]))
                     wants[f] = _mix(wants[f], in_chest @ _rigid(out[chest, f]), walk)
             wants = smoothed(wants, WEAPON_SMOOTH)
@@ -772,6 +949,8 @@ def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=
             "width": {"raw": widths[0], "asked": asked, "before": widths[1], "after": widths[2]},
             "stance_worlds": stance, "names": list(raw.names),
             "transition": raw_a.transition}
+    if mixture is not None:              # each set's share of the clip's frames (the line names the directions)
+        info["set_shares"] = [float(np.mean(w)) for w in mixture.weights]
     return out, info
 
 
@@ -825,14 +1004,15 @@ def feet_width(worlds, index):
     return np.sum((w[index["foot_l"], :, 3, :3] - w[index["foot_r"], :, 3, :3]) * hip, axis=1)
 
 
-def asked_width(raw, loop, result, loop_cycle, result_cycle, phases, stance, still):
+def asked_width(raw, loop, result, loop_cycle, result_cycle, phases, stance, still, mixture=None):
     """(F,) how much the walk asks the feet's width to change at each frame of the clip: Walk Builder's loop against
     its own source at the frame's phase (its Width, Stance, the pose's feet), and the stance's against the clip
     where the body stands, mixed by `still`."""
     F = raw.F
     ask = np.zeros(F)
     for f in range(F):
-        R, S = result_cycle.sample(phases[f]), loop_cycle.sample(phases[f])
+        R = result_cycle.sample(phases[f]) if mixture is None else mixture.at(f, phases[f])
+        S = loop_cycle.sample(phases[f])
         ask[f] = feet_width(R[:, None], result.index)[0] - feet_width(S[:, None], loop.index)[0]
     if stance is not None:
         stand = feet_width(stance, raw.index) - feet_width(raw.worlds, raw.index)

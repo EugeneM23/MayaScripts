@@ -81,7 +81,12 @@ EDITS_ATTR = "skeldarWalkEdits"     # on a walker's top joint: its own edits (20
 #  keys set by hand (pinned), the macros, the character and its strength, the physics, the pose's share, In place
 #  and the clean's knobs (Seam, Smooth)
 DEFAULT_PARAMS = {"changes": {}, "pins": [], "macros": {}, "character": "", "strength": 1.0, "physics": True,
-                  "pose": 0.0, "in_place": 0.0, "clean": {}, "knee_pops": True}
+                  "pose": 0.0, "in_place": 0.0, "clean": {}, "knee_pops": True, "directions": {}}
+
+# the travel directions a preset may set its own parameters for (2026-11-20): over the base set (All), each holding
+# only the parameters changed for it. A whole clip mixes them by its travel direction against the body
+# (wholeclip.direction_weights); a diagonal is the two neighbours half and half, so it needs no set of its own.
+DIRECTIONS = ("fwd", "back", "left", "right")
 CHANNELS = ("translateX", "translateY", "translateZ", "rotateX", "rotateY", "rotateZ")
 TRANSLATE = CHANNELS[:3]
 ROTATE = CHANNELS[3:]
@@ -1237,7 +1242,54 @@ def normal_params(params):
     out["pose"] = float(out.get("pose", 0.0) or 0.0)
     out["in_place"] = 1.0 if float(out.get("in_place", 0.0) or 0.0) >= 0.5 else 0.0
     out["clean"] = wc.knobs(out.get("clean") or {})
+    out["directions"] = _normal_directions(out.get("directions"), keys)
     return out
+
+
+def _normal_directions(raw, keys):
+    """{direction: {key: (kind, x)}} of known directions and keys only, empty ones left out (an older build's
+    params carry none: every direction is the base)."""
+    out = {}
+    for direction, changes in (raw if isinstance(raw, dict) else {}).items():
+        if direction not in DIRECTIONS or not isinstance(changes, dict):
+            continue
+        kept = {}
+        for key, change in changes.items():
+            try:
+                kind, x = change
+                if key in keys and kind in ("ratio", "offset"):
+                    kept[key] = (str(kind), float(x))
+            except (TypeError, ValueError):
+                continue
+        if kept:
+            out[direction] = kept
+    return out
+
+
+def direction_params(params, direction):
+    """`params` (normal_params) as direction `direction` reads them: the base's changes with the direction's own on
+    top (a two-sided parameter set as a whole there drops the base's side keys), each pinned; no directions of its
+    own. "all" or a direction with no override: the base."""
+    out = normal_params(params)
+    over = out["directions"].get(direction) or {}
+    out["directions"] = {}
+    if not over:
+        return out
+    changes, pins = dict(out["changes"]), set(out["pins"])
+    for key in over:
+        p, side = gait.param_of(key)
+        if side is None and p.sided:
+            for s in gait.SIDES:
+                changes.pop(p.name + "_" + s, None)
+    changes.update(over)
+    pins.update(over)
+    out["changes"], out["pins"] = changes, sorted(pins)
+    return out
+
+
+def has_directions(params):
+    """Whether `params` set any parameter for a direction of its own."""
+    return bool(normal_params(params)["directions"]) if params is not None else False
 
 
 def shift_params(params, common):
@@ -1260,6 +1312,8 @@ def plain_params(params):
     """The parameters as JSON holds them (a change a list)."""
     out = normal_params(params)
     out["changes"] = dict((k, [kind, x]) for k, (kind, x) in out["changes"].items())
+    out["directions"] = dict((d, dict((k, [kind, x]) for k, (kind, x) in c.items()))
+                             for d, c in out["directions"].items())
     return out
 
 
@@ -1504,15 +1558,19 @@ def whole_clip(walk_name, walk):
     return _clip_frames(_own_cache(walk_name[len(OWN):])) > int(walk.clip.worlds.shape[1]) + 2
 
 
-def _whole(anim, walk_name):
-    """(worlds (J, F, 4, 4) of the raw clip, its names, the wholeclip info): the walker's own clip whole, the walk's
-    change laid over its walking frames, the stance where it stands (maya_walk.wholeclip)."""
-    from . import wholeclip
+def _raw_clip(walk_name):
+    """(the walker's own clip whole as a maya_startstop Clip, its walk file's data)."""
     from maya_startstop import model as ss
     data = wf.load(walk_path(walk_name))
     raw = ss.Clip(data["names"], data["parents"], np.asarray(data["worlds"], float), data["fps"], data.get("name", ""))
+    return raw, data
+
+
+def _result_clip(anim):
+    """Walk Builder's evaluated loop of `anim` (its frames before In place) as a maya_startstop Clip in the loop's own
+    joint order."""
+    from maya_startstop import model as ss
     loop_clip = anim.walk.clip
-    loop = ss.Clip(loop_clip.names, loop_clip.parents, np.asarray(loop_clip.worlds, float), loop_clip.fps, "loop")
     moving = anim.moving if anim.moving is not None else anim.result.worlds
     result = ss.Clip(anim.walk.names, [loop_clip.parents[loop_clip.names.index(n)] if n in loop_clip.names else -1
                                        for n in anim.walk.names],
@@ -1520,13 +1578,87 @@ def _whole(anim, walk_name):
     if list(anim.walk.names) != list(loop_clip.names):     # the result in the loop's own joint order
         order = [list(anim.walk.names).index(n) for n in loop_clip.names]
         result = ss.Clip(loop_clip.names, loop_clip.parents, np.asarray(moving, float)[order], loop_clip.fps, "result")
+    return result
+
+
+def direction_groups(params, weights):
+    """[(direction params or None, [directions it serves])] for the sets a clip with these travel weights uses:
+    first the base (None: the directions with no set of their own, or one the clip never travels in), then each
+    direction with its own parameters the clip travels in, directions whose overrides are the same sharing one."""
+    params = normal_params(params)
+    base, groups = [], []
+    for direction in DIRECTIONS:
+        over = params["directions"].get(direction)
+        if not over or float(np.max(weights.get(direction, [0.0]))) < 1e-4:
+            base.append(direction)
+            continue
+        for group in groups:
+            if group[0] == over:
+                group[1].append(direction)
+                break
+        else:
+            groups.append((over, [direction]))
+    return [(None, base)] + [(direction_params(params, ds[0]), ds) for _over, ds in groups]
+
+
+def direction_line(weights, groups):
+    """'directions: fwd 62 %, left 38 % (left its own)' - the travel's share of the clip by direction, and which
+    directions took a set of their own."""
+    F = float(len(next(iter(weights.values())))) or 1.0
+    shares = [(d, 100.0 * float(np.sum(weights[d])) / F) for d in DIRECTIONS]
+    own = [d for _p, ds in groups[1:] for d in ds]
+    text = "directions: " + ", ".join("%s %.0f %%" % (d, v) for d, v in shares if v >= 0.5)
+    if own:
+        text += " (%s %s)" % (", ".join(own), "its own" if len(own) == 1 else "their own")
+    return text
+
+
+def _whole(anim, walk_name, sets=None):
+    """(worlds (J, F, 4, 4) of the raw clip, its names, the wholeclip info): the walker's own clip whole, the walk's
+    change laid over its walking frames, the stance where it stands (maya_walk.wholeclip). `sets` [(Animation,
+    (F,) weight)]: the travel directions' own evaluations mixed in by their weights (2026-11-20)."""
+    from . import wholeclip
+    from maya_startstop import model as ss
+    raw, data = _raw_clip(walk_name)
+    loop_clip = anim.walk.clip
+    loop = ss.Clip(loop_clip.names, loop_clip.parents, np.asarray(loop_clip.worlds, float), loop_clip.fps, "loop")
+    result = _result_clip(anim)
+    extra = [(_result_clip(a), w) for a, w in (sets or [])]
     bones = wcards.unpack(anim.packed) if anim.packed is not None else None
     share = float(wm.knobs(**anim.knobs).get("pose", 1.0))
     try:
-        worlds, info = wholeclip.build(raw, loop, result, data["statics"], bones, anim.parts, share)
+        worlds, info = wholeclip.build(raw, loop, result, data["statics"], bones, anim.parts, share, sets=extra)
     except wholeclip.Refusal as error:
         raise Refusal(str(error))
     return worlds, raw.names, info
+
+
+def _direction_sets(root, walk_name, anim, given, pose_name, parts, pose_card, params, whole):
+    """(the Animation to key - `anim`, or the set of the direction a plain loop travels in -, [(Animation, (F,)
+    weight)] of a whole clip's direction sets, the line or ""): the per-direction parameters of `params`
+    (2026-11-20). A whole clip reads its travel against the body on every frame and evaluates the loop once per set
+    it uses; a plain loop takes the set of the direction it travels in whole. No direction of their own: (anim, [],
+    "") - the defaults exactly as before."""
+    if params is None or not has_directions(params):
+        return anim, [], ""
+    from . import wholeclip
+    from maya_startstop import model as ss
+    if whole:
+        raw, _data = _raw_clip(walk_name)
+        weights = wholeclip.direction_weights(raw, anim.walk.up)
+        groups = direction_groups(params, weights)
+        sets = []
+        for dparams, ds in groups[1:]:
+            other = animate(root, walk_name, given, pose_name, parts, pose_card, dparams, whole=True)
+            sets.append((other, np.sum([weights[d] for d in ds], axis=0)))
+        return anim, sets, direction_line(weights, groups)
+    clip = anim.walk.clip
+    loop = ss.Clip(clip.names, clip.parents, np.asarray(clip.worlds, float), clip.fps, "loop")
+    direction = wholeclip.dominant(wholeclip.direction_weights(loop, anim.walk.up))
+    if not normal_params(params)["directions"].get(direction):
+        return anim, [], "direction %s (the base)" % direction
+    other = animate(root, walk_name, given, pose_name, parts, pose_card, direction_params(params, direction))
+    return other, [], "direction %s (its own set)" % direction
 
 
 def apply(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, record=True, pose_card=None, params=None,
@@ -1550,13 +1682,16 @@ def apply(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, record=T
         # clip's held timing (TIMING_KNOBS) keeps In place, Step and Tempo off a plain loop (2026-11-19)
         whole = False
         anim = animate(root, walk_name, given, pose_name, parts, pose_card, params)
+    base_params = anim.params              # the memo keeps the directions (a direction set's own params have none)
+    anim, direction_sets, direction_text = _direction_sets(root, walk_name, anim, given, pose_name, parts,
+                                                           pose_card, params, whole)
     walk, statics, start, report = anim.walk, anim.statics, anim.start, anim.report
-    given, params, result = anim.given, anim.params, anim.result
+    given, params, result = anim.given, base_params, anim.result
     bones, note = read_bones(root)
     memo = memo_of(root)
     whole_info = None
     if whole:          # the walker's own clip whole: its frames, the walk's change laid over them (2026-11-17)
-        worlds, names, whole_info = _whole(anim, walk_name)
+        worlds, names, whole_info = _whole(anim, walk_name, direction_sets)
         if whole_in_place(params, given):       # In place on a whole clip (2026-11-19): after the walk's change
             from . import wholeclip
             data_parents = wf.load(walk_path(walk_name))["parents"]
@@ -1609,6 +1744,8 @@ def apply(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, record=T
             text += ", the stance where it stands"
         if "in_place" in whole_info:
             text += " | in place (the root's %.0f cm of travel taken off)" % whole_info["in_place"]
+    if direction_text:
+        text += " | " + direction_text
     if anim.pose is not None:
         text += " | pose %s x%.2f%s" % (anim.pose_label, result.info["knobs"]["pose"],
                                          "" if tuple(parts) == ALL_PARTS else " (%s)" % (", ".join(parts) or "no part"))
