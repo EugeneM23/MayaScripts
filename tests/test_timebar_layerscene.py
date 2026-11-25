@@ -392,6 +392,34 @@ class TabBase(unittest.TestCase):
         self.assertEqual(seen, [{"animLayer": "BaseAnimation"}])
 
 
+class PlainBase(unittest.TestCase):
+    """2026-11-25, «чому не ставляться ключі в ФК моді»: a plain file, BaseAnimation selected but
+    not preferred after a Merge - Maya keyed the muted _3P_Upper_Body. S makes it preferred."""
+
+    def setUp(self):
+        self.cmds = TabCmds()
+        self.cmds.tree = {"BaseAnimation": ["A", "B"]}
+        self.cmds.selected = {"A": False, "B": False, "BaseAnimation": True}
+        self.cmds.preferred = {}
+        self.cmds.ls = lambda *a, **kw: (["BaseAnimation", "A", "B"] if kw.get("type") == "animLayer"
+                                         else FakeCmds.ls(self.cmds, *a, **kw))
+        self.old = S.cmds
+        S.cmds = self.cmds
+        self.addCleanup(setattr, S, "cmds", self.old)
+        S._KEY_FLAGS.clear()
+
+    def test_a_key_with_the_base_selected_but_not_preferred_makes_it_preferred(self):
+        self.assertEqual(S.active_layer(), ("BaseAnimation", "BaseAnimation"))
+        self.assertTrue(S.before_key())
+        self.assertTrue(self.cmds.preferred.get("BaseAnimation"))
+        S.after_key()
+        self.assertTrue(self.cmds.preferred.get("BaseAnimation"))   # it stays: it is the animator's base
+
+    def test_the_base_preferred_is_left_alone(self):
+        self.cmds.preferred = {"BaseAnimation": True}
+        self.assertFalse(S.before_key())
+
+
 class GraphCmds(object):
     """A knot's graph (2026-11-18, the 1P chest): FKSpine3's rotateX through a layer's blend to
     Maya's pairBlend, whose input 2 is the knot's constraint; its blendParent1 through the layer

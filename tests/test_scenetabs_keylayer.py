@@ -37,6 +37,24 @@ class NeedsBase(unittest.TestCase):
         self.assertFalse(keylayer.needs_base(ROOT, [HOLDER, UPPER], [HOLDER]))
 
 
+class NeedsPreferred(unittest.TestCase):
+
+    def test_the_root_alone_selected_and_not_preferred(self):
+        self.assertTrue(keylayer.needs_preferred(ROOT, [ROOT], []))
+
+    def test_the_root_preferred(self):
+        self.assertFalse(keylayer.needs_preferred(ROOT, [ROOT], [ROOT]))
+
+    def test_another_layer_selected_is_the_animator_s(self):
+        self.assertFalse(keylayer.needs_preferred(ROOT, [ROOT, UPPER], []))
+
+    def test_a_tab_s_own_root_beside_it_does_not_count(self):
+        self.assertTrue(keylayer.needs_preferred(ROOT, [HOLDER, ROOT], [], [HOLDER]))
+
+    def test_no_layers(self):
+        self.assertFalse(keylayer.needs_preferred("", [], []))
+
+
 class Holders(unittest.TestCase):
 
     def test_a_tab_s_own_root_on_the_root_is_a_holder(self):
@@ -47,15 +65,18 @@ class Holders(unittest.TestCase):
 
 class Ensure(unittest.TestCase):
 
-    def _run(self, selected):
+    def _run(self, selected, preferred=None):
         parents = {HOLDER: ROOT, UPPER: HOLDER, ROOT: ""}
         edits = []
+        preferred = {ROOT: True} if preferred is None else preferred
 
         def anim_layer(*a, **k):
             if k.get("root"):
                 return ROOT
             if k.get("query") and k.get("selected"):
                 return selected.get(a[0], False)
+            if k.get("query") and k.get("preferred"):
+                return preferred.get(a[0], False)
             if k.get("query") and k.get("parent"):
                 return parents[a[0]]
             if k.get("edit"):
@@ -80,6 +101,19 @@ class Ensure(unittest.TestCase):
         done, mel, edits = self._run({UPPER: True})
         self.assertFalse(done)
         mel.eval.assert_not_called()
+        self.assertEqual(edits, [])
+
+    def test_the_root_selected_but_not_preferred_is_made_preferred(self):
+        # 2026-11-25, «чому не ставляться ключі в ФК моді»: after a Merge BaseAnimation stayed
+        # selected but not preferred, and Maya keyed the muted _3P_Upper_Body all the same
+        done, mel, edits = self._run({ROOT: True}, preferred={})
+        self.assertTrue(done)
+        self.assertIn((ROOT, {"edit": True, "preferred": True}), edits)
+        mel.eval.assert_not_called()
+
+    def test_the_root_selected_and_preferred_is_left_alone(self):
+        done, mel, edits = self._run({ROOT: True}, preferred={ROOT: True})
+        self.assertFalse(done)
         self.assertEqual(edits, [])
 
     def test_a_selected_tab_root_is_let_go_and_the_root_clicked(self):

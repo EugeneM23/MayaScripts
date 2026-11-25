@@ -17,6 +17,10 @@ it comes into a tab, but there it is a plain layer holding no channel, hidden fr
 Nothing looked selected, `animLayer -q -bestAnimLayer` answered the muted `_3P_Upper_Body`, and the
 check above saw a selection. A tab's own root counts as nothing selected: it is let go first (the
 editor's click only walks the layers it lists) and the root clicked.
+
+2026-11-25, «чому не ставляться ключі в ФК моді», a plain file: BaseAnimation selected but NOT
+preferred (left so by a Merge), and Maya still keyed the muted `_3P_Upper_Body`. The root selected
+alone and not preferred is made preferred (`needs_preferred`).
 """
 
 import sys
@@ -33,6 +37,16 @@ def needs_base(root, selected, holders=()):
     """Is the root to be selected: layers exist (`root`) and none of the `selected` is one but a tab's
     own root (`holders`). Pure."""
     return bool(root) and not [layer for layer in selected if layer not in holders]
+
+
+def needs_preferred(root, selected, preferred, holders=()):
+    """Is the root to be made preferred: it is the only layer selected (a tab's own root aside) and
+    not preferred. Maya keys the preferred selected layer, and with none preferred its own "best" one
+    - the muted `_3P_Upper_Body` for a 1P rig's controls, BaseAnimation selected or not (2026-11-25,
+    measured: `bestAnimLayer` answered `_3P_Upper_Body`, then `BaseAnimation` once it was preferred).
+    Pure."""
+    rest = [layer for layer in selected if layer not in holders]
+    return bool(root) and rest == [root] and root not in preferred
 
 
 def holders(root, layers, parent_of):
@@ -58,7 +72,11 @@ def ensure():
     selected = [l for l in layers if cmds.animLayer(l, query=True, selected=True)]
     held = holders(root, layers, lambda l: cmds.animLayer(l, query=True, parent=True))
     if not needs_base(root, selected, held):
-        return False
+        preferred = [l for l in selected if cmds.animLayer(l, query=True, preferred=True)]
+        if not needs_preferred(root, selected, preferred, held):
+            return False
+        cmds.animLayer(root, edit=True, preferred=True)
+        return True
     for layer in selected:
         cmds.animLayer(layer, edit=True, selected=False, preferred=False)
     import maya.mel as mel

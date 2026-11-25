@@ -404,7 +404,14 @@ def before_key():
         if layer is None:
             return False
         if layer == root:
-            return _base_for_the_key(root)
+            if _base_for_the_key(root):
+                return True
+            #  selected but not preferred (a Merge leaves it so): Maya keys its "best" layer - the
+            #  muted _3P_Upper_Body for a 1P rig's controls (2026-11-25, «не ставляться ключі в ФК»)
+            if not _preferred(root):
+                cmds.animLayer(root, e=True, preferred=True)
+                return True
+            return False
         if cmds.getAttr(layer + ".lock"):
             return False
         nodes = sorted(_selected_nodes())
@@ -979,6 +986,12 @@ def merge_selected(names):
         live = cmds.ls(picked) or []
         if live:
             cmds.select(live, replace=True)
+        #  the merged layers are gone, and a base left selected but not preferred made Maya key the
+        #  muted _3P_Upper_Body (2026-11-25): what the merge made is the layer keys go to now
+        made = [n for n in _anim_names()[1] if n not in before]
+        into = made[0] if made else root
+        if into:
+            select_layers([into], into)
     after = [r["name"] for r in anim_layers()]
     made = [n for n in after if n not in before]
     into = _label(made[0]) if made else ("BaseAnimation" if root in names else "one layer")

@@ -5,7 +5,9 @@ import maya.standalone
 maya.standalone.initialize(name="python")
 import maya.cmds as cmds
 import maya.mel as mel
-sys.path.insert(0, r"C:/!!!Work/MayaScripts/SkeldarAnim")
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))))), "SkeldarAnim"))
 from maya_timebar import layerscene as S
 
 FAIL = []
@@ -66,6 +68,11 @@ left = [r["name"] for r in S.anim_layers()]
 gate(ok and len(left) == 3 and L2 in left and L1 not in left and L3 not in left,
      "%s; layers now %s" % (msg, left))
 gate(values(cube + ".translateX") == before, "plays the same after the merge")
+made = [n for n in left if n not in (L2, root)][-1]
+gate(cmds.animLayer(made, q=True, selected=True) and cmds.animLayer(made, q=True, preferred=True)
+     and cmds.animLayer([cube + ".translateX"], q=True, bestAnimLayer=True)[0] == made,
+     "the merged layer is selected and preferred, keys go there (2026-11-25): best %s"
+     % cmds.animLayer([cube + ".translateX"], q=True, bestAnimLayer=True))
 
 # -- BaseAnimation in the selection merges into the base ------------------------------------
 cmds.optionVar(intValue=("animLayerMergeUp", 1))
@@ -74,6 +81,8 @@ ok, msg = S.merge_selected([root, L2])
 left = [r["name"] for r in S.anim_layers()]
 gate(ok and L2 not in left and len(left) == 2 and "into BaseAnimation" in msg, "into the base: %s; layers now %s" % (msg, left))
 gate(values(cube + ".translateX") == before, "plays the same after merging into the base")
+gate(cmds.animLayer(root, q=True, selected=True) and cmds.animLayer(root, q=True, preferred=True),
+     "after merging into the base BaseAnimation is selected and preferred (2026-11-25)")
 gate(S.merge_selected([L1])[0] is False, "one layer refused")
 
 cmds.select(cube)
