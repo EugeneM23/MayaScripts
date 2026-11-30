@@ -270,23 +270,46 @@ def _body_points(clip, worlds):
     return (worlds[:, 3, :3] - pelvis) @ h.T
 
 
-def _align(raw, loop, loop_cycle, t0, t1, step, grain=0.25):
+def _align(raw, loop, loop_cycle, t0, t1, step, grain=0.25, scored=False, around=None):
     """The loop's phase at the raw stride (t0, t1)'s first frame: the one whose frames match the stride's best
     (each joint's place against the pelvis in the root's heading frame, summed over the stride). Strikes read
-    off the two clips disagree by a frame at the loop's seam, and a phase a frame off turned an arm 6 deg."""
+    off the two clips disagree by a frame at the loop's seam, and a phase a frame off turned an arm 6 deg.
+    `scored`: (phase, cost a frame). `around`: only the phases within a frame of it (a refinement)."""
     pairs = [(raw.index[n], loop.index[n]) for n in raw.names if n in loop.index]
     rj, lj = [p[0] for p in pairs], [p[1] for p in pairs]
     frames = range(t0, t1)
     mine = [_body_points(raw, raw.worlds[:, f])[rj] for f in frames]
     best = None
-    for phase in np.arange(0.0, loop_cycle.period, grain):
+    if around is None:
+        candidates = np.arange(0.0, loop_cycle.period, grain)
+    else:
+        candidates = np.arange(around - 1.0, around + 1.0 + 1e-9, grain)
+    for phase in candidates:
         cost = 0.0
         for i, f in enumerate(frames):
             w = loop_cycle.sample(phase + step * (f - t0) / float(t1 - t0))
             cost += float(np.sum((_body_points(loop, w)[lj] - mine[i]) ** 2))
         if best is None or cost < best[0]:
             best = (cost, float(phase))
+    if scored:
+        return best[1], best[0] / max(1, len(frames))
     return best[1]
+
+
+def _anchor(raw, loop, loop_cycle, walking, knots, step):
+    """The loop's phase at the first walking strike, read off the walking stride that looks most like the loop
+    (2026-11-30): a Box clip walks forward, then steps aside, and its loop is the side step; matched on its first
+    stride - a forward one - the phase landed anywhere, and every stride after it carried that offset, so on the
+    side step (the loop's own frames) the walk's change was read half a stride off and the left arm swung three
+    times as hard. Each stride scored coarsely, the best one refined; the phase carried back to the first knot."""
+    scores = []
+    for t0, t1 in walking:
+        phase, cost = _align(raw, loop, loop_cycle, t0, t1, step, grain=1.0, scored=True)
+        scores.append((cost, phase, t0, t1))
+    cost, phase, t0, t1 = min(scores)
+    phase = _align(raw, loop, loop_cycle, t0, t1, step, grain=0.25, around=phase)
+    index = knots.index(t0) if t0 in knots else 0
+    return phase - step * index
 
 
 def phase_of(raw_a, loop_a, loop_cycle, loop_strides=1):
@@ -324,7 +347,6 @@ def phase_of(raw_a, loop_a, loop_cycle, loop_strides=1):
         s0 = _align(raw_a.clip, loop_a.clip, loop_cycle, t0, t1, float(t1 - t0))
         phases = s0 + (np.arange(F) - t0).astype(float)
         return phases, [(t0, t1)], loop_speed
-    s0 = _align(raw_a.clip, loop_a.clip, loop_cycle, walking[0][0], walking[0][1], step)
     first, last = walking[0][0], walking[-1][1]
     # the strides between the first and the last walking strike, walking or not (a slow stride inside the walk
     # keeps the phase running): each strike a knot one loop stride on, the phase a monotone C1 curve through them
@@ -332,6 +354,7 @@ def phase_of(raw_a, loop_a, loop_cycle, loop_strides=1):
     # and the walk's change, laid at that rate, jolted the body there)
     inside = [(t0, t1) for t0, t1 in zip(strikes[:-1], strikes[1:]) if first <= t0 and t1 <= last]
     knots = [first] + [t1 for _t0, t1 in inside]
+    s0 = _anchor(raw_a.clip, loop_a.clip, loop_cycle, walking, knots, step)
     values = [s0 + step * i for i in range(len(knots))]
     # before the first walking strike and after the last the phase runs at the loop's own rate, as it always did:
     # the curve leaves and joins it at rate 1
@@ -402,6 +425,94 @@ def change_mean(loop_cycle, result_cycle):
         offsets.append(rro - so)
     turns = np.asarray(turns)
     return np.array([ss.mean_rot(turns[:, j]) for j in range(turns.shape[1])]), np.mean(offsets, axis=0)
+
+
+MOTION_QUIET = math.radians(0.5)   # a joint the loop barely moves keeps its own motion (no ratio read off noise)
+MOTION_MOST = 3.0                  # the most a free arm's motion is scaled
+
+
+def free_arms(clip, parts, hold):
+    """The raw indices of the arms the pose leaves out (each clavicle and every joint under it): they play the
+    clip's own motion with the walk's change of it (motion_arms). None when a two-handed grip takes both."""
+    if hold is not None:
+        return set()
+    names = set(parts) if parts is not None else {"arm_l", "arm_r"}
+    out = set()
+    for side in ("l", "r"):
+        if names & {"arm_" + side, "arms"}:
+            continue
+        top = clip.index.get("clavicle_" + side)
+        if top is not None:
+            out.update(_under(clip, top))
+    return out
+
+
+def _local_rots(clip, worlds):
+    """(J, F, 3, 3) every joint's local turn on every frame."""
+    J, F = worlds.shape[:2]
+    out = np.zeros((J, F, 3, 3))
+    for f in range(F):
+        out[:, f] = _locals(clip, worlds[:, f])[0]
+    return out
+
+
+def _motion_of(loop_cycle, result_cycle, w):
+    """(turn, ratio) of walk joint w: the walk's turn of the loop's mean local and its rms ratio of the motion
+    about it (1 where the loop barely moves the joint)."""
+    P = int(loop_cycle.period)
+    loop_clip = loop_cycle.clip
+    sl = np.array([_locals(loop_clip, loop_cycle.sample(float(u)))[0][w] for u in range(P)])
+    rr = np.array([_locals(loop_clip, result_cycle.sample(float(u)))[0][w] for u in range(P)])
+    lm, rm = ss.mean_rot(sl), ss.mean_rot(rr)
+    lmov = np.sqrt(np.mean([np.sum(ss.log_rot(x @ lm.T) ** 2) for x in sl]))
+    rmov = np.sqrt(np.mean([np.sum(ss.log_rot(x @ rm.T) ** 2) for x in rr]))
+    ratio = 1.0 if lmov < MOTION_QUIET else min(MOTION_MOST, rmov / lmov)
+    return rm @ lm.T, ratio
+
+
+def motion_arms(raw, loop_cycle, result_cycle, names_walk, joints, mixture=None):
+    """{raw index: (F, 3, 3) local turns}: an arm the pose leaves out, its walk change taken as what the walk does
+    to its MOTION - each joint's motion about its mean scaled as the walk scales the loop's (rms ratio), its mean
+    turned as the walk turns the loop's - laid over the clip's own motion about its own running mean (one loop
+    period wide). 2026-11-30: laid frame by frame as a difference at the phase, the change read off a side-step
+    loop onto a forward stride (or the other way round) amplified the arm 1.5-3x instead of calming it - the
+    walk's Arms % and Hands % mean a share of the arm's own motion, whatever direction the clip walks. `mixture`:
+    the travel directions' sets, each one's (turn, ratio) mixed by their weights at each frame."""
+    if not joints:
+        return {}
+    idx = dict((n, i) for i, n in enumerate(names_walk))
+    cycles = [result_cycle] if mixture is None or mixture.weights is None else mixture.cycles
+    weights = None if mixture is None else mixture.weights
+    P = int(loop_cycle.period)
+    rl = _local_rots(raw, raw.worlds)
+    F = raw.worlds.shape[1]
+    half = max(1, P // 2)
+    out = {}
+    for j in joints:
+        w = idx.get(raw.names[j])
+        if w is None:
+            continue
+        sets = [_motion_of(loop_cycle, c, w) for c in cycles]
+        own = rl[j]
+        frames = np.zeros((F, 3, 3))
+        for f in range(F):
+            if weights is None:
+                turn, ratio = sets[0]
+            else:
+                live = [i for i in range(len(sets)) if weights[i, f] > 1e-9]
+                turn, ratio = sets[live[0]]
+                total = float(weights[live[0], f])
+                ratio = ratio * total
+                for i in live[1:]:
+                    total += float(weights[i, f])
+                    turn = ss.slerp(turn, sets[i][0], float(weights[i, f]) / total)
+                    ratio += sets[i][1] * float(weights[i, f])
+                ratio /= total
+            lo_, hi_ = max(0, f - half), min(F, f + half + 1)
+            mean = ss.mean_rot(own[lo_:hi_])
+            frames[f] = turn @ ss.exp_rot(ratio * ss.log_rot(own[f] @ mean.T)) @ mean
+        out[j] = frames
+    return out
 
 
 def walk_difference(raw, loop_cycle, result_cycle, phases, names_raw, names_walk, share=None, absolute=(),
@@ -835,6 +946,10 @@ def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=
         absolute |= posed_arms(raw, parts)
     lr, lo = walk_difference(raw, loop_cycle, result_cycle, phases, raw.names, loop.names, share_of_change,
                              absolute, mixture)
+    # an arm the pose leaves out plays the clip's own motion with the walk's change OF it, in any direction
+    free = free_arms(raw, parts, hold) - set(absolute) if bones is not None and share > 0.0 else set()
+    for j, frames in motion_arms(raw, loop_cycle, result_cycle, loop.names, free, mixture).items():
+        lr[j] = frames
     F, J = raw.F, raw.J
     # the stance: Start/Stop Builder's model on the same clip with the same pose, its run the clip's own, standing
     # where the body is slower than the walk

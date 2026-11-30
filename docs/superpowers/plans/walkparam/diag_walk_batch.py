@@ -43,6 +43,9 @@ VARIANTS = {
     "width_own": {"width": None},
     "height_own": {"height": None},
     "physics_on": {"_physics": True, "balance": None, "foot_placement": None},
+    "arms_own": {"arms_l": None, "hands_l": None, "arms_r": None},
+    "whip0": {"whip": ["offset", -0.3]},
+    "whip0_arms": {"whip": ["offset", -0.3], "arms_l": None, "hands_l": None},
     "plain": {"_edits": None, "_all": None},       # every change off: the walk's own with the pose
     "motion": {"_motion": True},                     # the card as it is, with root motion (the export's road)
 }
