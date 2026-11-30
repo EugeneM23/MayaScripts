@@ -572,6 +572,23 @@ def absolute_arms(clip):
     return out
 
 
+def posed_arms(clip, parts):
+    """The raw indices of the arms the pose holds (its `arm_l` / `arm_r` parts; `arms` or none named: both) - each
+    clavicle and every joint under it. A posed arm in the walk is the pose's arm (held on the chest by the Weapon
+    tab's Hold, its swing the walk's), not a change to the clip's own: laid over the clip's arm as a difference, the
+    clip's own swing came through wherever the clip moves its arm otherwise than the loop at that phase - the
+    dagger hand of a Box / Diamond clip swung 30 cm against the chest at every change of direction (2026-11-25)."""
+    names = set(parts or ("arm_l", "arm_r"))
+    out = set()
+    for side in ("l", "r"):
+        if not names & {"arm_" + side, "arms"}:
+            continue
+        top = clip.index.get("clavicle_" + side)
+        if top is not None:
+            out.update(_under(clip, top))
+    return out
+
+
 def _hinged(world, old_dir, new_dir, n0, n1):
     """`world` turned by the rotation taking the bone direction `old_dir` and the chain's hinge normal `n0` onto
     `new_dir` and `n1` (each direction square to its normal: both lie in the chain's plane)."""
@@ -636,8 +653,11 @@ def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=
     # a two-handed grip the walk holds and the loop does not: the pose's arms, taken whole (absolute_arms)
     hold = grip_hold(result, raw.index) if grip_hold(loop, raw.index) is None else None
     share_of_change = change_share(phases, walking)
+    absolute = set(absolute_arms(raw)) if hold is not None else set()
+    if bones is not None and share > 0.0:
+        absolute |= posed_arms(raw, parts)
     lr, lo = walk_difference(raw, loop_cycle, result_cycle, phases, raw.names, loop.names, share_of_change,
-                             absolute_arms(raw) if hold is not None else ())
+                             absolute)
     F, J = raw.F, raw.J
     # the stance: Start/Stop Builder's model on the same clip with the same pose, its run the clip's own, standing
     # where the body is slower than the walk
