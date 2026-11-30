@@ -1,6 +1,6 @@
 """Standalone gates for the Fighter (assets/Fighter_Rig.ma, Fighter_Skeleton.ma, Titan_Axe.fbx).
 
-    mayapy verify_fighter.py <a UE clip .fbx> [<sources/fighter/SK_Fighter_proto6.FBX>]
+    mayapy verify_fighter.py <a UE clip .fbx> [<sources/fighter/SK_Brute_proto11.FBX>]
 
 mayapy STANDALONE, an empty scene, 2026-11-11 (spec docs/superpowers/specs/2026-11-11-fighter-design.md),
 verify_creep2.py's gates with his names:
@@ -15,7 +15,8 @@ verify_creep2.py's gates with his names:
 6-7. a UE clip through the Retarget button: rotations only, his lengths kept, the others unmoved;
 8. the export: 82 joints, no mesh;
 9. «Fighter [skeleton]»: his bones, his mesh on Unreal's, skinned, no constraint;
-10. Delete character through the mesh leaves nothing; 11. FK translations carry their bones.
+10. Delete character through the mesh leaves nothing; 11. FK translations carry their bones;
+13. (2026-11-30, his new skin) under the clip every vertex where the FBX's own skin puts it.
 """
 import math
 import os
@@ -36,7 +37,7 @@ for p in ("matrixNodes", "quatNodes", "fbxmaya"):
         pass
 CLIP = sys.argv[1].replace("\\", "/")
 SOURCE = (sys.argv[2] if len(sys.argv) > 2 else
-          "C:/!!!Work/MayaScripts/sources/fighter/SK_Fighter_proto6.FBX").replace("\\", "/")
+          "C:/!!!Work/MayaScripts/sources/fighter/SK_Brute_proto11.FBX").replace("\\", "/")
 FAILS = []
 
 
@@ -170,10 +171,18 @@ new = sum(1 for d in dist if d > 1e-3)
 worst_v = max(d for d in dist if d <= 1e-3)
 print("   piece vertices on no vertex of the whole mesh (made by the cut): %d of %d" % (new, len(b)))
 src_j = dict((p.split("|")[-1].split(":")[-1], p) for p in src_nodes if cmds.nodeType(p) == "joint")
-worst_j = max((pos(src_j[k]) - pos(H[k])).length() for k in src_j if k in H)
-gate(4, worst_v < 1e-3 and worst_j < 1e-3 and new < 0.03 * len(b),
-     "%d of %d piece vertices on a vertex of SK_Fighter_proto6.FBX (%.2e cm; %d made by the cut), "
-     "every joint (%.2e cm)" % (len(b) - new, len(b), worst_v, new, worst_j))
+# 2026-11-30, his new skin (SK_Brute_proto11): its skeleton is his but for the left arm (0.065 cm), the
+# weapon sockets (kept ours, in the fists: the FBX's stand at his hips) and the unweighted ik helpers -
+# so the bones its skin weights are judged, and the jaw (weighted now) by its turn too
+src_skin = cmds.ls(cmds.listHistory(src_mesh, pruneDagObjects=True) or [], type="skinCluster")[0]
+weighted = [k.split("|")[-1].split(":")[-1] for k in cmds.skinCluster(src_skin, q=True, weightedInfluence=True)]
+worst_j = max((pos(src_j[k]) - pos(H[k])).length() for k in weighted if k in H)
+jaw_turn = ang(rot(wm(src_j["jaw"])), rot(wm(H["jaw"]))) if "jaw" in weighted else 0.0
+sockets = [round((pos(src_j[s]) - pos(H[s])).length(), 1) for s in ("weapon_r", "weapon_l")]
+gate(4, worst_v < 1e-3 and worst_j < 0.1 and jaw_turn < 0.01 and new < 0.03 * len(b),
+     "%d of %d piece vertices on a vertex of %s (%.2e cm; %d made by the cut), the %d bones its skin "
+     "weights on his (%.4f cm), the jaw on its turn (%.5f deg); the weapon sockets ours, the file's %s cm away"
+     % (len(b) - new, len(b), os.path.basename(SOURCE), worst_v, new, len(weighted), worst_j, jaw_turn, sockets))
 cmds.delete([n for n in src_nodes if cmds.objExists(n) and not cmds.listRelatives(n, parent=True)] or [])
 cmds.namespace(removeNamespace="ue", deleteNamespaceContent=True)
 
@@ -256,6 +265,47 @@ gate(6, ok and not cmds.objExists(ar.holder_of(c)) and worst_rot < 0.05 and wors
      "pointing as the clip's to %.4f deg, the Fighter's lengths kept to %.6f cm (worst %s)"
      % (first, last, ok, worst_rot, worst_at, worst_dir, worst_len, worst_len_at))
 gate(7, moved < 1e-6, "the second the Fighter and the Manny did not move: %.9f" % moved)
+
+# 13 (2026-11-30): the weights are the FBX's - its own skin beside the rig, each of its joints moved from
+# ITS bind as ours moved from ours (W_fbx = bind_fbx . bind_ours^-1 . W_ours), so a vertex can differ only
+# where a weight differs; the skeletons' own 0.065 cm (his left arm) is gate 4's, not this one's
+src_nodes = import_fbx(SOURCE, "ue")
+src_mesh = [n for n in src_nodes if cmds.nodeType(n) == "transform" and cmds.listRelatives(n, shapes=True, type="mesh")][0]
+src_skin = cmds.ls(cmds.listHistory(src_mesh, pruneDagObjects=True) or [], type="skinCluster")[0]
+our_skin = cmds.ls(cmds.listHistory(cmds.ls("Fighter_Rig:Fighter_Body", long=True)[0], pruneDagObjects=True) or [],
+                   type="skinCluster")[0]
+
+
+def bpms(skin):
+    out = {}
+    for idx in cmds.getAttr(skin + ".matrix", multiIndices=True) or []:
+        j = cmds.listConnections("%s.matrix[%d]" % (skin, idx), s=True, d=False)
+        if j:
+            out[j[0].split("|")[-1].split(":")[-1]] = om.MMatrix(cmds.getAttr("%s.bindPreMatrix[%d]" % (skin, idx)))
+    return out
+
+
+B_fbx, B_ours = bpms(src_skin), bpms(our_skin)
+ue_j = sorted((n for n in src_nodes if cmds.nodeType(n) == "joint"), key=lambda n: n.count("|"))
+body = cmds.ls("Fighter_Rig:Fighter_Body", long=True)[0]
+worst, worst_at, travel, start = 0.0, "", 0.0, points(body)
+for t in range(int(first), int(last) + 1, max(1, int((last - first) / 12))):
+    cmds.currentTime(t)
+    for j in ue_j:
+        k = j.split("|")[-1].split(":")[-1]
+        if k in B_fbx and k in B_ours:
+            cmds.xform(j, worldSpace=True, matrix=list(B_fbx[k].inverse() * B_ours[k] * wm(H[k])))
+    pb, pf = points(body), points(src_mesh)
+    for i in range(0, len(pb), 3):
+        d = pb[i].distanceTo(pf[i])
+        if d > worst:
+            worst, worst_at = d, "vertex %d at %d" % (i, t)
+    travel = max(travel, max(pb[i].distanceTo(start[i]) for i in range(0, len(pb), 97)))
+gate(13, len(B_fbx) == len(B_ours) and worst < 1e-3 and travel > 10,
+     "under the clip, every third vertex where %s's own skin puts it (%d influences each) to %.6f cm (worst %s), "
+     "the body travelling %.1f cm" % (os.path.basename(SOURCE), len(B_ours), worst, worst_at, travel))
+cmds.delete([n for n in src_nodes if cmds.objExists(n) and not cmds.listRelatives(n, parent=True)] or [])
+cmds.namespace(removeNamespace="ue", deleteNamespaceContent=True)
 
 # which of our skeletons the clip's is (the Auto card) - said, not gated
 try:

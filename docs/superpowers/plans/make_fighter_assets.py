@@ -7,7 +7,9 @@
 mayapy STANDALONE, 2026-11-11 (spec: docs/superpowers/specs/2026-11-11-fighter-design.md). Creep 2's
 asset script (make_creep2_assets.py) with the Fighter's names. The pipeline: make_fighter_source.py
 (the FBX in Manny's shape) -> rebuild_fighter_rig.py (LIVE, a disposable Maya: the AdvancedSkeleton
-build) -> this.
+build) -> this. Since 2026-11-30 his skin is SK_Brute_proto11's: make_fighter_reskin.py puts it into
+both source scenes before this runs. Give the built scene by its ABSOLUTE path (this works from an
+empty temp folder, trap 119).
 
 - **rig**: the built scene cleaned (script nodes, unknown nodes, empty dagPoses, curves driving nothing,
   unused shading); Creep 2's position follows added, so an FK translation carries its bone; what stays is
@@ -31,7 +33,8 @@ SKELETON = ASSETS + "/Fighter_Skeleton.ma"
 MESH = "Fighter_Body"
 JOINTS = 82
 BANNED = ("createNode script", "vaccine", "breed_gene", "C:/", "c:/", "D:/", "Downloads", "scratchpad",
-          "SK_Fighter_proto6", "SKM_fighter", "FitSkeletonNameMatcherImporting", "work/fighter")
+          "SK_Fighter_proto6", "SKM_fighter", "FitSkeletonNameMatcherImporting", "work/fighter",
+          "SK_Brute_proto", "reskin:", "WorldGridMaterial")
 
 
 def drive(built):

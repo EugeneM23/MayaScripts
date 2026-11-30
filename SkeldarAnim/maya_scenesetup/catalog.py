@@ -151,7 +151,8 @@ CHARACTERS = [
     # procedure (rotation-only, Creep 2's position follows), Spine5 and the metacarpals ghosts
     # that drive no bone; Manny's camera bones added. Built by docs/superpowers/plans/
     # make_fighter_source.py -> rebuild_fighter_rig.py -> make_fighter_assets.py from
-    # sources/fighter/. Spec 2026-11-11-fighter-design.md.
+    # sources/fighter/. Spec 2026-11-11-fighter-design.md. His skin since 2026-11-30 is
+    # SK_Brute_proto11's (make_fighter_reskin.py: the same skeleton, the jaw onto its turn).
     Character("Fighter_Rig", "Fighter [rig]", "Fighter_Rig.ma", "rig", model="Fighter"),
     # The same two meshes in the same maps as the rig (2026-09-30).
     Character("Manny", "Manny UE5 [skeleton]", "Manny_Skeleton.ma",

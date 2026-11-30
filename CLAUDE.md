@@ -17679,6 +17679,33 @@ orientations to 0.0009°, the limbs pointing 0.47°, his lengths kept to 0.032 c
 export 82 joints, no mesh; the skeleton row; FK translations carrying their bones; Delete character.
 `tests/test_scenesetup_catalog.Fighter`. **Not seen in the animator's Maya** (after Check update).
 
+**…and his new skin, SK_Brute_proto11** (2026-11-30, «Это новый скин для файтера необходимо заменить тот
+который у нас сейчас в плагине»; asked: **the weapon sockets stay in the fists**). Spec
+`docs/superpowers/specs/2026-11-30-fighter-reskin-design.md`.
+- **Measured first**: its skeleton IS his - the same 80 joints and parents, every body bone to **0.065 cm**
+  (his whole left arm the same shift). So **the rig is not rebuilt**, only the mesh changes. The mesh:
+  17388 vertices (was 15526), 67 weighted bones, two slots on Unreal's `WorldGridMaterial`, no textures,
+  1395 sliver faces (1e-8..1e-3 cm2). **The jaw now carries weight** and stood 4.2 deg off ours. The FBX's
+  `weapon_r` / `weapon_l` stand at his hips, 57 cm from the hands (unweighted, an export artifact): kept
+  ours, as are the ik helpers.
+- **`make_fighter_reskin.py`** (mayapy, both scenes or one): in `sources/fighter/Fighter_Source.mb` and
+  `Fighter_RigBuilt.mb` the FBX's mesh becomes `Fighter_Body`, skinned to our game joints with its weights
+  vertex for vertex, on two grey `Fighter_Mat0` / `Fighter_Mat1`. **The jaw is turned onto the FBX's
+  first**: it rides the head with no control, and an export writes its local turn, so a bind off Unreal's
+  would turn the game mesh's jaw in every clip. Then `make_fighter_assets.py <absolute RigBuilt path>` as
+  before (a relative path dies: the script works from an empty temp folder, trap 119), the portrait in a
+  disposable Maya (port 7071), `character_skeletons.json` (the two Fighter rows' sha1 and 4th-decimal
+  rounding). The pipeline is now source -> reskin -> rig -> reskin -> assets.
+- **The FBX's normals are not locked**, so Maya computes them from the points, and on the sliver faces that
+  sum turns any way at all under the freeze of its -90 X (22 face-vertices > 90 deg): the reskin compares
+  normals on faces of 1e-2 cm2 or more (0.039 deg, the points' float32).
+- Proof: `verify_fighter.py <clip>` (its source now the new FBX) **13/13 mayapy standalone**: all 17388
+  vertices on the FBX's (1.7e-5 cm), its 67 weighted bones on his (0.0655), the jaw on its turn; new **gate
+  13** - under `LongSword_Attack_Right_Heavy_3P` through the Retarget button, every third vertex where the
+  FBX's own skin puts it with its joints moved from its bind as ours from ours, **0.00015 cm** over 253 cm
+  of travel. 164 tests of the pinned assets. **Not seen in the animator's Maya.** A Fighter added before
+  this has the old skin: re-add him.
+
 ## Maya's crashes: ours, and NOT cured by taking our Qt down first (2026-11-02)
 
 The animator: «мая начала очень часто вылетать. Не связано ли это с нашим плагином?» It was
