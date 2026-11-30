@@ -949,12 +949,18 @@ def _solve_leg(side, th, index, lr, lt, R, Pos, newR, newP, kids, foot_tree, fra
     ball where that point is down, moved and turned where it is in the air, untouched where it stands flat - then
     the leg solved from its new hip onto the foot (its lengths, its plane turned the least, the knee turned about
     the leg's line by the edit's knee turn); out of reach the leg stands straight at the ankle, its shin
-    stretched (the target's reach takes the pelvis down there)."""
+    stretched (the target's reach takes the pelvis down there).
+
+    The knee bends toward where the leg bends in the cycle (meanpose.knee_planes), that plane turned the least
+    from the old hip-ankle line onto the new - never toward the old thigh: where the walk leaves the leg straight
+    the old thigh lies along its old line, its part across the new one is only how far the hip moved, and the
+    knee went that way - the Fighter's left thigh turned 93 deg in one frame and back (2026-11-30)."""
     ca, fo = index["calf_" + side], index["foot_" + side]
     ball = index.get("ball_" + side)
     F = R.shape[1]
     parent = [k for k, v in kids.items() if th in v][0]
     hip = np.einsum("fi,fij->fj", lt[th], newR[parent]) + newP[parent]
+    dirs = mp.knee_planes(R, Pos, th, ca, fo)
     for f in range(F):
         h0, k0, a0 = Pos[th, f], Pos[ca, f], Pos[fo, f]
         move, turn = frames[f]["foot"][side]
@@ -990,12 +996,14 @@ def _solve_leg(side, th, index, lr, lt, R, Pos, newR, newP, kids, foot_tree, fra
         a1 = newP[fo, f]
         l1, l2 = float(np.linalg.norm(k0 - h0)), float(np.linalg.norm(a0 - k0))
         e = mp._unit(a1 - hip[f])
-        bend = k0 - h0
+        old = mp.plane_at(dirs, R[th, f], a0 - h0, f)
+        bend = k0 - h0 if old is None else old @ mp.turn_between(a0 - h0, e)
         knee_turn = frames[f]["knee"][side]
         if abs(knee_turn) > 1e-12:
             bend = wm.turned_about(bend, -e, knee_turn)
         knee, _, _ = wm.two_bone(hip[f], a1, l1, l2, bend, 1.0)
-        rt, rc = mp._leg_turns(h0, k0, a0, hip[f], knee, a1)
+        new = None if old is None else mp._unit(bend - np.dot(bend, e) * e)
+        rt, rc = mp._leg_turns(h0, k0, a0, hip[f], knee, a1, planes=(old, new))
         newR[th, f], newP[th, f] = R[th, f] @ rt, hip[f]
         newR[ca, f], newP[ca, f] = R[ca, f] @ rc, knee
     for j in mp._below(th, kids):

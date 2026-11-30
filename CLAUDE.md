@@ -18867,3 +18867,48 @@ The animator (port 7003, the Atone editor open): «взяти актуально
   clothing vertex where the source's own skin puts it 9.5e-7 cm, Body_1P exact; at the bind the clothes
   stand up to 0.016 cm off the source (the rig's calf_l); refused on the Creep; the Manny skeleton wears
   the skirt; Delete. Not seen in a GUI Maya hub; not done: normal maps on the clothing, the cloth sim.
+
+## Walk Builder: the rig pose's layer bends a straight leg its own way (2026-11-30)
+
+The animator, port 7003: «на скелете Fighter_Skeleton_Character в 114 кадре ломается левая нога». Read off the
+scene and reproduced headless to 0.0 (the group exported, `scene.apply` with the walker's own memo): at that
+build the left thigh's key at 114 read rotateX 183 against 19 either side, the foot -163 against -11 - the thigh
+and calf turned **93.6 deg in one frame and back**, the knee's plane 158 deg. Pinned stage by stage: the
+model's result is clean there (the leg dead straight, bend 1.9 / 0.0 deg), the retarget and the knee pop fix
+innocent; **the rig pose's layer** (`keyposes.correct`, its `cycle` entry: a 15 deg pelvis tilt) made the flip.
+It solves every leg again from the moved hip and bent the knee toward the OLD thigh (`k0 - h0`): on a straight
+leg that lies along the old line, so its part across the new one is only how far the hip moved - trap 320 one
+more layer down.
+- `meanpose.knee_planes(R, P, th, ca, fo)` / `plane_at`: where a leg bends, read once a cycle in the thigh's
+  frame from the frames whose knee stands `KNEE_PLANE_MIN` off its line, the straight ones filled
+  (model's and target's own rule). `keyposes._solve_leg` bends toward that plane turned the least from the old
+  hip-ankle line onto the new, and `_leg_turns(..., planes=)` carries the bones by it. A leg never bent keeps
+  the old hint. **`meanpose._solve_leg` (the clean's Smooth, the old mean pose correction) still bends toward
+  the old thigh** - its old leg is the raw clip, never dead straight; left alone.
+- On their settings: the thigh's worst turn a frame 93.6 -> 4.1 / 5.9 at the straight frames, both legs alike
+  (12-16 deg a frame at worst, the walk's own). `tests/test_walk_layer_knee_plane.py` (the old solve bends the
+  straight leg 169-177 deg off its way); walk suite 1331 OK, `verify_walk_rig_pose_layer.py` 0 of 22,
+  `verify_walk_working.py` 24/24. Not seen in a GUI Maya.
+
+**Height did nothing on the same walker, and that is the legs, not the knob.** Measured headless: Height +10
+moved the mean pelvis -0.05 cm, the reach's drop rising +9.1..+10.3 on EVERY frame - the walk (their own cycle,
+the Heavy macro's bob x1.5, Speed 3.33 m/s, stride 131 cm) already holds the pelvis at the legs' full stretch on
+every frame (drop 2.5-13 cm before any Height; `walk.reach` 1.0). The pose is not it (share 0 the same). With
+Physics off nothing can give: the knees are already straight and Height's step plan is a physics helper
+(`_height_plan` needs `knee_soft`). With Physics on Height lands +8.6 of +10 at their speed (the step shortened),
++4.2..+4.8 at 1.8-2.5 m/s. Physics off: +0.0 / +0.3 / +0.8 at 3.33 / 2.53 / 1.8 m/s. The line only says «the
+walk sinks X cm at the contacts».
+
+**…and a whole clip's knee kept out turns the way it was bending** (the same evening, port 7002, asdasd: the
+Fighter walkers re-keyed in a new Maya that runs the installed 6e4fd9a, so Loop_F's left thigh broke again at 56-57,
+159.8 deg - the fix above was never released - and the new `Start_RL_Lfoot`'s right thigh and calf rolled 178 deg
+at 26 and back at 29). The second is `wholeclip`'s own: the raw clip and the loop are clean, the knee bent ~30 deg
+there. `_leg_fix` mixes the knee's own bend with the thigh hinge's preference where the leg comes in near straight;
+that mixture pointed straight INTO the body, and `knee_plane` turned it out the least way - 90 deg either way, a
+coin flip, which went to the side away from the knee on three frames (the hinge normals then opposed, so both bones
+rolled half a turn). `knee_plane(..., prefer=)` takes the way nearer `prefer`; the build hands each leg its previous
+frame's bend (`_leg_fix(..., prefer, chosen)`), the knee's own on the first frame. After: that thigh 24.6 deg a frame
+at worst, the other 11 walkers unchanged to the digit. Tests `test_walk_wholeclip_legs.KneePlane` (2 new); the walk
+suite 1333 OK. **Seen, not fixed**: on five whole clips (Stop_RL_Rfoot, Stop_LL_Lfoot, Start_RL_Lfoot, Start_LL_Rfoot,
+Stop_F_Lfoot) a thigh ROLLS 15-20 deg in one frame at a heel strike (its swing 3-10 deg), against the clip's own 12-16
+deg a frame of total turn - the same hinge mixing as the knee comes in near straight, softer.

@@ -87,6 +87,36 @@ class KneePlane(unittest.TestCase):
         out = ss._unit(np.array([0.3, 0.0, 0.9]))
         np.testing.assert_allclose(wcl.knee_plane(out, e, outward, 0.0), out)
 
+    def test_a_knee_turned_straight_in_goes_the_way_the_knee_was_bending(self):
+        # 2026-11-30, Start_RL_Lfoot's right knee at 26-28: a bend straight into the body is 90 deg from both
+        # sides of the floor, the least turn a coin flip - it picked the side away from the knee and the thigh
+        # and the calf rolled half a turn for three frames
+        e = np.array([0.0, -1.0, 0.0])
+        outward = np.array([1.0, 0.0, 0.0])
+        inward = np.array([-1.0, 0.0, 1e-9])
+        for prefer in (np.array([0.0, 0.0, 1.0]), np.array([0.2, 0.0, -1.0])):
+            got = wcl.knee_plane(inward, e, outward, 0.0, prefer=prefer)
+            self.assertAlmostEqual(float(np.dot(got, outward)), 0.0, places=9)
+            self.assertGreater(float(np.dot(got, prefer)), 0.9)
+        # with nothing to prefer, the least turn as before
+        np.testing.assert_allclose(wcl.knee_plane(inward, e, outward, 0.0),
+                                   wcl.knee_plane(inward, e, outward, 0.0, prefer=None))
+
+    def test_the_leg_bends_the_side_it_bent_the_frame_before(self):
+        clip = loop_clip()
+        side = "r"
+        names = list(clip.names)
+        w = np.asarray(clip.worlds[:, 0], float).copy()
+        th, ca, fo = (names.index(n) for n in ("thigh_r", "calf_r", "foot_r"))
+        hip = w[th, 3, :3]
+        target = np.array(w[fo])
+        e = ss._unit(target[3, :3] - hip)
+        side_dir = ss._unit(np.cross(e, [0.0, 0.0, 1.0]))
+        chosen = {}
+        wcl._leg_fix(clip, w, target, side, 1.0, side_dir, 0.0, None, prefer=-side_dir, chosen=chosen)
+        self.assertIn("plane", chosen)
+        self.assertAlmostEqual(float(np.dot(chosen["plane"], e)), 0.0, places=9)
+
     def test_knee_share_reads_the_bend_against_the_body(self):
         hip, ankle = np.array([0.0, 90.0, 0.0]), np.array([0.0, 10.0, 0.0])
         self.assertAlmostEqual(wcl.knee_share(hip, [5.0, 50.0, 0.0], ankle, [1.0, 0.0, 0.0]), 1.0)

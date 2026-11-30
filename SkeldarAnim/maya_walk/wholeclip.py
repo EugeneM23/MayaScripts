@@ -599,19 +599,22 @@ def _mix(a, b, w):
     return out
 
 
-def _leg_fix(clip, worlds, targets, side, reach=REACH, outward=None, floor=None, hinge=None):
+def _leg_fix(clip, worlds, targets, side, reach=REACH, outward=None, floor=None, hinge=None, prefer=None,
+             chosen=None):
     """The leg of `side` solved onto its foot target, in place (worlds (J, 4, 4)): the thigh and the calf turned
     onto the two-bone IK's knee (toward the leg's own bend), the foot standing in its target's turn. The children of
     the three bones carried rigidly. `hinge` (the knee's hinge axis in the thigh's own frame, `thigh_hinge`): where
     the leg comes in near straight and leaves bent (its own bend too small to say which way, a few millimetres of
     noise), the knee bends about it. With `outward` (the body's outside for this leg, world) and `floor` the knee's
-    bend turns about the hip-ankle line no further in than `floor` (knee_plane). Returns how far it fell short."""
+    bend turns about the hip-ankle line no further in than `floor` (knee_plane), the way nearer `prefer` (the
+    previous frame's bend, else the knee's own); the bend asked goes into `chosen["plane"]`. Returns how far it
+    fell short."""
     chain = ["%s_%s" % (b, side) for b in LEGS]
     ix = clip.index
     th, ca, fo = (ix[n] for n in chain)
     hip, knee0, ankle0 = worlds[th, 3, :3], worlds[ca, 3, :3], worlds[fo, 3, :3]
     e = ss._unit(targets[3, :3] - hip)
-    plane = ss.bend_side(knee0 - hip, e)
+    plane = own = ss.bend_side(knee0 - hip, e)
     old = None
     if hinge is not None:
         l1, l2 = float(np.linalg.norm(knee0 - hip)), float(np.linalg.norm(ankle0 - knee0))
@@ -637,7 +640,9 @@ def _leg_fix(clip, worlds, targets, side, reach=REACH, outward=None, floor=None,
             mixed0 = w * geom0 + (1.0 - w) * pref0
             old = ss.bend_side(mixed0 if np.linalg.norm(mixed0) > 1e-6 else pref0, e0)
     if outward is not None and floor is not None:
-        plane = knee_plane(plane, e, outward, floor)
+        plane = knee_plane(plane, e, outward, floor, own if prefer is None else prefer)
+    if chosen is not None:
+        chosen["plane"] = np.array(plane)
     return _limb_fix(clip, worlds, targets, chain, reach, plane, old)
 
 
@@ -672,11 +677,15 @@ def knee_share(hip, knee, ankle, outward):
     return float(np.dot(bend, ss._unit(side)))
 
 
-def knee_plane(bend, e, outward, floor):
+def knee_plane(bend, e, outward, floor, prefer=None):
     """The knee's bend direction `bend` (a unit vector off the hip-ankle line `e`) turned about `e` the least way
     until it points no further into the body than `floor`: its share along `outward` (made square to `e`) at least
     `floor` (2026-11-19: a leg of a Box clip's sideways step under the walk's knee turns fell 7 cm in, the animator:
-    «колени смотрят внутрь»). Returns `bend` itself when it is out far enough."""
+    «колени смотрят внутрь»). Returns `bend` itself when it is out far enough.
+
+    `prefer` (a direction): of the two ways to the floor, the one nearer it - the side the knee bent the frame
+    before. A bend straight into the body is as far from both, and the least turn was a coin flip: on three frames
+    of Start_RL_Lfoot the right knee went the other way and its thigh and calf rolled half a turn (2026-11-30)."""
     e = ss._unit(np.asarray(e, float))
     side = np.asarray(outward, float) - float(np.dot(outward, e)) * e
     if np.linalg.norm(side) < 1e-9:
@@ -692,8 +701,17 @@ def knee_plane(bend, e, outward, floor):
         return bend
     turn = math.acos(max(-1.0, min(1.0, min(floor, r) / r)))
     base = math.atan2(b, a)
-    phi = min((base - turn, base + turn), key=lambda x: abs(math.atan2(math.sin(x), math.cos(x))))
-    return math.cos(phi) * np.asarray(bend, float) + math.sin(phi) * q
+    bend = np.asarray(bend, float)
+    ways = (base - turn, base + turn)
+    toward = None
+    if prefer is not None:
+        toward = np.asarray(prefer, float) - float(np.dot(prefer, e)) * e
+        toward = ss._unit(toward) if np.linalg.norm(toward) > 1e-9 else None
+    if toward is None:
+        phi = min(ways, key=lambda x: abs(math.atan2(math.sin(x), math.cos(x))))
+    else:
+        phi = max(ways, key=lambda x: float(np.dot(math.cos(x) * bend + math.sin(x) * q, toward)))
+    return math.cos(phi) * bend + math.sin(phi) * q
 
 
 def _limb_fix(clip, worlds, targets, chain, reach=REACH, plane=None, old=None):
@@ -1014,6 +1032,7 @@ def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=
     shorts = np.zeros(F)
     other = {"l": "r", "r": "l"}
     hinges = dict((s, thigh_hinge(raw, out, s)) for s in ss.SIDES)      # read before the legs are solved
+    bent = dict((s, {}) for s in ss.SIDES)      # each knee's bend the frame before: the way knee_plane turns it
     for f in range(F):
         if drop[f] > 0.0:
             out[above, f, 3, 1] -= drop[f]
@@ -1037,7 +1056,7 @@ def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=
                         max(soft_reach(d, limits[s], SOFT * lengths[s]), min(d, own)) / d)
             shorts[f] = max(shorts[f], _leg_fix(raw, out[:, f], target, s,
                                                 max(limits[s], 1e-6) / lengths[s] + 1e-6, outward, floor,
-                                                hinges[s]))
+                                                hinges[s], bent[s].get("plane"), bent[s]))
     # the hands last: a two-handed grip in the walk holds on every frame of the clip - the right hand carries the
     # weapon and the left arm is solved by IK onto its hold (2026-11-17: in a whole clip the clip's own swinging arms
     # under the walk's difference let the hands drift 64 cm apart)

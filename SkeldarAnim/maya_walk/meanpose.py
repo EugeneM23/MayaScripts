@@ -145,11 +145,19 @@ def turn_between(a, b):
     return column.T
 
 
-def _leg_turns(h0, k0, a0, h1, k1, a1):
+def _leg_turns(h0, k0, a0, h1, k1, a1, planes=None):
     """(thigh turn, calf turn), row-vector: each bone's frame carried from the old hip-knee-ankle onto the new by
     the turn that takes the bone onto its new direction and the leg's plane onto its new plane (the least one
-    when either leg stands straight)."""
+    when either leg stands straight). `planes` (old, new): where each leg bends (unit, across its hip-ankle line;
+    None for one not known) - the plane is then read from them, not from a knee that may stand on its line
+    (knee_planes)."""
     n0, n1 = np.cross(k0 - h0, a0 - h0), np.cross(k1 - h1, a1 - h1)
+    if planes is not None:
+        p0, p1 = planes
+        if p0 is not None:
+            n0 = np.cross(p0, a0 - h0)
+        if p1 is not None:
+            n1 = np.cross(p1, a1 - h1)
     out = []
     for u0, u1 in ((k0 - h0, k1 - h1), (a0 - k0, a1 - k1)):
         if np.linalg.norm(n0) > 1e-9 and np.linalg.norm(n1) > 1e-9:
@@ -157,6 +165,44 @@ def _leg_turns(h0, k0, a0, h1, k1, a1):
         else:
             out.append(turn_between(u0, u1))
     return out
+
+
+def knee_planes(R, P, th, ca, fo, least=None):
+    """(n, 3) where a leg bends on every frame of a cycle (`R`, `P` the clip's rotations and places, J x F; n = F - 1,
+    the last frame the first moved by the travel), kept in the THIGH's own frame - read only where the knee stands at
+    least `least` (model.KNEE_PLANE_MIN) off its hip-ankle line, the straight frames taking the periodic line
+    between the frames either side (model._fill_periodic). None for a leg never bent that much.
+
+    model._knee_planes' and target._knee_planes' own rule, for a leg solved again from a moved hip (keyposes
+    `_solve_leg`, 2026-11-30): a leg the walk leaves straight has no plane of its own, and bending its new knee
+    toward its old thigh bent it toward wherever the edit moved the hip - the Fighter's left thigh turned 93 deg
+    in one frame and back."""
+    least = wm.KNEE_PLANE_MIN if least is None else least
+    n = max(R.shape[1] - 1, 1)
+    dirs, known = np.zeros((n, 3)), np.zeros(n, bool)
+    for f in range(n):
+        h, k, a = P[th, f], P[ca, f], P[fo, f]
+        e = _unit(a - h)
+        b = (k - h) - np.dot(k - h, e) * e
+        if np.linalg.norm(b) >= least:
+            dirs[f] = _unit(b) @ wm.orthonormal(R[th, f]).T
+            known[f] = True
+    if not known.any():
+        return None
+    for k in range(3):
+        dirs[:, k] = wm._fill_periodic(dirs[:, k], known)
+    return dirs
+
+
+def plane_at(dirs, rot, line, f):
+    """Where the leg bends at frame `f`, in the world and across `line` (its hip-ankle line): knee_planes' `dirs`
+    carried by the thigh's rotation `rot` there. None without planes, or where it falls along the line."""
+    if dirs is None:
+        return None
+    v = dirs[f % len(dirs)] @ wm.orthonormal(rot)
+    e = _unit(line)
+    v = v - np.dot(v, e) * e
+    return _unit(v) if np.linalg.norm(v) > 1e-9 else None
 
 
 def _perp(n, u):
