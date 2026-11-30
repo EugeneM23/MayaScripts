@@ -416,6 +416,7 @@ class CardTests(unittest.TestCase):
         rows = [key for row in panel.GROUP_ROWS for key in row]
         self.assertEqual(sorted(rows), sorted(k for k, _, _ in panel.GROUPS))
         self.assertEqual(tabs, [(panel._side_tab(m), panel.SIDE_TABS) for m, _ in panel.SIDE_MODES]
+                         + [(panel._dir_tab(m), panel.DIR_TABS) for m, _ in panel.DIR_MODES]
                          + [(panel._group_tab(k), panel.GROUP_TABS) for k in rows])
         sliders = [c[1] for c in self.made("floatSliderGrp")]
         self.assertEqual(sorted(sliders), sorted([panel._control(p.name) for p in gait.PARAMS if p.kind != "toggle"]
@@ -899,6 +900,60 @@ class CardTests(unittest.TestCase):
         self.assertEqual(self.fake.vars[panel.OPTION + "walk"], scene.OWN + "a")
         self.assertEqual([a[1] for a in self.applied], [scene.OWN + "a", scene.OWN + "b"])
         self.assertTrue(all("tempo" not in a[5]["changes"] for a in self.applied))   # each at its own tempo
+
+
+class DirectionTests(CardTests):
+    """[All | Fwd | Back | Left | Right] (2026-11-20): a parameter set for one travel direction alone, over the base."""
+
+    def tearDown(self):
+        panel.direction_changed("all")()
+        super(DirectionTests, self).tearDown()
+
+    def test_a_direction_sets_its_own_value_and_the_base_stands(self):
+        panel.build_panel()
+        self.fake.selection = ["|root"]
+        panel.press_apply()
+        panel.direction_changed("left")()
+        self.release("bounce", 2.0 * self.own["bounce"])
+        params = self.params()
+        self.assertNotIn("bounce", params["changes"])
+        self.assertChange(params["directions"]["left"]["bounce"], "ratio", 2.0)
+        self.assertTrue(self.fake.labels[panel._control("bounce")].startswith("Bounce, cm" + panel.DIR_MARK))
+        panel.direction_changed("right")()           # another direction shows the base
+        self.assertAlmostEqual(self.fake.values[panel._control("bounce")], self.own["bounce"], places=6)
+        panel.direction_changed("all")()             # All marks a parameter some direction sets
+        self.assertIn(panel.DIR_MARK, self.fake.labels[panel._control("bounce")])
+        self.assertAlmostEqual(self.fake.values[panel._control("bounce")], self.own["bounce"], places=6)
+
+    def test_a_directions_value_at_the_base_drops_it(self):
+        panel.build_panel()
+        self.fake.selection = ["|root"]
+        panel.press_apply()
+        panel.direction_changed("back")()
+        self.release("bounce", 2.0 * self.own["bounce"])
+        self.release("bounce", self.own["bounce"])
+        self.assertEqual(self.params()["directions"], {})
+
+    def test_the_right_button_in_a_direction_gives_it_the_base_again(self):
+        panel.build_panel()
+        self.fake.selection = ["|root"]
+        panel.press_apply()
+        self.release("bounce", 1.5 * self.own["bounce"])
+        panel.direction_changed("fwd")()
+        self.release("bounce", 0.5 * self.own["bounce"])
+        panel.free_param("bounce")
+        params = self.params()
+        self.assertEqual(params["directions"], {})
+        self.assertChange(params["changes"]["bounce"], "ratio", 1.5)
+
+    def test_reset_drops_the_directions_too(self):
+        panel.build_panel()
+        self.fake.selection = ["|root"]
+        panel.press_apply()
+        panel.direction_changed("left")()
+        self.release("bounce", 2.0 * self.own["bounce"])
+        panel.press_reset()
+        self.assertEqual(self.params()["directions"], {})
 
 
 class SideTests(CardTests):

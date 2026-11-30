@@ -91,6 +91,13 @@ CARD_KNOBS = ("pose", "in_place", "seam", "smooth")
 #  умолчанию коррекция двух сторон»): which side a two-sided parameter shows and sets
 SIDE_MODES = (("both", "Both"), ("l", "Left"), ("r", "Right"))
 SIDE_MARK = {"l": " L", "r": " R"}
+#  [All | Fwd | Back | Left | Right] (2026-11-20, per-direction settings): which travel direction the parameters show
+#  and set. All is the base every direction takes; a direction holds only the parameters changed for it. A whole
+#  clip mixes the sets by its travel against the body (wholeclip.direction_weights), a plain loop takes its own.
+DIR_TABS = "skeldarWalkDirections"
+DIR_MODES = (("all", "All"), ("fwd", "Fwd"), ("back", "Back"), ("left", "Left"), ("right", "Right"))
+DIR_MARK = " ~"           # a parameter some direction (All) / this direction (a direction) sets for itself
+DIR_NAMES = {"fwd": "forward", "back": "back", "left": "left", "right": "right"}
 PIN_MARK = " \u2022"     # a parameter set by hand (pinned): the physics' links leave it alone
 OPTION = "skeldarWalk_"
 NO_POSE = scene.NO_POSE
@@ -273,6 +280,16 @@ def side_mode():
     return mode if mode in dict(SIDE_MODES) else "both"
 
 
+def _dir_tab(mode):
+    return "skeldarWalkDirection_" + mode
+
+
+def direction_mode():
+    """"all" (the default: the base set) or a travel direction (scene.DIRECTIONS)."""
+    mode = _stored("direction", "all")
+    return mode if mode in dict(DIR_MODES) else "all"
+
+
 # ---- the memory ----
 
 def _stored(name, default=None):
@@ -331,9 +348,20 @@ def _hand():
     return dict(p["changes"]), set(p["pins"])
 
 
-def _remember_hand(changes, pins):
-    _remember("params", json.dumps({"changes": dict((k, [kind, x]) for k, (kind, x) in changes.items()),
-                                    "pins": sorted(pins)}))
+def _overrides():
+    """{direction: {key: (kind, x)}}: the parameters the card set for a travel direction of its own."""
+    stored = _json("params", {})
+    return scene.normal_params({"directions": stored.get("directions") or {}})["directions"]
+
+
+def _remember_hand(changes, pins, directions=None):
+    """The base changes and pins kept; `directions` ({direction: {key: (kind, x)}}) replaced, None: as they stand."""
+    directions = _overrides() if directions is None else directions
+    stored = {"changes": dict((k, [kind, x]) for k, (kind, x) in changes.items()), "pins": sorted(pins)}
+    kept = dict((d, dict((k, [kind, x]) for k, (kind, x) in c.items())) for d, c in directions.items() if c)
+    if kept:                              # none: the record an older build writes (and reads) exactly
+        stored["directions"] = kept
+    _remember("params", json.dumps(stored))
 
 
 def _macros():
@@ -346,6 +374,7 @@ def card_params():
     changes, pins = _hand()
     knobs = values()
     return scene.normal_params({"changes": changes, "pins": sorted(pins), "macros": _macros(),
+                                "directions": _overrides(),
                                 "character": _stored("character", "") or "",
                                 "strength": float(_stored("strength", 1.0)),
                                 "physics": float(_stored("physics", 1.0)) >= 0.5, "pose": knobs["pose"],
@@ -967,8 +996,9 @@ def _keys(name):
     return [name] + ([name + "_" + s for s in gait.SIDES] if p.sided else [])
 
 
-def _label(p, mode, changes, pins):
-    """The slider's label: its name and unit, marked L / R on a side, * where its sides differ, pinned when set by
+def _label(p, mode, changes, pins, overrides=None):
+    """The slider's label: its name and unit, marked L / R on a side, * where its sides differ, ~ where a direction
+    sets it for itself (`overrides`: the keys some direction - or the direction shown - sets), pinned when set by
     hand."""
     unit = ", " + p.unit if p.unit not in ("", "x") else ""
     mark = ""
@@ -979,7 +1009,33 @@ def _label(p, mode, changes, pins):
         if p.sided and any(k in changes for k in _keys(p.name)[1:]):
             mark = " *"
         held = any(k in changes or k in pins for k in _keys(p.name))
+    if overrides and any(k in overrides for k in _keys(p.name)):
+        mark += DIR_MARK
     return p.label + unit + mark + (PIN_MARK if held else "")
+
+
+def overridden_keys(directions, mode):
+    """The keys a direction sets for itself: in "all" any direction's, else direction `mode`'s - pure."""
+    if mode == "all":
+        return set(k for c in directions.values() for k in c)
+    return set(directions.get(mode) or {})
+
+
+def set_override(directions, direction, key, change, base_value, value, tolerance=1e-6):
+    """`directions` ({direction: {key: (kind, x)}}) with `key` set for `direction`: `change` (the stored change of
+    `value`) kept, or dropped when `value` is the base's own (`base_value`); a two-sided parameter's own key drops
+    the direction's side keys - pure, a new dict."""
+    out = dict((d, dict(c)) for d, c in directions.items())
+    over = out.setdefault(direction, {})
+    p, side = gait.param_of(key)
+    if side is None and p.sided:
+        for s in gait.SIDES:
+            over.pop(p.name + "_" + s, None)
+    if abs(float(value) - float(base_value)) <= tolerance * max(1.0, abs(float(base_value))):
+        over.pop(key, None)
+    else:
+        over[key] = change
+    return dict((d, c) for d, c in out.items() if c)
 
 
 def _speed_of(own, vals):
@@ -1000,6 +1056,10 @@ def show_values():
         return
     _, walk, own, rng = active
     params = card_params()
+    direction = direction_mode()
+    overrides = overridden_keys(params["directions"], direction)
+    if direction != "all":
+        params = scene.direction_params(params, direction)
     vals = scene.param_values(walk, params)[1]
     changes, pins = set(params["changes"]), set(params["pins"])
     mode = side_mode()
@@ -1009,7 +1069,7 @@ def show_values():
             control = _control(p.name)
             key = _key(p.name, mode)
             value = float(vals.get(key, gait.own_value(own, key)))
-            label = _label(p, mode, changes, pins)
+            label = _label(p, mode, changes, pins, overrides)
             if p.kind == "toggle":
                 if cmds.checkBox(control, exists=True):
                     cmds.checkBox(control, edit=True, value=value >= 0.5, label=label)
@@ -1087,6 +1147,20 @@ def _set_key(key, value, own):
             _remember("macros", json.dumps(macros))
 
 
+def _set_direction_key(direction, key, value, active):
+    """The parameter key `key` set by hand to `value` for travel direction `direction`: kept as the direction's own
+    change, or dropped when it is what the base gives there (the base then serves the direction)."""
+    _, walk, own, _rng = active
+    p, _side = gait.param_of(key)
+    if p.kind == "toggle":
+        value = 1.0 if value >= 0.5 else 0.0
+    base = scene.param_values(walk, card_params())[1]
+    change = gait.stored_change(p, gait.own_value(own, key), float(value))
+    changes, pins = _hand()
+    _remember_hand(changes, pins, set_override(_overrides(), direction, key, change,
+                                               base.get(key, gait.own_value(own, key)), value))
+
+
 def param_changed(name):
     """A released parameter: its value kept as a change from the active cycle's own, pinned - in Left / Right the
     side's alone, in Both the parameter's (its sides linked again). Every walker keyed again."""
@@ -1106,7 +1180,11 @@ def param_changed(name):
             if not cmds.floatSliderGrp(control, exists=True):
                 return None
             value = float(cmds.floatSliderGrp(control, query=True, value=True))
-        _set_key(_key(name), value, active[2])
+        direction = direction_mode()
+        if direction == "all":
+            _set_key(_key(name), value, active[2])
+        else:
+            _set_direction_key(direction, _key(name), value, active)
         show_values()
         return slider_changed()
     return changed
@@ -1119,6 +1197,16 @@ def _let_go(name, keep_pin):
         changes, pins = _hand()
         mode = side_mode()
         keys = [_key(name, mode)] if (gait.P[name].sided and mode != "both") else _keys(name)
+        direction = direction_mode()
+        if direction != "all":            # a direction's own value dropped: the base serves it again
+            overrides = _overrides()
+            over = dict(overrides.get(direction) or {})
+            for key in keys:
+                over.pop(key, None)
+            overrides[direction] = over
+            _remember_hand(changes, pins, overrides)
+            show_values()
+            return _rekey("%s %s takes the base again" % (gait.P[name].label, DIR_NAMES[direction]))
         for key in keys:
             changes.pop(key, None)
             pins.discard(key)
@@ -1344,6 +1432,23 @@ def side_changed(mode):
     return go
 
 
+def show_direction(mode):
+    """The parameters as travel direction `mode` reads them ("all": the base): each slider shows that direction's
+    value and sets it for that direction alone, its segment lit, remembered."""
+    cmds = _cmds()
+    mode = mode if mode in dict(DIR_MODES) else "all"
+    _remember("direction", mode)
+    if cmds.iconTextRadioButton(_dir_tab(mode), exists=True):
+        cmds.iconTextRadioButton(_dir_tab(mode), edit=True, select=True)
+    show_values()
+
+
+def direction_changed(mode):
+    def go(*_):
+        show_direction(mode)
+    return go
+
+
 def knob_changed(name):
     """A released card knob (the pose's share, Seam, Smooth): remembered, the selected walkers keyed again."""
     def changed(*_):
@@ -1391,7 +1496,7 @@ def _take(root):
             _set_walk(name)
             _set_card(card)
             _set_parts(tuple(memo.get("parts", scene.ALL_PARTS)))
-            _remember_hand(params["changes"], set(params["pins"]))
+            _remember_hand(params["changes"], set(params["pins"]), params.get("directions") or {})
             _remember("macros", json.dumps(params["macros"]))
             _remember("character", params["character"])
             _remember("strength", params["strength"])
@@ -1787,7 +1892,7 @@ def press_reset(*_):
     """Every parameter back to the clip's own: the changes, the pins, the macros and the character gone, the
     physics on (the pose's share, In place and the clean's knobs stay)."""
     def run():
-        _remember_hand({}, set())
+        _remember_hand({}, set(), {})
         _remember("macros", "{}")
         _remember("character", "")
         _remember("strength", 1.0)
@@ -1847,7 +1952,7 @@ def apply_preset(name):
         quiet, _QUIET[0] = _QUIET[0], True
         note = ""
         try:
-            _remember_hand(params["changes"], set(params["pins"]))
+            _remember_hand(params["changes"], set(params["pins"]), params["directions"])
             _remember("macros", json.dumps(params["macros"]))
             _remember("character", params["character"])
             _remember("strength", params["strength"])
@@ -2185,6 +2290,13 @@ def press_reset_group(key):
                     scene.set_edits(root, edits)
             return _rekey("Clean back to its defaults, Fix posture off")
         changes, pins = _hand()
+        direction = direction_mode()
+        if direction != "all":            # this direction's own values in the tab dropped: the base serves it
+            overrides = _overrides()
+            overrides[direction] = reset_changes(overrides.get(direction) or {}, set(), _group_params(key))[0]
+            _remember_hand(changes, pins, overrides)
+            show_values()
+            return _rekey("%s back to the base for %s" % (key, DIR_NAMES[direction]))
         changes, pins = reset_changes(changes, pins, _group_params(key))
         _remember_hand(changes, pins)
         if key == "main":
@@ -2603,6 +2715,22 @@ def build_panel():
                         "A two-sided parameter (marked %s) sets the %s side alone; Both links its sides again "
                         "when it is moved" % (SIDE_MARK[mode].strip(), "left" if mode == "l" else "right")),
             onCommand=side_changed(mode)), "segment")
+    cmds.setParent("..")
+    direction = direction_mode()
+    rows = cmds.rowLayout(numberOfColumns=len(DIR_MODES),
+                          columnAttach=[(i + 1, "both", 1) for i in range(len(DIR_MODES))])
+    hubstyle.mark(rows, "segments", layout=True)
+    cmds.iconTextRadioCollection(DIR_TABS)
+    for mode, label in DIR_MODES:
+        hubstyle.mark(cmds.iconTextRadioButton(
+            _dir_tab(mode), style="textOnly", label=label, height=hubstyle.height("segment", 24),
+            select=mode == direction, collection=DIR_TABS,
+            annotation=("The parameters every travel direction takes (a direction marked ~ sets some for itself)"
+                        if mode == "all" else
+                        "The parameters while the body travels %s: set here, they hold for that direction alone "
+                        "(marked ~); a whole clip mixes the directions by where it travels, a loop takes its own"
+                        % DIR_NAMES[mode]),
+            onCommand=direction_changed(mode)), "segment")
     cmds.setParent("..")
     _preset_row()
     _section_head(MAIN_HEAD, "Main", "The whole walk at once: tempo, step, width, bounce, lean, the arms - and the "

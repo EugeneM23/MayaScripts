@@ -18757,3 +18757,49 @@ left hand still on its hold. Tip high frequencies (rms / max, cm): Box_F_LR_Rfoo
 Box_LL_F_Rfoot 1.55 / 5.73 -> 0.95 / 4.05, Box_F_RL_Lfoot 1.01 / 2.87 -> 0.61 / 2.33 (the source clips 3.2-3.5 rms);
 the hand moves ~1 cm rms, its largest moves on the source's own spikes. Tests `WeaponSmooth`; the two grip
 exactness tests run `unsmoothed()`. **Not seen in a GUI Maya**; batches 01-02 were built and exported before it.
+
+## Walk Builder: settings per travel direction (2026-11-20)
+
+The animator, processing the MotionMatching2 TwoHand Box / Diamond clips (forward, then a side step...) with one
+preset: one set of settings cannot suit the forward and the side parts. A hard Side-step cap was tried and rejected
+(it sank the hips 17 cm); they chose a preset that blends settings by travel direction. **A preset (and the card,
+and a walker's memo) holds a BASE set plus per-direction OVERRIDES**: `params["directions"]` =
+`{"fwd"|"back"|"left"|"right": {key: (kind, x)}}`, each only the parameters changed for that direction.
+- **No diagonal sets**: a diagonal is its two neighbours half and half (`wholeclip.angle_weights`, linear in the
+  angle), so four sets cover every heading without a jump.
+- **`scene`**: `DIRECTIONS`, `normal_params` keeps known directions and keys (empty ones dropped; an older params
+  is the base alone), `plain_params` writes them as lists, `direction_params(params, d)` = the base's changes with
+  d's on top (pinned; a two-sided parameter set whole there drops the base's side keys), `has_directions`,
+  `direction_groups` (the base serves every direction with no set of its own, or one the clip never travels in;
+  directions with the same override share one evaluation), `direction_line`. `apply` → `_direction_sets`: a whole
+  clip reads its travel on every frame and `animate`s the loop once per set it uses; a plain loop takes the set of
+  the direction it travels in (`wholeclip.dominant`). The memo keeps the base params with their directions.
+- **`wholeclip`**: `body_left` - the ROOT's axis nearest the hips' line, turned with the root (the root carries a
+  motion-matching clip's facing; the hips turn 30-60 deg into a strafe, so a side step read 45-70 deg off the hips
+  where it is 90), `travel_angles` (the root's floor velocity smoothed `DIR_SIGMA` 4 fr; a frame slower than
+  `DIR_MOVING` 0.35 of the walking speed keeps the nearest moving frame's angle; still: forward),
+  `direction_weights` (spread `DIR_WEIGHT_SIGMA` 3 fr, summing to 1). `build(..., sets=[(result, weight)])` mixes the
+  sets at each frame through `Mixture` (locals slerped / lerped at their lengths, the change means likewise) wherever
+  the result was read at a phase (the difference, the asked width, the grip's chest). **A frame whose weight is one
+  set's whole reads that set exactly; no sets is the old code path.**
+- **The card**: `[All | Fwd | Back | Left | Right]` under `[Both | Left | Right]` (`DIR_TABS`, `direction_mode`,
+  optionVar `skeldarWalk_direction`). All edits the base; a direction shows its values and a released slider sets
+  it for that direction alone (`_set_direction_key` → `set_override`: a value equal to the base's drops it), the
+  right button / a tab's Reset give it the base again, Reset clears every direction. Mark ` ~`: in All a parameter
+  some direction sets, in a direction one it sets. The card's `params` optionVar gains `directions` only when there
+  are some (an older build's record is written exactly as before). Presets, Pick, a walker's settings taken all
+  carry them.
+- Proof: `docs/superpowers/plans/walkparam/verify_walk_directions.py <settings.json> <out.json> <clip.fbx>`
+  (diag_walk_batch's harness: the animator's settings and `Walk_2H_Sword_03`, In place, a Manny UE5 skeleton):
+  **0 of 7 gates failed on Box_F_LR_Rfoot (forward 22 %, left 78 %) and on Box_LL_F_Rfoot (forward 71 %, left
+  29 %)**: the base with no override **identical to HEAD (worst element 0.0)**; an override in a direction never
+  travelled, and a forward set equal to the base, the base to 1.5e-12; Height -6 cm on Left / Right puts the pelvis
+  10.3 / 9.9 cm lower on the side frames, its drop following the side weight (r 0.98 / 0.999), the hand-over's 2nd
+  difference 0.12 / 0.10 cm; every bone's peak acceleration at or under the base's or the clip's own; the forward
+  frames above the legs within 0.014 cm. The feet on forward frames move up to 0.8 cm where a contact runs across
+  the turn: a planted foot moves as one rigid motion over its whole contact (said, not gated).
+  `tests/test_walk_directions.py` (22), `test_walk_panel.DirectionTests`; the walk suites 1312 OK.
+- **What a direction set cannot do, measured**: in a strafe the feet's spread across the hips IS the side step's
+  length (≈100 cm, the source's own 101.6), so Width (across the travel) is not the lever for "the side step is too
+  wide" - x0.25 there left it 27.6 → 28.0 cm (median). Rig poses (Create / Update) stand in the base set. **Not
+  seen in a GUI Maya.**
