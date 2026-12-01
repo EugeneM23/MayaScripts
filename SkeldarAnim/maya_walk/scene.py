@@ -933,7 +933,24 @@ def empty_edits(walk=""):
 def edits_empty(edits):
     return (not edits or (mp.is_empty(edits.get("fix") or mp.empty()) and kp.is_empty(edits.get("keys"))
                           and not edits.get("posture") and not edits.get("snap")
-                          and not edits.get("head")))
+                          and not edits.get("head")
+                          and all(edits_empty(e) for e in (edits.get("directions") or {}).values())))
+
+
+def edits_for(edits, direction):
+    """The edits a walker walks `direction` with (2026-12-01, a rig pose per travel direction): that direction's
+    own when `edits` keeps one, else the base; either way with no directions of its own and the walk's name."""
+    edits = edits or empty_edits()
+    own = (edits.get("directions") or {}).get(direction) if direction else None
+    out = dict(own if own is not None else edits)
+    out.pop("directions", None)
+    out["walk"] = edits.get("walk") or ""
+    return out
+
+
+def edit_directions(edits):
+    """{direction: edits} a walker's (or a preset's parsed) edits keep per travel direction - {} for none."""
+    return dict((edits or {}).get("directions") or {})
 
 
 def edits_of(root):
@@ -967,15 +984,27 @@ def parse_edits(raw, walk=None):
     out["posture"] = bool(raw.get("posture", False))
     out["snap"] = sw.loads(raw.get("snap"))     # Snap weapon (2026-11-11)
     out["head"] = ha.loads(raw.get("head"))     # Head aim (2026-11-11)
+    dirs = raw.get("directions")                # a rig pose per travel direction (2026-12-01)
+    if isinstance(dirs, dict):
+        kept = dict((d, parse_edits(dict(e, directions=None), walk=out["walk"])) for d, e in dirs.items()
+                    if d in DIRECTIONS and isinstance(e, dict))
+        kept = dict((d, e) for d, e in kept.items() if e is not None)
+        if kept:
+            out["directions"] = kept
     return out
 
 
 def dump_edits(edits):
     """Edits in their JSON form - what the walker's attribute and a preset keep."""
     edits = edits or {}
-    return {"walk": edits.get("walk") or "", "fix": mp.dumps(edits.get("fix") or mp.empty()),
-            "keys": kp.dumps(edits.get("keys") or {}), "posture": bool(edits.get("posture")),
-            "snap": edits.get("snap") or None, "head": edits.get("head") or None}
+    out = {"walk": edits.get("walk") or "", "fix": mp.dumps(edits.get("fix") or mp.empty()),
+           "keys": kp.dumps(edits.get("keys") or {}), "posture": bool(edits.get("posture")),
+           "snap": edits.get("snap") or None, "head": edits.get("head") or None}
+    dirs = edits.get("directions") or {}
+    if dirs:
+        out["directions"] = dict((d, dict(dump_edits(dict(e, directions=None)), walk=""))
+                                 for d, e in dirs.items() if d in DIRECTIONS)
+    return out
 
 
 def set_edits(root, edits):
@@ -1454,8 +1483,18 @@ def held_still(walk, knobs, pose, weapons):
     return out
 
 
+def loop_direction(walk):
+    """The travel direction ("fwd", "back", "left", "right") the loop of the analysed walk `walk` mostly runs in,
+    read against its body (wholeclip.direction_weights)."""
+    from . import wholeclip
+    from maya_startstop import model as ss
+    clip = walk.clip
+    loop = ss.Clip(clip.names, clip.parents, np.asarray(clip.worlds, float), clip.fps, "loop")
+    return wholeclip.dominant(wholeclip.direction_weights(loop, walk.up))
+
+
 def animate(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, pose_card=None, params=None,
-            with_steps=False, whole=False):
+            with_steps=False, whole=False, edits=None):
     """The walker `root`'s animation of the saved walk `walk_name` (an Animation), nothing written: the walk read
     under its clean knobs and the walker's own edits (walker_edits: its Fix posture, its mean pose correction),
     evaluated with the parameters (or the model's knobs in `given`), the pose `pose_card` / `pose_name`'s `parts`;
@@ -1468,7 +1507,17 @@ def animate(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, pose_c
         raw = dict((params or {}).get("clean") or {})
         params = normal_params(dict(params, clean=dict(wc.knobs(given), **raw)))
         given = dict(given or {}, **params["clean"])
-    edits, edits_note = walker_edits(root, walk_name)
+    if edits is None:
+        edits, edits_note = walker_edits(root, walk_name)
+    else:                       # a direction set's own (2026-12-01): already the direction's, no note
+        edits, edits_note = dict(edits, walk=walk_name), ""
+    if edit_directions(edits):
+        # a rig pose per travel direction (2026-12-01): a loop walks its own direction's; a whole clip its base
+        # here, each direction's own mixed in by _direction_sets
+        direction = None
+        if not whole:
+            direction = loop_direction(load_walk(walk_name, given, edits_for(edits, None))[0])
+        edits = edits_for(edits, direction)
     walk, statics, start, report = load_walk(walk_name, given, edits)
     if params is not None:
         knobs, values_asked = params_knobs(walk, params)
@@ -1581,6 +1630,29 @@ def whole_clip(walk_name, walk):
     return _clip_frames(_own_cache(walk_name[len(OWN):])) > int(walk.clip.worlds.shape[1]) + 2
 
 
+def walk_travel(walk_name, given=None, whole=False):
+    """(the direction the walk `walk_name`'s loop runs in, whether a Whole clip press keys it whole) - which of a
+    preset's per-direction rig poses a walker on it takes (2026-12-01). (None, False) when it cannot be read."""
+    try:
+        walk = load_walk(walk_name, given)[0]
+        return loop_direction(walk), bool(whole) and whole_clip(walk_name, walk)
+    except Exception:
+        return None, False
+
+
+def edits_onto(edits, walk_name, given=None, whole=False):
+    """A preset's edits (JSON form) as a walker on `walk_name` keeps them: a plain loop its own direction's rig
+    pose at the top (so its rig pose stands in and Update writes what it shows), a whole clip the base with every
+    direction's own beside it (mixed by the clip's travel when keyed)."""
+    parsed = parse_edits(edits, walk=walk_name or "")
+    if parsed is None or not edit_directions(parsed):
+        return parsed
+    direction, keyed_whole = walk_travel(walk_name, given, whole)
+    if keyed_whole:
+        return parsed
+    return edits_for(parsed, direction)
+
+
 def _raw_clip(walk_name):
     """(the walker's own clip whole as a maya_startstop Clip, its walk file's data)."""
     from maya_startstop import model as ss
@@ -1624,6 +1696,34 @@ def direction_groups(params, weights):
     return [(None, base)] + [(direction_params(params, ds[0]), ds) for _over, ds in groups]
 
 
+def direction_plan(params, edirs, weights):
+    """[(direction params or None, whether it walks its own rig pose, [directions it serves])]: direction_groups
+    with a rig pose per direction too (2026-12-01) - a direction the clip travels in has a set of its own when its
+    parameters or its rig pose (`edirs`, {direction: edits}) are its own; the same parameters and rig pose share
+    one. First the base (None, False, ...)."""
+    pnorm = normal_params(params) if params is not None else None
+    base, groups = [], []
+    for direction in DIRECTIONS:
+        over = pnorm["directions"].get(direction) if pnorm else None
+        own = direction in (edirs or {})
+        if (not over and not own) or float(np.max(weights.get(direction, [0.0]))) < 1e-4:
+            base.append(direction)
+            continue
+        key = (json.dumps(dict((k, list(v)) for k, v in (over or {}).items()), sort_keys=True),
+               json.dumps(dump_edits(edirs[direction]), sort_keys=True) if own else None)
+        for group in groups:
+            if group[0] == key:
+                group[1].append(direction)
+                break
+        else:
+            groups.append((key, [direction]))
+    out = [(None, False, base)]
+    for key, ds in groups:
+        dparams = direction_params(params, ds[0]) if params is not None else None
+        out.append((dparams, key[1] is not None, ds))
+    return out
+
+
 def direction_line(weights, groups):
     """'directions: fwd 62 %, left 38 % (left its own)' - the travel's share of the clip by direction, and which
     directions took a set of their own."""
@@ -1662,19 +1762,22 @@ def _direction_sets(root, walk_name, anim, given, pose_name, parts, pose_card, p
     (2026-11-20). A whole clip reads its travel against the body on every frame and evaluates the loop once per set
     it uses; a plain loop takes the set of the direction it travels in whole. No direction of their own: (anim, [],
     "") - the defaults exactly as before."""
-    if params is None or not has_directions(params):
+    stored = edits_of(root) if whole else None
+    edirs = edit_directions(stored) if stored and (stored.get("walk") or walk_name) == walk_name else {}
+    if (params is None or not has_directions(params)) and not (whole and edirs):
         return anim, [], ""
     from . import wholeclip
     from maya_startstop import model as ss
     if whole:
         raw, _data = _raw_clip(walk_name)
         weights = wholeclip.direction_weights(raw, anim.walk.up)
-        groups = direction_groups(params, weights)
+        plan = direction_plan(params, edirs, weights)
         sets = []
-        for dparams, ds in groups[1:]:
-            other = animate(root, walk_name, given, pose_name, parts, pose_card, dparams, whole=True)
+        for dparams, dedits, ds in plan[1:]:
+            other = animate(root, walk_name, given, pose_name, parts, pose_card, dparams, whole=True,
+                            edits=edits_for(stored, ds[0]) if dedits else edits_for(stored, None))
             sets.append((other, np.sum([weights[d] for d in ds], axis=0)))
-        return anim, sets, direction_line(weights, groups)
+        return anim, sets, direction_line(weights, [(p, ds) for p, _e, ds in plan])
     clip = anim.walk.clip
     loop = ss.Clip(clip.names, clip.parents, np.asarray(clip.worlds, float), clip.fps, "loop")
     direction = wholeclip.dominant(wholeclip.direction_weights(loop, anim.walk.up))

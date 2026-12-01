@@ -1799,7 +1799,9 @@ def _preset_onto(roots, walks):
     except scene.Refusal:
         active = ""
     for root, walk in zip(roots, walks):
-        scene.set_edits(root, scene.parse_edits(edits, walk=walk or active or ""))
+        name = walk or active or ""
+        scene.set_edits(root, scene.edits_onto(edits, name, values(), whole_on())
+                        if edits.get("directions") else scene.parse_edits(edits, walk=name))
     if scene.edits_empty(scene.parse_edits(edits)):
         return ""
     return " | preset %s's rig pose edits" % chosen
@@ -1986,7 +1988,23 @@ def _preset_edits():
     if not working:
         return None, None
     root = working[0]
-    edits = scene.edits_of(root) or scene.empty_edits()
+    # a rig pose per travel direction (2026-12-01): each working walker's own under the direction its loop runs
+    # in (the first walker of a direction counts); the base is the forward walker's, else the first's
+    by_dir = {}
+    for r in working:
+        try:
+            memo = scene.memo_of(r)
+        except Exception:
+            continue
+        direction, _w = scene.walk_travel(memo.get("walk") or "", memo.get("knobs"))
+        if direction and direction not in by_dir:
+            by_dir[direction] = r
+    root = by_dir.get("fwd", root)
+    edits = dict(scene.edits_of(root) or scene.empty_edits())
+    edits.pop("directions", None)
+    if len(by_dir) > 1:
+        edits["directions"] = dict((d, dict((scene.edits_of(r) or scene.empty_edits()), directions=None))
+                                   for d, r in by_dir.items())
     return scene.dump_edits(edits), root
 
 
@@ -1998,8 +2016,10 @@ def _put_preset_edits(edits):
         return ""
     roots = scene.working()
     for root in roots:
-        walk = scene.memo_of(root).get("walk") or ""
-        scene.set_edits(root, scene.parse_edits(edits, walk=walk))
+        memo = scene.memo_of(root)
+        walk = memo.get("walk") or ""
+        scene.set_edits(root, scene.edits_onto(edits, walk, memo.get("knobs"), whole_on())
+                        if edits.get("directions") else scene.parse_edits(edits, walk=walk))
     if not roots:
         return " | its rig pose edits wait for a working walker"
     if scene.edits_empty(scene.parse_edits(edits)):
@@ -2039,7 +2059,9 @@ def press_save_preset(*_):
         elif scene.edits_empty(scene.parse_edits(edits)):
             kept = " | %s has no rig pose edits: the preset clears a walker's" % scene.walker_label(whose)
         else:
-            kept = ", and %s's rig pose edits" % scene.walker_label(whose)
+            dirs = sorted((edits.get("directions") or {}).keys(), key=scene.DIRECTIONS.index)
+            kept = (", and the rig pose of each direction: %s" % ", ".join(dirs) if dirs
+                    else ", and %s's rig pose edits" % scene.walker_label(whose))
         return "preset %s %s - the parameters, the macros, the character, the physics, the pose and its parts%s" \
             % (name, "replaced" if had else "saved", kept)
     return _press(run)

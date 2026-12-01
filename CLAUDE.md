@@ -18831,6 +18831,26 @@ and a walker's memo) holds a BASE set plus per-direction OVERRIDES**: `params["d
   wide" - x0.25 there left it 27.6 → 28.0 cm (median). Rig poses (Create / Update) stand in the base set. **Not
   seen in a GUI Maya.**
 
+**…and a rig pose per direction** (2026-12-01, the animator tuned a run preset on four loops - F, B, LL, RL - each
+walker with its own rig pose, and the preset kept only the first walker's). Walker edits gain `directions`
+({fwd|back|left|right: edits}; `parse_edits` / `dump_edits`, an older build drops the key):
+- **Save** (`panel._preset_edits`): each working walker's edits under the direction its loop runs in
+  (`scene.walk_travel` → `loop_direction`, `wholeclip.dominant`; the first walker of a direction counts); the base
+  is the forward walker's, else the first. One direction only: no `directions`, as before. The line names them.
+- **Apply** (`_put_preset_edits`, `_preset_onto` → `scene.edits_onto`): a plain loop takes its own direction's
+  edits at the top (so its rig pose stands in them and Update writes what it shows); a whole clip keeps the base
+  and every direction's beside it.
+- **Keyed**: `animate(..., edits=)`; a loop walker still carrying `directions` walks its direction's
+  (`edits_for`); a whole clip's `_direction_sets` builds `direction_plan(params, edirs, weights)` - a direction the
+  clip travels in gets a set when its parameters OR its rig pose are its own (same pair shares one) - and each set is
+  evaluated with that direction's edits, mixed by the travel weights as the parameters are.
+- Proof: `tests/test_walk_direction_rigpose.py` (16); walk suites 1349 OK; `verify_walk_direction_rigpose.py`
+  **6/6 mayapy standalone** on Box_F_LL_Lfoot (fwd 23 %, left 77 %): a 20° head turn as the forward rig pose and
+  none for left - 20.00° on the forward frames, 0.00° on the left ones, r 1.000 with the forward weight. Read live
+  on the animator's four run walkers: F, B, LL→left, RL→right each saved under its own. Measured on the way, not
+  changed: on a whole clip a rig pose's PELVIS move reaches it only in part (a 4 cm drop showed 0.8 cm) - the whole
+  clip keeps its own hips and legs.
+
 ## Main Hero: Atone's current hero as a rig, a skeleton and six clothing rows (2026-11-20)
 
 The animator (port 7003, the Atone editor open): «взяти актуального головного перонажа з проекту Атон і
