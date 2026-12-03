@@ -431,6 +431,10 @@ class ExportToUasset(unittest.TestCase):
         def scene_fps(self):
             return 30.0
 
+    def _pair(self, *args):
+        self.paired = getattr(self, "paired", []) + [args]
+        return "bow: paired"
+
     def _run(self, answer=True, run_script=None):
         def confirm(message):
             self.calls.append(("confirm", message))
@@ -443,7 +447,18 @@ class ExportToUasset(unittest.TestCase):
         return uassetexport.export_to_uasset(
             REC, self.content, "Atone", self.folder,
             asks={"confirm": confirm,
-                  "run_script": run_script or script})
+                  "run_script": run_script or script,
+                  "pair": self._pair})
+
+    def test_the_bow_pairs_after_a_landed_clip(self):
+        """2026-12-03: the rigged bow's clip goes after the character's, with its name."""
+        line = self._run()
+        self.assertEqual([args[0] for args in self.paired], [REC.name])
+        self.assertIn("bow: paired", line)
+
+    def test_no_bow_after_a_failed_import(self):
+        self._run(run_script=lambda source, out, project=None: {"ok": False, "error": "boom"})
+        self.assertEqual(getattr(self, "paired", []), [])
 
     def test_the_happy_path_asks_then_exports_then_asks_the_editor(self):
         line = self._run()

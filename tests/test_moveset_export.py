@@ -218,9 +218,16 @@ class Press(unittest.TestCase):
                 ("export", fbx, root, start, end)) or {"joints": 93, "start": start, "end": end},
             "run_script": lambda source, out, project=None: seen.append(
                 ("script", source, out, project)) or self.payload,
+            # 2026-12-03: the rigged bow's paired clip, recorded apart from the press's own calls
+            "pair": lambda *args: self.__dict__.setdefault("paired", []).append(args) or "",
         }
         asks.update(over)
         return asks
+
+    def test_the_bow_pairs_with_each_written_piece(self):
+        """2026-12-03: the rigged bow's clip follows each piece that landed, by its name."""
+        self.press()
+        self.assertEqual(len(self.__dict__.get("paired", [])), 1)
 
     def press(self, data=None, view="3p", **over):
         return export.export_slot(data or graph(WHOLE), "AM_X", view, "Back Combo",

@@ -297,8 +297,18 @@ def export_slot(graph, node_id, view, label, asks=None):
                 piece.anim, (payload or {}).get("error") or "the import did not run"))
         written.append(piece)
         said.extend(_notes(piece, info, payload))
+        # the rigged bow's own clip goes in pair (2026-12-03, maya_uebridge.bowpair)
+        bow = asks.get("pair", _pair)(piece.anim, piece.start, piece.end, content_dir, project,
+                                      temp_folder, {"run_script": run_script})
+        if bow:
+            said.append(bow)
 
     if locked:
         said.append("read-only cleared on {0} file{1}".format(
             len(locked), "" if len(locked) == 1 else "s"))
     return "  |  ".join([line(label, view, written)] + said)
+
+
+def _pair(*args):
+    from maya_uebridge import bowpair
+    return bowpair.after_character(*args)

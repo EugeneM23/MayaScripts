@@ -202,3 +202,29 @@ class ListScriptContentDir(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ImportNewScript(unittest.TestCase):
+    """2026-12-03: the rigged bow's paired clip may not exist in Unreal yet."""
+
+    def script(self):
+        return uescripts.import_new_script(
+            "C:\temp\out.json", "/Game/Bow/AS_BowRig_Draw", "C:\src\AS_BowRig_Draw.fbx",
+            "/Game/Bow/SK_SparrowBow.SK_SparrowBow")
+
+    def test_the_script_compiles(self):
+        compile(self.script(), "<import new>", "exec")
+
+    def test_the_skeleton_is_json_encoded(self):
+        self.assertIn('_SKELETON = "/Game/Bow/SK_SparrowBow.SK_SparrowBow"', self.script())
+
+    def test_a_missing_package_is_created_on_the_skeleton(self):
+        text = self.script()
+        self.assertIn("does_asset_exist(_PACKAGE)", text)
+        self.assertIn("unreal.load_asset(_SKELETON)", text)
+        self.assertIn('result["created"] = True', text)
+
+    def test_the_plain_reimport_has_no_skeleton(self):
+        text = uescripts.reimport_script("C:/temp/out.json", "/Game/A/AS_X", "C:/x.fbx")
+        self.assertIn("_SKELETON = None", text)
+        compile(text, "<reimport>", "exec")

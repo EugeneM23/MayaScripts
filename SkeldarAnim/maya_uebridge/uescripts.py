@@ -252,10 +252,12 @@ import unreal
 _OUT = %(out_path)s
 _PACKAGE = %(package)s
 _FBX = %(fbx_path)s
+_SKELETON = %(skeleton)s
 
 result = {"ok": False, "error": "", "saved": False,
           "frames": None, "length": None, "notes": [],
-          "before_frames": None, "before_length": None, "skeleton": ""}
+          "before_frames": None, "before_length": None, "skeleton": "",
+          "created": False}
 
 
 def attempt(call, default=None):
@@ -267,15 +269,22 @@ def attempt(call, default=None):
 
 
 try:
-    anim = unreal.load_asset(_PACKAGE)
-    if anim is None:
+    # A new asset (2026-12-03, the bow's paired clip) is made on `_SKELETON` when the package is
+    # not there yet; without a skeleton a missing package is the error it always was.
+    exists = bool(attempt(lambda: unreal.EditorAssetLibrary.does_asset_exist(_PACKAGE), True))
+    anim = unreal.load_asset(_PACKAGE) if exists else None
+    if anim is None and not _SKELETON:
         raise RuntimeError("could not load asset: " + str(_PACKAGE))
     if not os.path.isfile(_FBX):
         raise RuntimeError("no FBX at " + str(_FBX))
 
-    skeleton = anim.get_editor_property("skeleton")
+    if anim is not None:
+        skeleton = anim.get_editor_property("skeleton")
+    else:
+        skeleton = unreal.load_asset(_SKELETON)
+        result["created"] = True
     if skeleton is None:
-        raise RuntimeError("the asset has no skeleton: " + str(_PACKAGE))
+        raise RuntimeError("no skeleton for " + str(_PACKAGE))
     result["skeleton"] = str(attempt(lambda: skeleton.get_name(), "") or "")
 
     # Read the asset BEFORE the import, so the caller can tell a real
@@ -386,6 +395,19 @@ def reimport_script(out_path, package, fbx_path):
     values = {"out_path": json.dumps(out_path),
               "package": json.dumps(package),
               "fbx_path": json.dumps(fbx_path),
+              "skeleton": "None",
+              "marker": json.dumps(MARKER)}
+    return (_REIMPORT_HEAD % values) + (_REPLY_TAIL % values)
+
+
+def import_new_script(out_path, package, fbx_path, skeleton):
+    """`reimport_script`, but a package that does not exist yet is CREATED on `skeleton` (an
+    object path) - the rigged bow's paired clip (2026-12-03). An existing one is reimported
+    exactly as `reimport_script` does it; the reply's `created` says which happened."""
+    values = {"out_path": json.dumps(out_path),
+              "package": json.dumps(package),
+              "fbx_path": json.dumps(fbx_path),
+              "skeleton": json.dumps(skeleton),
               "marker": json.dumps(MARKER)}
     return (_REIMPORT_HEAD % values) + (_REPLY_TAIL % values)
 

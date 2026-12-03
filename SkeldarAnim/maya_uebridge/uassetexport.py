@@ -177,4 +177,13 @@ def export_to_uasset(record, content_dir, project, temp_folder, asks=None):
              # The scene's frame rate is never written; a mismatch is said
              # out loud and UE resamples the clip.
              animimport.fps_warning(record.fps, animimport.scene_fps())]
+    if (payload or {}).get("ok") and not (payload or {}).get("error"):
+        # the rigged bow's own clip goes in pair (2026-12-03, maya_uebridge.bowpair)
+        extra.append(asks.get("pair", _pair)(record.name, None, None, content_dir, project,
+                                             temp_folder, {"run_script": run_script}))
     return result_line(record.name, info, payload, extra)
+
+
+def _pair(*args):
+    from maya_uebridge import bowpair
+    return bowpair.after_character(*args)
