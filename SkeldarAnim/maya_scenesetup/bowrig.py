@@ -11,9 +11,9 @@ joints' baked channels ever leave for Unreal.
         <bow root>          the FBX's own root, now at identity: bow_base and the skinned mesh
         String_DRAW         at rest + draw x the game's full draw
           String_CTRL       -> bow_string_mid (parent constraint)
-            Arrow_SPACE     arrow_nock's bind frame
-              Arrow_CTRL    -> arrow_nock (point; orient blended with Arrow_AIM by arrowRest)
-                Arrow_AIM   aimed through Rest_LOC, rolled by Arrow_CTRL
+            Arrow_SPACE     the arrow at rest: +Z through R, X across the bow as the game rolls it
+              Arrow_AIM     aimed through Rest_LOC as the string moves (weight arrowRest)
+                Arrow_CTRL  -> arrow_nock (parent constraint): its shape lies on the arrow
         LimbTop_ZERO > LimbTop_FK, LimbBot_ZERO > LimbBot_FK
         Rest_LOC            the arrow rest point R
       <arrow mesh>          parent-constrained to arrow_nock
@@ -304,23 +304,28 @@ def _build(weapon, bow_root, arrow, namespace):
     for axis in "XYZ":
         cmds.setAttr(rest + ".localScale" + axis, 1.5)
     _lock(rest)
-    space = _group("Arrow_SPACE", string, rotate=bind["arrow_nock"])
+    # The arrow's frame at rest, in the string's (= bow_base's) axes: +Z from the nock through R,
+    # X across the bow as the game's full draw rolls the fletching. The control hangs on the AIMED
+    # arrow, so its shape always lies on the arrow; arrowRest 0 leaves it at rest on the string.
+    z = (om.MVector(*bowdata.REST_POINT) - om.MVector(*bowdata.BIND_MID)).normal()
+    across = om.MVector(*bowdata.ARROW_ACROSS)
+    x = (across - z * (across * z)).normal()
+    y = z ^ x
+    frame = om.MMatrix([x.x, x.y, x.z, 0.0, y.x, y.y, y.z, 0.0, z.x, z.y, z.z, 0.0, 0.0, 0.0, 0.0, 1.0])
+    turn = om.MTransformationMatrix(frame).rotation()
+    space = _group("Arrow_SPACE", string, rotate=tuple(math.degrees(v) for v in (turn.x, turn.y, turn.z)))
     _lock(space)
-    arrow_ctrl = _group("Arrow_CTRL", space)
+    aim_node = _group("Arrow_AIM", space)
+    aim = cmds.aimConstraint(rest, aim_node, aimVector=(0.0, 0.0, 1.0), upVector=(1.0, 0.0, 0.0),
+                             worldUpType="objectrotation", worldUpVector=(1.0, 0.0, 0.0),
+                             worldUpObject=space, maintainOffset=False, name="Arrow_AIM_AC")[0]
+    cmds.setAttr(aim + ".enableRestPosition", 1)
+    cmds.setAttr(aim + ".restRotate", 0.0, 0.0, 0.0)
+    cmds.connectAttr(weapon + ".arrowRest", _weight_alias(aim, 0))
+    arrow_ctrl = _group("Arrow_CTRL", aim_node)
     _add_shape(arrow_ctrl, [(0, 0, 0), (0, 0, 85), (0, 0, 0), (3, 0, 4), (0, 0, 8), (-3, 0, 4), (0, 0, 0)], _RED)
     _lock(arrow_ctrl, ("scale",))
-    aim_node = _group("Arrow_AIM", arrow_ctrl)
-    cmds.aimConstraint(rest, aim_node, aimVector=(0.0, 0.0, 1.0), upVector=(1.0, 0.0, 0.0),
-                       worldUpType="objectrotation", worldUpVector=(1.0, 0.0, 0.0),
-                       worldUpObject=arrow_ctrl, maintainOffset=False, name="Arrow_AIM_AC")
-    orient = cmds.orientConstraint(aim_node, arrow_ctrl, j["arrow_nock"], maintainOffset=False,
-                                   name="Arrow_OC")[0]
-    cmds.setAttr(orient + ".interpType", 2)
-    free = cmds.createNode("reverse", name="Arrow_FREE")
-    cmds.connectAttr(weapon + ".arrowRest", free + ".inputX")
-    cmds.connectAttr(weapon + ".arrowRest", _weight_alias(orient, 0))
-    cmds.connectAttr(free + ".outputX", _weight_alias(orient, 1))
-    cmds.pointConstraint(arrow_ctrl, j["arrow_nock"], maintainOffset=False, name="Arrow_PC")
+    cmds.parentConstraint(arrow_ctrl, j["arrow_nock"], maintainOffset=False, name="Arrow_PC")
 
     _unlock(arrow)
     arrow = cmds.ls(cmds.parent(arrow, weapon)[0], long=True)[0]

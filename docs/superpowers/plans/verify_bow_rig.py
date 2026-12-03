@@ -148,6 +148,12 @@ def main():
         misses.append((offset - axis * (offset * axis)).length())
     gate(max(misses) < 0.05, "arrowRest 1: the arrow's axis through R at draw 0, 0.5, 1",
          ", ".join("{0:.4f}".format(m) for m in misses))
+    nock_w, ctrl_w = world(j["arrow_nock"]), world(rig["arrow"])
+    lie = math.degrees(om.MVector(nock_w[8], nock_w[9], nock_w[10]).angle(om.MVector(ctrl_w[8], ctrl_w[9], ctrl_w[10])))
+    gate(lie < 0.01, "the arrow control's line lies on the arrow (draw 1)", "{0:.5f} deg".format(lie))
+    nock = world(j["arrow_nock"]) * base_inv
+    roll = math.degrees(om.MVector(nock[0], nock[1], nock[2]).angle(om.MVector(*bowdata.ARROW_ACROSS)))
+    gate(roll < 2.0, "full draw: the fletching rolled as the game's (X across the bow)", "{0:.3f} deg".format(roll))
     cmds.setAttr(weapon + ".arrowRest", 0.0)
     cmds.setAttr(rig["arrow"] + ".rotateZ", 30.0)
     a = om.MTransformationMatrix(world(j["arrow_nock"])).rotation(asQuaternion=True)

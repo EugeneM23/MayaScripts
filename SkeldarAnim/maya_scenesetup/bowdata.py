@@ -23,6 +23,9 @@ DRAW_UNIT = tuple(v / FULL_TENSION for v in FULL_DRAW)
 # The arrow rest point R: the nocked arrow's axis passes through it in every pose
 # (Atone Docs/Plans/Weapons/2026-11-26-bow-poses-and-arrow-contact-plan.md, Y flipped).
 REST_POINT = (2.1345, -0.0172, 4.3811)
+# The nocked arrow's X (its fletching's roll) on the game's full draw, in bow_base space: across the
+# bow, 8 deg off bow_base X (AS_BowRig_Draw's last frame, measure_bow_bend.json).
+ARROW_ACROSS = (0.9913, 0.0758, 0.1079)
 
 # `weapon_l_socket` on `weapon_l` (SKM_Manny_Simple_3p), Unreal's (x, y, z) / (qx, qy, qz, qw)
 # mirrored in Y: (x, -y, z) / (-qx, qy, -qz, qw). sources/weapons/bow/bow_ue.json.
