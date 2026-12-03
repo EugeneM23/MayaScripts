@@ -27,6 +27,12 @@ REST_POINT = (2.1345, -0.0172, 4.3811)
 # bow, 8 deg off bow_base X (AS_BowRig_Draw's last frame, measure_bow_bend.json).
 ARROW_ACROSS = (0.9913, 0.0758, 0.1079)
 
+
+def mirrored_x(vector, mirrored):
+    """`vector` with its X (across the bow) negated when the bow is held mirrored - the right hand:
+    the arrow rests on the other side of the riser, the fletching rolls the other way."""
+    return (-vector[0], vector[1], vector[2]) if mirrored else tuple(vector)
+
 # `weapon_l_socket` on `weapon_l` (SKM_Manny_Simple_3p), Unreal's (x, y, z) / (qx, qy, qz, qw)
 # mirrored in Y: (x, -y, z) / (-qx, qy, -qz, qw). sources/weapons/bow/bow_ue.json.
 SOCKET_TRANSLATE = (7.688140, -0.565543, -1.699549)

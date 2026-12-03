@@ -212,7 +212,7 @@ def for_hand(entry, side, root):
     if got is not None:
         return got
     if catalog.is_rigged(entry):
-        # its game socket is inside its rig: zero grip, never a right hand's mirror (2026-12-03)
+        # its game socket - mirrored for the other hand - is inside its rig: zero grip (2026-12-03)
         return ZERO
     right = stored(entry.key, "R") or ZERO
     if side == "R":

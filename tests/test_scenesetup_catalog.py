@@ -1162,7 +1162,6 @@ class RiggedBow(unittest.TestCase):
                 self.assertFalse(catalog.is_rigged(entry))
         self.assertEqual(catalog.Weapon("X", "X", "C:/x.fbx", "weapon_r", 1.0).kind, "mesh")
 
-    def test_only_a_rigged_row_has_a_fixed_hand(self):
-        self.assertEqual(catalog.fixed_side(catalog.by_key("Sparrow_Bow")), "L")
-        self.assertIsNone(catalog.fixed_side(catalog.by_key("Swordman_Shield")))
-        self.assertIsNone(catalog.fixed_side(catalog.by_key("LongSword_02")))
+    def test_no_row_has_a_fixed_hand(self):
+        """2026-12-03, «а чего лук нельзя взять в правую руку?»: the bow goes to either hand."""
+        self.assertFalse(hasattr(catalog, "fixed_side"))

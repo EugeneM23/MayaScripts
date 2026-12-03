@@ -47,6 +47,10 @@ at a time; the answers are quoted where they decided something.
 6. **The bow pairs with the character clip on export** («A, в паре»).
 7. **The repository is public**, and the Paragon bow ships in it like Manny and the Orc: the
    animator decided on 2026-09-28 that the repository goes public whole, Epic's content included.
+8. **Either hand** (the same day, after the left-hand version shipped: «а чего лук нельзя взять в
+   правую руку? Исправь это»): the hand the animator picks. The game's hand gets the game's socket;
+   the other gets its world mirror through the rig's two weapon bones, the arrow on the other side
+   of the riser.
 
 ## Part 1 - the rig (`SkeldarAnim/maya_scenesetup/bowrig.py`)
 
@@ -113,8 +117,8 @@ exports as before, and the status line says why the bow did not go. The status l
 bridge's root search (selection, connected character, the only skeleton) skips marked roots, so
 selecting `Bow_CTRL` and exporting still exports the character.
 
-**The left hand is fixed.** A rigged row goes to its own bone's hand whatever hand is picked, and
-its grip is the game's socket inside the rig - zero grip, no mirror of a right-hand grip.
+**Either hand.** A rigged row goes to the picked hand with a zero grip; the game's socket lives
+inside the rig, mirrored for the right hand (`bowrig.hold_in`, decision 8).
 
 ## Verification
 

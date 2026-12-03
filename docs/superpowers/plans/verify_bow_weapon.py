@@ -2,9 +2,10 @@
 
     & 'C:\\Program Files\\Autodesk\\Maya2027\\bin\\mayapy.exe' docs/superpowers/plans/verify_bow_weapon.py
 
-2026-12-03, spec `2026-12-03-bow-rig-design.md`: the bow goes to the LEFT hand whatever hand is
-picked, stands where the game's `weapon_l_socket` puts it, drives `weapon_l`, is never taken for
-the character by the UE bridge, and Remove leaves the scene as it was.
+2026-12-03, spec `2026-12-03-bow-rig-design.md`: in the left hand the bow stands where the game's
+`weapon_l_socket` puts it and drives `weapon_l`; in the right hand («а чего лук нельзя взять в
+правую руку?») it stands as that placement's mirror and drives `weapon_r`; the UE bridge never takes
+it for the character, and Remove leaves the scene as it was, either hand.
 """
 import math
 import os
@@ -60,10 +61,11 @@ def main():
 
     # 2
     bow = catalog.by_key("Sparrow_Bow")
-    said = equip.to_hand(root, "R", bow)
+    said = equip.to_hand(root, "L", bow)
     weapon = bonedrive.driving_weapon(bone)
-    gate(bool(weapon) and weaponspace.holding_hand(weapon) == hand and "left" in said.lower(),
-         "Add with the right hand picked: the bow goes to the LEFT hand and drives weapon_l",
+    gate(bool(weapon) and weaponspace.holding_hand(weapon) == hand and "left" in said.lower()
+         and cmds.getAttr(weapon + "." + bowrig.HAND_ATTR) == "L",
+         "Add to the left hand: the bow drives weapon_l, held as L",
          "{0!r} -> {1}".format(said, weapon))
     if not weapon:
         return
@@ -146,6 +148,54 @@ def main():
     constraints = cmds.listRelatives(bone, type="constraint") or []
     gate(not cmds.namespace(exists=":" + ns) and not left and not constraints,
          "Remove: no namespace, no node left, weapon_l free", "{0!r} {1}".format(said, left))
+
+    # ---- the right hand: the mirror of the game's placement, on a fresh rig - gate 7 moved the left
+    # bow and its Remove baked that move back onto weapon_l, which the mirror reads (grips.sockets)
+    cmds.file(new=True, force=True)
+    character.add_character(catalog.default_rig())
+    root = skeleton.current_root()
+    before = set(cmds.ls())
+    bone_r = skeleton.resolve_bone(root, "weapon_r")
+    hand_r = attach.parent_bone(bone_r)
+    said = equip.to_hand(root, "R", bow)
+    weapon = bonedrive.driving_weapon(bone_r)
+    gate(bool(weapon) and weaponspace.holding_hand(weapon) == hand_r and "right" in said.lower()
+         and cmds.getAttr(weapon + "." + bowrig.HAND_ATTR) == "R",
+         "Add to the right hand: the bow drives weapon_r, held as R", "{0!r} -> {1}".format(said, weapon))
+    if not weapon:
+        return
+    ns = attach.rigged_namespace(weapon)
+    base = bowrig.joint(ns, "bow_base")
+    err = max_diff(world(weapon), world(bone_r))
+    gate(err < 1e-4, "zero grip: Bow_CTRL stands exactly on weapon_r", "{0:.2e}".format(err))
+    m = world(hand_r) * world(base).inverse()
+    got = (m[12], m[13], m[14])
+    want = (-2.86, 7.68, -1.68)            # the left hand's place, across the bow's plane
+    miss = math.sqrt(sum((a - b) ** 2 for a, b in zip(got, want)))
+    gate(miss < 0.05, "hand_r in bow_base space: the mirror of where the left hand holds it",
+         "ours ({0:.3f}, {1:.3f}, {2:.3f}), want {3}, {4:.3f} cm".format(got[0], got[1], got[2], want, miss))
+    det = om.MTransformationMatrix(world(base)).scale(om.MSpace.kWorld)
+    gate(min(det) > 0.999 and max(det) < 1.001 and world(base).det4x4() > 0,
+         "the right-hand bow is turned, not reflected (a proper frame, scale 1)",
+         "scale {0}, det {1:.4f}".format([round(v, 4) for v in det], world(base).det4x4()))
+    cmds.setAttr(weapon + ".draw", 0.5)
+    nock = world(bowrig.joint(ns, "arrow_nock")) * world(base).inverse()
+    origin = om.MVector(nock[12], nock[13], nock[14])
+    axis = om.MVector(nock[8], nock[9], nock[10]).normal()
+    rest = om.MVector(-bowdata.REST_POINT[0], bowdata.REST_POINT[1], bowdata.REST_POINT[2])
+    offset = rest - origin
+    miss = (offset - axis * (offset * axis)).length()
+    gate(miss < 0.05, "right hand: the arrow rests on the other side of the riser (R mirrored)",
+         "{0:.4f} cm".format(miss))
+    cmds.setAttr(weapon + ".draw", 0.0)
+    cmds.setAttr(weapon + ".rotateY", 12.0)
+    err = max_diff(world(weapon), world(bone_r))
+    gate(err < 1e-3, "moving the right-hand Bow_CTRL: weapon_r follows it", "{0:.2e}".format(err))
+    said = equip.take_off(root, "R")
+    left = sorted(n for n in set(cmds.ls()) - before
+                  if not n.startswith(("skeldarColour_", "materialInfo", "weapon_l_", "weapon_r_")))
+    gate(not cmds.namespace(exists=":" + ns) and not left and not (cmds.listRelatives(bone_r, type="constraint") or []),
+         "Remove from the right hand: no namespace, no node left, weapon_r free", "{0!r} {1}".format(said, left))
 
 
 try:

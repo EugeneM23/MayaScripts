@@ -282,6 +282,10 @@ def attach(entry, parent_bone_path, drive_bone, rotate=None, translate=None,
         # weapon hung under the hand bone itself.
         home = weaponspace.ensure_space(parent_bone_path)
         weapon, note = import_weapon(entry, home, rgb)
+        if getattr(entry, "kind", "mesh") == "rigged":
+            # either hand (2026-12-03): the game's socket for its own, its mirror for the other
+            from maya_scenesetup import bowrig
+            bowrig.hold_in(weapon, drive_bone, game_bone=entry.bone)
 
         # Onto the drive bone exactly, in the model's own frame (the
         # catalog's `frame`, stored on the node by `import_weapon`), the grip

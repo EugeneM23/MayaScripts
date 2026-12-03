@@ -19,7 +19,8 @@ import string
 # a palette colour (colour.paint_texture); "" for every row that has none.
 # `kind` (2026-12-03, the Sparrow bow) is "mesh" - one static model, the leftovers of its file
 # deleted - or "rigged": a skinned weapon with its own skeleton and controls (maya_scenesetup.bowrig),
-# imported whole into a namespace of its own and always held by its own bone's hand.
+# imported whole into a namespace of its own. Either hand holds it; its `bone` names the hand its
+# game socket is for, and the other hand gets that socket's mirror (bowrig.hold_in).
 Weapon = collections.namedtuple("Weapon",
                                 "key label path bone scale frame texture kind",
                                 defaults=((0.0, 0.0, 0.0), "", "mesh"))
@@ -409,9 +410,10 @@ WEAPONS = [
     Weapon("Titan_Axe", "Titan Axe", _asset_path("Titan_Axe.fbx"), "weapon_r", 1.0),
     # 2026-12-03, the game's bow (Atone's SKM_SparrowBow on its own 13-joint SK_SparrowBow,
     # sources/weapons/bow/; spec 2026-12-03-bow-rig-design.md): «встроить лук к нам в пайплайн как
-    # оружие для левой руки». Rigged: it arrives with its controls and switches, its arrow on the
-    # string. Its frame (-90 about X) cancels SOCKET_TURN, so zero grip stands the node exactly on
-    # weapon_l, and the game's weapon_l_socket lives inside the rig.
+    # оружие для левой руки», and the same day «а чего лук нельзя взять в правую руку?»: either hand.
+    # Rigged: it arrives with its controls and switches, its arrow on the string. Its frame (-90
+    # about X) cancels SOCKET_TURN, so zero grip stands the node exactly on the hand's weapon bone,
+    # and the game's weapon_l_socket (mirrored for the right hand) lives inside the rig.
     Weapon("Sparrow_Bow", "Sparrow Bow", _asset_path("Sparrow_Bow.fbx"), "weapon_l", 1.0,
            (-90.0, 0.0, 0.0), "", "rigged"),
 ]
@@ -555,14 +557,6 @@ def side_bone(bone, side):
 
 def is_rigged(entry):
     return getattr(entry, "kind", "mesh") == "rigged"
-
-
-def fixed_side(entry):
-    """The hand a rigged row always goes to - its own bone's ("L" for weapon_l) - else None: a
-    plain row goes to whichever hand is picked."""
-    if not is_rigged(entry):
-        return None
-    return "L" if entry.bone.endswith("_l") else "R"
 
 
 def missing(entry):

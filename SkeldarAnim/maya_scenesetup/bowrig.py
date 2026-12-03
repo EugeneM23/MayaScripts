@@ -29,6 +29,7 @@ ROOT_MARKER = "mayaRiggedWeapon"      # on bow_base: the UE bridge's root search
 SWITCHES = (("draw", 0.0, 0.0, 1.0), ("autoBend", 1.0, 0.0, 1.0), ("bendScale", 1.0, 0.0, 3.0),
             ("stringAim", 1.0, 0.0, 1.0), ("arrowRest", 1.0, 0.0, 1.0))
 NAMESPACE = "Sparrow_Bow"
+HAND_ATTR = "bowHand"                 # on Bow_CTRL: "L" / "R", the hand its socket stands it for
 _TRS = ("translate", "rotate", "scale")
 _YELLOW, _CYAN, _BLUE, _RED = 17, 18, 6, 13
 
@@ -131,6 +132,85 @@ def _socket_matrix():
     m.setRotation(om.MQuaternion(q[0], q[1], q[2], q[3]))
     m.setTranslation(om.MVector(*bowdata.SOCKET_TRANSLATE), om.MSpace.kTransform)
     return m
+
+
+def _arrow_turn(mirrored):
+    """The arrow's frame at rest in the string's (= bow_base's) axes, XYZ degrees: +Z from the nock
+    through R, X across the bow as the game's full draw rolls the fletching - both across the other
+    way for a mirrored (right-hand) bow."""
+    z = (om.MVector(*bowdata.mirrored_x(bowdata.REST_POINT, mirrored)) - om.MVector(*bowdata.BIND_MID)).normal()
+    across = om.MVector(*bowdata.mirrored_x(bowdata.ARROW_ACROSS, mirrored))
+    x = (across - z * (across * z)).normal()
+    y = z ^ x
+    frame = om.MMatrix([x.x, x.y, x.z, 0.0, y.x, y.y, y.z, 0.0, z.x, z.y, z.z, 0.0, 0.0, 0.0, 0.0, 1.0])
+    turn = om.MTransformationMatrix(frame).rotation()
+    return tuple(math.degrees(v) for v in (turn.x, turn.y, turn.z))
+
+
+# The bow's own mirror across its plane (its thickness is bow_base X) and the hands' behaviour mirror
+# (UE's left hand: the mirrored right hand's three axes negated - bonedrive.BEHAVIOUR_MIRROR).
+BOW_MIRROR = (-1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0)
+
+
+def mirrored_socket(socket_here16, socket_game16, game_socket=None):
+    """The socket that stands the bow in THIS hand as the world mirror of where the game's socket
+    stands it in the game's hand. Pure but for OpenMaya.
+
+    Wanted: P . B_here = Q . S . B_game . Mx, with B = the weapon bone's local matrix in its hand
+    (`socket_*16`) times the hand, and the hands a behaviour pair H_game = F . H_here . Mx. So
+    P = Q . S . B_game . F . B_here^-1 - the same algebra as `bonedrive.mirror_grip`, with the bow's
+    thickness mirror Q in place of a blade's. Row vectors."""
+    from maya_scenesetup import bonedrive
+    game = om.MMatrix(game_socket) if game_socket is not None else _socket_matrix().asMatrix()
+    product = (om.MMatrix(BOW_MIRROR) * game * om.MMatrix(socket_game16)
+               * om.MMatrix(bonedrive.BEHAVIOUR_MIRROR) * om.MMatrix(socket_here16).inverse())
+    return list(product)
+
+
+def _set_locked_matrix(node, matrix16):
+    _unlock(node)
+    cmds.xform(node, matrix=list(matrix16), objectSpace=True)
+    _lock(node)
+
+
+def hold_in(weapon, drive_bone, game_bone="weapon_l"):
+    """Stand the rigged bow `weapon` for the hand whose weapon bone is `drive_bone`.
+
+    The game's own hand (`game_bone`) gets the game's socket as built. The other hand gets its
+    mirror through this rig's two weapon bones (`mirrored_socket`), and the arrow rests on the
+    other side of the riser: «а чего лук нельзя взять в правую руку?» (2026-12-03).
+    Answers "L" or "R" - the hand the bow is held as."""
+    namespace = weapon.split("|")[-1].rsplit(":", 1)[0]
+    socket = cmds.ls("{0}:Socket_GRP".format(namespace), long=True)[0]
+    rest = cmds.ls("{0}:Rest_LOC".format(namespace), long=True)[0]
+    space = cmds.ls("{0}:Arrow_SPACE".format(namespace), long=True)[0]
+    leaf = drive_bone.split("|")[-1]
+    prefix, plain = (leaf.rsplit(":", 1) if ":" in leaf else ("", leaf))
+    mirrored = plain.lower() != game_bone.lower()
+    if mirrored:
+        twin = game_bone if not prefix else prefix + ":" + game_bone
+        found = [p for p in cmds.ls(twin, long=True) or []
+                 if p.split("|")[1] == drive_bone.split("|")[1]]
+        if not found:
+            raise RuntimeError("no {0} beside {1} to mirror the bow's socket from".format(game_bone, leaf))
+        # both bones read as every weapon's mirrored grip reads them (grips.sockets): at the current
+        # frame, a bone following a weapon on the floor by its parked track (trap 83: no clip moves
+        # a weapon bone in its hand - but a weapon the animator moved there bakes back onto it)
+        from maya_scenesetup import grips
+        _set_locked_matrix(socket, mirrored_socket(grips.socket_of(drive_bone), grips.socket_of(found[0])))
+    else:
+        _set_locked_matrix(socket, _socket_matrix().asMatrix())
+    for node, plug, value in ((rest, "translate", bowdata.mirrored_x(bowdata.REST_POINT, mirrored)),
+                              (space, "rotate", _arrow_turn(mirrored))):
+        for axis, v in zip("XYZ", value):
+            cmds.setAttr("{0}.{1}{2}".format(node, plug, axis), lock=False)
+            cmds.setAttr("{0}.{1}{2}".format(node, plug, axis), v)
+        _lock(node)
+    if not cmds.attributeQuery(HAND_ATTR, node=weapon, exists=True):
+        cmds.addAttr(weapon, longName=HAND_ATTR, dataType="string")
+    hand = "R" if (plain.lower().endswith("_r")) else "L"
+    cmds.setAttr(weapon + "." + HAND_ATTR, hand, type="string")
+    return hand
 
 
 def _weight_alias(constraint, index):
@@ -304,16 +384,9 @@ def _build(weapon, bow_root, arrow, namespace):
     for axis in "XYZ":
         cmds.setAttr(rest + ".localScale" + axis, 1.5)
     _lock(rest)
-    # The arrow's frame at rest, in the string's (= bow_base's) axes: +Z from the nock through R,
-    # X across the bow as the game's full draw rolls the fletching. The control hangs on the AIMED
-    # arrow, so its shape always lies on the arrow; arrowRest 0 leaves it at rest on the string.
-    z = (om.MVector(*bowdata.REST_POINT) - om.MVector(*bowdata.BIND_MID)).normal()
-    across = om.MVector(*bowdata.ARROW_ACROSS)
-    x = (across - z * (across * z)).normal()
-    y = z ^ x
-    frame = om.MMatrix([x.x, x.y, x.z, 0.0, y.x, y.y, y.z, 0.0, z.x, z.y, z.z, 0.0, 0.0, 0.0, 0.0, 1.0])
-    turn = om.MTransformationMatrix(frame).rotation()
-    space = _group("Arrow_SPACE", string, rotate=tuple(math.degrees(v) for v in (turn.x, turn.y, turn.z)))
+    # The control hangs on the AIMED arrow, so its shape always lies on the arrow; arrowRest 0
+    # leaves it at rest on the string.
+    space = _group("Arrow_SPACE", string, rotate=_arrow_turn(False))
     _lock(space)
     aim_node = _group("Arrow_AIM", space)
     aim = cmds.aimConstraint(rest, aim_node, aimVector=(0.0, 0.0, 1.0), upVector=(1.0, 0.0, 0.0),

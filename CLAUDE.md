@@ -18942,8 +18942,13 @@ The animator, with the game's bow pulled into their Maya: «сделай удо�
 - **The first rigged catalog row.** `Weapon` has a `kind` column ("mesh" for every other row);
   `Sparrow_Bow` is "rigged", bone `weapon_l`, frame (-90, 0, 0) - it cancels `SOCKET_TURN`, so zero grip
   stands `Bow_CTRL` exactly on the bone and the game's `weapon_l_socket` lives INSIDE the rig
-  (`Socket_GRP`). A rigged row always goes to its own bone's hand (`catalog.fixed_side`, in
-  `equip.to_hand` and `window.add_weapon`) with a zero grip - never a mirror of a right grip.
+  (`Socket_GRP`), with a zero grip. **Either hand** (the same day: «а чего лук нельзя взять в правую
+  руку?»): `attach.attach` calls `bowrig.hold_in(weapon, drive_bone)`, which gives the game's own hand
+  the game's socket and the other hand its mirror - `bowrig.mirrored_socket`, the algebra of
+  `bonedrive.mirror_grip` with the bow's thickness mirror (bow_base X) for a blade's, the two weapon
+  bones read as `grips.sockets` reads them (current frame). The arrow then rests on the other side of
+  the riser (R and the fletching's roll mirrored in X). `Bow_CTRL.bowHand` says which.
+  verify_bow_weapon gates 12-18: the right hand 0.003 cm from the left's mirror, a proper frame.
 - **Files whole, into a namespace.** `attach.import_weapon` hands a rigged row to `_import_rigged`:
   `bowrig.import_bow` brings `assets/Sparrow_Bow.fbx` (the game's `SKM_SparrowBow`, 13 joints) and
   `Sparrow_Arrow.fbx` into a fresh `Sparrow_Bow` namespace, `bowrig.build` rigs them under a
