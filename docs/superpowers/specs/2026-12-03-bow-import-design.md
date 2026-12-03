@@ -74,14 +74,17 @@ builds them - `autoBend` 1, `bendScale` 1, `stringAim` 1, `arrowRest` 1 - and ar
   three bones x 3. On `AS_BowRig_Draw` the residuals are within 0.036 deg (the calibration), so FK stays
   near zero; a clip whose bones bend unevenly leaves the spread from the mean, and that is reported.
 - **String ends** follow the aim (`stringAim` 1); they have no control. Their difference from the game is
-  reported.
-- **Arrow.** `arrowRest` 1 keeps the arrow's axis through R. `Arrow_CTRL` takes from the game what the aim
-  leaves free: its translate = the game's `arrow_nock` position in `Arrow_AIM` space, and its roll about Z
-  = the game's fletching direction (`arrow_nock` X) measured about the aimed axis; its X and Y rotations
-  stay 0. The game's own clips miss R by up to about 1 cm (`AS_BowRig_FullDraw` 1.06 cm), so that
-  difference remains and is reported.
+  reported, not controlled: up to 19.6 deg on `AS_BowRig_Draw`, 9.9 on `AS_BowRig_Ready`.
+- **Arrow.** `arrowRest` stays 1. `Arrow_CTRL` takes the game's `arrow_nock` position in `Arrow_AIM` space
+  and a full rotation: Z from that nock through R, X the game's fletching direction projected about that
+  axis. The game's own nock leaves the string centre at the start of `AS_BowRig_Draw` (up to about 5 cm,
+  where the string is pinched aside), so a translate alone would carry the axis off R. Chosen by the
+  animator on 2026-12-03 (quote: «Как в игре»). The game's own clips miss R by up to about 1 cm
+  (`AS_BowRig_FullDraw` 1.06 cm), so the tip stays that far from the game's, and that is reported. Moving
+  the string afterwards re-aims `Arrow_AIM` through R, and the keyed `Arrow_CTRL` rides on it, so the
+  arrow can leave R a little.
 - **Keys**: every frame of the bow's clip, on `draw`, `String_CTRL` (translate, rotate), `LimbTop_FK`,
-  `LimbBot_FK` (rotate) and `Arrow_CTRL` (translate, rotateZ); rotations euler-filtered. The bow's earlier
+  `LimbBot_FK` (rotate) and `Arrow_CTRL` (translate, rotate); rotations euler-filtered. The bow's earlier
   keys on these channels are cut first - the import replaces the take, as the character's does.
 - **Measured, not assumed**: after keying, every bow joint is read back against the game's on every frame.
 

@@ -39,6 +39,13 @@ def _origin(matrix):
     return om.MVector(matrix[12], matrix[13], matrix[14])
 
 
+def _x_angle(a, b):
+    """Degrees between two matrices' X axes - the arrow's fletching direction."""
+    x = om.MVector(a[0], a[1], a[2]).normal()
+    y = om.MVector(b[0], b[1], b[2]).normal()
+    return math.degrees(math.acos(max(-1.0, min(1.0, x * y))))
+
+
 def _tip(matrix):
     return _origin(matrix) + om.MVector(matrix[8], matrix[9], matrix[10]).normal() * bowdata.ARROW_LENGTH
 
@@ -87,8 +94,6 @@ def _cut(parts):
     for node, attrs in ((parts["string"], _STRING), (parts["limb_top"], _ROTATE),
                         (parts["limb_bot"], _ROTATE), (parts["arrow"], _ARROW)):
         cmds.cutKey(node, attribute=list(attrs), clear=True)
-    for attr in ("rotateX", "rotateY"):
-        cmds.setAttr(parts["arrow"] + "." + attr, 0.0)
 
 
 def _key(node, attrs, frame, values):
@@ -129,7 +134,7 @@ def measure(parts, frames, offset):
     """How far the rig stands from the game on its worst frame: limbs and string ends in degrees, the
     string centre and the arrow's tip in cm."""
     joints = parts["joints"]
-    worst = {"limbs": 0.0, "string": 0.0, "ends": 0.0, "arrow": 0.0}
+    worst = {"limbs": 0.0, "string": 0.0, "ends": 0.0, "arrow": 0.0, "roll": 0.0}
     for row in frames:
         cmds.currentTime(row["frame"] + offset, update=True)
         inverse = _m(cmds.getAttr(joints["bow_base"] + ".worldMatrix[0]")).inverse()
@@ -141,6 +146,7 @@ def measure(parts, frames, offset):
         worst["string"] = max(worst["string"], (_origin(mid) - _origin(row["bow_string_mid"])).length())
         nock = _m(cmds.getAttr(joints["arrow_nock"] + ".worldMatrix[0]")) * inverse
         worst["arrow"] = max(worst["arrow"], (_tip(nock) - _tip(row["arrow_nock"])).length())
+        worst["roll"] = max(worst["roll"], _x_angle(nock, row["arrow_nock"]))
     return worst
 
 

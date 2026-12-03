@@ -3,7 +3,6 @@
 Spec `docs/superpowers/specs/2026-12-03-bow-rig-design.md`. Every vector is in Maya's axes in
 `bow_base` space (Unreal's Y flips: the string centre stands at -15.34 there, +15.34 here).
 """
-import math
 
 JOINTS = ("bow_base",
           "bow_shaft_top_01", "bow_shaft_top_02", "bow_shaft_top_03", "bow_string_top", "rvn_bow_feathers_top",
@@ -196,11 +195,6 @@ def limb_fk(residuals):
         for bone in bones:
             spread = max([spread] + [abs(residuals[bone][axis] - mean[axis]) for axis in range(3)])
     return fk, spread
-
-
-def fletch_roll(x_axis):
-    """Degrees about the arrow's own Z that turn its X onto `x_axis` (given in the aimed arrow's space)."""
-    return math.degrees(math.atan2(x_axis[1], x_axis[0]))
 
 
 def import_line(pair, weapon, first, last, worst):

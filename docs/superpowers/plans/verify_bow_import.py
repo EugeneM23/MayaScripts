@@ -82,6 +82,8 @@ def solve_one(clip, start=None):
         cmds.currentTime(f, update=True)
         misses.append(arrow_miss(rig))
     gate(max(misses) < 0.05, clip + ": the arrow's axis through R on every frame", "{0:.5f} cm".format(max(misses)))
+    gate(worst["roll"] < 1.0, clip + ": the fletching rolled as the game's within 1.0 deg, every frame",
+         "{0:.4f} deg".format(worst["roll"]))
     gate([cmds.getAttr(weapon + "." + a) for a in held] == switches
          and not cmds.keyframe(weapon, attribute=held, query=True, keyframeCount=True),
          clip + ": the switches untouched and unkeyed")
@@ -109,7 +111,7 @@ def main():
         mel.eval("FBXImportMode -v add")
         mel.eval('FBXImport -f "{0}";'.format(path))
         cmds.namespace(set=":")
-    worst_limb, worst_mid = 0.0, 0.0
+    worst_limb, worst_mid, worst_roll = 0.0, 0.0, 0.0
     for f in range(int(result["first"]), int(result["last"]) + 1):
         for name in bowdata.LIMBS:
             a = om.MTransformationMatrix(om.MMatrix(cmds.getAttr("game:" + name + ".matrix", time=f))).rotation(asQuaternion=True)
@@ -119,8 +121,12 @@ def main():
         ga = om.MMatrix(cmds.getAttr("game:bow_string_mid.worldMatrix[0]", time=f)) * om.MMatrix(cmds.getAttr("game:bow_base.worldMatrix[0]", time=f)).inverse()
         gb = om.MMatrix(cmds.getAttr("ours:bow_string_mid.worldMatrix[0]", time=f)) * om.MMatrix(cmds.getAttr("ours:bow_base.worldMatrix[0]", time=f)).inverse()
         worst_mid = max(worst_mid, (om.MVector(ga[12], ga[13], ga[14]) - om.MVector(gb[12], gb[13], gb[14])).length())
-    gate(worst_limb < 0.5 and worst_mid < 0.1, "round trip: the exported bow clip matches the game's file",
-         "limbs {0:.4f} deg, string {1:.5f} cm".format(worst_limb, worst_mid))
+        na = om.MMatrix(cmds.getAttr("game:arrow_nock.worldMatrix[0]", time=f)) * om.MMatrix(cmds.getAttr("game:bow_base.worldMatrix[0]", time=f)).inverse()
+        nb = om.MMatrix(cmds.getAttr("ours:arrow_nock.worldMatrix[0]", time=f)) * om.MMatrix(cmds.getAttr("ours:bow_base.worldMatrix[0]", time=f)).inverse()
+        xa, xb = om.MVector(na[0], na[1], na[2]).normal(), om.MVector(nb[0], nb[1], nb[2]).normal()
+        worst_roll = max(worst_roll, math.degrees(math.acos(max(-1.0, min(1.0, xa * xb)))))
+    gate(worst_limb < 0.5 and worst_mid < 0.1 and worst_roll < 1.0, "round trip: the exported bow clip matches the game's file",
+         "limbs {0:.4f} deg, string {1:.5f} cm, fletching {2:.4f} deg".format(worst_limb, worst_mid, worst_roll))
 
     solve_one("AS_BowRig_FullDraw")
     weapon, rig, result = solve_one("AS_BowRig_Ready", start=10)

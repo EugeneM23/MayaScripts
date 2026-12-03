@@ -167,16 +167,6 @@ class LimbFk(unittest.TestCase):
         self.assertAlmostEqual(spread, 2.0, places=9)
 
 
-class FletchRoll(unittest.TestCase):
-
-    def test_on_x_is_no_roll(self):
-        self.assertAlmostEqual(bowdata.fletch_roll((1.0, 0.0, 0.0)), 0.0, places=9)
-
-    def test_a_quarter_turn(self):
-        self.assertAlmostEqual(bowdata.fletch_roll((0.0, 1.0, 0.0)), 90.0, places=9)
-        self.assertAlmostEqual(bowdata.fletch_roll((0.0, -2.0, 0.3)), -90.0, places=9)
-
-
 class ImportLine(unittest.TestCase):
 
     def test_the_line(self):
