@@ -27,7 +27,8 @@ import maya.cmds as cmds
 import maya.mel as mel
 import maya.api.OpenMaya as om
 
-PLUGIN = "C:/!!!Work/MayaScripts/SkeldarAnim"
+PLUGIN = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__))))), "SkeldarAnim").replace("\\", "/")
 sys.path.insert(0, PLUGIN)
 cmds.loadPlugin("fbxmaya", quiet=True)
 
@@ -69,7 +70,12 @@ def triangles(entry):
             start += uv_counts[poly]
             for i in range(1, len(verts) - 1):
                 tri = (verts[0], verts[i], verts[i + 1])
-                pts = [om.MPoint(points[v].x * s, points[v].y * s, points[v].z * s) for v in tri]
+                if catalog.is_rigged(entry):
+                    # 2026-12-03, the bow: long axis Y but thickness X (its draw runs along Z), so
+                    # X and Z swap and the projection along Z shows its curve and string.
+                    pts = [om.MPoint(points[v].z * s, points[v].y * s, points[v].x * s) for v in tri]
+                else:
+                    pts = [om.MPoint(points[v].x * s, points[v].y * s, points[v].z * s) for v in tri]
                 uv = None
                 if ids:
                     corners = (ids[0], ids[i], ids[i + 1])
@@ -196,8 +202,16 @@ def render(entry):
 def main():
     if not os.path.isdir(OUT):
         os.makedirs(OUT)
+    # Keys on the command line render only those rows and keep the others' icons and lines
+    # (2026-12-03: the bow alone, the rest unchanged byte for byte).
+    only = set(sys.argv[1:])
     table = {}
+    if only and os.path.isfile(os.path.join(OUT, "weapon_icons.json")):
+        with open(os.path.join(OUT, "weapon_icons.json")) as handle:
+            table = json.load(handle)
     for entry in catalog.WEAPONS:
+        if only and entry.key not in only:
+            continue
         image, cells, length = render(entry)
         path = look.icon_path(entry.key)
         image.save(path)

@@ -74,7 +74,7 @@ class Table(unittest.TestCase):
         self.assertEqual(catalog.labels(),
                          ["Long Sword 02", "Spear 01", "Spear 03", "Dagger 01",
                           "Creep Sword", "Swordman Sword", "Swordman Shield",
-                          "Titan Axe"])
+                          "Titan Axe", "Sparrow Bow"])
 
     def test_spear_03_ships_with_its_texture(self):
         """2026-09-28, «это должно выдаваться сразу с текстурой»: the first
@@ -132,8 +132,10 @@ class Table(unittest.TestCase):
         its points; every other row -- and a file off the FBX field -- is on the bone's
         axes, and a row written without the column reads as the identity."""
         self.assertEqual(catalog.by_key("Creep_Sword").frame, (0.0, 45.0, 0.0))
+        # 2026-12-03: the rigged bow's frame cancels SOCKET_TURN (its socket is inside its rig).
+        self.assertEqual(catalog.by_key("Sparrow_Bow").frame, (-90.0, 0.0, 0.0))
         for entry in catalog.WEAPONS:
-            if entry.key != "Creep_Sword":
+            if entry.key not in ("Creep_Sword", "Sparrow_Bow"):
                 self.assertEqual(entry.frame, (0.0, 0.0, 0.0), entry.key)
         self.assertEqual(catalog.entry_for_path("C:/x/Axe.fbx", "weapon_r").frame, (0.0, 0.0, 0.0))
         self.assertEqual(catalog.Weapon("X", "X", "C:/x.fbx", "weapon_r", 1.0).frame, (0.0, 0.0, 0.0))
@@ -1140,3 +1142,27 @@ class Fighter(unittest.TestCase):
                 text = fh.read()
             for word in ("D:/", "E:/", "C:/", "Downloads", "createNode script", "work/fighter"):
                 self.assertNotIn(word, text, (name, word))
+
+
+class RiggedBow(unittest.TestCase):
+    """2026-12-03: the game's Sparrow bow, the first rigged row (spec 2026-12-03-bow-rig-design.md)."""
+
+    def test_the_bow_is_a_rigged_left_hand_row(self):
+        entry = catalog.by_key("Sparrow_Bow")
+        self.assertEqual((entry.label, entry.bone, entry.scale, entry.texture, entry.kind),
+                         ("Sparrow Bow", "weapon_l", 1.0, "", "rigged"))
+        self.assertTrue(entry.path.endswith("assets/Sparrow_Bow.fbx"), entry.path)
+        self.assertTrue(catalog.ARROW_ASSET.endswith("assets/Sparrow_Arrow.fbx"))
+        self.assertTrue(catalog.is_rigged(entry))
+
+    def test_every_other_row_is_a_mesh(self):
+        for entry in catalog.WEAPONS:
+            if entry.key != "Sparrow_Bow":
+                self.assertEqual(entry.kind, "mesh", entry.key)
+                self.assertFalse(catalog.is_rigged(entry))
+        self.assertEqual(catalog.Weapon("X", "X", "C:/x.fbx", "weapon_r", 1.0).kind, "mesh")
+
+    def test_only_a_rigged_row_has_a_fixed_hand(self):
+        self.assertEqual(catalog.fixed_side(catalog.by_key("Sparrow_Bow")), "L")
+        self.assertIsNone(catalog.fixed_side(catalog.by_key("Swordman_Shield")))
+        self.assertIsNone(catalog.fixed_side(catalog.by_key("LongSword_02")))
