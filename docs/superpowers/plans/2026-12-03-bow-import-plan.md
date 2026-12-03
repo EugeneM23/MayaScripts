@@ -1014,69 +1014,33 @@ git commit -F <message file>   # feat(bow): every landing of a game bow clip bri
 ### Task 4: The live fetch from the Atone editor
 
 **Files:**
-- Create: `docs/superpowers/plans/verify_bow_import_live.py`
+- Modify: `docs/superpowers/plans/verify_bow_import.py` (a `--live` mode beside the file-based gates)
 
 **Interfaces:**
-- Consumes: `bowimport.pair_record`, `bowimport._editor_fetch`, `bowimport.apply_clip`, the gates helper pattern.
+- Consumes: `bowimport.pair_record`, `bowimport._editor_fetch`, `bowimport.apply_clip`; the script's own `gate`
+  and `rigged_bow` helpers (reused, not copied).
 
 Precondition: the Atone editor is running with the bridge's remote execution (it was at planning time, PID 68240).
-The script only exports into the bridge's temp folder; it never saves an asset.
+The live mode only exports into the bridge's temp folder; it never saves an asset.
 
-- [ ] **Step 1: Write the script** - `docs/superpowers/plans/verify_bow_import_live.py`:
+- [ ] **Step 1: Add the live mode** - in `docs/superpowers/plans/verify_bow_import.py`:
 
+At the top, before `import maya.standalone`, add:
 ```python
-"""The bow's pair fetched LIVE from the running Atone editor and solved (mayapy standalone).
-
-    & 'C:\\Program Files\\Autodesk\\Maya2027\\bin\\mayapy.exe' docs/superpowers/plans/verify_bow_import_live.py
-
-2026-12-03, spec `2026-12-03-bow-import-design.md`. The bridge's own export funnel
-(`window._export_from_editor`, through `bowimport._editor_fetch`) brings AS_BowRig_Draw and the montage
-AM_BowRig_Draw out of the editor into the bridge's temp folder - nothing is saved in the project - and each
-is solved onto a freshly rigged bow.
-"""
-import os
-import sys
-
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-import maya.standalone  # noqa: E402
-
-maya.standalone.initialize(name="python")
-import maya.cmds as cmds  # noqa: E402
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-PLUGIN = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "SkeldarAnim")
-sys.path.insert(0, PLUGIN)
-for plugin in ("fbxmaya", "matrixNodes", "quatNodes"):
-    cmds.loadPlugin(plugin, quiet=True)
-
-from maya_scenesetup import bowrig  # noqa: E402
-from maya_uebridge import bowimport  # noqa: E402
-
-FAILED = []
-COUNT = [0]
-
-
-def gate(ok, text, detail=""):
-    COUNT[0] += 1
-    print("{0} {1:02d} {2}{3}".format("PASS" if ok else "FAIL", COUNT[0], text,
-                                      " - " + detail if detail else ""))
-    if not ok:
-        FAILED.append(COUNT[0])
-
-
-def rigged_bow():
-    cmds.file(new=True, force=True)
-    cmds.currentUnit(time="ntsc")
-    ns = bowrig.free_namespace()
-    bow_root, arrow = bowrig.import_bow(os.path.join(PLUGIN, "assets", "Sparrow_Bow.fbx").replace("\\", "/"),
-                                        os.path.join(PLUGIN, "assets", "Sparrow_Arrow.fbx").replace("\\", "/"),
-                                        ns)
-    weapon = cmds.ls(cmds.createNode("transform", name=ns + ":Bow_CTRL"), long=True)[0]
-    rig = bowrig.build(weapon, bow_root, arrow, ns)
-    return weapon, rig
-
-
-def main():
+LIVE = "--live" in sys.argv
+if LIVE:
+    sys.argv.remove("--live")
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")    # the bridge's window module imports Qt
+```
+(move `import os` and `import sys` above it if they are not already first), extend the docstring with:
+```
+With --live the pairs come from the RUNNING Atone editor through the bridge's own export funnel
+(`window._export_from_editor`, via `bowimport._editor_fetch`) instead: AS_BowRig_Draw and the montage
+AM_BowRig_Draw, each solved onto a freshly rigged bow. Nothing is saved in the project.
+```
+and add, above the `try: main()` block:
+```python
+def live():
     for pair in ("AS_BowRig_Draw", "AM_BowRig_Draw"):
         try:
             ref, fps = bowimport._editor_fetch(bowimport.pair_record(pair))
@@ -1084,34 +1048,29 @@ def main():
             gate(False, pair + ": fetched from the Atone editor", str(error))
             continue
         gate(bool(ref), pair + ": fetched from the Atone editor", "{0} @ {1} fps".format(ref, fps))
-        weapon, rig = rigged_bow()
+        weapon, _rig = rigged_bow()
         result = bowimport.apply_clip(weapon, ref, pair, clip_fps=fps, start=0.0)
         worst = result["worst"]
         gate(worst["limbs"] < 0.5 and worst["string"] < 0.1,
              pair + ": solved within the contract", "limbs {0:.4f} deg, string {1:.5f} cm, frames {2:g}-{3:g}".format(
                  worst["limbs"], worst["string"], result["first"], result["last"]))
-
-
-try:
-    main()
-finally:
-    print("{0} of {1} gates passed".format(COUNT[0] - len(FAILED), COUNT[0]))
-    maya.standalone.uninitialize()
-    sys.stdout.flush()
-    os._exit(1 if FAILED else 0)
 ```
+and change the runner's `main()` call to `live() if LIVE else main()`.
 
-- [ ] **Step 2: Run it**
+- [ ] **Step 2: Run both modes**
 
-Run: `& 'C:\Program Files\Autodesk\Maya2027\bin\mayapy.exe' docs/superpowers/plans/verify_bow_import_live.py`
+Run: `& 'C:\Program Files\Autodesk\Maya2027\bin\mayapy.exe' docs/superpowers/plans/verify_bow_import.py $env:TEMP --live`
 Expected: `4 of 4 gates passed`. If `window` cannot be imported standalone, or the montage composite trips on the bow's
 skeleton, that is a real bug in the road the animator will press: debug it (superpowers:systematic-debugging), fix it
 in the module that owns it, add a unit test there, and rerun.
 
+Run: `& 'C:\Program Files\Autodesk\Maya2027\bin\mayapy.exe' docs/superpowers/plans/verify_bow_import.py $env:TEMP`
+Expected: still `23 of 23 gates passed`.
+
 - [ ] **Step 3: Commit**
 
 ```
-git add docs/superpowers/plans/verify_bow_import_live.py
+git add docs/superpowers/plans/verify_bow_import.py <any module the live run made you fix, with its test>
 git commit -F <message file>   # test(bow): the bow's pair fetched live from the Atone editor
 ```
 
