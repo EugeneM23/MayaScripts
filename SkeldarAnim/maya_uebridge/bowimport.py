@@ -7,6 +7,7 @@ as the game's do - the switches stay as built and are never keyed. The rig is th
 game and the clip's skeleton is deleted.
 """
 import math
+import time
 
 import maya.api.OpenMaya as om
 import maya.cmds as cmds
@@ -131,10 +132,10 @@ def _arrow_values(parts, row):
 
 
 def measure(parts, frames, offset):
-    """How far the rig stands from the game on its worst frame: limbs and string ends in degrees, the
-    string centre and the arrow's tip in cm."""
+    """How far the rig stands from the game on its worst frame: limbs, string ends and the string
+    centre's turn in degrees, the string centre and the arrow's tip in cm."""
     joints = parts["joints"]
-    worst = {"limbs": 0.0, "string": 0.0, "ends": 0.0, "arrow": 0.0, "roll": 0.0}
+    worst = {"limbs": 0.0, "string": 0.0, "string_rot": 0.0, "ends": 0.0, "arrow": 0.0, "roll": 0.0}
     for row in frames:
         cmds.currentTime(row["frame"] + offset, update=True)
         inverse = _m(cmds.getAttr(joints["bow_base"] + ".worldMatrix[0]")).inverse()
@@ -144,6 +145,7 @@ def measure(parts, frames, offset):
             worst["ends"] = max(worst["ends"], _angle(_m(cmds.getAttr(joints[name] + ".matrix")), row[name]))
         mid = _m(cmds.getAttr(joints["bow_string_mid"] + ".worldMatrix[0]")) * inverse
         worst["string"] = max(worst["string"], (_origin(mid) - _origin(row["bow_string_mid"])).length())
+        worst["string_rot"] = max(worst["string_rot"], _angle(mid, row["bow_string_mid"]))
         nock = _m(cmds.getAttr(joints["arrow_nock"] + ".worldMatrix[0]")) * inverse
         worst["arrow"] = max(worst["arrow"], (_tip(nock) - _tip(row["arrow_nock"])).length())
         worst["roll"] = max(worst["roll"], _x_angle(nock, row["arrow_nock"]))
@@ -155,27 +157,32 @@ def apply_clip(weapon, ref, name, clip_fps=None, start=None):
     its first frame on `start` (None: where the clip stands). The bow's earlier keys on the solved
     channels are cut first - the import replaces the take. The clip's skeleton is deleted whatever
     happens. Answers {"first", "last", "worst"}."""
-    from maya_uebridge import rigimport   # lazy: rigimport hands its line back to this module
-    namespace, info, source = rigimport.import_source(ref, name, clip_fps=clip_fps, set_timeline=False)
+    from maya_uebridge import animimport, rigimport   # lazy: rigimport hands its line back to this module
+    before = animimport.existing_namespaces()
     try:
+        namespace, info, source = rigimport.import_source(ref, name, clip_fps=clip_fps, set_timeline=False)
         if source is None or info.get("start") is None:
             raise RuntimeError("{0} brought no keyed skeleton".format(name))
         frames = game_frames(source, info["start"], info["end"])
     finally:
-        if cmds.namespace(exists=":" + namespace.lstrip(":")):
-            cmds.namespace(removeNamespace=":" + namespace.lstrip(":"), deleteNamespaceContent=True)
+        for left in sorted(animimport.existing_namespaces() - before):
+            if cmds.namespace(exists=":" + left):
+                cmds.namespace(removeNamespace=":" + left, deleteNamespaceContent=True)
     offset = 0 if start is None else int(round(start)) - frames[0]["frame"]
     parts = bowrig.parts(weapon)
+    solved, spread = [], 0.0
+    for row in frames:      # everything that can fail comes before the bow's old keys go
+        frame = row["frame"] + offset
+        strength = (cmds.getAttr(weapon + ".autoBend", time=frame)
+                    * cmds.getAttr(weapon + ".bendScale", time=frame))
+        values, row_spread = solve_frame(row, parts["bind"], strength)
+        spread = max(spread, row_spread)
+        solved.append((frame, values))
     now = cmds.currentTime(query=True)
+    cmds.refresh(suspend=True)
     try:
         _cut(parts)
-        spread = 0.0
-        for row in frames:
-            frame = row["frame"] + offset
-            strength = (cmds.getAttr(weapon + ".autoBend", time=frame)
-                        * cmds.getAttr(weapon + ".bendScale", time=frame))
-            values, row_spread = solve_frame(row, parts["bind"], strength)
-            spread = max(spread, row_spread)
+        for frame, values in solved:
             _key(weapon, ("draw",), frame, (values["draw"],))
             _key(parts["string"], _STRING, frame, values["string"])
             _key(parts["limb_top"], _ROTATE, frame, values["top"])
@@ -190,6 +197,7 @@ def apply_clip(weapon, ref, name, clip_fps=None, start=None):
         worst["spread"] = spread
     finally:
         cmds.currentTime(now, update=True)
+        cmds.refresh(suspend=False)
     return {"first": float(frames[0]["frame"] + offset), "last": float(frames[-1]["frame"] + offset),
             "worst": worst}
 
@@ -223,21 +231,28 @@ def _held_bow(root, side):
     return None
 
 
-def bow_of(root):
-    """(weapon, added, refusal) for the character `root`: the rigged bow in its left hand; none there
-    and none in the right -> Sparrow Bow added to the left as Add Weapon puts it (after the bake, so
-    the link takes weapon_l's fresh track); a bow in the right hand -> the refusal."""
+def find_bow(root):
+    """(weapon, refusal) for the character `root`, adding nothing: the rigged bow in its left hand; a
+    bow in the right hand -> the refusal; neither -> (None, "")."""
     weapon = _held_bow(root, "L")
     if weapon:
-        return weapon, "", ""
+        return weapon, ""
     if _held_bow(root, "R"):
-        return None, "", bowdata.RIGHT_HAND
-    from maya_scenesetup import catalog, equip
+        return None, bowdata.RIGHT_HAND
+    return None, ""
+
+
+def add_bow(root):
+    """(weapon, added, refusal): Sparrow Bow added to `root`'s left hand as Add Weapon puts it (after the
+    bake, so the link takes weapon_l's fresh track). What the hand held goes, and the note names it."""
+    from maya_scenesetup import catalog, connections, equip
+    held, _where = equip.occupant(root, "L")
+    replaced = connections.weapon_label(held) if held else ""
     added = equip.to_hand(root, "L", catalog.by_key(bowdata.CATALOG_KEY))
     weapon = _held_bow(root, "L")
     if not weapon:
         return None, "", "Sparrow Bow could not be added - " + added
-    return weapon, added, ""
+    return weapon, added + (" - replaced " + replaced if replaced else ""), ""
 
 
 def _editor_fetch(record):
@@ -245,23 +260,59 @@ def _editor_fetch(record):
     return window._export_from_editor(record)
 
 
+UNREACHABLE_SECONDS = 60.0
+_unreachable = {"until": 0.0, "said": ""}
+
+
+def forget_unreachable():
+    _unreachable.update(until=0.0, said="")
+
+
+def _no_editor(error):
+    """True when NO editor answered (uelink's two messages for it), not when one answered with an error."""
+    from maya_uebridge import uelink
+    return str(error) in (uelink.NO_EDITOR_MESSAGE, uelink.NO_ENGINE_MESSAGE)
+
+
+def _fetched(record, fetch, clock):
+    """`fetch(record)`, except that for UNREACHABLE_SECONDS after an unanswered discovery (which waits
+    15 s in uelink) the same refusal is handed back at once."""
+    if clock() < _unreachable["until"]:
+        raise RuntimeError(_unreachable["said"])
+    try:
+        return fetch(record)
+    except Exception as error:      # noqa: BLE001
+        if _no_editor(error):
+            _unreachable.update(until=clock() + UNREACHABLE_SECONDS, said=_first(error))
+        raise
+
+
 def after_landing(name, root, start, asks=None):
     """The bow's half after character clip `name` landed on `root` from frame `start`: "" when the
-    clip has no bow pair, else the status fragment."""
+    clip has no bow pair, else the status fragment. Find the bow, fetch the pair, and only then add a
+    bow if the hand had none - a failed fetch changes nothing in the scene."""
     pair = bowdata.import_pair(name)
     if not pair:
         return ""
     asks = asks or {}
-    weapon, added, refusal = asks.get("bow_of", bow_of)(root)
+    weapon, refusal = asks.get("find_bow", find_bow)(root)
     if refusal:
         return "bow: " + refusal
-    parts = [added]
     try:
-        ref, fps = asks.get("fetch", _editor_fetch)(pair_record(pair))
+        ref, fps = _fetched(pair_record(pair), asks.get("fetch", _editor_fetch), asks.get("clock", time.time))
     except Exception as error:      # noqa: BLE001 - uelink.UeBridgeError and its family
-        parts.append("bow: {0} did not come from Unreal - {1}".format(pair, _first(error)))
-        return "  |  ".join(part for part in parts if part)
-    result = asks.get("apply", apply_clip)(weapon, ref, pair, clip_fps=fps, start=start)
+        return "bow: {0} did not come from Unreal - {1}".format(pair, _first(error))
+    parts = []
+    if not weapon:
+        weapon, added, refusal = asks.get("add_bow", add_bow)(root)
+        if refusal:
+            return "bow: " + refusal
+        parts.append(added)
+    try:
+        result = asks.get("apply", apply_clip)(weapon, ref, pair, clip_fps=fps, start=start)
+    except Exception as error:      # noqa: BLE001
+        parts.append("bow: failed - " + _first(error))
+        return "  |  ".join(parts)
     parts.append(bowdata.import_line(pair, _short(weapon), result["first"], result["last"], result["worst"]))
     parts.append(bowdata.timing_note(name))
     return "  |  ".join(part for part in parts if part)
@@ -269,11 +320,15 @@ def after_landing(name, root, start, asks=None):
 
 def with_bow(line, name, root, start, asks=None):
     """`line` with the bow's fragment after it - `line` itself for a clip with no bow pair. A failure in
-    the bow's half is said and never undoes the character's import."""
+    the bow's half is said and never undoes the character's import. One undo chunk takes the bow back."""
     if not bowdata.import_pair(name):
         return line
+    cmds.undoInfo(openChunk=True, chunkName="UE bow clip")
     try:
-        fragment = after_landing(name, root, start, asks)
-    except Exception as error:      # noqa: BLE001
-        fragment = "bow: failed - " + _first(error)
+        try:
+            fragment = after_landing(name, root, start, asks)
+        except Exception as error:      # noqa: BLE001
+            fragment = "bow: failed - " + _first(error)
+    finally:
+        cmds.undoInfo(closeChunk=True)
     return "  |  ".join(part for part in (line, fragment) if part)

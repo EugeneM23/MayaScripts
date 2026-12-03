@@ -87,6 +87,8 @@ def solve_one(clip, start=None):
          "{0:.4f} deg (spread {1:.4f})".format(worst["limbs"], worst["spread"]))
     gate(worst["string"] < 0.1, clip + ": the string centre within 0.1 cm of the game's, every frame",
          "{0:.5f} cm".format(worst["string"]))
+    gate(worst["string_rot"] < 0.5, clip + ": the string centre turned as the game's within 0.5 deg, every frame",
+         "{0:.4f} deg".format(worst["string_rot"]))
     misses = []
     for f in range(int(result["first"]), int(result["last"]) + 1):
         cmds.currentTime(f, update=True)
