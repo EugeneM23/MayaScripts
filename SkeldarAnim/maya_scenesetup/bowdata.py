@@ -3,6 +3,7 @@
 Spec `docs/superpowers/specs/2026-12-03-bow-rig-design.md`. Every vector is in Maya's axes in
 `bow_base` space (Unreal's Y flips: the string centre stands at -15.34 there, +15.34 here).
 """
+import math
 
 JOINTS = ("bow_base",
           "bow_shaft_top_01", "bow_shaft_top_02", "bow_shaft_top_03", "bow_string_top", "rvn_bow_feathers_top",
@@ -130,3 +131,80 @@ def pair_refusal(clip):
 def pair_package(clip):
     name = pair_name(clip)
     return PAIR_FOLDER + "/" + name if name else ""
+
+
+# ---- the forward road: the game's bow clip onto the rig (spec 2026-12-03-bow-import-design.md)
+
+CATALOG_KEY = "Sparrow_Bow"
+PAIR_SLOT = "DefaultSlot"              # the bow's montages carry one slot track
+MONTAGE_PAIR_PREFIX = "AM_BowRig_"
+_MONTAGE_PREFIX = "AM_Bow_"
+_MONTAGE_SLOTS = ("DefaultSlot", "FullBody", "UpperBody", "1P")
+ARROW_LENGTH = 85.0                    # SM_SparrowArrow, tail to tip
+RIGHT_HAND = "Sparrow Bow is in the right hand - the game's bow clips are for the left"
+
+
+def import_pair(name):
+    """The game's bow record that plays beside character record `name`, "" when none does.
+
+    `AS_Bow_<Action>`, its `_1P` and its `_Overlay` -> `AS_BowRig_<Action>` (the game plays one bow
+    clip under both views); a montage record, slotted or not (`AM_Bow_Draw_UpperBody`,
+    `records.with_slot`) -> the bow's montage `AM_BowRig_<Action>`."""
+    if name.startswith(_MONTAGE_PREFIX):
+        action = name[len(_MONTAGE_PREFIX):]
+        for slot in _MONTAGE_SLOTS:
+            if action.endswith("_" + slot):
+                action = action[:-(len(slot) + 1)]
+                break
+        return MONTAGE_PAIR_PREFIX + action if action else ""
+    if name.startswith(_CHARACTER_PREFIX):
+        action = name[len(_CHARACTER_PREFIX):]
+        for suffix in ("_1P", "_Overlay"):
+            if action.endswith(suffix):
+                action = action[:-len(suffix)]
+                break
+        return _BOW_PREFIX + action if action else ""
+    return ""
+
+
+def timing_note(name):
+    """The one sequence pair the game does not start together: its AM_Bow_Melee cuts AS_Bow_Melee
+    from 0.16 s while AS_BowRig_Melee starts at 0."""
+    if import_pair(name) == _BOW_PREFIX + "Melee":
+        return ("bow: AS_Bow_Melee's bow clip starts 4.8 frames early - import AM_Bow_Melee for the "
+                "game's timing")
+    return ""
+
+
+def string_solve(offset):
+    """(draw, remainder) for a string centre `offset` cm from rest: the slider takes the pull along
+    the game's draw path, clamped 0..1, and String_CTRL the rest (a sideways pinch, a pull past full
+    draw, a push behind rest)."""
+    along = sum(o * u for o, u in zip(offset, DRAW_UNIT))
+    draw = min(1.0, max(0.0, along / FULL_TENSION))
+    return draw, tuple(o - draw * f for o, f in zip(offset, FULL_DRAW))
+
+
+def limb_fk(residuals):
+    """({"Top": xyz, "Bot": xyz}, spread): each limb FK control's rotate for the turns its three bones
+    need on top of the auto-bend (`residuals`, degrees). The control spreads a third of its turn on
+    each bone, so it carries three times their mean; `spread` is the largest bone's distance from it."""
+    fk, spread = {}, 0.0
+    for side, bones in (("Top", TOP), ("Bot", BOTTOM)):
+        mean = [sum(residuals[bone][axis] for bone in bones) / 3.0 for axis in range(3)]
+        fk[side] = tuple(3.0 * value for value in mean)
+        for bone in bones:
+            spread = max([spread] + [abs(residuals[bone][axis] - mean[axis]) for axis in range(3)])
+    return fk, spread
+
+
+def fletch_roll(x_axis):
+    """Degrees about the arrow's own Z that turn its X onto `x_axis` (given in the aimed arrow's space)."""
+    return math.degrees(math.atan2(x_axis[1], x_axis[0]))
+
+
+def import_line(pair, weapon, first, last, worst):
+    """The status line's piece for a bow clip that landed, with how far the rig stands from the game."""
+    return ("bow: {0} on {1}, frames {2:g}-{3:g} - limbs within {4:.2f} deg, string {5:.2f} cm, "
+            "string ends {6:.2f} deg, arrow tip {7:.2f} cm off the game").format(
+        pair, weapon, first, last, worst["limbs"], worst["string"], worst["ends"], worst["arrow"])
