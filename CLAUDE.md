@@ -18932,3 +18932,60 @@ at worst, the other 11 walkers unchanged to the digit. Tests `test_walk_wholecli
 suite 1333 OK. **Seen, not fixed**: on five whole clips (Stop_RL_Rfoot, Stop_LL_Lfoot, Start_RL_Lfoot, Start_LL_Rfoot,
 Stop_F_Lfoot) a thigh ROLLS 15-20 deg in one frame at a heel strike (its swing 3-10 deg), against the clip's own 12-16
 deg a frame of total turn - the same hinge mixing as the knee comes in near straight, softer.
+## The rigged bow - the game's Sparrow bow in the left hand (2026-12-03)
+
+The animator, with the game's bow pulled into their Maya: «сделай удобные контроллеры для управления
+луком и стрелой ... систему констрейнов (которую можно включать отключать), которая автоматически будет
+изгибать древко лука в зависимости от натяжки тетивы ... встроить лук к нам в пайплайн как оружие для
+левой руки». Spec `docs/superpowers/specs/2026-12-03-bow-rig-design.md`, plan `...-bow-rig-plan.md`.
+
+- **The first rigged catalog row.** `Weapon` has a `kind` column ("mesh" for every other row);
+  `Sparrow_Bow` is "rigged", bone `weapon_l`, frame (-90, 0, 0) - it cancels `SOCKET_TURN`, so zero grip
+  stands `Bow_CTRL` exactly on the bone and the game's `weapon_l_socket` lives INSIDE the rig
+  (`Socket_GRP`). A rigged row always goes to its own bone's hand (`catalog.fixed_side`, in
+  `equip.to_hand` and `window.add_weapon`) with a zero grip - never a mirror of a right grip.
+- **Files whole, into a namespace.** `attach.import_weapon` hands a rigged row to `_import_rigged`:
+  `bowrig.import_bow` brings `assets/Sparrow_Bow.fbx` (the game's `SKM_SparrowBow`, 13 joints) and
+  `Sparrow_Arrow.fbx` into a fresh `Sparrow_Bow` namespace, `bowrig.build` rigs them under a
+  `<ns>:Bow_CTRL` which is the weapon (marked, seated, painted, linked to `weapon_l` like any other).
+  The weapon stores the namespace (`mayaWeaponNamespace`); `attach.detach` removes it after the delete,
+  so Remove leaves nothing of the bow (the palette shader and the bone's baked-back track stay, as for
+  every weapon).
+- **The rig** (`maya_scenesetup/bowrig.py`, numbers in `bowdata.py`): switches on `Bow_CTRL` - `draw`,
+  `autoBend`, `bendScale`, `stringAim`, `arrowRest`; controls `String_CTRL`, `LimbTop_FK` /
+  `LimbBot_FK` (their turn spread over the limb's three bones), `Arrow_CTRL` (roll and offset on the
+  string). The bend is the GAME's: `docs/superpowers/plans/measure_bow_bend.py` merges the game's
+  `AS_BowRig_Draw` onto the bow and reads every frame in Maya's axes; 13 knots in `remapValue`s
+  reproduce all 76 frames within 0.036 deg. Tension is the string's offset along the draw direction,
+  not its distance - the clip's first frames pinch the string 4 cm aside with the limbs straight.
+- **The bridge never takes the bow for the character.** `bow_base` wears `mayaRiggedWeapon`;
+  `animimport.skeleton_roots` / `selected_roots` and `maya_overrig.active.character_roots` skip it
+  (the marker is spelled in three packages; `tests/test_bow_markers.py` pins them equal).
+- **Paired export** (`maya_uebridge/bowpair.py`): after `AS_Bow_<Action>` lands through Export to
+  uasset or a moveset slot, the bow's clip goes as `AS_BowRig_<Action>` onto `SK_SparrowBow`
+  (`_Overlay` pairs with its action; a `_1P` clip does not - the game plays one bow clip under both
+  views). `uescripts.import_new_script` creates the clip when it does not exist yet.
+- **Proof** (mayapy): `verify_bow_rig.py` 15/15, `verify_bow_weapon.py` 11/11 (on the Manny rig the
+  hand lands 0.003 cm from where the game's approved Full Draw 1P holds it in `bow_base` space),
+  `verify_bow_pair.py` 10/10, and its FBX imported into the Atone editor IN MEMORY (never saved: the
+  editor's Perforce would mark a saved scratch asset for add) - the string's last frame exactly the
+  game's full draw (-3.917, -74.514, 7.621).
+- Sources: `sources/weapons/bow/` (`export_bow_from_unreal.py` runs in the Atone editor and rewrites
+  them; `make_bow_asset.py` copies the two FBX into `assets/` byte for byte).
+
+336. **A skinned mesh under a moving hierarchy deforms TWICE.** The skinCluster deforms in world space
+     from its joints and expects the mesh's world matrix to stay its `geomMatrix`; a skinned weapon
+     whose mesh rides the hand's space is moved once by its bones and once by its parent. Keep the
+     mesh in the weapon's subtree (so the weapon's delete takes it) with `inheritsTransform` 0 and its
+     local matrix set to the skin's `geomMatrix` - unlocking both plug levels first (traps 51, 298).
+     Measured: 0.00000 cm off its bone with the character moved 174 cm.
+337. **`target_plain_names` frees a root only from a digit or a file stem.** A temp export skeleton
+     in a namespace came out with its children plain and its ROOT `skeldarBowExport:bow_base`, which
+     the bow's Unreal skeleton has no bone for (`plain_root_name` answers "" for a namespace). An
+     export root that must carry a plain name is renamed to it before the export (`bowpair._plain_root`,
+     holding a node of that name aside).
+338. **Unreal's own clip FBX puts the axis turn on the ROOT JOINT, its mesh FBX on a wrapper.**
+     `SKM_SparrowBow.fbx` imports as `|SKM_SparrowBow` (rotate -90 X) over `bow_base` (identity);
+     `AS_BowRig_Draw.fbx` imports `bow_base` at world level with jointOrient (-90, 0, 0). A clip
+     exported back must stand its root the second way, at the origin - which is what `bowpair`'s temp
+     skeleton does; the round trip into the editor is exact.
