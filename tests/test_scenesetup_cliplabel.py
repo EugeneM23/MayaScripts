@@ -370,7 +370,7 @@ class EveryRoad(unittest.TestCase):
             objExists=lambda node: True,
             namespace=lambda **k: calls.append("delete_ns"))
         rigimport._label = lambda rig, name: calls.append(("label", rig.namespace, name))
-        rig = types.SimpleNamespace(namespace="Manny_Rig1")
+        rig = types.SimpleNamespace(namespace="Manny_Rig1", skeleton_root="|Manny_Rig1:root")
         line, failure = rigimport.retarget_imported(rig, mod, "A", {"start": 0.0, "end": 9.0},
                                                     "|A:root", "A_Jump")
         self.assertEqual(failure, "")
@@ -433,6 +433,40 @@ class EveryRoad(unittest.TestCase):
         cliplabel.label_skeleton = lambda root, name: ("skeleton", root, name)
         self.assertEqual(rigimport._label("R", "A"), ("rig", "R", "A"))
         self.assertEqual(skeletonimport._label("|root", "A"), ("skeleton", "|root", "A"))
+
+    def _bow_seen(self):
+        from maya_uebridge import bowimport
+        saved = bowimport.with_bow
+        self.addCleanup(setattr, bowimport, "with_bow", saved)
+        seen = []
+        bowimport.with_bow = lambda line, name, root, start, asks=None: (
+            seen.append((name, root, start)) or line + " +bow")
+        return seen
+
+    def test_a_new_skeleton_hands_its_line_to_the_bow(self):
+        self._onto()
+        seen = self._bow_seen()
+        entry = types.SimpleNamespace(key="Manny_Skeleton", label="Manny UE5 [skeleton]")
+        line, failure, _top = skeletonimport.onto_skeleton(
+            entry, "A", {"start": 0.0, "end": 9.0}, "|A:root", "AS_Bow_Draw", None)
+        self.assertEqual(failure, "")
+        self.assertTrue(line.endswith(" +bow"), line)
+        self.assertEqual(seen, [("AS_Bow_Draw", "|root1", 0.0)])
+
+    def test_a_skeleton_in_the_scene_hands_its_line_to_the_bow(self):
+        self._onto()
+        seen = self._bow_seen()
+        saved_links, saved_label = skeletonimport._links, skeletonimport.skeleton_label
+        self.addCleanup(lambda: setattr(skeletonimport, "_links", saved_links))
+        self.addCleanup(lambda: setattr(skeletonimport, "skeleton_label", saved_label))
+        skeletonimport._links = lambda root: []
+        skeletonimport.skeleton_label = lambda root: "root"
+        line, failure = skeletonimport.onto_existing(
+            "|root", "A", {"start": 0.0, "end": 9.0}, "|A:root", "AS_Bow_Draw",
+            {"point": (0.0, 0.0, 0.0), "yaw": 0.0, "kept": True})
+        self.assertEqual(failure, "")
+        self.assertTrue(line.endswith(" +bow"), line)
+        self.assertEqual(seen, [("AS_Bow_Draw", "|root", 0.0)])
 
 
 if __name__ == "__main__":

@@ -583,6 +583,20 @@ class ThePress(unittest.TestCase):
         self.assertEqual([c for c in self.calls if c[0] == "move"],
                          [("move", (246.0, 0.0, 12.0), "A:" + rigimport.SHIFT_NODE, True, True)])
 
+    def test_retarget_imported_hands_its_line_to_the_bow(self):
+        from maya_uebridge import bowimport
+        saved = bowimport.with_bow
+        self.addCleanup(setattr, bowimport, "with_bow", saved)
+        seen = []
+        bowimport.with_bow = lambda line, name, root, start, asks=None: seen.append((name, root, start)) or line + " +bow"
+        plan, _ = rigimport.plan_press("new_rig")
+        rig, mod, notes, _failure = rigimport.ready_rig(plan)
+        namespace, info, source = rigimport.import_source("C:/t/A.fbx", "A")
+        line, failure = rigimport.retarget_imported(rig, mod, namespace, info, source, "A")
+        self.assertEqual(failure, "")
+        self.assertTrue(line.endswith(" +bow"), line)
+        self.assertEqual(seen, [("A", rig.skeleton_root, info.get("start"))])
+
 
 if __name__ == "__main__":
     unittest.main()

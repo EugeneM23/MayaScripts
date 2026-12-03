@@ -480,7 +480,8 @@ def onto_existing(root, namespace, info, source, name, place, decide=None):
     parts = [line, placed]
     if relinked:
         parts.append("weapon re-linked on " + ", ".join(relinked))
-    return _with_reason("  |  ".join(parts), decision), ""
+    from maya_uebridge import bowimport   # lazy: keeps the import graph flat
+    return bowimport.with_bow(_with_reason("  |  ".join(parts), decision), name, root, start), ""
 
 
 def import_onto_existing(fbx_path, name, root, clip_fps=None, set_timeline=True):
@@ -1152,7 +1153,8 @@ def onto_skeleton(entry, namespace, info, source, name, point=None, decide=None)
     _label(root, name)
     line = result_line(name, entry.label, top, result, info)
     line = "{0}  |  {1}".format(line, placed) if placed else line
-    return _with_reason(line, decision), "", top
+    from maya_uebridge import bowimport   # lazy: keeps the import graph flat
+    return bowimport.with_bow(_with_reason(line, decision), name, root, start), "", top
 
 
 def import_onto_skeleton(fbx_path, name, clip_fps=None, set_timeline=True,

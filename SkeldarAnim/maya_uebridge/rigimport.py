@@ -501,7 +501,9 @@ def retarget_imported(rig, mod, namespace, info, source, name, place=None,
                        maya_rigs.label(rig))
     if placed:
         line = "{0}  |  {1}".format(line, placed)
-    return line, ""
+    # the game's bow clip beside its character's (2026-12-03, maya_uebridge.bowimport)
+    from maya_uebridge import bowimport   # lazy: bowimport imports this module back
+    return bowimport.with_bow(line, name, rig.skeleton_root, info.get("start")), ""
 
 
 IMPORT_FAILED = "{0} could not be imported: {1} - {2}"

@@ -192,3 +192,88 @@ def apply_clip(weapon, ref, name, clip_fps=None, start=None):
         cmds.currentTime(now, update=True)
     return {"first": float(frames[0]["frame"] + offset), "last": float(frames[-1]["frame"] + offset),
             "worst": worst}
+
+
+# ---------------------------------------------------------------- after a landing
+
+def _first(error):
+    text = str(error)
+    return text.splitlines()[0] if text else type(error).__name__
+
+
+def _short(node):
+    return node.split("|")[-1] if node else ""
+
+
+def pair_record(pair):
+    """The bow's record for the bridge's export funnel: a sequence, or the bow's montage in its one slot."""
+    from maya_uebridge import records   # lazy: keeps the import graph flat
+    package = "{0}/{1}".format(bowdata.PAIR_FOLDER, pair)
+    if pair.startswith(bowdata.MONTAGE_PAIR_PREFIX):
+        return records.with_slot(records.AnimRecord(pair, package, "", 0, 0.0, 30.0, kind=records.MONTAGE),
+                                 bowdata.PAIR_SLOT)
+    return records.AnimRecord(pair, package, "", 0, 0.0, 30.0)
+
+
+def _held_bow(root, side):
+    from maya_scenesetup import equip
+    weapon, _where = equip.occupant(root, side)
+    if weapon and cmds.attributeQuery(bowrig.HAND_ATTR, node=weapon, exists=True):
+        return weapon
+    return None
+
+
+def bow_of(root):
+    """(weapon, added, refusal) for the character `root`: the rigged bow in its left hand; none there
+    and none in the right -> Sparrow Bow added to the left as Add Weapon puts it (after the bake, so
+    the link takes weapon_l's fresh track); a bow in the right hand -> the refusal."""
+    weapon = _held_bow(root, "L")
+    if weapon:
+        return weapon, "", ""
+    if _held_bow(root, "R"):
+        return None, "", bowdata.RIGHT_HAND
+    from maya_scenesetup import catalog, equip
+    added = equip.to_hand(root, "L", catalog.by_key(bowdata.CATALOG_KEY))
+    weapon = _held_bow(root, "L")
+    if not weapon:
+        return None, "", "Sparrow Bow could not be added - " + added
+    return weapon, added, ""
+
+
+def _editor_fetch(record):
+    from maya_uebridge import window   # lazy: the bridge's one export funnel and the editor it talks to
+    return window._export_from_editor(record)
+
+
+def after_landing(name, root, start, asks=None):
+    """The bow's half after character clip `name` landed on `root` from frame `start`: "" when the
+    clip has no bow pair, else the status fragment."""
+    pair = bowdata.import_pair(name)
+    if not pair:
+        return ""
+    asks = asks or {}
+    weapon, added, refusal = asks.get("bow_of", bow_of)(root)
+    if refusal:
+        return "bow: " + refusal
+    parts = [added]
+    try:
+        ref, fps = asks.get("fetch", _editor_fetch)(pair_record(pair))
+    except Exception as error:      # noqa: BLE001 - uelink.UeBridgeError and its family
+        parts.append("bow: {0} did not come from Unreal - {1}".format(pair, _first(error)))
+        return "  |  ".join(part for part in parts if part)
+    result = asks.get("apply", apply_clip)(weapon, ref, pair, clip_fps=fps, start=start)
+    parts.append(bowdata.import_line(pair, _short(weapon), result["first"], result["last"], result["worst"]))
+    parts.append(bowdata.timing_note(name))
+    return "  |  ".join(part for part in parts if part)
+
+
+def with_bow(line, name, root, start, asks=None):
+    """`line` with the bow's fragment after it - `line` itself for a clip with no bow pair. A failure in
+    the bow's half is said and never undoes the character's import."""
+    if not bowdata.import_pair(name):
+        return line
+    try:
+        fragment = after_landing(name, root, start, asks)
+    except Exception as error:      # noqa: BLE001
+        fragment = "bow: failed - " + _first(error)
+    return "  |  ".join(part for part in (line, fragment) if part)

@@ -27,7 +27,7 @@ sys.path.insert(0, PLUGIN)
 for plugin in ("fbxmaya", "matrixNodes", "quatNodes"):
     cmds.loadPlugin(plugin, quiet=True)
 
-from maya_scenesetup import bowdata, bowrig  # noqa: E402
+from maya_scenesetup import bowdata, bowrig, bonedrive, catalog, character, equip, skeleton  # noqa: E402
 from maya_uebridge import bowimport, bowpair  # noqa: E402
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else HERE
@@ -132,6 +132,39 @@ def main():
     weapon, rig, result = solve_one("AS_BowRig_Ready", start=10)
     gate(result["first"] == 10.0 and min(cmds.keyframe(weapon, attribute="draw", query=True, timeChange=True)) == 10.0,
          "Ready at start 10: its first frame lands on frame 10", str(result["first"]))
+
+    # on the plugin's own rig: no bow -> one added to the left hand and the clip on it
+    cmds.file(new=True, force=True)
+    character.add_character(catalog.default_rig())
+    root = skeleton.current_root()
+    draw_fbx = SRC + "/AS_BowRig_Draw.fbx"
+    fetched = []
+    asks = {"fetch": lambda record: fetched.append(record) or (draw_fbx, 30.0)}
+    line = bowimport.with_bow("AS_Bow_Draw retargeted", "AS_Bow_Draw", root, 0.0, asks)
+    weapon, _where = equip.occupant(root, "L")
+    gate(bool(weapon) and cmds.getAttr(weapon + "." + bowrig.HAND_ATTR) == "L"
+         and cmds.keyframe(weapon, attribute="draw", query=True, keyframeCount=True) == 76,
+         "no bow: Sparrow Bow added to the left hand, the clip on it", line)
+    gate("bow: AS_BowRig_Draw on" in line and "left" in line.lower(), "the line says the bow was added and the clip landed")
+    gate(fetched and fetched[0].name == "AS_BowRig_Draw", "the pair asked of the editor is AS_BowRig_Draw")
+    # a montage asks for the bow's montage
+    fetched[:] = []
+    bowimport.with_bow("x", "AM_Bow_Draw_1P", root, 0.0, asks)
+    gate(fetched and fetched[0].package.endswith("/AM_BowRig_Draw") and fetched[0].clip == "DefaultSlot",
+         "a montage asks for AM_BowRig_Draw in DefaultSlot", str(fetched[:1]))
+    # a clip with no pair leaves the bow as it is
+    before = cmds.keyframe(weapon, attribute="draw", query=True, valueChange=True)
+    gate(bowimport.with_bow("walk retargeted", "AS_Walk", root, 0.0, asks) == "walk retargeted"
+         and cmds.keyframe(weapon, attribute="draw", query=True, valueChange=True) == before,
+         "no pair: the line unchanged, the bow untouched")
+    # the bow in the right hand: refused, nothing keyed on it
+    equip.take_off(root, "L")
+    equip.to_hand(root, "R", catalog.by_key(bowdata.CATALOG_KEY))
+    right, _where = equip.occupant(root, "R")
+    line = bowimport.with_bow("x", "AS_Bow_Draw", root, 0.0, asks)
+    gate(line.endswith(bowdata.RIGHT_HAND) and not cmds.keyframe(right, attribute="draw", query=True,
+                                                                  keyframeCount=True),
+         "the bow in the right hand: refused, nothing keyed", line)
 
 
 try:
