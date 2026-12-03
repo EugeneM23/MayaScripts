@@ -1,0 +1,188 @@
+"""The game's bow clip onto the rigged bow, after the character's import (2026-12-03).
+
+Spec `docs/superpowers/specs/2026-12-03-bow-import-design.md`: «экспорт анимации и лука и персонажа из
+игры на наш лук и риг». The forward road of `bowpair`. The game's clip is imported as its own skeleton,
+read frame by frame in `bow_base` space, and the bow's CONTROLS are solved and keyed so its joints stand
+as the game's do - the switches stay as built and are never keyed. The rig is then measured against the
+game and the clip's skeleton is deleted.
+"""
+import math
+
+import maya.api.OpenMaya as om
+import maya.cmds as cmds
+
+from maya_scenesetup import bowdata, bowrig
+
+_STRING = ("translateX", "translateY", "translateZ", "rotateX", "rotateY", "rotateZ")
+_ROTATE = ("rotateX", "rotateY", "rotateZ")
+_ARROW = ("translateX", "translateY", "translateZ", "rotateX", "rotateY", "rotateZ")
+
+
+def _m(values):
+    return om.MMatrix(values)
+
+
+def _euler(matrix):
+    """XYZ degrees of a matrix's rotation - the order every control and `<bone>_REL` uses."""
+    e = om.MTransformationMatrix(matrix).rotation()
+    return (math.degrees(e.x), math.degrees(e.y), math.degrees(e.z))
+
+
+def _angle(a, b):
+    qa = om.MTransformationMatrix(a).rotation(asQuaternion=True)
+    qb = om.MTransformationMatrix(b).rotation(asQuaternion=True)
+    dot = abs(qa.x * qb.x + qa.y * qb.y + qa.z * qb.z + qa.w * qb.w)
+    return math.degrees(2.0 * math.acos(min(1.0, dot)))
+
+
+def _origin(matrix):
+    return om.MVector(matrix[12], matrix[13], matrix[14])
+
+
+def _tip(matrix):
+    return _origin(matrix) + om.MVector(matrix[8], matrix[9], matrix[10]).normal() * bowdata.ARROW_LENGTH
+
+
+def game_frames(source, start, end):
+    """Every frame of the game's clip under its root `source`: the string centre and the nock in
+    `bow_base` space, each limb bone and string end in its parent's (the root stands as Unreal's clips
+    import it - jointOrient -90 about X - so nothing is read in world)."""
+    paths = [source] + (cmds.listRelatives(source, allDescendents=True, type="joint", fullPath=True) or [])
+    joints = dict((path.split("|")[-1].split(":")[-1], path) for path in paths)
+    missing = [name for name in bowdata.JOINTS if name not in joints]
+    if missing:
+        raise RuntimeError("the clip has no " + ", ".join(missing))
+    frames = []
+    for frame in range(int(round(start)), int(round(end)) + 1):
+        inverse = _m(cmds.getAttr(joints["bow_base"] + ".worldMatrix[0]", time=frame)).inverse()
+        row = {"frame": frame}
+        for name in ("bow_string_mid", "arrow_nock"):
+            row[name] = _m(cmds.getAttr(joints[name] + ".worldMatrix[0]", time=frame)) * inverse
+        for name in bowdata.LIMBS + bowdata.STRING_ENDS:
+            row[name] = _m(cmds.getAttr(joints[name] + ".matrix", time=frame))
+        frames.append(row)
+    return frames
+
+
+def solve_frame(row, bind, strength):
+    """(values, spread) for one game frame: `draw`, String_CTRL's translate and rotate, the limb FKs'
+    rotates; `strength` = autoBend x bendScale. The string centre's constraint has no offset and
+    String_DRAW moves it by `draw` x FULL_DRAW from BIND_MID, so the rest of the offset is the control's.
+    Tension is read from the solved string, as the rig reads it (`Tension_DOT`)."""
+    mid = row["bow_string_mid"]
+    offset = tuple(mid[12 + i] - bowdata.BIND_MID[i] for i in range(3))
+    draw, rest = bowdata.string_solve(offset)
+    auto = bowdata.bend(bowdata.tension(offset))
+    residuals = {}
+    for name in bowdata.LIMBS:
+        turn = _euler(row[name] * bind[name].inverse())
+        residuals[name] = tuple(turn[axis] - auto[bowdata.channel(name, "XYZ"[axis])] * strength
+                                for axis in range(3))
+    fk, spread = bowdata.limb_fk(residuals)
+    return {"draw": draw, "string": tuple(rest) + _euler(mid), "top": fk["Top"], "bot": fk["Bot"]}, spread
+
+
+def _cut(parts):
+    cmds.cutKey(parts["weapon"], attribute="draw", clear=True)
+    for node, attrs in ((parts["string"], _STRING), (parts["limb_top"], _ROTATE),
+                        (parts["limb_bot"], _ROTATE), (parts["arrow"], _ARROW)):
+        cmds.cutKey(node, attribute=list(attrs), clear=True)
+    for attr in ("rotateX", "rotateY"):
+        cmds.setAttr(parts["arrow"] + "." + attr, 0.0)
+
+
+def _key(node, attrs, frame, values):
+    for attr, value in zip(attrs, values):
+        cmds.setKeyframe(node, attribute=attr, time=frame, value=value)
+
+
+def _euler_filter(nodes):
+    curves = []
+    for node in nodes:
+        for attr in _ROTATE:
+            curves += cmds.listConnections(node + "." + attr, source=True, destination=False,
+                                           type="animCurve") or []
+    if curves:
+        cmds.filterCurve(curves, filter="euler")
+
+
+def _arrow_values(parts, row):
+    """Arrow_CTRL's translate and rotate at the current frame: the game's nock in Arrow_AIM's space, its
+    axis turned to point from that nock through R (the aim points from the string centre, and the game's
+    nock stands off the string centre, so the aim's own direction would miss R once the control moves
+    the nock), its roll the game's fletching direction (`arrow_nock` X) about that axis."""
+    base = _m(cmds.getAttr(parts["joints"]["bow_base"] + ".worldMatrix[0]"))
+    aim = _m(cmds.getAttr(parts["aim"] + ".worldMatrix[0]"))
+    to_aim = base * aim.inverse()
+    local = row["arrow_nock"] * to_aim
+    origin = om.MVector(local[12], local[13], local[14])
+    rest = om.MPoint(*bowdata.REST_POINT) * to_aim
+    z = (om.MVector(rest.x, rest.y, rest.z) - origin).normal()
+    across = om.MVector(local[0], local[1], local[2])
+    x = (across - z * (across * z)).normal()
+    y = z ^ x
+    turned = _m((x.x, x.y, x.z, 0.0, y.x, y.y, y.z, 0.0, z.x, z.y, z.z, 0.0, 0.0, 0.0, 0.0, 1.0))
+    return (origin.x, origin.y, origin.z) + _euler(turned)
+
+
+def measure(parts, frames, offset):
+    """How far the rig stands from the game on its worst frame: limbs and string ends in degrees, the
+    string centre and the arrow's tip in cm."""
+    joints = parts["joints"]
+    worst = {"limbs": 0.0, "string": 0.0, "ends": 0.0, "arrow": 0.0}
+    for row in frames:
+        cmds.currentTime(row["frame"] + offset, update=True)
+        inverse = _m(cmds.getAttr(joints["bow_base"] + ".worldMatrix[0]")).inverse()
+        for name in bowdata.LIMBS:
+            worst["limbs"] = max(worst["limbs"], _angle(_m(cmds.getAttr(joints[name] + ".matrix")), row[name]))
+        for name in bowdata.STRING_ENDS:
+            worst["ends"] = max(worst["ends"], _angle(_m(cmds.getAttr(joints[name] + ".matrix")), row[name]))
+        mid = _m(cmds.getAttr(joints["bow_string_mid"] + ".worldMatrix[0]")) * inverse
+        worst["string"] = max(worst["string"], (_origin(mid) - _origin(row["bow_string_mid"])).length())
+        nock = _m(cmds.getAttr(joints["arrow_nock"] + ".worldMatrix[0]")) * inverse
+        worst["arrow"] = max(worst["arrow"], (_tip(nock) - _tip(row["arrow_nock"])).length())
+    return worst
+
+
+def apply_clip(weapon, ref, name, clip_fps=None, start=None):
+    """The game's bow clip `ref` (an FBX path or a montage reference) onto the rigged bow `weapon`,
+    its first frame on `start` (None: where the clip stands). The bow's earlier keys on the solved
+    channels are cut first - the import replaces the take. The clip's skeleton is deleted whatever
+    happens. Answers {"first", "last", "worst"}."""
+    from maya_uebridge import rigimport   # lazy: rigimport hands its line back to this module
+    namespace, info, source = rigimport.import_source(ref, name, clip_fps=clip_fps, set_timeline=False)
+    try:
+        if source is None or info.get("start") is None:
+            raise RuntimeError("{0} brought no keyed skeleton".format(name))
+        frames = game_frames(source, info["start"], info["end"])
+    finally:
+        if cmds.namespace(exists=":" + namespace.lstrip(":")):
+            cmds.namespace(removeNamespace=":" + namespace.lstrip(":"), deleteNamespaceContent=True)
+    offset = 0 if start is None else int(round(start)) - frames[0]["frame"]
+    parts = bowrig.parts(weapon)
+    now = cmds.currentTime(query=True)
+    try:
+        _cut(parts)
+        spread = 0.0
+        for row in frames:
+            frame = row["frame"] + offset
+            strength = (cmds.getAttr(weapon + ".autoBend", time=frame)
+                        * cmds.getAttr(weapon + ".bendScale", time=frame))
+            values, row_spread = solve_frame(row, parts["bind"], strength)
+            spread = max(spread, row_spread)
+            _key(weapon, ("draw",), frame, (values["draw"],))
+            _key(parts["string"], _STRING, frame, values["string"])
+            _key(parts["limb_top"], _ROTATE, frame, values["top"])
+            _key(parts["limb_bot"], _ROTATE, frame, values["bot"])
+        _euler_filter([parts["string"], parts["limb_top"], parts["limb_bot"]])
+        # the arrow after the string: Arrow_AIM hangs on String_CTRL and must stand where it will play
+        for row in frames:
+            cmds.currentTime(row["frame"] + offset, update=True)
+            _key(parts["arrow"], _ARROW, row["frame"] + offset, _arrow_values(parts, row))
+        _euler_filter([parts["arrow"]])
+        worst = measure(parts, frames, offset)
+        worst["spread"] = spread
+    finally:
+        cmds.currentTime(now, update=True)
+    return {"first": float(frames[0]["frame"] + offset), "last": float(frames[-1]["frame"] + offset),
+            "worst": worst}

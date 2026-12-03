@@ -1,0 +1,137 @@
+"""Prove the game's bow clips solve onto the rigged bow's controls (mayapy standalone).
+
+    & 'C:\\Program Files\\Autodesk\\Maya2027\\bin\\mayapy.exe' docs/superpowers/plans/verify_bow_import.py <out folder>
+
+2026-12-03, spec `2026-12-03-bow-import-design.md`. A bow is rigged where a hand would hold it, and
+`bowimport.apply_clip` puts the game's AS_BowRig_Draw, _FullDraw and _Ready (sources/weapons/bow/) on it.
+Every frame: the limb bones within 0.5 deg of the game's, the string centre within 0.1 cm, the arrow's
+axis through R; the switches untouched; the clip's skeleton gone. Then the round trip: the solved bow
+exported by `bowpair.export_bow` and read back beside the game's file, joint by joint.
+"""
+import math
+import os
+import sys
+
+import maya.standalone
+
+maya.standalone.initialize(name="python")
+import maya.api.OpenMaya as om  # noqa: E402
+import maya.cmds as cmds  # noqa: E402
+import maya.mel as mel  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))      # docs/superpowers/plans -> the repo
+PLUGIN = os.path.join(REPO, "SkeldarAnim")
+SRC = os.path.join(REPO, "sources", "weapons", "bow").replace("\\", "/")
+sys.path.insert(0, PLUGIN)
+for plugin in ("fbxmaya", "matrixNodes", "quatNodes"):
+    cmds.loadPlugin(plugin, quiet=True)
+
+from maya_scenesetup import bowdata, bowrig  # noqa: E402
+from maya_uebridge import bowimport, bowpair  # noqa: E402
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else HERE
+FAILED = []
+COUNT = [0]
+
+
+def gate(ok, text, detail=""):
+    COUNT[0] += 1
+    print("{0} {1:02d} {2}{3}".format("PASS" if ok else "FAIL", COUNT[0], text,
+                                      " - " + detail if detail else ""))
+    if not ok:
+        FAILED.append(COUNT[0])
+
+
+def rigged_bow():
+    cmds.file(new=True, force=True)
+    cmds.currentUnit(time="ntsc")
+    ns = bowrig.free_namespace()
+    bow_root, arrow = bowrig.import_bow(os.path.join(PLUGIN, "assets", "Sparrow_Bow.fbx").replace("\\", "/"),
+                                        os.path.join(PLUGIN, "assets", "Sparrow_Arrow.fbx").replace("\\", "/"),
+                                        ns)
+    weapon = cmds.ls(cmds.createNode("transform", name=ns + ":Bow_CTRL"), long=True)[0]
+    cmds.setAttr(weapon + ".translate", 30.0, 100.0, -20.0)     # a held bow is never at the origin
+    cmds.setAttr(weapon + ".rotate", 10.0, 70.0, -5.0)
+    rig = bowrig.build(weapon, bow_root, arrow, ns)
+    return weapon, rig
+
+
+def arrow_miss(rig):
+    """The arrow's axis from R, cm, at the current frame."""
+    base = om.MMatrix(cmds.getAttr(rig["joints"]["bow_base"] + ".worldMatrix[0]"))
+    nock = om.MMatrix(cmds.getAttr(rig["joints"]["arrow_nock"] + ".worldMatrix[0]")) * base.inverse()
+    origin = om.MVector(nock[12], nock[13], nock[14])
+    axis = om.MVector(nock[8], nock[9], nock[10]).normal()
+    offset = om.MVector(*bowdata.REST_POINT) - origin
+    return (offset - axis * (offset * axis)).length()
+
+
+def solve_one(clip, start=None):
+    weapon, rig = rigged_bow()
+    held = [s[0] for s in bowrig.SWITCHES if s[0] != "draw"]      # draw is the one the clip keys
+    switches = [cmds.getAttr(weapon + "." + a) for a in held]
+    result = bowimport.apply_clip(weapon, "{0}/{1}.fbx".format(SRC, clip), clip, clip_fps=30.0, start=start)
+    worst = result["worst"]
+    gate(worst["limbs"] < 0.5, clip + ": every limb bone within 0.5 deg of the game's, every frame",
+         "{0:.4f} deg (spread {1:.4f})".format(worst["limbs"], worst["spread"]))
+    gate(worst["string"] < 0.1, clip + ": the string centre within 0.1 cm of the game's, every frame",
+         "{0:.5f} cm".format(worst["string"]))
+    misses = []
+    for f in range(int(result["first"]), int(result["last"]) + 1):
+        cmds.currentTime(f, update=True)
+        misses.append(arrow_miss(rig))
+    gate(max(misses) < 0.05, clip + ": the arrow's axis through R on every frame", "{0:.5f} cm".format(max(misses)))
+    gate([cmds.getAttr(weapon + "." + a) for a in held] == switches
+         and not cmds.keyframe(weapon, attribute=held, query=True, keyframeCount=True),
+         clip + ": the switches untouched and unkeyed")
+    gate(not cmds.ls(clip + "*:*", type="joint"), clip + ": the game clip's skeleton is gone")
+    print("     ", clip, "string ends", round(worst["ends"], 3), "deg, arrow tip", round(worst["arrow"], 3), "cm")
+    return weapon, rig, result
+
+
+def main():
+    weapon, rig, result = solve_one("AS_BowRig_Draw")
+    keys = cmds.keyframe(weapon, attribute="draw", query=True, timeChange=True) or []
+    gate(len(keys) == result["last"] - result["first"] + 1 and abs(cmds.getAttr(weapon + ".draw", time=result["last"]) - 1.0) < 0.01,
+         "Draw: draw keyed on every frame and 1 at its last", "{0} keys".format(len(keys)))
+
+    # round trip: the solved bow back out, beside the game's own file
+    fbx = os.path.join(OUT, "AS_BowRig_Draw.roundtrip.fbx").replace("\\", "/")
+    if os.path.exists(fbx):
+        os.remove(fbx)
+    bowpair.export_bow(fbx, result["first"], result["last"], rig["joints"]["bow_base"])
+    cmds.file(new=True, force=True)
+    for ns, path in (("game", SRC + "/AS_BowRig_Draw.fbx"), ("ours", fbx)):
+        cmds.namespace(add=ns)
+        cmds.namespace(set=":" + ns)
+        mel.eval("FBXResetImport")
+        mel.eval("FBXImportMode -v add")
+        mel.eval('FBXImport -f "{0}";'.format(path))
+        cmds.namespace(set=":")
+    worst_limb, worst_mid = 0.0, 0.0
+    for f in range(int(result["first"]), int(result["last"]) + 1):
+        for name in bowdata.LIMBS:
+            a = om.MTransformationMatrix(om.MMatrix(cmds.getAttr("game:" + name + ".matrix", time=f))).rotation(asQuaternion=True)
+            b = om.MTransformationMatrix(om.MMatrix(cmds.getAttr("ours:" + name + ".matrix", time=f))).rotation(asQuaternion=True)
+            dot = abs(a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w)
+            worst_limb = max(worst_limb, math.degrees(2.0 * math.acos(min(1.0, dot))))
+        ga = om.MMatrix(cmds.getAttr("game:bow_string_mid.worldMatrix[0]", time=f)) * om.MMatrix(cmds.getAttr("game:bow_base.worldMatrix[0]", time=f)).inverse()
+        gb = om.MMatrix(cmds.getAttr("ours:bow_string_mid.worldMatrix[0]", time=f)) * om.MMatrix(cmds.getAttr("ours:bow_base.worldMatrix[0]", time=f)).inverse()
+        worst_mid = max(worst_mid, (om.MVector(ga[12], ga[13], ga[14]) - om.MVector(gb[12], gb[13], gb[14])).length())
+    gate(worst_limb < 0.5 and worst_mid < 0.1, "round trip: the exported bow clip matches the game's file",
+         "limbs {0:.4f} deg, string {1:.5f} cm".format(worst_limb, worst_mid))
+
+    solve_one("AS_BowRig_FullDraw")
+    weapon, rig, result = solve_one("AS_BowRig_Ready", start=10)
+    gate(result["first"] == 10.0 and min(cmds.keyframe(weapon, attribute="draw", query=True, timeChange=True)) == 10.0,
+         "Ready at start 10: its first frame lands on frame 10", str(result["first"]))
+
+
+try:
+    main()
+finally:
+    print("{0} of {1} gates passed".format(COUNT[0] - len(FAILED), COUNT[0]))
+    maya.standalone.uninitialize()
+    sys.stdout.flush()
+    os._exit(1 if FAILED else 0)

@@ -408,3 +408,21 @@ def _build(weapon, bow_root, arrow, namespace):
             "string": cmds.ls(string, long=True)[0], "limb_top": cmds.ls(fk["Top"], long=True)[0],
             "limb_bot": cmds.ls(fk["Bot"], long=True)[0], "arrow": cmds.ls(arrow_ctrl, long=True)[0],
             "arrow_mesh": arrow, "rest": rest, "joints": j}
+
+
+def parts(weapon):
+    """The built rig's nodes by role, found again from its weapon (`Bow_CTRL`) by the bow's namespace,
+    and each limb bone's bind rotation as the rig composes it (`<bone>_LOCAL.matrixIn[1]`)."""
+    namespace = weapon.split("|")[-1].rsplit(":", 1)[0]
+
+    def one(name):
+        found = cmds.ls("{0}:{1}".format(namespace, name), long=True)
+        if not found:
+            raise RuntimeError("{0} has no {1} - not a rigged bow".format(weapon, name))
+        return found[0]
+
+    return {"weapon": weapon, "namespace": namespace, "string": one("String_CTRL"),
+            "limb_top": one("LimbTop_FK"), "limb_bot": one("LimbBot_FK"), "arrow": one("Arrow_CTRL"),
+            "aim": one("Arrow_AIM"), "joints": {name: joint(namespace, name) for name in bowdata.JOINTS},
+            "bind": {name: om.MMatrix(cmds.getAttr(one(name + "_LOCAL") + ".matrixIn[1]"))
+                     for name in bowdata.LIMBS}}
