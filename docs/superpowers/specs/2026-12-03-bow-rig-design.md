@@ -71,10 +71,20 @@ every node it made away and leaves the plain skinned bow.
   `Arrow_CTRL`.
 
 **Calibration** is measured in Maya, not converted by hand: `AS_BowRig_Draw.fbx` (exported from
-Unreal) is imported onto the bow in mayapy, and for each of its 74 frames the string centre's
-distance from rest and every limb bone's rotation are read in the joints' own Maya axes. The table
-(tension cm -> deg per bone) is stored in `bowrig.py` with the script that produced it
-(`docs/superpowers/plans/measure_bow_bend.py`).
+Unreal) is merged onto the bow in mayapy, and for each of its 76 frames the string centre's offset
+from rest and every limb bone's rotation relative to its bind are read in the joints' own Maya axes
+(`docs/superpowers/plans/measure_bow_bend.py`, measured 2026-12-03):
+
+- **Tension is the offset projected on the draw direction**, clamped at 0 - not the distance. The
+  clip's first frames pinch the string 4 cm sideways with the limbs still straight. Draw direction
+  (Maya, `bow_base` space) = the clip's full-draw offset (-3.917, 59.169, 7.621), 59.79 cm.
+- Every limb bone bends about its own X (full draw: top -11.93/-13.65/-13.39, bottom
+  -11.93/-14.32/-12.36 deg) with up to 0.48 deg about Y/Z; all three components are kept.
+- 13 knots reproduce all 76 frames within 0.036 deg. Past full draw the bend holds.
+- `Draw` moves the string in a straight line from rest to that full-draw offset.
+- R in Maya's `bow_base` space is (2.1345, -0.0172, 4.3811): Unreal's Y flips (the string centre
+  stands at -15.34 there and +15.34 here). The game's own `AS_BowRig_FullDraw` passes the arrow
+  1.06 cm from R; the rig's `arrowRest` passes it through exactly.
 
 ## Part 2 - the pipeline
 
@@ -90,12 +100,21 @@ drives `weapon_l` (`bonedrive.link`), and the left hand holds it through Connect
 removes the bow with its rig.
 
 **Paired export** (`SkeldarAnim/maya_uebridge/bowpair.py`). After a character clip named
-`AS_Bow_<Action>` has gone through the bridge, if the scene holds a rigged bow: the bow's joints are
-baked over the same range and exported (`bow_base` hierarchy, Unreal's layout) along the same road -
-p4, then a reimport in the editor - as `AS_BowRig_<Action>` in
-`/Game/Prototype/Weapons/Bow/Animation/Bow/` on `SK_SparrowBow`, created when it does not exist yet.
-A clip without the `AS_Bow_` prefix exports as before, and the status line says why the bow did
-not go. The status line reports both clips.
+`AS_Bow_<Action>` has gone to Unreal through the bridge's live roads (Export to uasset, the
+moveset's slot export - both `export_hierarchy` then `reimport_script`), if the scene holds a rigged
+bow: the bow's joints are copied onto a temporary plain skeleton at world level (its root as the
+import stood it, so no hand or group rides into the file - trap 182), baked over the same range,
+exported in Unreal's layout and reimported as `AS_BowRig_<Action>` in
+`/Game/Prototype/Weapons/Bow/Animation/Bow/` on `SK_SparrowBow`; a new import script creates it
+when it does not exist yet (the bridge only had a reimport). A clip without the `AS_Bow_` prefix
+exports as before, and the status line says why the bow did not go. The status line reports both.
+
+**The bow never becomes the character's export target.** Its root joint carries a marker, and the
+bridge's root search (selection, connected character, the only skeleton) skips marked roots, so
+selecting `Bow_CTRL` and exporting still exports the character.
+
+**The left hand is fixed.** A rigged row goes to its own bone's hand whatever hand is picked, and
+its grip is the game's socket inside the rig - zero grip, no mirror of a right-hand grip.
 
 ## Verification
 

@@ -52,12 +52,25 @@ def main():
 
     data = {}
     socket = unreal.load_asset(CHARACTER).find_socket("weapon_l_socket")
+    quat = socket.relative_rotation.quaternion()
     data["weapon_l_socket"] = {
         "bone": str(socket.bone_name),
         "location": [socket.relative_location.x, socket.relative_location.y, socket.relative_location.z],
         "rotation_roll_pitch_yaw": [socket.relative_rotation.roll, socket.relative_rotation.pitch,
                                     socket.relative_rotation.yaw],
+        "quaternion_xyzw": [quat.x, quat.y, quat.z, quat.w],
     }
+    # Where hand_l stands in the socket's space on the character's reference pose: the Atone bow
+    # plan measured (2.86, -7.68, -1.68) in bow_base space on the approved Full Draw 1P.
+    character = unreal.load_asset(CHARACTER).skeleton
+    body = unreal.AnimPoseExtensions.get_reference_pose(character)
+    weapon_l = unreal.AnimPoseExtensions.get_bone_pose(body, "weapon_l", unreal.AnimPoseSpaces.WORLD)
+    hand_l = unreal.AnimPoseExtensions.get_bone_pose(body, "hand_l", unreal.AnimPoseSpaces.WORLD)
+    socket_world = unreal.Transform(socket.relative_location, socket.relative_rotation,
+                                    unreal.Vector(1, 1, 1)).multiply(weapon_l)
+    in_socket = hand_l.multiply(socket_world.inverse())
+    data["hand_l_in_socket_reference_pose"] = [in_socket.translation.x, in_socket.translation.y,
+                                               in_socket.translation.z]
     skeleton = unreal.load_asset(BOW + "SK_SparrowBow.SK_SparrowBow")
     pose = unreal.AnimPoseExtensions.get_reference_pose(skeleton)
     reference = {}
