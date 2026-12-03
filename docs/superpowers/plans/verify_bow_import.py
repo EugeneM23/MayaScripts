@@ -7,10 +7,19 @@
 Every frame: the limb bones within 0.5 deg of the game's, the string centre within 0.1 cm, the arrow's
 axis through R; the switches untouched; the clip's skeleton gone. Then the round trip: the solved bow
 exported by `bowpair.export_bow` and read back beside the game's file, joint by joint.
+
+With --live the pairs come from the RUNNING Atone editor through the bridge's own export funnel
+(`window._export_from_editor`, via `bowimport._editor_fetch`) instead: AS_BowRig_Draw and the montage
+AM_BowRig_Draw, each solved onto a freshly rigged bow. Nothing is saved in the project.
 """
 import math
 import os
 import sys
+
+LIVE = "--live" in sys.argv
+if LIVE:
+    sys.argv.remove("--live")
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")    # the bridge's window module imports Qt
 
 import maya.standalone
 
@@ -167,8 +176,24 @@ def main():
          "the bow in the right hand: refused, nothing keyed", line)
 
 
+def live():
+    for pair in ("AS_BowRig_Draw", "AM_BowRig_Draw"):
+        try:
+            ref, fps = bowimport._editor_fetch(bowimport.pair_record(pair))
+        except Exception as error:                      # noqa: BLE001
+            gate(False, pair + ": fetched from the Atone editor", str(error))
+            continue
+        gate(bool(ref), pair + ": fetched from the Atone editor", "{0} @ {1} fps".format(ref, fps))
+        weapon, _rig = rigged_bow()
+        result = bowimport.apply_clip(weapon, ref, pair, clip_fps=fps, start=0.0)
+        worst = result["worst"]
+        gate(worst["limbs"] < 0.5 and worst["string"] < 0.1,
+             pair + ": solved within the contract", "limbs {0:.4f} deg, string {1:.5f} cm, frames {2:g}-{3:g}".format(
+                 worst["limbs"], worst["string"], result["first"], result["last"]))
+
+
 try:
-    main()
+    live() if LIVE else main()
 finally:
     print("{0} of {1} gates passed".format(COUNT[0] - len(FAILED), COUNT[0]))
     maya.standalone.uninitialize()
