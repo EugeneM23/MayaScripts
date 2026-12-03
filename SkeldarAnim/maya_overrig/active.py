@@ -62,13 +62,18 @@ def character_roots():
     importing `builder`, which imports `manifest`. `builder.character_roots`
     delegates to it and stays the name every caller already uses.
     """
-    return naming.find_skeleton_roots(
+    roots = naming.find_skeleton_roots(
         exclude_under=list(overrig.set_members(overrig.KNOT_SET) or []) + armor_groups())
+    # a rigged weapon's root (2026-12-03, the Sparrow bow) is no character either
+    return [root for root in roots
+            if not cmds.attributeQuery(RIGGED_WEAPON_MARKER, node=root, exists=True)]
 
 
 # maya_scenesetup.armor.GROUP_MARKER, spelled here so this package imports nothing of
 # Scene Setup's (a test pins the two equal).
 ARMOR_GROUP_MARKER = "mayaArmorSpaces"
+# maya_scenesetup.bowrig.ROOT_MARKER, likewise spelled here (a test pins the two equal).
+RIGGED_WEAPON_MARKER = "mayaRiggedWeapon"
 
 
 def armor_groups():

@@ -472,7 +472,11 @@ class Recording(unittest.TestCase):
     def test_the_weapon_import_records_on_the_weapon(self):
         import inspect
         from maya_scenesetup import attach
-        self.assertIn("deletion.record_on(weapon, brought)", inspect.getsource(attach.import_weapon))
+        # 2026-12-03: the steps every weapon takes once placed moved into `_dress`, which the
+        # plain import hands what it brought (a rigged weapon goes with its namespace instead)
+        self.assertIn("deletion.record_on(weapon, brought)", inspect.getsource(attach._dress))
+        self.assertIn("return _dress(entry, weapon, note, brought, rgb)",
+                      inspect.getsource(attach.import_weapon))
         self.assertIn("_LAST_IMPORT[:] = cmds.ls(new", inspect.getsource(attach.import_model))
 
 

@@ -165,6 +165,9 @@ def _missing(entry):
 def to_hand(root, side, entry):
     """`entry`'s weapon into `side`'s hand of `root` - Add's rule: whatever
     that hand held or that bone followed is taken off first."""
+    # a rigged row goes to its own bone's hand whatever hand was picked (2026-12-03, the bow:
+    # its game socket inside the rig is the left hand's)
+    side = catalog.fixed_side(entry) or side
     refusal = _refusal(root, side) or _missing(entry)
     if refusal:
         return refusal

@@ -857,7 +857,7 @@ def add_weapon():
     followed taken off first, one undo chunk. No colour is chosen here since
     2026-09-30: the weapon arrives in the next free one, and the Colour
     section repaints a selected weapon."""
-    key = side()
+    key = catalog.fixed_side(chosen_weapon()) or side()
     front = _weapon_front(key, LINKED_NO_ADD)
     if front is None:
         return

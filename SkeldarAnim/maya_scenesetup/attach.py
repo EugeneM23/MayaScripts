@@ -51,6 +51,9 @@ MARKER = bonedrive.MARKER
 # puts the same weapon into another hand by importing it again, and a custom
 # FBX has no catalog row to find it by.
 SOURCE = "mayaWeaponSource"
+# 2026-12-03: a rigged weapon (the Sparrow bow) arrives in a namespace of its own, named here; the
+# weapon's delete takes its DAG, the namespace's removal everything else it built (`bowrig`).
+NAMESPACE_ATTR = "mayaWeaponNamespace"
 
 # The nodes the last `import_model` brought (2026-10-01): the weapon records them for
 # Characters > Delete -- its FBX materials the palette unassigns are connected to nothing of it.
@@ -168,10 +171,21 @@ def detach(parent_bone_path, drive_bone):
         bonedrive.unpark(weapon, drive_bone)
     else:
         bonedrive.unlink(drive_bone)
+    namespace = rigged_namespace(weapon)
     cmds.delete(weapon)
+    if namespace:
+        from maya_scenesetup import bowrig
+        bowrig.remove(namespace)
     if space:
         weaponspace.prune(space)
     return weapon
+
+
+def rigged_namespace(weapon):
+    """The namespace a rigged weapon arrived in, "" for a plain one."""
+    if weapon and cmds.attributeQuery(NAMESPACE_ATTR, node=weapon, exists=True):
+        return cmds.getAttr(weapon + "." + NAMESPACE_ATTR) or ""
+    return ""
 
 
 def import_model(path):
@@ -312,6 +326,9 @@ def import_weapon(entry, parent=None, rgb=None):
     and its own frame stored. The caller holds the undo chunk and autoKey.
     """
     del _LAST_IMPORT[:]
+    if getattr(entry, "kind", "mesh") == "rigged":
+        weapon, note = _import_rigged(entry, parent)
+        return _dress(entry, weapon, note, [], rgb)
     roots = import_model(entry.path)
     if not roots:
         raise RuntimeError("nothing came out of " + entry.path)
@@ -335,6 +352,25 @@ def import_weapon(entry, parent=None, rgb=None):
         cmds.parent(roots, group)
         weapon = _home(group, parent)
         note = "{0} mesh(es) in the file - kept in a group".format(len(meshes))
+    return _dress(entry, weapon, note, brought, rgb)
+
+
+def _import_rigged(entry, parent):
+    """A rigged row's model with its rig: the files whole into a fresh namespace, the rig built
+    under a `Bow_CTRL` of ours, which is the weapon (spec 2026-12-03-bow-rig-design.md)."""
+    from maya_scenesetup import bowrig, catalog
+    namespace = bowrig.free_namespace()
+    bow_root, arrow = bowrig.import_bow(entry.path, catalog.ARROW_ASSET, namespace)
+    weapon = cmds.createNode("transform", name=namespace + ":Bow_CTRL")
+    weapon = _home(cmds.ls(weapon, long=True)[0], parent)
+    cmds.addAttr(weapon, longName=NAMESPACE_ATTR, dataType="string")
+    cmds.setAttr(weapon + "." + NAMESPACE_ATTR, namespace, type="string")
+    bowrig.build(weapon, bow_root, arrow, namespace)
+    return cmds.ls(weapon, long=True)[0], ""
+
+
+def _dress(entry, weapon, note, brought, rgb):
+    """The steps every weapon takes once it is in its place: marked, seated, painted, framed."""
 
     # The marker after the parent, and `seat` after both: parenting is what
     # leaves the pivot compensation `seat` exists to clear.

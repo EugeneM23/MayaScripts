@@ -611,12 +611,23 @@ def other_skeletons_held(target_root, roots=None):
                 pass              # nothing better to do; the name is cosmetic
 
 
+# maya_scenesetup.bowrig.ROOT_MARKER, spelled here so the bridge imports nothing of Scene Setup's
+# (a test pins the two equal). A rigged weapon's root joint (2026-12-03, the Sparrow bow's
+# bow_base) has no joint above it, and without this selecting the bow and exporting would export
+# the BOW as the character's clip.
+RIGGED_WEAPON_MARKER = "mayaRiggedWeapon"
+
+
+def is_rigged_weapon(root):
+    return cmds.attributeQuery(RIGGED_WEAPON_MARKER, node=root, exists=True)
+
+
 def skeleton_roots():
-    """Every joint in the scene that has no joint above it."""
+    """Every joint in the scene that has no joint above it - a rigged weapon's excepted."""
     roots = []
     for joint in scope.active_only(cmds.ls(type="joint", long=True) or [], cmds):
         if not cmds.listRelatives(joint, parent=True, fullPath=True,
-                                  type="joint"):
+                                  type="joint") and not is_rigged_weapon(joint):
             roots.append(joint)
     return roots
 
@@ -636,7 +647,7 @@ def selected_roots():
                 if not parent:
                     break
                 walker = parent[0]
-            if walker not in found:
+            if walker not in found and not is_rigged_weapon(walker):
                 found.append(walker)
     return found
 
