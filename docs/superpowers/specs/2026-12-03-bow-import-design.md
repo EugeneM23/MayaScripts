@@ -96,10 +96,14 @@ The character's line as today, then one fragment:
 deg, arrow tip 1.20 cm off the game`
 
 A bow the import had to add leads the fragment with equip's own line, `Sparrow Bow into <character>'s left hand`
-(`equip.into_message`), or `Sparrow Bow could not be added - <why>`. Fragments are joined with `  |  `.
+(`equip.into_message`), or `Sparrow Bow could not be added - <why>`. When the left hand held another weapon, which
+adding the bow takes off, the note names it: `Sparrow Bow into <character>'s left hand - replaced <its label>`. The
+bow is added only after the pair has come from Unreal, so a failed fetch adds and replaces nothing. Fragments are
+joined with `  |  `.
 
 When nothing came, the reason: `bow: <pair> did not come from Unreal - <the editor's first line>` (a clip the game
-does not have and a dead connection give this same line), `bow: Sparrow Bow is in the right hand - the game's bow
+does not have and a dead connection give this same line; with no editor answering, the first such line is
+repeated at once for the next 60 seconds instead of waiting again), `bow: Sparrow Bow is in the right hand - the game's bow
 clips are for the left`, `bow: failed - <first line>` (a crash in the bow's half). A clip whose bow pair starts early
 adds `bow: AS_Bow_Melee's bow clip starts 4.8 frames early - import AM_Bow_Melee for the game's timing`. A failure of
 the bow's half never undoes the character's import.
@@ -110,14 +114,25 @@ the bow's half never undoes the character's import.
   (a montage record's slot suffix, `AM_Bow_Draw_1P`, is the montage `AM_Bow_Draw` read in slot `1P` -
   `records.montage_slot` - and pairs with `AM_BowRig_Draw`); the pure solve pieces (draw and the string's remainder from an offset, the limb residual's
   mean) - no Maya, unit-tested.
-- `SkeldarAnim/maya_uebridge/bowimport.py` (new): `after_landing(name, root, start, fetch)` - finds or adds
-  the bow, fetches the pair through `fetch` (the window's `_export_from_editor` funnel, so a montage pair
-  composes like any montage), imports it as a temporary skeleton, solves, keys, measures, deletes, and
-  answers the status fragment.
-- The three landing pieces call it after a character clip has landed: `rigimport.retarget_imported`
+- `SkeldarAnim/maya_uebridge/bowimport.py` (new): `with_bow(line, name, root, start)` wraps the bow's half in
+  one undo chunk ("UE bow clip", closed in a `finally`, so one Ctrl+Z takes the whole bow clip back) and calls
+  `after_landing(name, root, start)`, which goes in this order and changes nothing in the scene until the fetch
+  has succeeded: (1) `find_bow` - the rigged bow in the left hand, or the right-hand refusal, adding nothing;
+  (2) fetch the pair - the default fetch is the window's `_export_from_editor` funnel, imported lazily, so a
+  montage pair composes like any montage; (3) only then `add_bow` when the hand held no bow; (4) `apply_clip` in
+  its own try, so a failure there keeps the added note and ends the fragment with `bow: failed - <why>`.
+  `apply_clip` imports the pair as a temporary skeleton, solves every frame BEFORE it cuts the bow's old keys
+  (a failing solve leaves them as they were), keys with the viewport refresh suspended, measures, and removes
+  every namespace the import created, also when the import itself raised.
+- An editor that does not answer is remembered for 60 seconds (`UNREACHABLE_SECONDS`): `uelink` waits 15 s per
+  discovery, so the next bow clips in that window (the bow's fetch runs for file and Unity character clips
+  too, and once per clip of a batch) are answered at once with the same line. Only uelink's "no editor" and
+  "no engine" messages are remembered; an asset or script error never is.
+- The landing pieces call `with_bow` after a character clip has landed: `rigimport.retarget_imported`
   (the Import button's rig modes, `lineimport`, `autoimport.onto_new_rig`), `skeletonimport.onto_existing`
-  and `skeletonimport.onto_skeleton`. The window hands its fetch function in; a road with no editor fetch
-  (a test) skips the bow.
+  and `skeletonimport.onto_skeleton`. Each takes `bow=True`; the character swap and the body-part attach
+  (`maya_scenesetup.swap`) pass `bow=False` - they carry the old character's take onto another body and
+  must not add, fetch and solve a bow that the swap then deletes.
 
 ## Not in this
 
