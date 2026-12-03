@@ -18977,6 +18977,28 @@ The animator, with the game's bow pulled into their Maya: «сделай удо�
   game's full draw (-3.917, -74.514, 7.621).
 - Sources: `sources/weapons/bow/` (`export_bow_from_unreal.py` runs in the Atone editor and rewrites
   them; `make_bow_asset.py` copies the two FBX into `assets/` byte for byte).
+- **The forward road** (`maya_uebridge/bowimport.py`, spec `2026-12-03-bow-import-design.md`): the three
+  landing pieces (`rigimport.retarget_imported`, `skeletonimport.onto_existing` / `onto_skeleton`) hand their line
+  to `bowimport.with_bow(line, name, root, start, asks=None)`. The pair rule is `bowdata.import_pair` (a `_1P` clip
+  too - the game plays one bow clip under both views; the montage slot dropped). `bow_of(root)` finds the left-hand
+  rigged bow (`equip.occupant` + `bowrig.HAND_ATTR`); none in either hand -> the Sparrow Bow is added to the left
+  via `equip.to_hand` after the bake; a rigged bow in the right hand -> the `bowdata.RIGHT_HAND` refusal. The clip
+  comes through `window._export_from_editor(pair_record(pair))` and `apply_clip`. The solve: draw = the pull along
+  the draw path, `String_CTRL` the rest, limb FK three times the mean residual, `Arrow_CTRL` keyed on translate and
+  all three rotations (Z from the game's nock through R, X the game's fletching projected about that axis), the
+  switches never keyed. «Как в игре» - the animator's pick for the arrow: the game's nock leaves the string centre by
+  up to ~5 cm at the start of Draw, so a translate alone carried the axis 7.4 cm off R. Moving the string afterwards
+  re-aims `Arrow_AIM`, so the arrow can leave R a little. The line says limbs, string, string ends, arrow tip; roll
+  is gated in `verify_bow_import.py` only. Measured on the game's clips (file mode, 27 gates): limbs within
+  0.005-0.022 deg, string centre ~0.00001 cm, arrow axis through R 0.00000 cm, arrow tip ~1.2 cm off the game (its
+  own nock misses R by ~1.06 cm), roll <= 0.003 deg, string ends up to 19.6 deg (Draw) / 9.9 deg (Ready) - they
+  follow `stringAim`, no control, reported only; the round trip through `bowpair.export_bow` matches the game's
+  file. `--live` (4 gates): `AS_BowRig_Draw` from the running editor at 30 fps, frames 0-75, and the montage
+  `AM_BowRig_Draw` from its `DefaultSlot`, fps None, frames 0-74, both within the contract. A failure in the bow's
+  half is said (`bow: failed - ...`) and never undoes the character's import; a failed fetch says `bow: <pair> did
+  not come from Unreal - <first line>`. Known, deferred: a bow parked on the floor bone still counts as held; the bow
+  is added before the fetch, so with Unreal down a bow arrives with no clip; the Melee SEQUENCE pair is 4.8 frames
+  off the game (the montage is exact) and the line says so.
 
 336. **A skinned mesh under a moving hierarchy deforms TWICE.** The skinCluster deforms in world space
      from its joints and expects the mesh's world matrix to stay its `geomMatrix`; a skinned weapon
@@ -18994,3 +19016,6 @@ The animator, with the game's bow pulled into their Maya: «сделай удо�
      `AS_BowRig_Draw.fbx` imports `bow_base` at world level with jointOrient (-90, 0, 0). A clip
      exported back must stand its root the second way, at the origin - which is what `bowpair`'s temp
      skeleton does; the round trip into the editor is exact.
+339. **A composed montage reference carries no fps.** `montage:...DefaultSlot.json` fetched from the editor comes
+     back with fps None (and one frame fewer than the sequence: 0-74 vs 0-75); `apply_clip` must cope with a clip
+     whose rate it was never told, not assume the 30 of a sequence fetch. Proof: `verify_bow_import.py --live`.
