@@ -95,10 +95,14 @@ The character's line as today, then one fragment:
 `bow: AS_BowRig_Draw on Sparrow_Bow:Bow_CTRL, frames 0-75 - limbs within 0.03 deg, string 0.00 cm, string ends 1.40
 deg, arrow tip 1.20 cm off the game`
 
-or the reason nothing came: `bow: no AS_BowRig_Sprint in the game`, `bow: AS_BowRig_Sprint did not come from Unreal - <the editor's first line>`, `bow: failed - <first line>` (a crash in the bow's half), `bow: Sparrow Bow is in the right
-hand - the game's bow clips are for the left`, `bow: Unreal is not connected`, `bow: AS_Bow_Melee's bow
-clip starts 4.8 frames early - import AM_Bow_Melee for the game's timing`. A bow added says
-`Sparrow Bow added to the left hand`. A failure of the bow's half never undoes the character's import.
+A bow the import had to add leads the fragment with equip's own line, `Sparrow Bow into <character>'s left hand`
+(`equip.into_message`), or `Sparrow Bow could not be added - <why>`. Fragments are joined with `  |  `.
+
+When nothing came, the reason: `bow: <pair> did not come from Unreal - <the editor's first line>` (a clip the game
+does not have and a dead connection give this same line), `bow: Sparrow Bow is in the right hand - the game's bow
+clips are for the left`, `bow: failed - <first line>` (a crash in the bow's half). A clip whose bow pair starts early
+adds `bow: AS_Bow_Melee's bow clip starts 4.8 frames early - import AM_Bow_Melee for the game's timing`. A failure of
+the bow's half never undoes the character's import.
 
 ## Where it lives
 
