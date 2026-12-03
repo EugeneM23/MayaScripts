@@ -131,6 +131,16 @@ class ImportNodes(unittest.TestCase):
         self.assertEqual(self.cmds.file_kwargs.get("type"), "FBX")
         self.assertTrue(self.cmds.file_kwargs.get("i"))
 
+    def test_no_namespace_unless_asked(self):
+        fbximport.import_nodes("C:/x/thing.fbx")
+        self.assertNotIn("namespace", self.cmds.file_kwargs)
+
+    def test_a_namespace_is_merged_into(self):
+        """2026-12-03: the rigged bow arrives in the namespace its caller made."""
+        fbximport.import_nodes("C:/x/thing.fbx", namespace="Sparrow_Bow")
+        self.assertEqual(self.cmds.file_kwargs.get("namespace"), "Sparrow_Bow")
+        self.assertTrue(self.cmds.file_kwargs.get("mergeNamespacesOnClash"))
+
     def test_the_scene_frame_rate_is_never_written(self):
         fbximport.import_nodes("C:/x/thing.fbx")
         self.assertIn("FBXImportSetMayaFrameRate -v false",

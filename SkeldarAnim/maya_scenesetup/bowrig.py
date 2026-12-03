@@ -1,0 +1,332 @@
+"""The rigged bow: controls, switches and the auto-bend on the game's own skeleton (2026-12-03).
+
+Spec `docs/superpowers/specs/2026-12-03-bow-rig-design.md`. Built on the imported `SKM_SparrowBow`
+(its 13 joints and its skin untouched) under the node the pipeline treats as the weapon, which
+becomes `Bow_CTRL`. Every node made here lives in the bow's namespace, so `remove` is one
+namespace delete. The numbers come from `bowdata`; nothing in the rig is keyed, and only the
+joints' baked channels ever leave for Unreal.
+
+    weapon (Bow_CTRL: draw, autoBend, bendScale, stringAim, arrowRest)
+      Socket_GRP            the game's weapon_l_socket, locked
+        <bow root>          the FBX's own root, now at identity: bow_base and the skinned mesh
+        String_DRAW         at rest + draw x the game's full draw
+          String_CTRL       -> bow_string_mid (parent constraint)
+            Arrow_SPACE     arrow_nock's bind frame
+              Arrow_CTRL    -> arrow_nock (point; orient blended with Arrow_AIM by arrowRest)
+                Arrow_AIM   aimed through Rest_LOC, rolled by Arrow_CTRL
+        LimbTop_ZERO > LimbTop_FK, LimbBot_ZERO > LimbBot_FK
+        Rest_LOC            the arrow rest point R
+      <arrow mesh>          parent-constrained to arrow_nock
+"""
+import math
+
+import maya.api.OpenMaya as om
+import maya.cmds as cmds
+
+from maya_scenesetup import bowdata, fbximport
+
+ROOT_MARKER = "mayaRiggedWeapon"      # on bow_base: the UE bridge's root search skips it
+SWITCHES = (("draw", 0.0, 0.0, 1.0), ("autoBend", 1.0, 0.0, 1.0), ("bendScale", 1.0, 0.0, 3.0),
+            ("stringAim", 1.0, 0.0, 1.0), ("arrowRest", 1.0, 0.0, 1.0))
+NAMESPACE = "Sparrow_Bow"
+_TRS = ("translate", "rotate", "scale")
+_YELLOW, _CYAN, _BLUE, _RED = 17, 18, 6, 13
+
+
+def free_namespace(base=NAMESPACE):
+    """`base`, or `base1`, `base2`... - the first name neither a namespace nor a node holds
+    (trap 183: a node of the same name silently blocks the namespace)."""
+    name, n = base, 0
+    while cmds.namespace(exists=":" + name) or cmds.objExists(":" + name):
+        n += 1
+        name = "{0}{1}".format(base, n)
+    return name
+
+
+def import_bow(bow_path, arrow_path, namespace):
+    """Both FBX files into `namespace` (made here). Returns (bow_root, arrow), long names."""
+    cmds.namespace(add=namespace, parent=":")
+    fbximport.import_nodes(bow_path, namespace=namespace)
+    base = joint(namespace, "bow_base")
+    bow_root = "|" + base.split("|")[1]
+    new = fbximport.import_nodes(arrow_path, namespace=namespace)
+    meshes = [m for m in cmds.ls(new, type="mesh", long=True) or []
+              if not cmds.getAttr(m + ".intermediateObject")]
+    if not meshes:
+        raise RuntimeError("no arrow mesh in " + arrow_path)
+    arrow = cmds.listRelatives(meshes[0], parent=True, fullPath=True)[0]
+    return bow_root, arrow
+
+
+def joint(namespace, name):
+    found = cmds.ls("{0}:{1}".format(namespace, name), type="joint", long=True)
+    if not found:
+        raise RuntimeError("the bow has no joint " + name)
+    return found[0]
+
+
+def is_rigged_root(node):
+    """Whether `node` is a rigged weapon's root joint - never a character to export."""
+    return bool(node) and cmds.attributeQuery(ROOT_MARKER, node=node, exists=True)
+
+
+def remove(namespace):
+    """Everything the bow brought and built, gone with its namespace."""
+    if namespace and cmds.namespace(exists=":" + namespace):
+        cmds.namespace(removeNamespace=":" + namespace, deleteNamespaceContent=True)
+
+
+# ------------------------------------------------------------------ building blocks
+
+def _unlock(node):
+    for plug in _TRS:
+        cmds.setAttr("{0}.{1}".format(node, plug), lock=False)
+        for axis in "XYZ":
+            cmds.setAttr("{0}.{1}{2}".format(node, plug, axis), lock=False)
+
+
+def _lock(node, plugs=_TRS):
+    for plug in plugs:
+        for axis in "XYZ":
+            cmds.setAttr("{0}.{1}{2}".format(node, plug, axis), lock=True, keyable=False,
+                         channelBox=False)
+
+
+def _group(name, parent, translate=(0.0, 0.0, 0.0), rotate=(0.0, 0.0, 0.0)):
+    node = cmds.createNode("transform", name=name, parent=parent)
+    node = cmds.ls(node, long=True)[0]
+    cmds.setAttr(node + ".translate", *translate)
+    cmds.setAttr(node + ".rotate", *rotate)
+    return node
+
+
+def _circle(radius, normal_axis, centre=(0.0, 0.0, 0.0), points=16):
+    a, b = [i for i in range(3) if i != "XYZ".index(normal_axis)]
+    out = []
+    for k in range(points + 1):
+        angle = 2.0 * math.pi * k / points
+        p = list(centre)
+        p[a] += radius * math.cos(angle)
+        p[b] += radius * math.sin(angle)
+        out.append(tuple(p))
+    return out
+
+
+def _add_shape(node, points, colour, matrix=None):
+    """A degree-1 curve shape under `node`, its points in `node`'s space (through `matrix`)."""
+    if matrix is not None:
+        points = [tuple(om.MPoint(*p) * matrix)[:3] for p in points]
+    temp = cmds.curve(degree=1, point=points)
+    shape = cmds.listRelatives(temp, shapes=True, fullPath=True)[0]
+    shape = cmds.parent(shape, node, relative=True, shape=True)[0]
+    cmds.delete(temp)
+    cmds.setAttr(shape + ".overrideEnabled", 1)
+    cmds.setAttr(shape + ".overrideColor", colour)
+    return shape
+
+
+def _socket_matrix():
+    q = bowdata.SOCKET_QUATERNION
+    m = om.MTransformationMatrix()
+    m.setRotation(om.MQuaternion(q[0], q[1], q[2], q[3]))
+    m.setTranslation(om.MVector(*bowdata.SOCKET_TRANSLATE), om.MSpace.kTransform)
+    return m
+
+
+def _weight_alias(constraint, index):
+    return constraint + "." + cmds.listAttr(constraint, string="*W{0}".format(index))[0]
+
+
+def _skinned_mesh(namespace):
+    skins = cmds.ls("{0}:*".format(namespace), type="skinCluster")
+    if len(skins) != 1:
+        raise RuntimeError("the bow should have one skin, found {0}".format(len(skins)))
+    shape = cmds.skinCluster(skins[0], query=True, geometry=True)[0]
+    mesh = cmds.listRelatives(shape, parent=True, fullPath=True)[0]
+    return skins[0], mesh
+
+
+# ------------------------------------------------------------------ the rig
+
+def build(weapon, bow_root, arrow, namespace):
+    """Rig the imported bow under `weapon`. Returns the controls and key nodes, long names."""
+    for plugin in ("matrixNodes", "quatNodes"):
+        if not cmds.pluginInfo(plugin, query=True, loaded=True):
+            cmds.loadPlugin(plugin, quiet=True)
+    previous = cmds.namespaceInfo(currentNamespace=True, absoluteName=True)
+    cmds.namespace(set=":" + namespace)
+    try:
+        return _build(weapon, bow_root, arrow, namespace)
+    finally:
+        cmds.namespace(set=previous)
+
+
+def _build(weapon, bow_root, arrow, namespace):
+    j = {name: joint(namespace, name) for name in bowdata.JOINTS}
+    for name in bowdata.JOINTS:
+        if cmds.getAttr(j[name] + ".jointOrient")[0] != (0.0, 0.0, 0.0):
+            raise RuntimeError(name + " has a joint orient - not the game's bow")
+    bind = {name: tuple(cmds.getAttr(j[name] + ".rotate")[0]) for name in bowdata.JOINTS}
+    bind_local = {name: om.MMatrix(cmds.xform(j[name], query=True, matrix=True, objectSpace=True))
+                  for name in bowdata.JOINTS}
+
+    socket_tm = _socket_matrix()
+    socket = cmds.createNode("transform", name="Socket_GRP", parent=weapon)
+    socket = cmds.ls(socket, long=True)[0]
+    cmds.xform(socket, matrix=list(socket_tm.asMatrix()), objectSpace=True)
+    _lock(socket)
+    _unlock(bow_root)
+    bow_root = cmds.ls(cmds.parent(bow_root, socket, relative=True)[0], long=True)[0]
+    cmds.xform(bow_root, matrix=list(om.MMatrix()), objectSpace=True)
+    _lock(bow_root)
+    j = {name: joint(namespace, name) for name in bowdata.JOINTS}
+    cmds.addAttr(j["bow_base"], longName=ROOT_MARKER, attributeType="bool", defaultValue=True)
+
+    # The skin is deformed by its joints in world space: the mesh must keep the world matrix it
+    # was bound at, or the hand's motion lands on it twice. The importer locked its plugs at both
+    # levels (traps 51, 298).
+    skin, mesh = _skinned_mesh(namespace)
+    _unlock(mesh)
+    cmds.setAttr(mesh + ".inheritsTransform", 0)
+    cmds.xform(mesh, matrix=cmds.getAttr(skin + ".geomMatrix"), objectSpace=True)
+    _lock(mesh)
+
+    for name, default, low, high in SWITCHES:
+        if not cmds.attributeQuery(name, node=weapon, exists=True):
+            cmds.addAttr(weapon, longName=name, attributeType="double", defaultValue=default,
+                         minValue=low, maxValue=high, keyable=True)
+    bow_ring = _circle(9.0, "Z")
+    _add_shape(weapon, bow_ring, _YELLOW, socket_tm.asMatrix())
+
+    # ---- the string: draw along the game's path, the control on top
+    draw = cmds.createNode("multiplyDivide", name="Draw_MUL")
+    cmds.setAttr(draw + ".input1", *bowdata.FULL_DRAW)
+    for axis in "XYZ":
+        cmds.connectAttr(weapon + ".draw", draw + ".input2" + axis)
+    at_rest = cmds.createNode("plusMinusAverage", name="Draw_SUM")
+    cmds.connectAttr(draw + ".output", at_rest + ".input3D[0]")
+    cmds.setAttr(at_rest + ".input3D[1]", *bowdata.BIND_MID)
+    string_draw = _group("String_DRAW", socket)
+    cmds.connectAttr(at_rest + ".output3D", string_draw + ".translate")
+    _lock(string_draw, ("rotate", "scale"))
+    string = _group("String_CTRL", string_draw)
+    _add_shape(string, [(-3, 0, -3), (3, 0, -3), (3, 0, 3), (-3, 0, 3), (-3, 0, -3)], _CYAN)
+    _lock(string, ("scale",))
+    cmds.parentConstraint(string, j["bow_string_mid"], maintainOffset=False, name="String_PC")
+
+    # ---- tension: the string centre's offset along the draw direction, never below 0
+    offset = cmds.createNode("plusMinusAverage", name="Tension_OFFSET")
+    cmds.setAttr(offset + ".operation", 2)
+    cmds.connectAttr(j["bow_string_mid"] + ".translate", offset + ".input3D[0]")
+    cmds.setAttr(offset + ".input3D[1]", *bowdata.BIND_MID)
+    dot = cmds.createNode("vectorProduct", name="Tension_DOT")
+    cmds.setAttr(dot + ".operation", 1)
+    cmds.setAttr(dot + ".normalizeOutput", 0)
+    cmds.connectAttr(offset + ".output3D", dot + ".input1")
+    cmds.setAttr(dot + ".input2", *bowdata.DRAW_UNIT)
+    clamp = cmds.createNode("clamp", name="Tension_CLAMP")
+    cmds.setAttr(clamp + ".maxR", 100000.0)
+    cmds.connectAttr(dot + ".outputX", clamp + ".inputR")
+    tension = clamp + ".outputR"
+
+    strength = cmds.createNode("multDoubleLinear", name="Bend_STRENGTH")
+    cmds.connectAttr(weapon + ".autoBend", strength + ".input1")
+    cmds.connectAttr(weapon + ".bendScale", strength + ".input2")
+
+    # ---- the limbs: a FK control each, its turn spread over the limb's three bones
+    fk = {}
+    for side, limbs in (("Top", bowdata.TOP), ("Bot", bowdata.BOTTOM)):
+        first = limbs[0]
+        zero = _group("Limb{0}_ZERO".format(side), socket,
+                      translate=cmds.getAttr(j[first] + ".translate")[0], rotate=bind[first])
+        _lock(zero)
+        ctrl = _group("Limb{0}_FK".format(side), zero)
+        _add_shape(ctrl, _circle(4.0, "Z", centre=(0.0, 2.3, 7.5)), _BLUE)
+        _lock(ctrl, ("translate", "scale"))
+        third = cmds.createNode("multiplyDivide", name="Limb{0}_THIRD".format(side))
+        cmds.connectAttr(ctrl + ".rotate", third + ".input1")
+        cmds.setAttr(third + ".input2", 1.0 / 3.0, 1.0 / 3.0, 1.0 / 3.0)
+        for name in limbs:
+            fk[name] = third + ".output"
+        fk[side] = ctrl
+
+    for name in bowdata.LIMBS:
+        auto = cmds.createNode("multiplyDivide", name=name + "_AUTO")
+        for axis in "XYZ":
+            index = bowdata.channel(name, axis)
+            peak = bowdata.extreme(index)
+            cmds.connectAttr(strength + ".output", auto + ".input2" + axis)
+            if peak == 0.0:
+                cmds.setAttr(auto + ".input1" + axis, 0.0)
+                continue
+            curve = cmds.createNode("remapValue", name="{0}_{1}_CURVE".format(name, axis))
+            cmds.connectAttr(tension, curve + ".inputValue")
+            cmds.setAttr(curve + ".inputMax", bowdata.MAX_TENSION)
+            cmds.setAttr(curve + ".outputMax", peak)
+            for k, (pull, values) in enumerate(bowdata.KNOTS):
+                cmds.setAttr("{0}.value[{1}].value_Position".format(curve, k), pull / bowdata.MAX_TENSION)
+                cmds.setAttr("{0}.value[{1}].value_FloatValue".format(curve, k), values[index] / peak)
+                cmds.setAttr("{0}.value[{1}].value_Interp".format(curve, k), 1)
+            cmds.connectAttr(curve + ".outValue", auto + ".input1" + axis)
+        total = cmds.createNode("plusMinusAverage", name=name + "_TURN")
+        cmds.connectAttr(auto + ".output", total + ".input3D[0]")
+        cmds.connectAttr(fk[name], total + ".input3D[1]")
+        turn = cmds.createNode("composeMatrix", name=name + "_REL")
+        cmds.connectAttr(total + ".output3D", turn + ".inputRotate")
+        product = cmds.createNode("multMatrix", name=name + "_LOCAL")
+        cmds.connectAttr(turn + ".outputMatrix", product + ".matrixIn[0]")
+        rotation = om.MTransformationMatrix(bind_local[name])
+        rotation.setTranslation(om.MVector(), om.MSpace.kTransform)
+        cmds.setAttr(product + ".matrixIn[1]", list(rotation.asMatrix()), type="matrix")
+        out = cmds.createNode("decomposeMatrix", name=name + "_ROT")
+        cmds.connectAttr(product + ".matrixSum", out + ".inputMatrix")
+        cmds.connectAttr(out + ".outputRotate", j[name] + ".rotate")
+
+    # ---- the string's ends look at its centre
+    for end in bowdata.STRING_ENDS:
+        here = om.MVector(cmds.xform(j[end], query=True, worldSpace=True, translation=True))
+        there = om.MVector(cmds.xform(j["bow_string_mid"], query=True, worldSpace=True, translation=True))
+        world = om.MMatrix(cmds.getAttr(j[end] + ".worldMatrix[0]"))
+        aim = ((there - here) * world.inverse()).normal()
+        parent = cmds.listRelatives(j[end], parent=True, fullPath=True)[0]
+        constraint = cmds.aimConstraint(j["bow_string_mid"], j[end], aimVector=tuple(aim),
+                                        upVector=(1.0, 0.0, 0.0), worldUpType="objectrotation",
+                                        worldUpVector=(1.0, 0.0, 0.0), worldUpObject=parent,
+                                        maintainOffset=False, name=end + "_AIM")[0]
+        cmds.setAttr(constraint + ".enableRestPosition", 1)
+        cmds.setAttr(constraint + ".restRotate", *bind[end])
+        cmds.connectAttr(weapon + ".stringAim", _weight_alias(constraint, 0))
+
+    # ---- the arrow: on the string, its axis through the rest point
+    rest = cmds.spaceLocator(name="Rest_LOC")[0]
+    rest = cmds.ls(cmds.parent(rest, socket, relative=True)[0], long=True)[0]
+    cmds.setAttr(rest + ".translate", *bowdata.REST_POINT)
+    for axis in "XYZ":
+        cmds.setAttr(rest + ".localScale" + axis, 1.5)
+    _lock(rest)
+    space = _group("Arrow_SPACE", string, rotate=bind["arrow_nock"])
+    _lock(space)
+    arrow_ctrl = _group("Arrow_CTRL", space)
+    _add_shape(arrow_ctrl, [(0, 0, 0), (0, 0, 85), (0, 0, 0), (3, 0, 4), (0, 0, 8), (-3, 0, 4), (0, 0, 0)], _RED)
+    _lock(arrow_ctrl, ("scale",))
+    aim_node = _group("Arrow_AIM", arrow_ctrl)
+    cmds.aimConstraint(rest, aim_node, aimVector=(0.0, 0.0, 1.0), upVector=(1.0, 0.0, 0.0),
+                       worldUpType="objectrotation", worldUpVector=(1.0, 0.0, 0.0),
+                       worldUpObject=arrow_ctrl, maintainOffset=False, name="Arrow_AIM_AC")
+    orient = cmds.orientConstraint(aim_node, arrow_ctrl, j["arrow_nock"], maintainOffset=False,
+                                   name="Arrow_OC")[0]
+    cmds.setAttr(orient + ".interpType", 2)
+    free = cmds.createNode("reverse", name="Arrow_FREE")
+    cmds.connectAttr(weapon + ".arrowRest", free + ".inputX")
+    cmds.connectAttr(weapon + ".arrowRest", _weight_alias(orient, 0))
+    cmds.connectAttr(free + ".outputX", _weight_alias(orient, 1))
+    cmds.pointConstraint(arrow_ctrl, j["arrow_nock"], maintainOffset=False, name="Arrow_PC")
+
+    _unlock(arrow)
+    arrow = cmds.ls(cmds.parent(arrow, weapon)[0], long=True)[0]
+    cmds.parentConstraint(j["arrow_nock"], arrow, maintainOffset=False, name="ArrowMesh_PC")
+
+    return {"weapon": weapon, "socket": socket, "bow_root": bow_root, "mesh": mesh,
+            "string": cmds.ls(string, long=True)[0], "limb_top": cmds.ls(fk["Top"], long=True)[0],
+            "limb_bot": cmds.ls(fk["Bot"], long=True)[0], "arrow": cmds.ls(arrow_ctrl, long=True)[0],
+            "arrow_mesh": arrow, "rest": rest, "joints": j}

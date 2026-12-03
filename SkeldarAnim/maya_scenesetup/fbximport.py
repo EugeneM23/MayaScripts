@@ -57,8 +57,17 @@ def _guarded(read):
             _quietly("FBXImportMode -v {0}".format(previous))
 
 
-def import_nodes(path):
-    """Import `path` and return every node that arrived, as long names."""
+def import_nodes(path, namespace=None):
+    """Import `path` and return every node that arrived, as long names.
+
+    `namespace` (2026-12-03, the rigged bow) puts every node into that namespace, merged into it
+    when it already exists - the caller made it, so the whole weapon can leave with it."""
+    if namespace:
+        return _guarded(lambda: cmds.file(path, i=True, type="FBX",
+                                          returnNewNodes=True,
+                                          ignoreVersion=True,
+                                          namespace=namespace,
+                                          mergeNamespacesOnClash=True) or [])
     return _guarded(lambda: cmds.file(path, i=True, type="FBX",
                                       returnNewNodes=True,
                                       ignoreVersion=True) or [])
