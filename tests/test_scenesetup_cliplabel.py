@@ -468,6 +468,24 @@ class EveryRoad(unittest.TestCase):
         self.assertTrue(line.endswith(" +bow"), line)
         self.assertEqual(seen, [("AS_Bow_Draw", "|root", 0.0)])
 
+    def test_the_skeleton_roads_leave_the_bow_out_when_asked(self):
+        self._onto()
+        seen = self._bow_seen()
+        saved_links, saved_label = skeletonimport._links, skeletonimport.skeleton_label
+        self.addCleanup(lambda: setattr(skeletonimport, "_links", saved_links))
+        self.addCleanup(lambda: setattr(skeletonimport, "skeleton_label", saved_label))
+        skeletonimport._links = lambda root: []
+        skeletonimport.skeleton_label = lambda root: "root"
+        info = {"start": 0.0, "end": 9.0}
+        entry = types.SimpleNamespace(key="Manny_Skeleton", label="Manny UE5 [skeleton]")
+        line, failure, _top = skeletonimport.onto_skeleton(entry, "A", info, "|A:root", "AS_Bow_Draw", None, bow=False)
+        self.assertFalse(line.endswith(" +bow"), line)
+        line, failure = skeletonimport.onto_existing(
+            "|root", "A", info, "|A:root", "AS_Bow_Draw",
+            {"point": (0.0, 0.0, 0.0), "yaw": 0.0, "kept": True}, bow=False)
+        self.assertFalse(line.endswith(" +bow"), line)
+        self.assertEqual(seen, [])
+
 
 if __name__ == "__main__":
     unittest.main()

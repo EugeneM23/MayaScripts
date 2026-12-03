@@ -332,7 +332,7 @@ def _onto_rig(entry, namespace, info, source, name, bones=None):
             raise
         mode, reason = decision.mode, decision.reason
     line, failure = rigimport.retarget_imported(rig, mod, namespace, info, source, name,
-                                                bones=mode)
+                                                bones=mode, bow=False)
     line = reason or (line or "").split("  |  ")[0]
     fresh = maya_rigs.find(rig.namespace) or rig
     if failure:
@@ -353,7 +353,7 @@ def _onto_skeleton(entry, namespace, info, source, name):
 
     before = set(cmds.ls(type="joint", long=True) or [])
     line, failure, _top = skeletonimport.onto_skeleton(
-        entry, namespace, info, source, name, decide=decide)
+        entry, namespace, info, source, name, decide=decide, bow=False)
     fresh = [j for j in cmds.ls(type="joint", long=True) or []
              if j not in before and not j.split("|")[-1].startswith(namespace + ":")]
     root = min(fresh, key=lambda p: (p.count("|"), p)) if fresh else None
@@ -374,7 +374,7 @@ def _again(arrival, entry, namespace, info, source, name):
             _drop_namespace(namespace)
             return "", "  |  ".join(notes + [failure])
         line, failure = rigimport.retarget_imported(rig, mod, namespace, info, source, name,
-                                                    bones=arrival.mode)
+                                                    bones=arrival.mode, bow=False)
         if failure:
             #  a connect refusal leaves the clip's skeleton as it arrived; this cut is a copy of
             #  a take that is already in the scene, so it goes rather than standing about.

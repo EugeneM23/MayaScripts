@@ -6,6 +6,7 @@ standalone."""
 import sys
 import types
 import unittest
+from unittest import mock
 
 
 def _install_fake_maya():
@@ -108,6 +109,56 @@ class Arrivals(unittest.TestCase):
         self.assertEqual(arrival.failure, "")
         self.assertEqual(arrival.mod, "mod")
         self.assertEqual(arrival.mode, "stretch")
+
+
+class NoBowOnTheSwapRoads(unittest.TestCase):
+    """A swap and a body-part attach retarget the old character's take onto the new one; the game's
+    bow clip is not part of that, so no swap road may reach `bowimport.with_bow` (2026-12-03)."""
+
+    def setUp(self):
+        from maya_uebridge import bowimport, rigimport, skeletonimport
+        saved = [(bowimport, "with_bow", bowimport.with_bow),
+                 (rigimport, "ready_rig", rigimport.ready_rig),
+                 (rigimport, "retarget_imported", rigimport.retarget_imported),
+                 (skeletonimport, "onto_skeleton", skeletonimport.onto_skeleton),
+                 (skeletonimport, "_transfer", skeletonimport._transfer),
+                 (swap.maya_rigs, "find", swap.maya_rigs.find),
+                 (swap, "_drop_namespace", swap._drop_namespace)]
+        for owner, attr, value in saved:
+            self.addCleanup(setattr, owner, attr, value)
+        self.bow, self.kwargs = [], []
+        patcher = mock.patch.object(swap.cmds, "ls", create=True, return_value=[])
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.rig = types.SimpleNamespace(namespace="R", skeleton_root="|R:root")
+        bowimport.with_bow = lambda *a, **k: self.bow.append(a) or "bow"
+        rigimport.ready_rig = lambda plan: (self.rig, "mod", [], "")
+        swap.maya_rigs.find = lambda namespace: self.rig
+        swap._drop_namespace = lambda namespace: None
+
+        def retarget(rig, mod, namespace, info, source, name, place=None, bones=None, bow=True):
+            self.kwargs.append(bow)
+            return ("retargeted" if not bow else bowimport.with_bow("x", name, "|r", 0.0)), ""
+        rigimport.retarget_imported = retarget
+
+        def onto(entry, namespace, info, source, name, point=None, decide=None, bow=True):
+            self.kwargs.append(bow)
+            return ("added" if not bow else bowimport.with_bow("x", name, "|r", 0.0)), "", "top"
+        skeletonimport.onto_skeleton = onto
+
+    def test_the_rig_arrival_asks_for_no_bow(self):
+        swap._onto_rig(types.SimpleNamespace(), "A", {}, "|A:root", "AS_Bow_Draw", bones="rotation")
+        self.assertEqual((self.kwargs, self.bow), ([False], []))
+
+    def test_the_skeleton_arrival_asks_for_no_bow(self):
+        arrival = swap._onto_skeleton(types.SimpleNamespace(label="L"), "A", {}, "|A:root", "AS_Bow_Draw")
+        self.assertEqual((self.kwargs, self.bow), ([False], []))
+        self.assertEqual(arrival.line, "added")
+
+    def test_a_further_cut_asks_for_no_bow(self):
+        arrival = swap.Arrival("|R:root", self.rig, "", "", "mod", "rotation")
+        swap._again(arrival, types.SimpleNamespace(), "A", {}, "|A:root", "AS_Bow_Draw")
+        self.assertEqual((self.kwargs, self.bow), ([False], []))
 
 
 if __name__ == "__main__":

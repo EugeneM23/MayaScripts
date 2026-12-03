@@ -597,6 +597,20 @@ class ThePress(unittest.TestCase):
         self.assertTrue(line.endswith(" +bow"), line)
         self.assertEqual(seen, [("A", rig.skeleton_root, info.get("start"))])
 
+    def test_retarget_imported_without_the_bow_never_reaches_it(self):
+        from maya_uebridge import bowimport
+        saved = bowimport.with_bow
+        self.addCleanup(setattr, bowimport, "with_bow", saved)
+        seen = []
+        bowimport.with_bow = lambda *a, **k: seen.append(a) or "bow"
+        plan, _ = rigimport.plan_press("new_rig")
+        rig, mod, notes, _failure = rigimport.ready_rig(plan)
+        namespace, info, source = rigimport.import_source("C:/t/A.fbx", "A")
+        line, failure = rigimport.retarget_imported(rig, mod, namespace, info, source, "AS_Bow_Draw", bow=False)
+        self.assertEqual(failure, "")
+        self.assertNotIn("bow", line.split("  |  ")[-1])
+        self.assertEqual(seen, [])
+
 
 if __name__ == "__main__":
     unittest.main()

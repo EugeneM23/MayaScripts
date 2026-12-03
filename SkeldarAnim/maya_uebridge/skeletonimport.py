@@ -432,7 +432,7 @@ def skeleton_place(root):
             "yaw": rigimport.facing(matrix), "kept": True}
 
 
-def onto_existing(root, namespace, info, source, name, place, decide=None):
+def onto_existing(root, namespace, info, source, name, place, decide=None, bow=True):
     """(line, failure): the imported clip transferred onto the skeleton
     `root` already in the scene, which keeps `place` - the clip wrapped,
     turned about its root's first frame and moved there, as a rig keeps its
@@ -480,8 +480,11 @@ def onto_existing(root, namespace, info, source, name, place, decide=None):
     parts = [line, placed]
     if relinked:
         parts.append("weapon re-linked on " + ", ".join(relinked))
+    line = _with_reason("  |  ".join(parts), decision)
+    if not bow:
+        return line, ""
     from maya_uebridge import bowimport   # lazy: keeps the import graph flat
-    return bowimport.with_bow(_with_reason("  |  ".join(parts), decision), name, root, start), ""
+    return bowimport.with_bow(line, name, root, start), ""
 
 
 def import_onto_existing(fbx_path, name, root, clip_fps=None, set_timeline=True):
@@ -1109,7 +1112,7 @@ def _with_reason(line, decision):
     return line
 
 
-def onto_skeleton(entry, namespace, info, source, name, point=None, decide=None):
+def onto_skeleton(entry, namespace, info, source, name, point=None, decide=None, bow=True):
     """(line, failure, top): `entry` added and the imported clip
     (`namespace`, its `source` root) transferred onto it, the clip standing
     on the floor `point` first (None: where it is), the clip's skeleton
@@ -1153,8 +1156,11 @@ def onto_skeleton(entry, namespace, info, source, name, point=None, decide=None)
     _label(root, name)
     line = result_line(name, entry.label, top, result, info)
     line = "{0}  |  {1}".format(line, placed) if placed else line
+    line = _with_reason(line, decision)
+    if not bow:
+        return line, "", top
     from maya_uebridge import bowimport   # lazy: keeps the import graph flat
-    return bowimport.with_bow(_with_reason(line, decision), name, root, start), "", top
+    return bowimport.with_bow(line, name, root, start), "", top
 
 
 def import_onto_skeleton(fbx_path, name, clip_fps=None, set_timeline=True,

@@ -469,12 +469,13 @@ def discard_added(rig):
 
 
 def retarget_imported(rig, mod, namespace, info, source, name, place=None,
-                      bones=None):
+                      bones=None, bow=True):
     """(line, failure): the imported clip connected onto `rig`, moved onto
     `place` (a dict with "point" and "yaw"; None leaves it where it is),
     baked, and its skeleton deleted. A connect refusal leaves the skeleton
     as it arrived and is the failure. `bones` is the retarget version
-    ("rotation" / "stretch"; None the legacy rule)."""
+    ("rotation" / "stretch"; None the legacy rule). `bow` False leaves the game's bow clip
+    out (a character swap and a body-part attach carry no bow)."""
     import maya_rig_retarget
     import maya_rigs
 
@@ -502,6 +503,8 @@ def retarget_imported(rig, mod, namespace, info, source, name, place=None,
     if placed:
         line = "{0}  |  {1}".format(line, placed)
     # the game's bow clip beside its character's (2026-12-03, maya_uebridge.bowimport)
+    if not bow:
+        return line, ""
     from maya_uebridge import bowimport   # lazy: bowimport imports this module back
     return bowimport.with_bow(line, name, rig.skeleton_root, info.get("start")), ""
 
