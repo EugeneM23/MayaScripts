@@ -15,6 +15,7 @@ AM_BowRig_Draw, each solved onto a freshly rigged bow. Nothing is saved in the p
 import math
 import os
 import sys
+import traceback
 
 LIVE = "--live" in sys.argv
 if LIVE:
@@ -184,6 +185,8 @@ def live():
             gate(False, pair + ": fetched from the Atone editor", str(error))
             continue
         gate(bool(ref), pair + ": fetched from the Atone editor", "{0} @ {1} fps".format(ref, fps))
+        if not ref:
+            continue
         weapon, _rig = rigged_bow()
         result = bowimport.apply_clip(weapon, ref, pair, clip_fps=fps, start=0.0)
         worst = result["worst"]
@@ -194,6 +197,9 @@ def live():
 
 try:
     live() if LIVE else main()
+except BaseException:                                   # noqa: BLE001 - a crash must fail the run, not vanish
+    traceback.print_exc()
+    gate(False, "the script crashed", "see the traceback above")
 finally:
     print("{0} of {1} gates passed".format(COUNT[0] - len(FAILED), COUNT[0]))
     maya.standalone.uninitialize()
