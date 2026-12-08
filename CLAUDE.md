@@ -18173,6 +18173,16 @@ Spec `docs/superpowers/specs/2026-11-02-walk-one-arm-out-of-the-pose-design.md`.
   library's walk file untouched. `tests/test_walk_one_arm.py` (20). **Not seen in a GUI Maya**: the two
   chips under a real press are the animator's, after Check update.
 
+**…and the Weapon tab still processes that arm** (2026-12-08: «почему weapon настройки перестают работать
+когда отключена одна из рук», asked - «обрабатывать»). **This replaces the 2026-11-03 rule that an arm out of
+the pose is left alone by the Weapon tab.** The chip takes an arm out of the POSE only: `rigid_sides` holds it
+as an arm with no pose (Hold where the scene gives it a weapon - so Overlap / Inherit reach it), and Aim
+target and Shoulder take it like any arm. A free hand with no weapon still plays the cycle; the two-handed
+grip still ends. The Pick line's «the Weapon knobs leave it alone» is gone. Measured on their cycle under
+`LongSword_Idle_3P` with a sword in the right hand and Arm R off: Inherit 0 moves that hand 5.98 cm, Overlap
+4.5 fr 8.17 cm, Hold off 29.7 cm (all 0.05 before). `tests/test_walk_weapon_out_of_pose.py` (3, two red
+before); the aim and shoulder tests that pinned the old rule now pin the new one. Not seen in a GUI Maya.
+
 ## Slime in the browser: an MLS-MPM prototype for kissel (2026-11-02/03)
 
 The animator: «сделай прототип симуляции в браузере а потом подумаем как запекать. Мне прежде

@@ -187,10 +187,12 @@ class AimTests(unittest.TestCase):
         base = run(self.walk, pose=None)
         self.assertTrue(np.array_equal(run(self.walk, pose=None, weapon_aim=0.0).worlds, base.worlds))
 
-    def test_an_arm_out_of_the_pose_is_left_alone(self):
+    def test_an_arm_out_of_the_pose_is_still_aimed(self):
+        """2026-12-08: the chip takes an arm out of the POSE only - the Weapon tab still aims its blade."""
         pose = dict(T.a_grip(self.walk), arm_sides=["l"], grip=False, grip_sides=())
         base = run(self.walk, pose=pose)
-        self.assertTrue(np.array_equal(run(self.walk, pose=pose, weapon_aim=0.0).worlds, base.worlds))
+        got = run(self.walk, pose=pose, weapon_aim=0.0)
+        self.assertFalse(np.array_equal(hand(got, self.walk, "r"), hand(base, self.walk, "r")))
 
     def test_one_side_alone(self):
         """A one-handed pose, a blade in each hand: the side dialled is aimed, the other is not."""

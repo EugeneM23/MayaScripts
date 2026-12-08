@@ -4443,7 +4443,7 @@ class Walk(object):
         #  with no pose Hold (on by default) holds only a hand the scene gives a weapon: a plain walk keeps its swing
         armed = set(ctx.get("weapons") or {})
         return set(s for s in self._arm_chains()
-                   if s not in out_of_pose and float(ks[s]["weapon_hold"]) > 0.5 and (posed or s in armed))
+                   if float(ks[s]["weapon_hold"]) > 0.5 and ((posed and s not in out_of_pose) or s in armed))
 
     def _arm_overlap(self, worlds, n, ctx, only=None):
         """The arms late by Arm overlap (frames of the new cycle; in place on `worlds`, (J, n+1, 4, 4)): each
@@ -4472,8 +4472,9 @@ class Walk(object):
         #  that records no `arm_sides` was never filtered, so every side is in.
         inside = None if pose is None or ctx["alpha"] <= 0.0 else pose.get("arm_sides")
         out_of_pose = set() if inside is None else set(SIDES) - set(inside)
-        held = dict((side, w) for side, w in (ctx.get("weapons") or {}).items()
-                    if side in chains and side not in out_of_pose)
+        #  2026-12-08 («обрабатывать»): the chip takes an arm out of the POSE only - the Weapon tab still
+        #  processes it as an arm with no pose (Hold where the scene gives it a weapon, Aim, Shoulder)
+        held = dict((side, w) for side, w in (ctx.get("weapons") or {}).items() if side in chains)
         grip = bool(pose and pose.get("grip") and ctx["alpha"] > 0.0 and len(chains) == 2)
         if grip:                      # hands holding one thing move as one: the two sides' mean
             for table in (lags, turns):
@@ -4505,7 +4506,7 @@ class Walk(object):
         aims = {}
         if True:                       # with or without an additive pose (2026-11-11)
             keeps = dict((side, min(max(float(ks[side]["weapon_aim"]), 0.0), 1.0))
-                         for side in chains if side not in out_of_pose)
+                         for side in chains)
             if grip and len(keeps) == 2:
                 carrier = list(held)[0] if len(held) == 1 else "r"
                 mean = sum(keeps.values()) / 2.0
@@ -4518,7 +4519,7 @@ class Walk(object):
         shoulders = {}
         if True:                       # with or without an additive pose, at full strength (2026-11-11)
             shoulders = dict((side, min(max(float(ks[side]["weapon_shoulder"]), 0.0), 1.0))
-                             for side in chains if side not in out_of_pose)
+                             for side in chains)
             shoulders = dict((side, v) for side, v in shoulders.items() if v > SHOULDER_QUIET)
         biggest = lambda table: max([abs(v) for v in table.values()] or [0.0])
         out = {"frames": biggest(lags), "elbow": biggest(elbows), "hand": biggest(turns), "grip": grip,

@@ -142,13 +142,11 @@ class ShoulderTests(unittest.TestCase):
         base = run(self.walk, pose=None)
         self.assertTrue(np.array_equal(run(self.walk, pose=None, weapon_shoulder=1.0).worlds, base.worlds))
 
-    def test_an_arm_out_of_the_pose_is_left_alone(self):
+    def test_an_arm_out_of_the_pose_takes_the_shoulder_too(self):
+        """2026-12-08: the chip takes an arm out of the POSE only - the Weapon tab still turns its clavicle."""
         pose = dict(T.a_grip(self.walk), grip=False, grip_sides=(), arm_sides=("r",))
-        base = self.walk.evaluate(dict(KNOBS), pose)
         got = self.walk.evaluate(dict(KNOBS, weapon_shoulder=1.0, weapon_shoulder_l=1.0, weapon_shoulder_r=1.0), pose)
-        for name in ("clavicle_l", "upperarm_l", "lowerarm_l", "hand_l"):
-            j = self.walk.index[name]
-            self.assertTrue(np.array_equal(got.worlds[j], base.worlds[j]), name)
+        self.assertIn("l", got.info["arms"]["overlap"]["shoulder"]["asked"])
         self.assertLess(float(np.ptp(reach(got, self.walk, "r"))), 1e-6)
 
     def test_the_clavicle_never_turns_past_its_limit(self):
