@@ -565,7 +565,9 @@ def _summarize(header, layers, curves, first_person=False):
     its controls' (`curves`) or an objects channel's layers: the layers used, base first, and how
     many nodes keep curves - saved off a rig in 1P (`helpers.first_person`), said. Nothing written
     otherwise: an older card's paste stays as it was."""
-    objects = header.get("objects") or []
+    objects = list(header.get("objects") or [])
+    for weapon in header.get("weapons") or ():       # a weapon's controls are objects too
+        objects.extend(weapon.get("controls") or ())
     layered = [(record, _layered(record)) for record in objects]
     layered = [(record, pers) for record, pers in layered if pers]
     if curves is None and not layered:
@@ -578,7 +580,7 @@ def _summarize(header, layers, curves, first_person=False):
     return header["curves"]
 
 
-def build_clip(selection=None, regions=None, start=None, end=None, progress=None):
+def build_clip(selection=None, regions=None, start=None, end=None, progress=None, weapons=False):
     """`Clip(header, frames, curves, note)` of the selection over [start, end] - each end `default_range`'s
     when None, both made whole once (`_whole`): a CHARACTER card when the selection touches
     exactly one character (`character_animation`), else an OBJECTS card of its transforms
@@ -615,6 +617,11 @@ def build_clip(selection=None, regions=None, start=None, end=None, progress=None
             own = [path for path, owner in loose_owned if scene.owned(refs[0], owner)]
             header["objects"] = object_curves(loose, start, end, own, layers, problems)
             note += " | + %s" % scene.describe([], loose)
+        if weapons:                                  # «With weapons» (2026-12-08)
+            from maya_poselib import weapons as weapon_cards
+            header["weapons"] = weapon_cards.capture(
+                refs[0], lambda nodes: object_curves(nodes, start, end, (), layers, problems))
+            note += " | " + weapon_cards.saved_line(header["weapons"])
         if _summarize(header, layers, curves, helpers.first_person(refs[0])) and curves is None:
             curves = {"version": curvedata.VERSION, "nodes": []}
         for text in [said] + problems:
@@ -633,11 +640,12 @@ def build_clip(selection=None, regions=None, start=None, end=None, progress=None
     return Clip(None, None, None, NOTHING)
 
 
-def build_animation(selection=None, regions=None, start=None, end=None, progress=None):
+def build_animation(selection=None, regions=None, start=None, end=None, progress=None,
+                    weapons=False):
     """(header, frames, note) - `build_clip`'s card without its curves file: the callers that
     write no `curves.json.gz` (a verify, an older script). The header still carries its `curves`
     block when the card has them."""
-    clip = build_clip(selection, regions, start, end, progress)
+    clip = build_clip(selection, regions, start, end, progress, weapons)
     return clip.header, clip.frames, clip.note
 
 

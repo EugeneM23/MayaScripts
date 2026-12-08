@@ -142,6 +142,7 @@ from maya_poselib import helpers
 from maya_poselib import keys
 from maya_poselib import lower
 from maya_poselib import objects as objs
+from maya_poselib import weapons as weapon_cards
 from maya_poselib import posemath as pm
 from maya_poselib import rigsolve
 from maya_poselib import scene
@@ -873,7 +874,8 @@ def _key_entries(entries, name, frame, layer, alpha=1.0, mirror=False):
 def _with_objects(entries, data, loose, refs, only, mirror):
     """`entries` with the card's objects' entry after them (`card_objects`); the notes of objects
     neither selected nor found go on the first entry."""
-    entry, notes = card_objects(data, loose, refs, only is not None)
+    more = {"mirror": mirror} if weapon_cards.card_weapons(data) else {}   # a weapon swaps hands
+    entry, notes = card_objects(data, loose, refs, only is not None, **more)
     out = list(entries)
     if entry is not None:
         if mirror:
@@ -967,8 +969,10 @@ def apply(data, selection=None, mirror=False, alpha=1.0, only=False):
     refs, refusal = _targets(selection)
     if refusal:
         return False, refusal
-    return _apply_refs(data, refs, mirror, alpha,
-                       **dict(_only(selected_nodes(selection) if only else None), loose=loose))
+    added = [] if only else weapon_cards.ensure(data, refs, mirror)   # before the press: an import
+    return with_notes(added, _apply_refs(
+        data, refs, mirror, alpha,
+        **dict(_only(selected_nodes(selection) if only else None), loose=loose)))
 
 
 def apply_onto(data, root, mirror=False):
@@ -982,7 +986,18 @@ def apply_onto(data, root, mirror=False):
     ref = scene.character_of(root) if root else None
     if ref is None:
         return False, NOT_FOUND % (root or "nothing")
-    return _apply_refs(data, [ref], mirror)
+    added = weapon_cards.ensure(data, [ref], mirror)
+    return with_notes(added, _apply_refs(data, [ref], mirror))
+
+
+def with_notes(notes, result):
+    """(ok, text) of a press with the weapons' notes (`weapons.ensure`: added, replaced, refused)
+    before its line - an add is done even when the press then keys nothing."""
+    ok, text = result
+    notes = [n for n in notes or () if n]
+    if not notes:
+        return ok, text
+    return ok, " | ".join(notes + ([text] if text else []))
 
 
 def _reselect(selection):
@@ -1195,21 +1210,28 @@ def _values_entry(matched, label_nodes=None):
     return Plan(None, values, keys.current(values), notes, {}), Extra(None, None, None, label)
 
 
-def card_objects(data, loose, refs, only=False):
+def card_objects(data, loose, refs, only=False, mirror=False):
     """(entry or None, notes) for a CHARACTER card's objects onto the targets `refs`: the
     selected objects `loose` paired first (`pair_objects`), the card's objects left over found
     (`objects.found_for`: a character's own one in each target, any other by its exact path;
-    none with Selected only); what neither answers is said, never searched for by name."""
+    none with Selected only); what neither answers is said, never searched for by name. The
+    card's WEAPONS' controls (`weapons.matched`, 2026-12-08) join them - not with Selected only."""
     stored = (data or {}).get("objects") or []
-    if not stored:
-        return None, []
-    found = objs.found_for(stored, refs, only)
-    free = set(_not_characters([p for hits in found.values() for p in hits])[0])
-    found = dict((i, [p for p in hits if p in free]) for i, hits in found.items())
-    matched, how, unfound = objs.pair_card(stored, list(loose or ()), found, pair_objects)
-    notes = []
-    if unfound and not only:            # Selected only, or the objects alone: the selection's
-        notes.append(OBJECTS_UNFOUND % _named(objs.names(unfound)))
+    weapon_pairs, weapon_notes = [], []
+    if not only and weapon_cards.card_weapons(data):
+        weapon_pairs, weapon_notes = weapon_cards.matched(data, refs, mirror)
+    if not stored and not weapon_pairs:
+        return None, weapon_notes
+    matched, how, notes = [], "", []
+    if stored:
+        found = objs.found_for(stored, refs, only)
+        free = set(_not_characters([p for hits in found.values() for p in hits])[0])
+        found = dict((i, [p for p in hits if p in free]) for i, hits in found.items())
+        matched, how, unfound = objs.pair_card(stored, list(loose or ()), found, pair_objects)
+        if unfound and not only:        # Selected only, or the objects alone: the selection's
+            notes.append(OBJECTS_UNFOUND % _named(objs.names(unfound)))
+    matched = list(matched) + list(weapon_pairs)
+    notes.extend(weapon_notes)
     if not matched:
         return None, notes
     plan, extra = _values_entry(matched)

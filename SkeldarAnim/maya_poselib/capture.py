@@ -222,12 +222,14 @@ def object_records(nodes, own=()):
     return records
 
 
-def build_pose(selection=None, regions=None, frame=None):
+def build_pose(selection=None, regions=None, frame=None, weapons=False):
     """(data, note): the pose the selection makes at `frame` (the current frame when None) - a
     character pose when its BODY parts touch exactly one character (`scene.split`), holding
     the objects selected beside it (a camera, a prop - not the Camera Setup camera, the body's) in its
     `objects`; else an objects pose of its transforms, else (None, "select a character or
-    objects"). Two characters: (None, "pick one character for a pose")."""
+    objects"). Two characters: (None, "pick one character for a pose"). `weapons` («With
+    weapons», 2026-12-08): a character pose also keeps the weapons its character holds in the hands
+    (`weapons.capture_pose`)."""
     _heal_markers()
     with _at(frame):
         refs, body, loose = scene.split(selection)
@@ -237,6 +239,10 @@ def build_pose(selection=None, regions=None, frame=None):
         if refs:
             ref = refs[0]
             data, note = character_pose(ref, body, regions)
+            if data is not None and weapons:
+                from maya_poselib import weapons as weapon_cards
+                data["weapons"] = weapon_cards.capture_pose(ref)
+                note += " | " + weapon_cards.saved_line(data["weapons"])
             if data is not None and paths:
                 own = [path for path, owner in loose if scene.owned(ref, owner)]
                 data["objects"] = object_records(paths, own)

@@ -179,6 +179,11 @@ UPPER_TIP = ("1P upper body: only the bones above the chest (spine_03) - the arm
              "on its own. The chest, the spine below it, the pelvis, the legs and Main stay as "
              "they are: after Tools > 1P Setup the lower body and the stabilized chest are kept. "
              "Turns 1P lower off")
+WEAPONS_VAR = "skeldarPoseLibraryWeapons"       # «With weapons» on Save (2026-12-08, `weapons`)
+WEAPONS_TIP = ("Save the weapons the character holds in its hands with the card: which weapon, "
+               "which hand, and the animation of its own controls (the bow's draw, string, "
+               "arrow, limbs). Applying or dropping the card adds the weapon to a character "
+               "that lacks it, replaces another weapon in that hand, and keys its controls")
 LOWER_VAR = "skeldarPoseLibraryLower1P"          # 1P lower body (2026-10-22, `lower`)
 LOWER_TIP = ("1P lower body: only the bones under the chest (spine_03) - the pelvis, the spine "
              "under it, the legs, and an animation's travel onto Main. The character's chest keeps "
@@ -696,15 +701,16 @@ class Scene(object):
         from maya_poselib import animcapture
         return animcapture.default_range()
 
-    def save(self, name, folder, regions, snapshot_path, anim=None):
+    def save(self, name, folder, regions, snapshot_path, anim=None, weapons=False):
         """(path, text): the selection written as the card `name` into `folder`, the snapshot as
         its thumbnail - a pose, or with `anim` ({"start", "end"}: whole source frames) an
         animation over that range (`_save_animation`); (None, why) when the selection makes no
         card, the name is taken, or the animator cancelled."""
         if anim is not None:
-            return self._save_animation(name, folder, regions, snapshot_path, anim)
+            return self._save_animation(name, folder, regions, snapshot_path, anim, weapons)
         from maya_poselib import capture
-        data, note = capture.build_pose(regions=regions)
+        data, note = (capture.build_pose(regions=regions, weapons=True) if weapons
+                      else capture.build_pose(regions=regions))
         if data is None:
             return None, note
         thumbnail = snapshot_path if snapshot_path and os.path.isfile(snapshot_path) else None
@@ -719,7 +725,7 @@ class Scene(object):
         return os.path.join(tempfile.gettempdir(), "skeldar_anim_sheet_%d.jpg"
                             % os.getpid()).replace("\\", "/")
 
-    def _save_animation(self, name, folder, regions, snapshot_path, anim):
+    def _save_animation(self, name, folder, regions, snapshot_path, anim, weapons=False):
         """An animation card of the selection over `anim`'s range, in ONE progress window (a
         step a frame read, a step a preview cell painted): its header and frames
         (`animcapture.build_animation`), then its preview sheet (`animcapture.preview`) painted
@@ -737,8 +743,9 @@ class Scene(object):
         try:
             with timewalk.Progress("Saving %s" % name, max(0, end - start + 1) + cells) \
                     as progress:
+                more = {"weapons": True} if weapons else {}
                 clip = animcapture.build_clip(regions=regions, start=start, end=end,
-                                              progress=progress)
+                                              progress=progress, **more)
                 header, frames, note = clip.header, clip.frames, clip.note
                 if header is None:
                     return None, note
@@ -781,7 +788,8 @@ class Scene(object):
         name = _name_of(path)
         if not store.is_anim(path):
             from maya_poselib import capture
-            data, note = capture.build_pose()
+            kept = bool(store.read(path).get("weapons") is not None)   # a card saved with them
+            data, note = capture.build_pose(weapons=True) if kept else capture.build_pose()
             if data is None:
                 return False, note
             store.replace(path, data)
@@ -790,8 +798,9 @@ class Scene(object):
         from maya_poselib import timewalk
         old = store.read(path)
         start, end = _whole(old.get("start") or 0.0), _whole(old.get("end") or 0.0)
+        more = {"weapons": True} if old.get("weapons") is not None else {}
         with timewalk.Progress("Updating %s" % name, max(1, end - start + 1)) as progress:
-            clip = animcapture.build_clip(start=start, end=end, progress=progress)
+            clip = animcapture.build_clip(start=start, end=end, progress=progress, **more)
         header, frames, note = clip.header, clip.frames, clip.note
         if header is None:
             return False, note
@@ -1952,6 +1961,9 @@ def _classes():
                 self.chips[region] = chip
                 chips.addWidget(chip, index // 3, index % 3)
             column.addLayout(chips)
+            self.save_weapons = self._check("With weapons", "skeldarPoseWeapons", WEAPONS_TIP,
+                                            WEAPONS_VAR)
+            column.addWidget(self.save_weapons)
 
             self.save_thumb = self._thumb_label("skeldarPoseSaveThumb")
             column.addWidget(self.save_thumb, 0, Qt.AlignHCenter)
@@ -2990,6 +3002,10 @@ def _classes():
             self.save_folder.setText("in " + folder_text(self._folder))
             self.save_character.setText(self.scene.selection_label())
             self._light_chips(self.scene.selection_regions())
+            try:
+                self.save_weapons.setChecked(bool(int(self.scene.option(WEAPONS_VAR, 0) or 0)))
+            except (TypeError, ValueError):
+                self.save_weapons.setChecked(False)
             self.save_thumb.setPixmap(QtGui.QPixmap())
             self.side.setCurrentWidget(self.save_page)
             self._sync_play()
@@ -3044,10 +3060,12 @@ def _classes():
             if taken:
                 return self.say(NAME_TAKEN % (store.safe_name(name), folder_text(folder)))
             try:
+                more = {"weapons": True} if self.save_weapons.isChecked() else {}
                 if anim is None:
-                    path, text = self.scene.save(name, folder, regions, snapshot)
+                    path, text = self.scene.save(name, folder, regions, snapshot, **more)
                 else:
-                    path, text = self.scene.save(name, folder, regions, snapshot, anim=anim)
+                    path, text = self.scene.save(name, folder, regions, snapshot, anim=anim,
+                                                 **more)
             except Exception:                                # noqa: BLE001
                 traceback.print_exc()
                 path, text = None, _last_line(traceback.format_exc())

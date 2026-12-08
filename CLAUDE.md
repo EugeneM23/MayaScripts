@@ -9276,6 +9276,36 @@ solve's value to 0.0, two controls alone, a refusal keying nothing, a 50 % blend
 exact, an animation onto FKElbow_R alone equal to the whole paste's to 1.6e-5, a skeleton's hand_r
 alone); 6526 unit tests; picture `poselib_compact.png` (offscreen). Not seen in a live Maya.
 
+## The Pose Library: cards that carry the weapons in the hands (2026-12-08)
+
+The animator, after the rigged Sparrow Bow arrived: «галочку в настройках сохранения которая позволит
+сохранить анимацию или позу вместе с оружием в руках ... если оружия нету в сцене но оно есть в карточке
+то тогда пускай наш плагин загрузит и оружие». Asked: another weapon in that hand is **replaced**. Spec
+`docs/superpowers/specs/2026-12-08-pose-library-weapons-design.md`. **This replaces «which weapon is in
+the hand is never written into a card» of the camera-and-weapon-bones section** - for a card saved with
+the chip.
+- **Save**: a chip **«With weapons»** under the region chips (`skeldarPoseWeapons`, optionVar
+  `skeldarPoseLibraryWeapons`, off). On, a character card gains `weapons`: per weapon held IN A HAND
+  (`equip.occupant` "hand", a catalog row) `{key, label, hand "R"/"L", controls}` - the controls the marked
+  node and every transform below it carrying a NURBS curve (`weapons.control_nodes`), recorded as objects
+  are (values, or curves with their layers), the marked node's own translate / rotate / scale /
+  visibility left out (the bones carry its place in the hand). A sword has no control: key and hand
+  alone. `capture.build_pose(weapons=)`, `animcapture.build_clip(weapons=)`; Update keeps them for a
+  card saved with them.
+- **Load** (`maya_poselib/weapons.py`): `ensure` BEFORE the press (an add imports a file and flushes
+  undo, trap 115) - the target's weapon of that key in that hand is kept, an empty hand gets it, another
+  weapon there is replaced (`equip.to_hand`), the hand swapped when mirrored; then `matched` pairs the
+  card's controls with the held weapon's by leaf name and hands them to the objects road
+  (`apply.card_objects`, `animapply._card_matched`), so they key in the same chunk, layer and paste mode.
+  Apply, a drop on a character, a drop on the floor (through `apply_onto`), Original curves too; Selected
+  only and Blend's preview add nothing. The line: «Sparrow Bow into Manny_Rig1's left hand», «... replaced
+  Long Sword 02 in ...».
+- Proof: `docs/superpowers/plans/verify_poselib_weapons.py` **13/13 mayapy standalone** (the bow onto an
+  empty hand with Draw / limb on the card's, weapon_l 1e-6, a Long Sword replaced, no second bow and one
+  Ctrl+Z when it already holds one, mirrored into the right hand, an animation through the disk 0.0, a
+  floor drop); `tests/test_poselib_weapons.py` (17); `verify_poselib_apply.py` 117/117,
+  `verify_poselib_anim.py` 113/113. **Not seen in a GUI Maya** (the chip, a real drag).
+
 ## The Pose Library: original curves and layers in animation cards (2026-10-28/29)
 
 The animator: «А мы можем так сделать что бы наша библеотека поз потдерживала сохранения по слоям и

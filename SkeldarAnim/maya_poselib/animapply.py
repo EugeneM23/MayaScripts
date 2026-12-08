@@ -164,6 +164,7 @@ from maya_poselib import keys
 from maya_poselib import look
 from maya_poselib import lower
 from maya_poselib import objects as objs
+from maya_poselib import weapons as weapon_cards
 from maya_poselib import posemath as pm
 from maya_poselib import rigsolve
 from maya_poselib import scene
@@ -872,7 +873,7 @@ def _press_refs(header, frames, refs, mirror=False, alpha=1.0, options=None, pro
                                first_root, only, keep=header.get("keep"),
                                lower_cut=bool(header.get("lower_1p"))) for ref in refs]
         # the card's objects, planned BEFORE anything is cut (Connect and Blend read the take)
-        matched, onotes = _card_matched(header, loose, refs, only is not None)
+        matched, onotes = _card_matched(header, loose, refs, only is not None, mirror)
         channels, missing, opaths = _object_channels(matched)
         onotes = list(onotes) + list(missing)
         if mirror and channels:
@@ -1276,12 +1277,16 @@ def _press_objects(header, selection=None, alpha=1.0, options=None, progress=Non
     return bool(nodes), look.anim_status(row)
 
 
-def _card_matched(header, loose, refs, only=False):
+def _card_matched(header, loose, refs, only=False, mirror=False):
     """([(record, path)], notes) - a CHARACTER card's objects onto `refs` (`apply.card_objects`'s
-    pairing, for curves): the selected `loose` objects first, the rest found."""
+    pairing, for curves): the selected `loose` objects first, the rest found; the card's WEAPONS'
+    controls after them (`weapons.matched`, 2026-12-08) - not with Selected only."""
     stored = (header or {}).get("objects") or []
+    weapon_pairs, weapon_notes = [], []
+    if not only and weapon_cards.card_weapons(header):
+        weapon_pairs, weapon_notes = weapon_cards.matched(header, refs, mirror)
     if not stored:
-        return [], []
+        return weapon_pairs, weapon_notes
     found = objs.found_for(stored, refs, only)
     free = set(ap._not_characters([p for hits in found.values() for p in hits])[0])
     found = dict((i, [p for p in hits if p in free]) for i, hits in found.items())
@@ -1289,7 +1294,7 @@ def _card_matched(header, loose, refs, only=False):
     notes = [ap.BY_ORDER] if "order" in how else []
     if unfound and not only:
         notes.append(ap.OBJECTS_UNFOUND % ap._named(objs.names(unfound)))
-    return matched, notes
+    return list(matched) + list(weapon_pairs), notes + list(weapon_notes)
 
 
 def _pastes_curves(header, options):
@@ -1348,7 +1353,7 @@ def _press_curves(header, frames, refs, curves, mirror=False, alpha=1.0, options
                        channels, said))
     matched = []
     if same:
-        matched, onotes = _card_matched(header, loose, same, only is not None)
+        matched, onotes = _card_matched(header, loose, same, only is not None, mirror)
         if matched:
             channels, more, paths = curveapply.objects_channels(matched)
             groups.append((ap._counted(len(paths), "objects"), "objects", channels,
@@ -1407,16 +1412,18 @@ def apply(header, frames, selection=None, mirror=False, alpha=1.0, options=None,
     refs, refusal = _targets(selection)
     if refusal:
         return False, refusal
+    added = [] if only else weapon_cards.ensure(header, refs, mirror)   # before the press: an import
     if _pastes_curves(header, options):
-        return _press_curves(header, frames, refs, curves, mirror, alpha, options, progress,
-                             ap.selected_nodes(selection) if only else None, loose)
+        return ap.with_notes(added, _press_curves(
+            header, frames, refs, curves, mirror, alpha, options, progress,
+            ap.selected_nodes(selection) if only else None, loose))
     if only:
         ok, line = _press_refs(header, frames, refs, mirror, alpha, options, progress,
                                only=ap.selected_nodes(selection), loose=loose)
     else:
         ok, line = _press_refs(header, frames, refs, mirror, alpha, options, progress,
                                loose=loose)
-    return ok, _from_first_person(header, options, line)
+    return ap.with_notes(added, (ok, _from_first_person(header, options, line)))
 
 
 def apply_onto(header, frames, root, mirror=False, alpha=1.0, options=None, progress=None,
@@ -1432,10 +1439,12 @@ def apply_onto(header, frames, root, mirror=False, alpha=1.0, options=None, prog
     ref = _character_of(root) if root else None
     if ref is None:
         return False, ap.NOT_FOUND % (root or "nothing")
+    added = weapon_cards.ensure(header, [ref], mirror)
     if _pastes_curves(header, options):
-        return _press_curves(header, frames, [ref], curves, mirror, alpha, options, progress)
+        return ap.with_notes(added, _press_curves(header, frames, [ref], curves, mirror, alpha,
+                                                  options, progress))
     ok, line = _press_refs(header, frames, [ref], mirror, alpha, options, progress)
-    return ok, _from_first_person(header, options, line)
+    return ap.with_notes(added, (ok, _from_first_person(header, options, line)))
 
 
 def drop_floor(header, frames, point, mirror=False, options=None, progress=None,
