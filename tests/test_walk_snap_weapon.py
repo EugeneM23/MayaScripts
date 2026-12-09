@@ -173,3 +173,40 @@ class MissingTests(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WeaponKnobTests(Base):
+    """2026-12-09: a snapped hand still takes the Weapon tab - Inherit and Overlap act on the clavicle it rides,
+    Aim target on the blade's target on the shoulder."""
+
+    KNOBS = {"arm_drag": 0.0, "torso_drag": 0.0, "head_drag": 0.0, "balance": 0.0}
+
+    def hand_wander(self, out):
+        H = self.mats(out, "hand_r")
+        n = len(H) - 1
+        per = (H[n, 3, :3] - H[0, 3, :3]) / float(n)
+        return max(float(np.linalg.norm(H[f, 3, :3] - per * f - H[0, 3, :3])) for f in range(n + 1))
+
+    def test_no_knobs_and_the_defaults_are_the_snap_as_it_was(self):
+        snap = self.snap()
+        plain = sw.apply(self.walk, self.worlds, snap)[0]
+        dialled = sw.apply(self.walk, self.worlds, snap, dict(self.KNOBS))[0]
+        self.assertTrue(np.allclose(plain, dialled))
+
+    def test_inherit_0_stills_the_snapped_hand(self):
+        snap = self.snap()
+        rides = sw.apply(self.walk, self.worlds, snap, dict(self.KNOBS, weapon_inherit=1.0))[0]
+        still = sw.apply(self.walk, self.worlds, snap, dict(self.KNOBS, weapon_inherit=0.0))[0]
+        self.assertLess(self.hand_wander(still), 0.5 * self.hand_wander(rides))
+
+    def test_overlap_moves_the_snapped_hand(self):
+        snap = self.snap()
+        base = sw.apply(self.walk, self.worlds, snap, dict(self.KNOBS))[0]
+        late = sw.apply(self.walk, self.worlds, snap, dict(self.KNOBS, weapon_overlap=3.0))[0]
+        self.assertGreater(float(np.abs(self.mats(late, "hand_r") - self.mats(base, "hand_r")).max()), 0.1)
+
+    def test_hold_off_leaves_the_snap_alone(self):
+        snap = self.snap()
+        plain = sw.apply(self.walk, self.worlds, snap)[0]
+        off = sw.apply(self.walk, self.worlds, snap, dict(self.KNOBS, weapon_hold=0.0, weapon_inherit=0.0))[0]
+        self.assertTrue(np.allclose(plain, off))

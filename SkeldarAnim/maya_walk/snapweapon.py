@@ -145,10 +145,28 @@ def summary(snap):
     return text + (" + the other" if snap.get("other") else "")
 
 
-def apply(walk, worlds, snap):
+def weapon_knobs(walk, knobs, side):
+    """(inherit, lag in frames, aim keep) the Weapon tab asks of the snapped hand's side, or the identity when
+    Hold is off there or no knobs are given. 2026-12-09 («снап должен сработать и в тоже время кисть должна
+    реагировать на ручки»): a snapped hand rides its clavicle as a held hand rides the chest, so Inherit and
+    Overlap act on that clavicle, and Aim target on the blade's target on the shoulder."""
+    if not knobs:
+        return 1.0, 0.0, 1.0
+    from . import model as wm
+    k = wm.sided(wm.knobs(**knobs))[side]
+    if float(k.get("weapon_hold", 1.0)) <= 0.5:
+        return 1.0, 0.0, 1.0
+    clamp = lambda v: min(max(float(v), 0.0), 1.0)
+    return (clamp(k.get("weapon_inherit", 1.0)), float(k.get("weapon_overlap", 0.0)),
+            clamp(k.get("weapon_aim", 1.0)))
+
+
+def apply(walk, worlds, snap, knobs=None):
     """(worlds, info): `worlds` (J, n+1, 4, 4, a walk's frames - never changed) with the snap on (the module
-    docstring). info: {"deg": the most the hand rolled off its rigid offset, "off": the most a hand stood off where
-    it was asked (cm: an arm too short), "note": why nothing was done}."""
+    docstring). `knobs` (the engine's) bring the Weapon tab onto the snapped hand (`weapon_knobs`): the clavicle
+    it rides keeps Inherit of its own motion and is read Overlap frames late, and the blade's target on the
+    shoulder keeps Aim target of its motion. info: {"deg": the most the hand rolled off its rigid offset, "off":
+    the most a hand stood off where it was asked (cm: an arm too short), "note": why nothing was done}."""
     idx = walk.index
     s, a, o = snap["side"], snap["anchor"], ("l" if snap["side"] == "r" else "r")
     names = ["hand_" + s, "clavicle_" + s, "clavicle_" + a, "root"]
@@ -164,11 +182,20 @@ def apply(walk, worlds, snap):
     aim, upax = np.asarray(snap["aim"], float), np.asarray(snap["up_axis"], float)
     target, up = np.asarray(snap["target"], float), np.asarray(snap["up"], float)
     Cs, Ca, R = kin[idx["clavicle_" + s]], kin[idx["clavicle_" + a]], kin[idx["root"]]
+    inherit, lag, keep = weapon_knobs(walk, knobs, s)
+    if inherit < 1.0 or abs(lag) > 1e-6:
+        from . import model as wm
+        rigid = np.array([_rigid(Cs[f]) for f in range(n + 1)])
+        Cs = wm.shifted_cycle(rigid if inherit >= 1.0 else walk.steady_chest(rigid, inherit, inherit), lag)
     H = np.array([offset @ _rigid(Cs[f]) for f in range(n + 1)])
+    Ts = np.array([_point_of(target, _rigid(Ca[f])) for f in range(n + 1)])
+    if keep < 1.0:
+        from . import model as wm
+        Ts = wm.damped_points(Ts, keep)
     deg, last = 0.0, None
     for f in range(n + 1):
         G = _point_of(grip, H[f])
-        T = _point_of(target, _rigid(Ca[f]))
+        T = Ts[f]
         U = _point_of(up, _rigid(R[f]))
         B0 = basis(aim @ H[f, :3, :3], upax @ H[f, :3, :3])
         B1 = basis(T - G, U - G)

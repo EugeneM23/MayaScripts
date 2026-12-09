@@ -1564,7 +1564,7 @@ def animate(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, pose_c
                 moving = kp.keep_still_hands(walk, base.worlds, moving, held_still(walk, knobs, pose, weapons))
                 moving, _carrier = kp.keep_hold(walk, base.worlds, moving, weapons)
         if snap:            # Snap weapon (2026-11-11): last of everything, the rig pose's layer under it
-            moving, done = sw.apply(walk, moving, snap)
+            moving, done = sw.apply(walk, moving, snap, knobs)
             snap_note = sw.line(snap, done)
         if head:            # Head aim (2026-11-11): after the weapon, the head looks at the rig pose's target
             moving, done = ha.apply(walk, moving, head, head_share)
