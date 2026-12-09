@@ -69,11 +69,16 @@ def _root_of(entry):
     return roots[0] if roots else None
 
 
+# the same bone in a skeleton not named Unreal's way (2026-12-09, PlayerMale's Unity names)
+ALIASES = {"head": ("Head",), "upperarm_l": ("Left_Arm",), "upperarm_r": ("Right_Arm",)}
+
+
 def _joint(root, leaf):
-    for joint in [root] + (cmds.listRelatives(root, allDescendents=True, type="joint",
-                                              fullPath=True) or []):
-        if _leaf(joint) == leaf:
-            return joint
+    joints = [root] + (cmds.listRelatives(root, allDescendents=True, type="joint", fullPath=True) or [])
+    for name in (leaf,) + ALIASES.get(leaf, ()):
+        for joint in joints:
+            if _leaf(joint) == name:
+                return joint
     raise RuntimeError("%s has no joint %s" % (root, leaf))
 
 

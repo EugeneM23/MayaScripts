@@ -565,8 +565,13 @@ def _name(path):
     return name
 
 
-def game_bones(rig):
-    """{leaf: long path} of the rig's game skeleton (the namespace stripped from the leaf)."""
+class _Game(dict):
+    """`game_bones`' answer: {leaf: path}, carrying the `aliases` it was spoken in."""
+    alias = {}
+
+
+def _raw_game(rig):
+    """{leaf: long path} of the rig's game skeleton, its own leaves (the namespace stripped)."""
     root = rig.skeleton_root
     if not root or not cmds.objExists(root):
         return {}
@@ -576,6 +581,53 @@ def game_bones(rig):
     for path in paths:
         out.setdefault(maya_rigs.leaf(path), path)
     return out
+
+
+def aliases(rig, raw=None):
+    """{native leaf: UE leaf} for a rig whose game skeleton is NOT UE-named (PlayerMale,
+    2026-12-09: Unity's `Root > Hip > Spine1 > ... Right_Arm`), read off the AdvancedSkeleton
+    joint each bone follows (`Shoulder_R` -> `upperarm_r` by `maya_asretarget.ROWS`, `Root_M` ->
+    the pelvis, the top joint -> `root`). Empty for a UE skeleton: the solver works in UE leaves,
+    so this is the one place another convention is spoken."""
+    raw = _raw_game(rig) if raw is None else raw
+    if not raw or PELVIS in raw:
+        return {}
+    rows, sides = dict(asr.ROWS), dict(asr.SIDES)
+    top = maya_rigs.leaf(rig.skeleton_root)
+    out = {top: "root"}
+    for name, path in raw.items():
+        driver = _driver(path) if name != top else None
+        if not driver:
+            continue
+        joint = maya_rigs.leaf(driver)
+        if joint == ROOT_DEFORM:
+            out[name] = PELVIS
+            continue
+        base, _sep, side = joint.rpartition("_")
+        ue = rows.get(base)
+        if ue and ("_" + side) in sides:
+            out[name] = ue + sides["_" + side]
+    return out
+
+
+def game_bones(rig):
+    """{leaf: long path} of the rig's game skeleton (the namespace stripped from the leaf) -
+    UE leaves for a native skeleton (`aliases`, kept on the answer's `alias`)."""
+    raw = _raw_game(rig)
+    alias = aliases(rig, raw)
+    out = _Game()
+    out.alias = alias
+    for name, path in raw.items():
+        out.setdefault(alias.get(name, name), path)
+    return out
+
+
+def _to_ue(alias, leaves):
+    return [alias.get(x.split(":")[-1], x.split(":")[-1]) for x in leaves]
+
+
+def _keys_to_ue(alias, mapping):
+    return dict((alias.get(k.split(":")[-1], k.split(":")[-1]), v) for k, v in (mapping or {}).items())
 
 
 def _driver(game_path):
@@ -682,7 +734,8 @@ def drive_matrices(rig):
     for leaf, base in bases(rig).items():
         if base.base in UNROLLED and base.deform and base.fkx and leaf in game:
             out[leaf] = pm.flat(_drive(rig, base, game[leaf]))
-    return out
+    back = dict((ue, native) for native, ue in getattr(game, "alias", {}).items())
+    return dict((back.get(k, k), v) for k, v in out.items())
 
 
 # ------------------------------------------------------------------ scene state
@@ -899,15 +952,24 @@ class Solver(object):
     travel asks for `main`: then a frame whose `wanted` holds the game root turns and moves Main
     onto it FIRST (`_Job._main`), and everything below solves against the moved Main."""
 
+    alias, back = {}, {}           # a native skeleton's leaves <-> UE ones (`aliases`)
+
     def __init__(self, rig, members, main=False, placed=(), steady=False):
         self.rig = rig
         # an animation's walk (2026-10-21): every frame writes the translate of a placed member
         # already on its place too (`_Job._place`), so the frame takes a key - a pose keys none
         self.steady = bool(steady)
         self.game = game_bones(rig)
+        # a native skeleton's leaves are spoken as UE ones inside (`aliases`, PlayerMale)
+        self.alias = getattr(self.game, "alias", {})
+        self.back = dict((ue, native) for native, ue in self.alias.items())
+        if self.alias:
+            members = _to_ue(self.alias, members)
+            placed = _to_ue(self.alias, placed)
         self.bases = bases(rig)
         self.pelvis = _root_of(self.bases)       # RootX_M's bone: a part rig's anchor, else the pelvis
         self.root = maya_rigs.leaf(rig.skeleton_root) if rig.skeleton_root else None
+        self.root = self.alias.get(self.root, self.root)
         # the members as `measure` reads them: plain leaves, the root out
         self.leaves = [leaf for leaf in _plain(members) if leaf != self.root]
         self.members = []
@@ -972,12 +1034,14 @@ class Solver(object):
         and moved first onto `O^-1 . wanted[root]` (`O = rigid(G_root) . rigid(Main)^-1`, sampled
         each frame) and its values land in `values`; a Main that cannot be written is left and
         named (`MAIN_KEPT`)."""
-        return _Job(self, wanted, seed).run()
+        return _Job(self, _keys_to_ue(self.alias, wanted) if self.alias else wanted, seed).run()
 
     def measure(self, wanted):
         """`measure(rig, wanted, members)`, the structure reused."""
-        wanted = dict((leaf.split(":")[-1], pm.rigid(m)) for leaf, m in (wanted or {}).items())
-        return worst(_rows(self.rig, self.bases, self.game, wanted, self.leaves, self.placed))
+        wanted = dict((self.alias.get(leaf.split(":")[-1], leaf.split(":")[-1]), pm.rigid(m))
+                      for leaf, m in (wanted or {}).items())
+        deg, cm, at = worst(_rows(self.rig, self.bases, self.game, wanted, self.leaves, self.placed))
+        return deg, cm, self.back.get(at, at)
 
     def controls(self):
         """`controls_for(rig, members)`: the controls a press would key, in solve order - Main

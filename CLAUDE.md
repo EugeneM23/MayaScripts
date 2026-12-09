@@ -19059,3 +19059,41 @@ The animator, with the game's bow pulled into their Maya: «сделай удо�
 339. **A composed montage reference carries no fps.** `montage:...DefaultSlot.json` fetched from the editor comes
      back with fps None (and one frame fewer than the sequence: 0-74 vs 0-75); `apply_clip` must cope with a clip
      whose rate it was never told, not assume the 30 of a sequence fetch. Proof: `verify_bow_import.py --live`.
+## PlayerMale: the Lugal hero on his own Unity skeleton (2026-12-09)
+
+The animator: «C:\!!!Work\Lugal\work\Assets\Game\3d\Characters\Male Character\PlayerMale_v6.fbx - нужно
+интегрировать персонажа в наш пайплайн». Asked: **his NATIVE skeleton** - the Unity game (a Humanoid avatar by
+bone name) and every plugin system must work («Unity + наш плагин»); **Body + Head 1 by default**, everything
+else clothing; **weapon bones as in UE5's skeleton**. Then «Делай все до конца» with port 7002 lent. Spec
+`docs/superpowers/specs/2026-12-09-playermale-native-design.md`.
+
+- **His skeleton**: 57 joints `Root > Hip > Spine1..4 > Neck > Head`, `Jaw`, `Eyes`, `Left_/Right_` Shoulder /
+  Arm / ForeArm / Hand, three-phalanx fingers, Thigh / Knee / Ankle / Toes - names, parents and orients kept,
+  **at x10** in the scene (Unity imports the 17.5-unit file at `globalScale 10`; he stands 175 cm here), plus
+  `weapon_r` / `weapon_l` under the hands at Manny's relation to the fist (grip line +Z 0.978 / -Z, 10.7 cm off
+  the hand; the left the mirror, 2.16 deg off Manny's own).
+- `docs/superpowers/plans/make_playermale_assets.py` (`textures`, `source`, `armor <key>`, `rig`, `skeleton`;
+  one mayapy per step): every skinned mesh copied at the bind and scaled, bound again; his Unity materials
+  (`_Base_Map` / `_Normal_Map`) as 1024 JPGs in `assets/PlayerMale/` (3.2 MB). `rebuild_playermale_rig.py`
+  (LIVE on 7002): the 2026-09-05 procedure `as_playermale_rig_procedure.py` (now `UNIT` 10) plus `main_size`.
+  A head switch on Main (`head`, Head 1 : Head 2 : Head 3, not keyable). Rows «PlayerMale [rig]» /
+  «PlayerMale [skeleton]», model `PlayerMale`, textured; 18 clothing rows (hair x4, outfits x4, skirt, pants x3,
+  turban, helmet, headband, crown, two scarves) on slots `pm_*`, texture **`catalog.OWN`**: a piece keeps its
+  own materials, relinked to the installed copy on Equip (`armor._own_images`).
+- **Unity export** (`fbxlayout.unity_scaled`, `animexport` layout `"unity"`, picked by itself for a skeleton
+  whose top is `Root` with a `Hip` - not for "plain"): `FBXExportScaleFactor` writes the same numbers (measured),
+  so for the length of the export a COPY of his skeleton is written - his names, parents and orients, each
+  translate the original's x0.1 through a multiplyDivide, rotate and scale wired - the originals' names held
+  aside, everything deleted and put back after. No Null over `Root`.
+- **The Pose Library on a native skeleton**: `rigsolve.aliases(rig)` reads each game bone's AS joint
+  (`Shoulder_R` -> `upperarm_r` by `maya_asretarget.ROWS`, `Root_M` -> pelvis, the top -> root); `game_bones`
+  answers UE leaves (carrying the alias), the Solver translates members / wanted / measure at its boundary and
+  `drive_matrices` answers his names. A UE skeleton has no alias: unchanged.
+- Proof: `verify_playermale.py <UE clip>` **13/13 mayapy standalone** on AS_2HS_Walk_Loop_F: both rows and the
+  18 clothing rows; v6's names and parents, 13 skins at their bind, the head switch; body and Head 1 x10 of v6's
+  to 1.6e-5 cm; a Long Sword at zero grip 11.9 deg off the fist's line; the Retarget button (his own `pm`
+  module) - limbs pointing as the clip's 0.13 deg, lengths kept 0.003 cm, the others unmoved; **the Unity export
+  of the take and of the skeleton row against v6 joint by joint** (orients exact, translations 3.4e-4 / 2e-6,
+  the scene as it was); Outfit 3 in its three images; a pose card onto his second rig 0.0000 cm; FK -> IK keeping
+  the hand on the keys; Delete character. `tests/test_playermale.py`. **Not seen in a GUI Maya hub or in Unity
+  itself**; Walk Builder on him not run (its targets take any convention).

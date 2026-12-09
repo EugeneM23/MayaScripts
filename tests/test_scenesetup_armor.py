@@ -223,7 +223,18 @@ class ClothingRows(unittest.TestCase):
                          ["Tech_Limb", "Playerchar_Helmet", "Playerchar_Armor",
                           "Playerchar_Shield", "Playerchar_Pants",
                           "MainHero_Helmet", "MainHero_Chainmail", "MainHero_Shoulders",
-                          "MainHero_Chains", "MainHero_Cape", "MainHero_Skirt"])
+                          "MainHero_Chains", "MainHero_Cape", "MainHero_Skirt",
+                          "PlayerMale_Hair1", "PlayerMale_Hair2", "PlayerMale_Hair3", "PlayerMale_Hair4",
+                          "PlayerMale_Outfit1", "PlayerMale_Outfit2", "PlayerMale_Outfit3", "PlayerMale_Outfit4",
+                          "PlayerMale_Skirt", "PlayerMale_Pants", "PlayerMale_Pants2", "PlayerMale_PantsSmall",
+                          "PlayerMale_Turban", "PlayerMale_Helmet", "PlayerMale_Headband", "PlayerMale_Crown",
+                          "PlayerMale_FaceScarf", "PlayerMale_ChestScarf"])
+
+    def test_an_own_textures_row_needs_no_image_of_its_own(self):
+        """2026-12-09: catalog.OWN - the asset's own materials, relinked on Equip; nothing to miss."""
+        row = catalog.armor_by_key("PlayerMale_Outfit3")
+        self.assertEqual(row.texture, catalog.OWN)
+        self.assertEqual(catalog.missing(row), "")
 
     def test_the_tech_limb_is_rigid_and_the_clothes_skinned(self):
         self.assertEqual(TECH.kind, catalog.RIGID)
@@ -242,6 +253,8 @@ class ClothingRows(unittest.TestCase):
         for row in catalog.ARMOR[1:]:
             if row.key.startswith("Playerchar_"):
                 self.assertEqual(row.texture, atlas, row.key)
+            elif row.key.startswith("PlayerMale_"):
+                self.assertEqual(row.texture, catalog.OWN, row.key)     # its own materials (2026-12-09)
             else:
                 self.assertTrue(row.texture.endswith(("MainHero/MainHero_Chains_Color.jpg",
                                                       "MainHero/MainHero_Outfit_Color.jpg")), row.key)
@@ -252,6 +265,10 @@ class ClothingRows(unittest.TestCase):
             with open(row.path, encoding="utf-8", errors="replace") as handle:
                 text = handle.read()
             self.assertIn('createNode transform -n "%s";' % row.key, text)
+            if row.key.startswith("PlayerMale_"):       # his own Unity skeleton (2026-12-09)
+                self.assertIn('createNode joint -n "Root";', text)
+                self.assertEqual(text.count('createNode joint -n "'), 59, row.key)
+                continue
             self.assertIn('createNode joint -n "root";', text)
             self.assertEqual(text.count('createNode joint -n "'), 93, row.key)
             self.assertIn("createNode skinCluster", text)

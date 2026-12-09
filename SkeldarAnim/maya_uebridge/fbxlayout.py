@@ -386,3 +386,84 @@ def wrapped(root, name):
         for uuid in held:
             for path in cmds.ls(uuid, long=True) or []:
                 cmds.rename(path, ":" + name)
+
+
+# ------------------------------------------------------------------ Unity (2026-12-09, PlayerMale)
+# PlayerMale stands in the scene at x10 (175 cm) on his OWN skeleton, and Unity reads his FBX as a
+# Humanoid by bone name at `globalScale 10` with the file's own unit scale (`useFileScale`). The file
+# must therefore hold exactly what PlayerMale_v6.fbx holds: his bone names, his parents, his joint
+# orients, his translations at 1/10 and the file's unit 1 (cm). `FBXExportScaleFactor` writes the
+# same numbers (measured: no effect), and a scaled parent would put an extra node over `Root`.
+# So for the length of an export a COPY of the skeleton is the one written: the same joints by
+# name, parent and orient, each copy's translate the original's x UNITY_SCALE through a
+# multiplyDivide, its rotate and scale wired straight - so whatever drives the original (a rig, keys,
+# layers) is baked into the copy by the exporter. The originals hold their names aside meanwhile.
+
+UNITY_SCALE = 0.1
+UNITY_ROOT = "Root"               # PlayerMale's top joint; `Hip` beneath it (Unity's Hips)
+UNITY_HOLD = "__skeldarUnityHold"
+
+
+def is_unity_skeleton(leaves):
+    """Pure: a skeleton is Unity's PlayerMale one when its top is `Root` with a `Hip` among its
+    joints. `leaves` is the joints' leaf names, the top first."""
+    leaves = list(leaves)
+    return bool(leaves) and leaves[0] == UNITY_ROOT and "Hip" in leaves[1:]
+
+
+@contextlib.contextmanager
+def unity_scaled(root):
+    """Yield the copy's joints (long paths, parents first) for the exporter to select. Everything
+    is put back - the originals' names, nothing of the copy left - however the export ends."""
+    joints = [root] + (cmds.listRelatives(root, allDescendents=True, type="joint", fullPath=True) or [])
+    joints.sort(key=lambda j: j.count("|"))
+    ids = [cmds.ls(j, uuid=True)[0] for j in joints]
+    made, held = [], []
+    try:
+        names = {}
+        for u in ids:
+            node = cmds.ls(u, long=True)[0]
+            leaf = node.split("|")[-1].split(":")[-1]
+            names[u] = leaf
+        for u in ids:                                    # the originals aside, so the copies take the names
+            node = cmds.ls(u, long=True)[0]
+            got = cmds.rename(node, node.split("|")[-1].split(":")[-1] + UNITY_HOLD, ignoreShape=True)
+            held.append((u, node.split("|")[-1]))
+        copy_of = {}
+        for u in ids:
+            src = cmds.ls(u, long=True)[0]
+            parent = cmds.listRelatives(src, parent=True, fullPath=True, type="joint")
+            parent_uuid = cmds.ls(parent[0], uuid=True)[0] if parent else None
+            under = copy_of.get(parent_uuid)
+            j = cmds.createNode("joint", name=":" + names[u], parent=under, skipSelect=True) if under \
+                else cmds.createNode("joint", name=":" + names[u], skipSelect=True)
+            j_uuid = cmds.ls(j, uuid=True)[0]
+            made.append(j_uuid)
+            copy_of[u] = cmds.ls(j_uuid, long=True)[0]
+            j = copy_of[u]
+            if cmds.ls(j)[0].split("|")[-1] != names[u]:
+                raise RuntimeError("the copy of %s came out %s" % (names[u], j))
+            cmds.setAttr(j + ".rotateOrder", cmds.getAttr(src + ".rotateOrder"))
+            cmds.setAttr(j + ".jointOrient", *cmds.getAttr(src + ".jointOrient")[0])
+            cmds.setAttr(j + ".rotateAxis", *cmds.getAttr(src + ".rotateAxis")[0])
+            cmds.setAttr(j + ".segmentScaleCompensate", cmds.getAttr(src + ".segmentScaleCompensate"))
+            md = cmds.createNode("multiplyDivide", name=":skeldarUnityScale_" + names[u], skipSelect=True)
+            made.append(cmds.ls(md, uuid=True)[0])
+            cmds.setAttr(md + ".input2", UNITY_SCALE, UNITY_SCALE, UNITY_SCALE)
+            cmds.connectAttr(src + ".translate", md + ".input1")
+            cmds.connectAttr(md + ".output", j + ".translate")
+            cmds.connectAttr(src + ".rotate", j + ".rotate")
+            cmds.connectAttr(src + ".scale", j + ".scale")
+        yield [copy_of[u] for u in ids]
+    finally:
+        for u in reversed(made):
+            node = cmds.ls(u, long=True)
+            if node and cmds.objExists(node[0]):
+                try:
+                    cmds.delete(node[0])
+                except Exception:                                # noqa: BLE001
+                    pass
+        for u, name in held:
+            node = cmds.ls(u, long=True)
+            if node:
+                cmds.rename(node[0], name, ignoreShape=True)

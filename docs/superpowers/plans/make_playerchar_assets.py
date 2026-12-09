@@ -129,6 +129,11 @@ def path(u):
 
 def skin_of(transform):
     found = cmds.ls(cmds.listHistory(transform, pruneDagObjects=True) or [], type="skinCluster")
+    if not found:      # a HIDDEN transform's history comes back without its deformers (PlayerMale's FBX)
+        for shape in cmds.listRelatives(transform, shapes=True, noIntermediate=True, fullPath=True) or []:
+            found = cmds.ls(cmds.listHistory(shape) or [], type="skinCluster")
+            if found:
+                break
     return found[0] if found else None
 
 
@@ -234,8 +239,8 @@ def copy_mesh(src, name, faces=None, tol=1e-5):
     for shape in cmds.listRelatives(du, shapes=True, fullPath=True) or []:
         if cmds.getAttr(shape + ".intermediateObject"):
             cmds.delete(shape)
-    for a in ("tx", "ty", "tz", "rx", "ry", "rz", "sx", "sy", "sz", "v"):
-        cmds.setAttr(du + "." + a, lock=False)
+    for a in ("translate", "rotate", "scale", "tx", "ty", "tz", "rx", "ry", "rz", "sx", "sy", "sz", "v"):
+        cmds.setAttr(du + "." + a, lock=False)       # the compounds too (trap 298)
     for node in [du] + (cmds.listRelatives(du, shapes=True, fullPath=True) or []):
         for attr in cmds.listAttr(node, userDefined=True) or []:
             if cmds.attributeQuery(attr, node=node, exists=True):

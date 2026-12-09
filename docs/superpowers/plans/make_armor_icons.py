@@ -51,6 +51,7 @@ def triangles(entry):
         cmds.file(entry.path, i=True, type="mayaAscii", ignoreVersion=True)
     out = []
     for mesh in cmds.ls(type="mesh", noIntermediate=True, long=True) or []:
+        own = _own_image(mesh) if getattr(entry, "texture", "") == catalog.OWN else None
         fn = om.MFnMesh(om.MSelectionList().add(mesh).getDagPath(0))
         points = fn.getPoints(om.MSpace.kWorld)
         uvs = bool(fn.numUVs())
@@ -66,8 +67,23 @@ def triangles(entry):
                         uv = (sum(u for u, _v in got) / 3.0, sum(v for _u, v in got) / 3.0)
                     except RuntimeError:
                         uv = None
-                out.append((tri, uv))
+                out.append((tri, uv, own))
     return out
+
+
+_IMAGES = {}
+
+
+def _own_image(mesh):
+    """A catalog.OWN row (2026-12-09, PlayerMale): the colour image the mesh's own material names."""
+    for engine in cmds.listConnections(mesh, type="shadingEngine") or []:
+        for node in cmds.ls(cmds.listHistory(engine) or [], type="file") or []:
+            if cmds.attributeQuery("skeldarAssetImage", node=node, exists=True) and                     cmds.getAttr(node + ".colorSpace") != "Raw":
+                path = catalog.asset_path(cmds.getAttr(node + ".skeldarAssetImage"))
+                if path not in _IMAGES:
+                    _IMAGES[path] = QImage(path)
+                return _IMAGES[path]
+    return None
 
 
 def texel(image, uv):
@@ -85,7 +101,7 @@ def view_axes(tris, clothing=False):
     thinnest axis, the longer remaining axis upright. Clothing (a skinned row, standing where the
     character wears it, facing +Z) is seen as the character is: up Y, from the front - or from
     behind when its bulk is behind (a shield on the back)."""
-    pts = [p for t, _uv in tris for p in t]
+    pts = [p for t, _uv, _i in tris for p in t]
     lo = [min(p[i] for p in pts) for i in range(3)]
     hi = [max(p[i] for p in pts) for i in range(3)]
     span = [hi[i] - lo[i] for i in range(3)]
@@ -105,11 +121,13 @@ def view_axes(tris, clothing=False):
 
 def render(entry):
     tris = triangles(entry)
-    image = QImage(entry.texture) if getattr(entry, "texture", "") else None
+    own = getattr(entry, "texture", "") == catalog.OWN
+    image = QImage(entry.texture) if getattr(entry, "texture", "") and not own else None
     if image is not None and image.isNull():
         raise RuntimeError("%s: cannot read %s" % (entry.key, entry.texture))
     right, up, toward = view_axes(tris, getattr(entry, "kind", "") == catalog.SKINNED)
-    flat = [([om.MVector(p * right, p * up, p * toward) for p in t], texel(image, uv)) for t, uv in tris]
+    flat = [([om.MVector(p * right, p * up, p * toward) for p in t], texel(img if own else image, uv))
+            for t, uv, img in tris]
     xs = [p.x for t, _c in flat for p in t]
     ys = [p.y for t, _c in flat for p in t]
     cx, cy = (min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0
@@ -136,7 +154,7 @@ def render(entry):
         if n.z < 0:
             n = -n
         shade = 0.22 + 0.85 * max(0.0, n * LIGHT)
-        spec = (0.5 if image is None else 0.18) * max(0.0, n * HALF) ** 16
+        spec = (0.5 if image is None and not own else 0.18) * max(0.0, n * HALF) ** 16
         colour = QColor.fromRgbF(*[min(1.0, base[i] * shade + spec) for i in range(3)])
         painter.setPen(QPen(colour, 0.8))
         painter.setBrush(QBrush(colour))

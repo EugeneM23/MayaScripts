@@ -355,6 +355,16 @@ def _put_time(frame):
         cmds.currentTime(frame, edit=True)
 
 
+def unity_skeleton(root):
+    """Whether `root` is a Unity skeleton (PlayerMale's: `Root` with `Hip` beneath), written in the
+    game's own file layout (fbxlayout.unity_scaled) whatever layout was asked for but "plain"."""
+    if not root or root.split("|")[-1].split(":")[-1] != fbxlayout.UNITY_ROOT             or not cmds.objExists(root):
+        return False
+    below = cmds.listRelatives(root, allDescendents=True, type="joint") or []
+    return fbxlayout.is_unity_skeleton([root.split("|")[-1].split(":")[-1]] +
+                                       [j.split("|")[-1].split(":")[-1] for j in below])
+
+
 def export_hierarchy(fbx_path, root=None, start=None, end=None, layout=LAYOUT):
     """Write `root`'s hierarchy (resolved when not given) to `fbx_path` with
     the animation baked in, and report what was written.
@@ -364,6 +374,8 @@ def export_hierarchy(fbx_path, root=None, start=None, end=None, layout=LAYOUT):
     animimport.ensure_fbx_plugin()
     if root is None:
         root = resolve_root()
+    if layout != "plain" and unity_skeleton(root):
+        layout = "unity"            # PlayerMale (2026-12-09): his file is the game's, not Cascadeur's
     if start is None or end is None:
         start, end = export_range()
     # The FBX exporter writes a selected bone's ANCESTORS into the file (measured 2026-10-02), so a
@@ -432,23 +444,31 @@ def _export_hierarchy(fbx_path, root, start, end, layout, shown=None):
                         if root_uuid else root)
             # A root standing in Cascadeur's layout already (2026-09-28, the Creep): `wrapped`
             # writes its own Null as it is, `flattened` takes it out for the plain file.
-            manager = (fbxlayout.wrapped(root_now, name) if name
-                       else fbxlayout.flattened(root_now))
-            with fbxlayout.tag_held(root_now), manager as (wrapper, layout_note):
-                if layout_note:
-                    notes.append(layout_note)
-                # the wrapper re-parented the root: every path is resolved again
-                bones = cmds.ls(joint_ids, long=True) or []
-                if not bones:
-                    bones = [(cmds.ls(root_uuid, long=True) or [root])[0]
-                             if root_uuid else root]
-                chosen = bones + ([wrapper] if wrapper else [])
-                cmds.select(chosen, replace=True)
-                # read back: the plugin may bake at another session export's rate (fbxkeys)
-                rearmed = _export_checked(fbx_path, start, end,
-                                          lambda: cmds.select(chosen, replace=True))
-                # a Null went into the file -- ours, or the one the root stands under
-                wrapper_used = fbxlayout.WRAPPER_NAME if wrapper else ""
+            if layout == "unity":
+                # PlayerMale (2026-12-09): a copy of his own skeleton at 1/10 is what is written
+                # (fbxlayout.unity_scaled); his own names, no Null over Root
+                with fbxlayout.tag_held(root_now), fbxlayout.unity_scaled(root_now) as copies:
+                    cmds.select(copies, replace=True)
+                    rearmed = _export_checked(fbx_path, start, end,
+                                              lambda: cmds.select(copies, replace=True))
+            else:
+                manager = (fbxlayout.wrapped(root_now, name) if name
+                           else fbxlayout.flattened(root_now))
+                with fbxlayout.tag_held(root_now), manager as (wrapper, layout_note):
+                    if layout_note:
+                        notes.append(layout_note)
+                    # the wrapper re-parented the root: every path is resolved again
+                    bones = cmds.ls(joint_ids, long=True) or []
+                    if not bones:
+                        bones = [(cmds.ls(root_uuid, long=True) or [root])[0]
+                                 if root_uuid else root]
+                    chosen = bones + ([wrapper] if wrapper else [])
+                    cmds.select(chosen, replace=True)
+                    # read back: the plugin may bake at another session export's rate (fbxkeys)
+                    rearmed = _export_checked(fbx_path, start, end,
+                                              lambda: cmds.select(chosen, replace=True))
+                    # a Null went into the file -- ours, or the one the root stands under
+                    wrapper_used = fbxlayout.WRAPPER_NAME if wrapper else ""
     finally:
         restored = [node for node in previous if cmds.objExists(node)]
         if restored:
@@ -470,5 +490,5 @@ def _export_hierarchy(fbx_path, root, start, end, layout, shown=None):
             "start": start, "end": end,
             "warning": warning,
             "notes": notes,
-            "layout": "cascadeur" if wrapper_used else "plain",
+            "layout": "unity" if layout == "unity" else ("cascadeur" if wrapper_used else "plain"),
             "wrapper": wrapper_used}

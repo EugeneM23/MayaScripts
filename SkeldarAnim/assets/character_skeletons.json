@@ -9502,6 +9502,730 @@ null,
 "model": "Orc_D",
 "sha1": "8ef41134d2a592e7a59c80d021df4c06047e37bd"
 },
+"PlayerMale": {
+"bones": {
+"Head": [
+"Neck",
+0.0,
+180.9092,
+-1.1562
+],
+"Hip": [
+"Root",
+-0.0,
+112.0741,
+-0.0
+],
+"Jaw": [
+"Head",
+0.0,
+181.4555,
+5.3903
+],
+"Left_Ankle": [
+"Left_Knee",
+22.4047,
+11.7252,
+0.4251
+],
+"Left_Arm": [
+"Left_Shoulder",
+18.0427,
+160.624,
+-0.8754
+],
+"Left_Eye": [
+"Head",
+3.3179,
+188.675,
+6.2317
+],
+"Left_Finger1": [
+"Left_Hand",
+63.1215,
+122.059,
+14.1846
+],
+"Left_Finger2": [
+"Left_Finger1",
+65.6377,
+119.278,
+15.3808
+],
+"Left_Finger3": [
+"Left_Finger2",
+67.6526,
+116.901,
+16.3225
+],
+"Left_ForeArm": [
+"Left_Arm",
+36.2006,
+144.3781,
+0.7908
+],
+"Left_Hand": [
+"Left_ForeArm",
+53.1108,
+129.803,
+7.5204
+],
+"Left_Knee": [
+"Left_Thigh",
+16.0738,
+60.4729,
+2.8418
+],
+"Left_Middle1": [
+"Left_Hand",
+64.3842,
+121.841,
+11.2123
+],
+"Left_Middle2": [
+"Left_Middle1",
+67.5401,
+118.474,
+12.1194
+],
+"Left_Middle3": [
+"Left_Middle2",
+69.5356,
+116.062,
+12.7492
+],
+"Left_Pinky1": [
+"Left_Hand",
+64.3742,
+121.88,
+5.6473
+],
+"Left_Pinky2": [
+"Left_Pinky1",
+66.2158,
+119.346,
+5.2124
+],
+"Left_Pinky3": [
+"Left_Pinky2",
+67.5283,
+117.929,
+4.8275
+],
+"Left_Ring1": [
+"Left_Hand",
+64.3842,
+121.841,
+8.2634
+],
+"Left_Ring2": [
+"Left_Ring1",
+68.1407,
+118.059,
+8.3101
+],
+"Left_Ring3": [
+"Left_Ring2",
+69.9962,
+116.194,
+8.3277
+],
+"Left_Shoulder": [
+"Spine4",
+9.1116,
+163.974,
+-0.8754
+],
+"Left_Thigh": [
+"Hip",
+10.3419,
+108.111,
+0.0
+],
+"Left_Thumb1": [
+"Left_Hand",
+56.9823,
+124.599,
+13.7684
+],
+"Left_Thumb2": [
+"Left_Thumb1",
+58.1224,
+121.321,
+16.0665
+],
+"Left_Thumb3": [
+"Left_Thumb2",
+59.1918,
+118.589,
+17.592
+],
+"Left_Toes": [
+"Left_Ankle",
+23.1882,
+3.8932,
+16.552
+],
+"Neck": [
+"Spine4",
+0.0,
+171.5294,
+-1.1562
+],
+"Right_Ankle": [
+"Right_Knee",
+-22.4047,
+11.7253,
+0.4251
+],
+"Right_Arm": [
+"Right_Shoulder",
+-18.0427,
+160.624,
+-0.8754
+],
+"Right_Eye": [
+"Head",
+-3.3179,
+188.675,
+6.2317
+],
+"Right_Finger1": [
+"Right_Hand",
+-63.1215,
+122.0592,
+14.1846
+],
+"Right_Finger2": [
+"Right_Finger1",
+-65.6376,
+119.2782,
+15.3808
+],
+"Right_Finger3": [
+"Right_Finger2",
+-67.6526,
+116.9009,
+16.3225
+],
+"Right_ForeArm": [
+"Right_Arm",
+-36.1957,
+144.3727,
+0.7914
+],
+"Right_Hand": [
+"Right_ForeArm",
+-53.1108,
+129.8032,
+7.5204
+],
+"Right_Knee": [
+"Right_Thigh",
+-16.0737,
+60.4729,
+2.8418
+],
+"Right_Middle1": [
+"Right_Hand",
+-64.3842,
+121.841,
+11.2123
+],
+"Right_Middle2": [
+"Right_Middle1",
+-67.5401,
+118.4742,
+12.1194
+],
+"Right_Middle3": [
+"Right_Middle2",
+-69.5355,
+116.0616,
+12.7492
+],
+"Right_Pinky1": [
+"Right_Hand",
+-64.3742,
+121.8803,
+5.6473
+],
+"Right_Pinky2": [
+"Right_Pinky1",
+-66.2158,
+119.3464,
+5.2124
+],
+"Right_Pinky3": [
+"Right_Pinky2",
+-67.5283,
+117.9292,
+4.8275
+],
+"Right_Ring1": [
+"Right_Hand",
+-64.3842,
+121.841,
+8.2634
+],
+"Right_Ring2": [
+"Right_Ring1",
+-68.1406,
+118.0587,
+8.3101
+],
+"Right_Ring3": [
+"Right_Ring2",
+-69.9962,
+116.1935,
+8.3277
+],
+"Right_Shoulder": [
+"Spine4",
+-9.1116,
+163.9739,
+-0.8754
+],
+"Right_Thigh": [
+"Hip",
+-10.3419,
+108.1105,
+-0.0
+],
+"Right_Thumb1": [
+"Right_Hand",
+-56.9822,
+124.5986,
+13.7684
+],
+"Right_Thumb2": [
+"Right_Thumb1",
+-58.1224,
+121.3211,
+16.0665
+],
+"Right_Thumb3": [
+"Right_Thumb2",
+-59.1918,
+118.5891,
+17.592
+],
+"Right_Toes": [
+"Right_Ankle",
+-23.1882,
+3.8932,
+16.552
+],
+"Root": [
+null,
+0.0,
+0.0,
+0.0
+],
+"Spine1": [
+"Hip",
+0.0,
+122.0448,
+2.8331
+],
+"Spine2": [
+"Spine1",
+0.0,
+131.3226,
+2.8331
+],
+"Spine3": [
+"Spine2",
+0.0,
+140.6712,
+2.8331
+],
+"Spine4": [
+"Spine3",
+0.0,
+150.2568,
+2.0286
+],
+"weapon_l": [
+"Left_Hand",
+58.8767,
+121.7895,
+11.6792
+],
+"weapon_r": [
+"Right_Hand",
+-58.8767,
+121.7895,
+11.6792
+]
+},
+"file": "PlayerMale_Skeleton.ma",
+"kind": "skeleton",
+"model": "PlayerMale",
+"sha1": "d336c11eb2a6e9305d5784010dd6d56c73a6c34e"
+},
+"PlayerMale_Rig": {
+"bones": {
+"Head": [
+"Neck",
+0.0,
+180.9092,
+-1.1562
+],
+"Hip": [
+"Root",
+-0.0,
+112.0741,
+-0.0
+],
+"Jaw": [
+"Head",
+0.0,
+181.4555,
+5.3903
+],
+"Left_Ankle": [
+"Left_Knee",
+22.4047,
+11.7252,
+0.4251
+],
+"Left_Arm": [
+"Left_Shoulder",
+18.0427,
+160.624,
+-0.8754
+],
+"Left_Eye": [
+"Head",
+3.3179,
+188.675,
+6.2317
+],
+"Left_Finger1": [
+"Left_Hand",
+63.1215,
+122.059,
+14.1846
+],
+"Left_Finger2": [
+"Left_Finger1",
+65.6377,
+119.278,
+15.3808
+],
+"Left_Finger3": [
+"Left_Finger2",
+67.6526,
+116.901,
+16.3225
+],
+"Left_ForeArm": [
+"Left_Arm",
+36.2006,
+144.3781,
+0.7908
+],
+"Left_Hand": [
+"Left_ForeArm",
+53.1108,
+129.803,
+7.5204
+],
+"Left_Knee": [
+"Left_Thigh",
+16.0738,
+60.4729,
+2.8418
+],
+"Left_Middle1": [
+"Left_Hand",
+64.3842,
+121.841,
+11.2123
+],
+"Left_Middle2": [
+"Left_Middle1",
+67.5401,
+118.474,
+12.1194
+],
+"Left_Middle3": [
+"Left_Middle2",
+69.5356,
+116.062,
+12.7492
+],
+"Left_Pinky1": [
+"Left_Hand",
+64.3742,
+121.88,
+5.6473
+],
+"Left_Pinky2": [
+"Left_Pinky1",
+66.2158,
+119.346,
+5.2124
+],
+"Left_Pinky3": [
+"Left_Pinky2",
+67.5283,
+117.929,
+4.8275
+],
+"Left_Ring1": [
+"Left_Hand",
+64.3842,
+121.841,
+8.2634
+],
+"Left_Ring2": [
+"Left_Ring1",
+68.1407,
+118.059,
+8.3101
+],
+"Left_Ring3": [
+"Left_Ring2",
+69.9962,
+116.194,
+8.3277
+],
+"Left_Shoulder": [
+"Spine4",
+9.1116,
+163.974,
+-0.8754
+],
+"Left_Thigh": [
+"Hip",
+10.3419,
+108.111,
+0.0
+],
+"Left_Thumb1": [
+"Left_Hand",
+56.9823,
+124.599,
+13.7684
+],
+"Left_Thumb2": [
+"Left_Thumb1",
+58.1224,
+121.321,
+16.0665
+],
+"Left_Thumb3": [
+"Left_Thumb2",
+59.1918,
+118.589,
+17.592
+],
+"Left_Toes": [
+"Left_Ankle",
+23.1882,
+3.8932,
+16.552
+],
+"Neck": [
+"Spine4",
+0.0,
+171.5294,
+-1.1562
+],
+"Right_Ankle": [
+"Right_Knee",
+-22.4047,
+11.7253,
+0.4251
+],
+"Right_Arm": [
+"Right_Shoulder",
+-18.0427,
+160.624,
+-0.8754
+],
+"Right_Eye": [
+"Head",
+-3.3179,
+188.675,
+6.2317
+],
+"Right_Finger1": [
+"Right_Hand",
+-63.1215,
+122.0592,
+14.1846
+],
+"Right_Finger2": [
+"Right_Finger1",
+-65.6376,
+119.2782,
+15.3808
+],
+"Right_Finger3": [
+"Right_Finger2",
+-67.6526,
+116.9009,
+16.3225
+],
+"Right_ForeArm": [
+"Right_Arm",
+-36.1957,
+144.3727,
+0.7914
+],
+"Right_Hand": [
+"Right_ForeArm",
+-53.1108,
+129.8032,
+7.5204
+],
+"Right_Knee": [
+"Right_Thigh",
+-16.0737,
+60.4729,
+2.8418
+],
+"Right_Middle1": [
+"Right_Hand",
+-64.3842,
+121.841,
+11.2123
+],
+"Right_Middle2": [
+"Right_Middle1",
+-67.5401,
+118.4742,
+12.1194
+],
+"Right_Middle3": [
+"Right_Middle2",
+-69.5355,
+116.0616,
+12.7492
+],
+"Right_Pinky1": [
+"Right_Hand",
+-64.3742,
+121.8803,
+5.6473
+],
+"Right_Pinky2": [
+"Right_Pinky1",
+-66.2158,
+119.3464,
+5.2124
+],
+"Right_Pinky3": [
+"Right_Pinky2",
+-67.5283,
+117.9292,
+4.8275
+],
+"Right_Ring1": [
+"Right_Hand",
+-64.3842,
+121.841,
+8.2634
+],
+"Right_Ring2": [
+"Right_Ring1",
+-68.1406,
+118.0587,
+8.3101
+],
+"Right_Ring3": [
+"Right_Ring2",
+-69.9962,
+116.1935,
+8.3277
+],
+"Right_Shoulder": [
+"Spine4",
+-9.1116,
+163.9739,
+-0.8754
+],
+"Right_Thigh": [
+"Hip",
+-10.3419,
+108.1105,
+-0.0
+],
+"Right_Thumb1": [
+"Right_Hand",
+-56.9822,
+124.5986,
+13.7684
+],
+"Right_Thumb2": [
+"Right_Thumb1",
+-58.1224,
+121.3211,
+16.0665
+],
+"Right_Thumb3": [
+"Right_Thumb2",
+-59.1918,
+118.5891,
+17.592
+],
+"Right_Toes": [
+"Right_Ankle",
+-23.1882,
+3.8932,
+16.552
+],
+"Root": [
+null,
+0.0,
+0.0,
+0.0
+],
+"Spine1": [
+"Hip",
+0.0,
+122.0448,
+2.8331
+],
+"Spine2": [
+"Spine1",
+0.0,
+131.3226,
+2.8331
+],
+"Spine3": [
+"Spine2",
+0.0,
+140.6712,
+2.8331
+],
+"Spine4": [
+"Spine3",
+0.0,
+150.2568,
+2.0286
+],
+"weapon_l": [
+"Left_Hand",
+58.8767,
+121.7895,
+11.6792
+],
+"weapon_r": [
+"Right_Hand",
+-58.8767,
+121.7895,
+11.6792
+]
+},
+"file": "PlayerMale_Rig.ma",
+"kind": "rig",
+"model": "PlayerMale",
+"sha1": "0f4f8c673d02b8ec4c0e5ddd3d0bdbde783edcf6"
+},
 "Playerchar": {
 "bones": {
 "ball_l": [

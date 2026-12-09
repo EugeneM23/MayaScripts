@@ -158,6 +158,15 @@ CHARACTERS = [
     # sources/fighter/. Spec 2026-11-11-fighter-design.md. His skin since 2026-11-30 is
     # SK_Brute_proto11's (make_fighter_reskin.py: the same skeleton, the jaw onto its turn).
     Character("Fighter_Rig", "Fighter [rig]", "Fighter_Rig.ma", "rig", model="Fighter"),
+    # PlayerMale (2026-12-09, «нужно интегрировать персонажа в наш пайплайн»): the Lugal hero out of
+    # the Unity project (PlayerMale_v6.fbx), on HIS OWN skeleton - Unity's Humanoid avatar maps it by
+    # bone name - 57 joints `Root > Hip > Spine1..4 ...` plus weapon_r / weapon_l in UE's axes, at x10
+    # (175 cm; the Unity export divides again). His own AdvancedSkeleton rig by the 2026-09-05
+    # procedure, a head switch on Main (Head 1..3), his Unity textures. Built by
+    # docs/superpowers/plans/make_playermale_assets.py + rebuild_playermale_rig.py from
+    # sources/playermale/. Spec 2026-12-09-playermale-native-design.md.
+    Character("PlayerMale_Rig", "PlayerMale [rig]", "PlayerMale_Rig.ma", "rig",
+              textured=True, model="PlayerMale"),
     # The same two meshes in the same maps as the rig (2026-09-30).
     Character("Manny", "Manny UE5 [skeleton]", "Manny_Skeleton.ma",
               "skeleton", textured=True, model="Manny"),
@@ -192,6 +201,9 @@ CHARACTERS = [
               textured=True, model="Swordman"),
     # The Fighter without his rig (2026-11-11): |root with his 82 joints, |Fighter_Body beside it.
     Character("Fighter", "Fighter [skeleton]", "Fighter_Skeleton.ma", "skeleton", model="Fighter"),
+    # PlayerMale without his rig (2026-12-09): |Root with his 59 joints, the body and heads beside it.
+    Character("PlayerMale", "PlayerMale [skeleton]", "PlayerMale_Skeleton.ma", "skeleton",
+              textured=True, model="PlayerMale"),
     # 68 joints, exported once from /Game/SwordAnimsetPro/UE4_Mannequin/
     # Mesh/SK_Mannequin in the animator's own project: spine_01..03, no
     # metacarpals, no neck_02, one twist per segment. The pack animations
@@ -222,6 +234,7 @@ MODELS = [Model("Manny", "Manny"), Model("Creep", "Creep"), Model("Creep2", "Cre
           Model("MainHero", "Main Hero"),
           Model("Swordman", "Swordman"),
           Model("Fighter", "Fighter"),
+          Model("PlayerMale", "PlayerMale"),
           Model("UE4_Mannequin", "UE4 Mannequin"), Model(AUTO, "Auto")]
 
 
@@ -446,6 +459,10 @@ SOCKET_TURN = (90.0, 0.0, 0.0)
 # the skins onto the wearer's bones (a skeleton of the same proportions only),
 # and `bone` is just the bone its armor space follows.
 RIGID, SKINNED = "rigid", "skinned"
+# A row whose `texture` is OWN arrives in the materials its asset carries (several images, named
+# relatively and pointed at the installed copy on Equip - `colour.relink_images`), never one image
+# laid over the whole piece (2026-12-09, PlayerMale's outfits wear two or three maps each).
+OWN = "own"
 Armor = collections.namedtuple("Armor", "key label path bone slot texture kind",
                                defaults=("", RIGID))
 
@@ -491,6 +508,44 @@ ARMOR = [
           "spine_03", "back", _asset_path("MainHero/MainHero_Outfit_Color.jpg"), SKINNED),
     Armor("MainHero_Skirt", "Hero Skirt", _asset_path("Armor/MainHero_Skirt.ma"),
           "pelvis", "waist", _asset_path("MainHero/MainHero_Outfit_Color.jpg"), SKINNED),
+    # PlayerMale's hair, outfits and details (2026-12-09), each in the materials its asset carries
+    # (catalog.OWN: an outfit wears two or three maps). Built by make_playermale_assets.py armor <key>.
+    Armor("PlayerMale_Hair1", "PlayerMale Hair 1", _asset_path("Armor/PlayerMale_Hair1.ma"),
+          "Head", "pm_hair", OWN, SKINNED),
+    Armor("PlayerMale_Hair2", "PlayerMale Hair 2", _asset_path("Armor/PlayerMale_Hair2.ma"),
+          "Head", "pm_hair", OWN, SKINNED),
+    Armor("PlayerMale_Hair3", "PlayerMale Hair 3", _asset_path("Armor/PlayerMale_Hair3.ma"),
+          "Head", "pm_hair", OWN, SKINNED),
+    Armor("PlayerMale_Hair4", "PlayerMale Hair 4", _asset_path("Armor/PlayerMale_Hair4.ma"),
+          "Head", "pm_hair", OWN, SKINNED),
+    Armor("PlayerMale_Outfit1", "PlayerMale Outfit 1", _asset_path("Armor/PlayerMale_Outfit1.ma"),
+          "Spine3", "pm_outfit", OWN, SKINNED),
+    Armor("PlayerMale_Outfit2", "PlayerMale Outfit 2", _asset_path("Armor/PlayerMale_Outfit2.ma"),
+          "Spine3", "pm_outfit", OWN, SKINNED),
+    Armor("PlayerMale_Outfit3", "PlayerMale Outfit 3", _asset_path("Armor/PlayerMale_Outfit3.ma"),
+          "Spine3", "pm_outfit", OWN, SKINNED),
+    Armor("PlayerMale_Outfit4", "PlayerMale Outfit 4", _asset_path("Armor/PlayerMale_Outfit4.ma"),
+          "Spine3", "pm_outfit", OWN, SKINNED),
+    Armor("PlayerMale_Skirt", "PlayerMale Skirt", _asset_path("Armor/PlayerMale_Skirt.ma"),
+          "Hip", "pm_skirt", OWN, SKINNED),
+    Armor("PlayerMale_Pants", "PlayerMale Pants", _asset_path("Armor/PlayerMale_Pants.ma"),
+          "Hip", "pm_pants", OWN, SKINNED),
+    Armor("PlayerMale_Pants2", "PlayerMale Pants 2", _asset_path("Armor/PlayerMale_Pants2.ma"),
+          "Hip", "pm_pants", OWN, SKINNED),
+    Armor("PlayerMale_PantsSmall", "PlayerMale Small Pants", _asset_path("Armor/PlayerMale_PantsSmall.ma"),
+          "Hip", "pm_pants", OWN, SKINNED),
+    Armor("PlayerMale_Turban", "PlayerMale Turban", _asset_path("Armor/PlayerMale_Turban.ma"),
+          "Head", "pm_headwear", OWN, SKINNED),
+    Armor("PlayerMale_Helmet", "PlayerMale Helmet", _asset_path("Armor/PlayerMale_Helmet.ma"),
+          "Head", "pm_headwear", OWN, SKINNED),
+    Armor("PlayerMale_Headband", "PlayerMale Headband", _asset_path("Armor/PlayerMale_Headband.ma"),
+          "Head", "pm_headwear", OWN, SKINNED),
+    Armor("PlayerMale_Crown", "PlayerMale Crown", _asset_path("Armor/PlayerMale_Crown.ma"),
+          "Head", "pm_headwear", OWN, SKINNED),
+    Armor("PlayerMale_FaceScarf", "PlayerMale Face Scarf", _asset_path("Armor/PlayerMale_FaceScarf.ma"),
+          "Head", "pm_face", OWN, SKINNED),
+    Armor("PlayerMale_ChestScarf", "PlayerMale Chest Scarf", _asset_path("Armor/PlayerMale_ChestScarf.ma"),
+          "Spine3", "pm_scarf", OWN, SKINNED),
 ]
 
 
@@ -564,6 +619,8 @@ def missing(entry):
     if not os.path.isfile(entry.path):
         return entry.path
     texture = getattr(entry, "texture", "")
+    if texture == OWN:
+        return ""
     return texture if texture and not os.path.isfile(texture) else ""
 
 

@@ -54,6 +54,7 @@ LAYER = "PlayerMale_Skeleton"
 AS_LAYER = "AS_DeformSkeleton"
 TIP_FACTOR = 0.8                # a fingertip this far past the last joint, in units of the phalanx before it
 EYE_END = 1.0                   # EyeEnd this far in front of the eye (world +Z)
+UNIT = 1.0                      # the skeleton's scale against the FBX's 17.5-unit figure (10 for the shipped x10 asset)
 
 # fit joint -> game joint, without the side prefix.  The fit skeleton is right-side only.
 ROWS = [("Root", "Hip"), ("Spine1", "Spine1"), ("Spine2", "Spine2"), ("Spine3", "Spine3"), ("Chest", "Spine4"),
@@ -219,15 +220,15 @@ def end_positions():
     head, jaw, eye = P("Head"), P("Jaw"), P("Right_Eye")
     pts = _mesh_points(HEAD_MESH)
     ends["HeadEnd"] = om.MVector(0.0, max(q.y for q in pts), head.z)
-    front = [q for q in pts if abs(q.x) < 0.25 and jaw.y - 1.5 < q.y < jaw.y]
+    front = [q for q in pts if abs(q.x) < 0.25 * UNIT and jaw.y - 1.5 * UNIT < q.y < jaw.y]
     chin = max(front, key=lambda q: q.z - 0.5 * q.y)            # the front-most low point of the face
     ends["JawEnd"] = om.MVector(0.0, chin.y, chin.z)
-    ends["EyeEnd"] = eye + om.MVector(0.0, 0.0, EYE_END)
+    ends["EyeEnd"] = eye + om.MVector(0.0, 0.0, EYE_END * UNIT)
     for as_name, game_name in FINGERS:
         j2, j3 = P("Right_%s2" % game_name), P("Right_%s3" % game_name)
         ends["%sFinger4" % as_name] = j3 + (j3 - j2) * TIP_FACTOR
     ankle, toes = P("Right_Ankle"), P("Right_Toes")
-    sole = [q for q in _mesh_points(FOOT_MESH) if q.x < 0 and abs(q.x - ankle.x) < 1.5 and q.y < ankle.y - 0.7]
+    sole = [q for q in _mesh_points(FOOT_MESH) if q.x < 0 and abs(q.x - ankle.x) < 1.5 * UNIT and q.y < ankle.y - 0.7 * UNIT]
     floor = min(q.y for q in sole)
     ends["ToesEnd"] = om.MVector(toes.x, floor, max(q.z for q in sole))
     ends["Heel"] = om.MVector(ankle.x, floor, min(q.z for q in sole))

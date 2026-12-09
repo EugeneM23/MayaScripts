@@ -387,8 +387,21 @@ def _take_off_slot(root, entry):
     return replaced
 
 
+def _own_images(piece):
+    """The file nodes the piece's meshes wear, pointed at the installed copy; the viewport's Textures on."""
+    files = set()
+    for shape in cmds.listRelatives(piece, allDescendents=True, type="mesh", fullPath=True) or []:
+        for engine in cmds.listConnections(shape, type="shadingEngine") or []:
+            files.update(cmds.ls(cmds.listHistory(engine) or [], type="file") or [])
+    colouring.relink_images(sorted(files), catalog.asset_path)
+    colouring.show_textures()
+    return "its own textures"
+
+
 def _paint(piece, entry, rgb):
     texture = getattr(entry, "texture", "")
+    if texture == catalog.OWN:
+        return _own_images(piece)
     if texture:
         colouring.paint_texture_nodes([piece], texture, entry.key)
         return "its texture"
