@@ -42,6 +42,7 @@ HELD_MIN = 1               # frames: the body still over this many at an end is 
 LOOP_WINDOW = 2            # frames either side of a candidate pair in the loop distance
 LOOP_TIE = 1.2             # of the least distance: the loops within it (+ LOOP_SLACK) are candidates...
 LOOP_SLACK = 0.5           # cm: ...the fewest strides among them, the longest of those, is cut
+LOOP_MOVING = 0.5          # of the clip's p90 root speed: a loop's root moves at least this fast on average
 LOW_TOL = 2.5              # cm: a foot point this near its own lowest is down
 MOVING = 0.05              # cm: a local translation moving less is still (its series left alone)
 OFFSET_TOL = (1.0, 0.1)    # cm, share of the bone: a bone this much longer or shorter than its opposite
@@ -280,6 +281,12 @@ def loop_window(worlds, c):
     cost = np.sqrt(total / np.maximum(count, 1.0) / width)
     i, j = np.meshgrid(np.arange(frames), np.arange(frames), indexing="ij")
     valid = j >= i + MIN_CYCLE
+    speed = np.linalg.norm(np.diff(_flat(worlds[c.root, :, 3, :3], c.up), axis=0), axis=1)
+    fast = float(np.percentile(speed, 90)) if speed.size else 0.0
+    if fast > 0.0:                         # a stop's still tail is no loop of its run (2026-12-09)
+        path = np.concatenate([[0.0], np.cumsum(speed)])
+        moving = (path[j] - path[i]) >= LOOP_MOVING * fast * (j - i)
+        valid &= moving
     strides = np.zeros((frames, frames), int)
     onsets = _onsets(worlds, c)
     if onsets is not None:

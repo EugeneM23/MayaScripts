@@ -133,6 +133,25 @@ class LoopTests(unittest.TestCase):
         walk = wm.analyse(out)
         self.assertAlmostEqual(float(np.linalg.norm(walk.travel)), 120.0, delta=0.5)
 
+    def test_a_stop_s_still_tail_is_not_its_loop(self):
+        # a stop: 1.6 cycles of walking, then the body standing - not still to the digit (a breath), so no
+        # held end is cut; the still tail read as the closest "loop" and the walk travelled 0 cm (2026-12-09)
+        worlds = walker_worlds()
+        travel = worlds[IDX["root"], P, 3, :3] - worlds[IDX["root"], 0, 3, :3]
+        second = worlds[:, 1:16].copy()
+        second[:, :, 3, :3] += travel
+        walk = np.concatenate([worlds, second], axis=1)
+        tail = np.repeat(walk[:, -1:], 60, axis=1).copy()
+        breath = 0.05 * np.sin(np.arange(60) * 0.3)
+        tail[:, :, 3, 1] += breath[None, :]
+        for side, at in (("l", 10), ("r", 30)):            # it shuffles its feet: each comes down once more
+            for name in ("foot_" + side, "ball_" + side):
+                if name in IDX:
+                    tail[IDX[name], at:at + 6, 3, 1] += 5.0
+        out, report = run(np.concatenate([walk, tail], axis=1))
+        walk = wm.analyse(out)
+        self.assertGreater(float(np.linalg.norm(walk.travel)), 60.0, report.text())
+
     def test_a_take_of_many_cycles_gives_one(self):
         worlds = walker_worlds()
         travel = worlds[IDX["root"], P, 3, :3] - worlds[IDX["root"], 0, 3, :3]
