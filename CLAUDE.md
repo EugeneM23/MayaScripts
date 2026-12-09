@@ -19106,3 +19106,19 @@ else clothing; **weapon bones as in UE5's skeleton**. Then «Делай все �
   clip's to 0.00 deg (the old map, the control: 155.34). `verify_skeleton_conventions.py` 122/122,
   `verify_playermale.py` 13/13, `tests/test_playermale.BareFinger`. A skeleton already keyed the old way keeps
   its broken fingers: transfer the clip again.
+- **…and his palm and his sword** (2026-12-09, «Оружие теперь совпадает?» - it did not). Measured on a UE clip:
+  - **the skeleton road** took a UE clip's FIRST FRAME for its rest (`choose_rest`), and a sword clip's
+    first frame holds the hands turned on the hilt: his palm came out up to 92 deg rolled against the clip's
+    (the fingers still pointing right). A clip on UE's names now rests on Manny's bind
+    (`skeletonimport.ue_rest`, `UE_REST` "ueBind", the shipped template carried onto where the clip's root
+    stands; a joint the template lacks - Atone's `joint` - rests on its parent as it stands at the first frame);
+  - **the foreign road drove no weapon bone** - his sword stood at its bind in the hand, 117 deg off the clip's
+    - and **the rig road copied the weapon's pose relative to its parent**, which on his `Right_Hand` (other
+    axes than UE's `hand_r`) stood it 152 deg off. Both now take the place from the fist
+    (`W_clip . P_clip^-1 . K . P_ours`, `skeletonimport.weapon_offset`: K from Manny's bind relation and his
+    own, his sockets being built at Manny's relation to the fist) and the turn the clip weapon's own (both in
+    UE's axes): `skeletonimport._carry_weapons`, `maya_rig_retarget._foreign_hand_driver` (only for a weapon bone
+    whose parent is not UE's hand - a UE-named rig keeps its local copy).
+  - After: the weapon bones 0.000 deg off the clip's on both roads, his palms 0.88, every finger 0.000, the sword
+    on his own socket (10.71 cm from the hand) through the take. `verify_playermale.py` **15/15** (gates 14, 15),
+    `verify_skeleton_conventions.py` 122/122, `tests/test_playermale.WeaponOffset`.

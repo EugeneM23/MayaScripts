@@ -256,6 +256,37 @@ def _parent_space_driver(src, dst):
     return driver, [driver, dm, mm]
 
 
+def _foreign_hand_driver(src, dst):
+    """(driver, nodes) carrying a UE weapon bone onto a weapon bone whose parent is a hand of
+    another convention (his `Right_Hand` against UE's `hand_r`): `W_src . P_src^-1 . K . P_dst`,
+    K the fist relation (`skeletonimport.weapon_offset`, at Manny's and the rig's binds). None
+    for any other pair - a UE-named rig's hand is UE's, and the local copy holds there."""
+    from maya_uebridge import skeletonimport as si
+    name = si.leaf(dst)
+    src_parent = cmds.listRelatives(src, parent=True, fullPath=True) or []
+    dst_parent = cmds.listRelatives(dst, parent=True, fullPath=True) or []
+    if name not in si.WEAPON_BONES or not src_parent or not dst_parent:
+        return None
+    hand = "hand_" + name[-1]
+    if si.leaf(src_parent[0]) != hand or si.leaf(dst_parent[0]) == hand:
+        return None
+    rest = si._rest_of_target([dst, dst_parent[0]])
+    template = si._template_worlds()
+    if dst not in rest or dst_parent[0] not in rest or name not in template or hand not in template:
+        return None
+    k = si.weapon_offset(template[name], template[hand], rest[dst], rest[dst_parent[0]])
+    mm = cmds.createNode("multMatrix", skipSelect=True)
+    cmds.connectAttr(src + ".worldMatrix[0]", mm + ".matrixIn[0]")
+    cmds.connectAttr(src_parent[0] + ".worldInverseMatrix[0]", mm + ".matrixIn[1]")
+    cmds.setAttr(mm + ".matrixIn[2]", list(k), type="matrix")
+    cmds.connectAttr(dst_parent[0] + ".worldMatrix[0]", mm + ".matrixIn[3]")
+    dm = cmds.createNode("decomposeMatrix", skipSelect=True)
+    cmds.connectAttr(mm + ".matrixSum", dm + ".inputMatrix")
+    driver = cmds.createNode("transform", name="rrtWeaponDriver", skipSelect=True)
+    cmds.connectAttr(dm + ".outputTranslate", driver + ".translate")
+    return driver, [driver, dm, mm]
+
+
 def transfer_bone(src, dst, start, end, relative=False):
     """One rig bone onto one source bone's track (`transfer_bones` with one pair)."""
     transfer_bones([(src, dst)], start, end, relative=relative)
@@ -281,6 +312,15 @@ def transfer_bones(pairs, start, end, relative=False):
     cmds.cutKey(dsts, attribute=_CHANNELS, clear=True)
     constraints, temp = [], []
     for src, dst in pairs:
+        foreign = _foreign_hand_driver(src, dst) if relative else None
+        if foreign:
+            # a weapon bone on a hand of another convention (PlayerMale, 2026-12-09): its place from
+            # the fist, its turn the clip weapon's own - copied relative to his hand it stood 152 deg off
+            driver, nodes = foreign
+            temp.extend(nodes)
+            constraints.append(cmds.pointConstraint(driver, dst)[0])
+            constraints.append(cmds.orientConstraint(src, dst)[0])
+            continue
         driver, nodes = (_parent_space_driver(src, dst) if relative else (src, []))
         temp.extend(nodes)
         constraints.append(cmds.parentConstraint(driver, dst)[0])

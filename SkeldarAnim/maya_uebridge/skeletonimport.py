@@ -734,6 +734,47 @@ def _source_rests(paths):
         bound = False
     if bound and all(cmds.attributeQuery("bindPose", node=p, exists=True) for p in paths):
         out["bindPose"] = dict((p, list(cmds.getAttr(p + ".bindPose"))) for p in paths)
+    manny = ue_rest(paths)
+    if manny:
+        out[UE_REST] = manny
+    return out
+
+
+UE_REST = "ueBind"
+
+
+def ue_rest(paths):
+    """{path: world matrix} of Manny's bind for a clip on UE's names (every limb by name, every
+    joint in the shipped template), carried onto where the clip's root stands; {} for any other.
+    PlayerMale, 2026-12-09: a UE clip has no bind of its own, and its FIRST FRAME taken for the
+    rest put a sword grip's turned hands into the rest - his hand rolled up to 92 deg against the
+    clip's, the fingers still pointing right, the sword in it 95 deg off."""
+    import maya.api.OpenMaya as om
+    import maya_skeletonmap as skelmap
+    if not paths or not skelmap.covers_ue_core([leaf(p) for p in paths]):
+        return {}
+    template = _template_worlds()
+    top = min(paths, key=lambda p: p.count("|"))
+    if leaf(top) not in template:
+        return {}
+    above = cmds.listRelatives(top, parent=True, fullPath=True)
+    carry = om.MMatrix(_world(above[0])) if above else om.MMatrix()
+    parents = skelmap.parent_map(paths)
+    first = cmds.findKeyframe(paths, which="first") if (
+        cmds.keyframe(paths, query=True, keyframeCount=True) or 0) else None
+    out = {}
+    for path in sorted(paths, key=lambda p: (p.count("|"), p)):
+        if leaf(path) in template:
+            out[path] = list(om.MMatrix(template[leaf(path)]) * carry)
+            continue
+        # a joint Manny has none of (Atone's own `joint`): on its parent's rest, as it stands
+        parent = parents.get(path)
+        if parent not in out:
+            return {}
+        at = {"time": first} if first is not None else {}
+        local = om.MMatrix(cmds.getAttr(path + ".worldMatrix[0]", **at)) * om.MMatrix(
+            cmds.getAttr(parent + ".worldMatrix[0]", **at)).inverse()
+        out[path] = list(local * om.MMatrix(out[parent]))
     return out
 
 
@@ -850,6 +891,8 @@ def transfer_foreign(source_root, target_root, start, end, mode=None):
     choice, _scores = skelmap.choose_rest(
         dict((name, dict((n, tuple(rest[ts[1]][12:15])) for n, ts in canon.items()))
              for name, rest in rests.items()), target_pos)
+    if UE_REST in rests:
+        choice = UE_REST            # a UE clip's own rest is UE's bind, never a guess among frames
     source_rest = rests[choice or "jointOrient"]
     # the size, read without the pose (`size_ratio`: the pelvis over the floor in a
     # rest that STANDS on it, else the legs' lengths) - the chosen rest may be a
@@ -894,7 +937,7 @@ def transfer_foreign(source_root, target_root, start, end, mode=None):
 
     def now(path):
         return cmds.ls(uuids[path], long=True)[0]
-    constraints, driven = [], []
+    constraints, driven, temp = [], [], []
     root_note = ""
     try:
         for name, (t, s) in sorted(canon.items()):
@@ -925,6 +968,12 @@ def transfer_foreign(source_root, target_root, start, end, mode=None):
                 " (%s never moves)" % leaf(found.mapping["root"])
                 if "root" in found.mapping else "")
         driven.append(target_root)
+        weapons = _carry_weapons(source_paths, target_paths, target_rest, now, temp)
+        for t, c in weapons:
+            if t not in driven:
+                _cut_time_keys(t)
+                driven.append(t)
+            constraints.append(c)
         maya_timewarp.call(cmds.bakeResults, driven, time=(start, end), simulation=True, sampleBy=1,
                          disableImplicitControl=True, preserveOutsideKeys=False,
                          sparseAnimCurveBake=False, attribute=list(CHANNELS))
@@ -932,6 +981,9 @@ def transfer_foreign(source_root, target_root, start, end, mode=None):
         existing = [c for c in constraints if cmds.objExists(c)]
         if existing:
             cmds.delete(existing)
+        gone = [n for n in temp if cmds.objExists(n)]
+        if gone:
+            cmds.delete(gone)
         if wrapper is not None and cmds.objExists(wrapper):
             top = cmds.ls(uuids[source_root], long=True)[0]
             if above:
@@ -945,6 +997,73 @@ def transfer_foreign(source_root, target_root, start, end, mode=None):
     return dict(twin=False, moved=len(driven), skipped=[], missing=missing,
                 convention=found.convention, rest=choice, scale=scale, root=root_note,
                 sized=sized, mode=mode)
+
+
+WEAPON_BONES = ("weapon_r", "weapon_l")
+
+
+def _template_worlds():
+    """{UE bone: world matrix (16 floats)} of Manny's bind (the shipped template)."""
+    import json
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "assets", "manny_skeleton_template.json")
+    with open(path) as handle:
+        return dict((j["name"], j["world_matrix"]) for j in json.load(handle)["joints"])
+
+
+def weapon_offset(manny_weapon, manny_hand, our_weapon, our_hand):
+    """Pure-ish: K = Ls0^-1 . Lo0, the constant that carries a UE weapon bone's pose in its hand
+    onto ours (row vectors): our weapon in our hand = L_clip . K, where Ls0 is Manny's weapon in
+    his hand at the bind and Lo0 ours in ours (a native skeleton's sockets are built at Manny's
+    relation to the fist, so the two weapon frames are one frame against the fist)."""
+    import maya.api.OpenMaya as om
+    ls0 = om.MMatrix(manny_weapon) * om.MMatrix(manny_hand).inverse()
+    lo0 = om.MMatrix(our_weapon) * om.MMatrix(our_hand).inverse()
+    return ls0.inverse() * lo0
+
+
+def _carry_weapons(source_paths, target_paths, target_rest, now, temp):
+    """[(target weapon bone, its constraint)] for a clip's UE weapon bones onto a skeleton of
+    another convention (PlayerMale, 2026-12-09: the foreign road drove no weapon bone, so his
+    sword stood at its bind in the hand while the clip's turned - 117 deg off): each target
+    weapon bone at `W_clip . P_clip^-1 . K . P_ours` (`weapon_offset`). Only for a clip whose
+    weapon bones hang on UE hands, and a target that has the same leaves."""
+    source = dict((leaf(p), p) for p in source_paths)
+    target = dict((leaf(p), p) for p in target_paths)
+    template = None
+    out = []
+    for bone in WEAPON_BONES:
+        hand = "hand_" + bone[-1]
+        if bone not in source or bone not in target or hand not in source:
+            continue
+        src_parent = cmds.listRelatives(now(source[bone]), parent=True, fullPath=True) or []
+        dst_parent = cmds.listRelatives(target[bone], parent=True, fullPath=True) or []
+        if not src_parent or leaf(src_parent[0]) != hand or not dst_parent                 or dst_parent[0] not in target_rest or target[bone] not in target_rest:
+            continue
+        template = template or _template_worlds()
+        if bone not in template or hand not in template:
+            continue
+        k = weapon_offset(template[bone], template[hand], target_rest[target[bone]],
+                          target_rest[dst_parent[0]])
+        mm = cmds.createNode("multMatrix", skipSelect=True)
+        cmds.connectAttr(now(source[bone]) + ".worldMatrix[0]", mm + ".matrixIn[0]")
+        cmds.connectAttr(src_parent[0] + ".worldInverseMatrix[0]", mm + ".matrixIn[1]")
+        cmds.setAttr(mm + ".matrixIn[2]", list(k), type="matrix")
+        cmds.connectAttr(dst_parent[0] + ".worldMatrix[0]", mm + ".matrixIn[3]")
+        dm = cmds.createNode("decomposeMatrix", skipSelect=True)
+        cmds.connectAttr(mm + ".matrixSum", dm + ".inputMatrix")
+        driver = cmds.createNode("transform", name="skeldarWeaponDriver", skipSelect=True)
+        cmds.connectAttr(dm + ".outputTranslate", driver + ".translate")
+        cmds.connectAttr(dm + ".outputRotate", driver + ".rotate")
+        temp.extend([driver, dm, mm])
+        # the place from the fist (above), the turn the clip weapon's own: both weapon bones are in
+        # UE's axes, and the fist relation alone left the sword 5-7 deg off the clip's (his hand's
+        # own proportions)
+        out.append((target[bone], cmds.pointConstraint(driver, target[bone],
+                                                      maintainOffset=False)[0]))
+        out.append((target[bone], cmds.orientConstraint(now(source[bone]), target[bone],
+                                                       maintainOffset=False)[0]))
+    return out
 
 
 MIXAMO_CONVENTIONS = ("mixamo", "motionbuilder_hik")   # maya_asretarget's own MIXAMO road

@@ -93,6 +93,32 @@ def bones_of(root):
                 for p in [root] + (cmds.listRelatives(root, ad=True, type="joint", fullPath=True) or []))
 
 
+def turn(a, b):
+    qa = om.MTransformationMatrix(wm(a)).rotation(asQuaternion=True)
+    qb = om.MTransformationMatrix(wm(b)).rotation(asQuaternion=True)
+    d = qa.inverse() * qb
+    return math.degrees(2 * math.acos(min(1.0, abs(d.w))))
+
+
+def palm(hand, idx, pky, mid):
+    g = (pos(idx) - pos(pky)).normal()
+    return ((pos(mid) - pos(hand)).normal() ^ g).normal()
+
+
+def hands_and_weapons(S, H):
+    """(worst weapon turn against the clip's, worst palm normal angle) over the take: 2026-12-09,
+    the sword 152 deg off on the rig and 117 on the skeleton, the palm 92 on the skeleton."""
+    weapon = palm_off = 0.0
+    for t in range(int(first), int(last) + 1, 6):
+        cmds.currentTime(t)
+        for side, his in (("r", "Right_"), ("l", "Left_")):
+            weapon = max(weapon, turn(S["weapon_" + side], H["weapon_" + side]))
+            a = palm(S["hand_" + side], S["index_01_" + side], S["pinky_01_" + side], S["middle_01_" + side])
+            b = palm(H[his + "Hand"], H[his + "Finger1"], H[his + "Pinky1"], H[his + "Middle1"])
+            palm_off = max(palm_off, math.degrees(math.acos(max(-1.0, min(1.0, a * b)))))
+    return weapon, palm_off
+
+
 def import_fbx(path, ns):
     before = set(cmds.ls(long=True, dag=True))
     cmds.namespace(add=ns)
@@ -226,6 +252,9 @@ gate(6, ok and worst_dir < 2.0 and worst_len < 0.05,
      "the Retarget button (%d..%d): his limbs pointing as the clip's to %.3f deg (worst %s), his lengths kept "
      "to %.5f cm (worst %s)" % (first, last, worst_dir, worst_at, worst_len, len_at))
 gate(7, moved < 1e-6, "his second rig and the Manny did not move: %.9f" % moved)
+w6, p6 = hands_and_weapons(S, H)
+gate(14, w6 < 0.05 and p6 < 2.0, "the Retarget button: his weapon bones turn as the clip's to %.3f deg, his palms "
+     "to %.2f deg" % (w6, p6))
 
 # 8: the take to Unity
 before = sorted(cmds.ls(long=True))
@@ -326,6 +355,29 @@ for i, t in enumerate((0, 10)):
     worst = max(worst, (pos(Hh["Right_Hand"]) - track[i]).length())
 gate(12, cmds.getAttr(ns12 + ":FKIKArm_R.FKIKBlend") > 9.99 and worst < 0.1,
      "his right arm switched to IK, the hand kept to %.4f cm" % worst)
+
+# 15: the skeleton road (a UE clip onto his bare skeleton): the fingers, the palms, the weapon bones
+cmds.file(new=True, force=True)
+from maya_uebridge import skeletonimport  # noqa: E402
+character.add_character(skel_row)
+tgt = [r for r in cmds.ls(type="joint", long=True) if r.split("|")[-1] == "Root"][0]
+clip_nodes = import_fbx(CLIP, "clip")
+src = min((j for j in clip_nodes if cmds.nodeType(j) == "joint" and not cmds.listRelatives(j, parent=True, type="joint")),
+          key=lambda j: j.count("|"))
+S, K = bones_of(src), bones_of(tgt)
+info15 = skeletonimport.transfer(src, tgt, first, last)
+fingers = 0.0
+for t in range(int(first), int(last) + 1, 6):
+    cmds.currentTime(t)
+    for side, ue in (("Right_", "_r"), ("Left_", "_l")):
+        for his, u in (("Finger", "index"), ("Middle", "middle"), ("Ring", "ring"), ("Pinky", "pinky")):
+            d1 = (pos(K[side + his + "2"]) - pos(K[side + his + "1"])).normal()
+            d2 = (pos(S["%s_02%s" % (u, ue)]) - pos(S["%s_01%s" % (u, ue)])).normal()
+            fingers = max(fingers, math.degrees(math.acos(max(-1.0, min(1.0, d1 * d2)))))
+w15, p15 = hands_and_weapons(S, K)
+gate(15, info15.get("rest") == "ueBind" and fingers < 0.05 and w15 < 0.05 and p15 < 2.0,
+     "the skeleton road (rest %s): every finger as the clip's to %.3f deg, the weapon bones %.3f, the palms %.2f"
+     % (info15.get("rest"), fingers, w15, p15))
 
 # 13: Delete character through the body
 cmds.file(new=True, force=True)

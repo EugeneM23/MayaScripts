@@ -100,3 +100,23 @@ class BareFinger(unittest.TestCase):
             for i in (1, 2, 3):
                 self.assertEqual(got["index_0%d%s" % (i, ue)], "%sFinger%d" % (side, i))
                 self.assertEqual(got["middle_0%d%s" % (i, ue)], "%sMiddle%d" % (side, i))
+
+
+@unittest.skipUnless(HAVE_MAYA, "needs mayapy")
+class WeaponOffset(unittest.TestCase):
+    """K carries a UE weapon bone's pose in its hand onto ours: identity when the two relations
+    are one; the bind relation of ours when the clip's is Manny's."""
+
+    def test_the_same_relation_is_identity(self):
+        import maya.api.OpenMaya as om
+        from maya_uebridge import skeletonimport as si
+        hand = list(om.MEulerRotation(0.3, 0.2, 0.1).asMatrix())
+        weapon = om.MMatrix(om.MEulerRotation(0.1, 0.5, 0.0).asMatrix())
+        weapon.setElement(3, 0, 5.0)
+        k = si.weapon_offset(list(weapon), hand, list(weapon), hand)
+        self.assertTrue(om.MMatrix(k).isEquivalent(om.MMatrix(), 1e-9))
+
+    def test_a_ue_skeleton_has_no_ue_rest_of_another_body(self):
+        from maya_uebridge import skeletonimport as si
+        with mock.patch.object(si, "cmds"):
+            self.assertEqual(si.ue_rest(["|Root|Hip", "|Root"]), {})
