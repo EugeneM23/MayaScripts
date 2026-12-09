@@ -987,6 +987,12 @@ def build(raw, loop, result, statics=None, bones=None, parts=None, share=1.0, k=
             on = (part in names) if part != "arms" else bool(names & {"arm_l", "arm_r", "arms"})
             kk["share_" + part] = share if on else 0.0
         kk["final_speed"] = kk["stance_speed"] = loop_speed
+        # an arm the pose holds stands in the pose in the stance, without the clip's own arm motion on top: laid
+        # over a run's braking arm it folded the elbow through 178 deg (the animator's Fighter starts and stops,
+        # 2026-12-09) - the walk part takes the posed arm whole too (posed_arms). A free arm keeps its motion
+        for side in ("l", "r"):
+            if names & {"arm_" + side, "arms"}:
+                kk["arms_" + side] = 0.0
         pose = ss.prepare(raw_a, statics, bones)
         # the pose all through (the walk it hands over to wears the same pose; the clip's own run between them sent
         # a goblin through the plain clip and back in a few frames)
