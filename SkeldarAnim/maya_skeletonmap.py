@@ -54,6 +54,7 @@ import re
 TARGET_SPINE = ("spine_01", "spine_02", "spine_03", "spine_04", "spine_05")
 TARGET_NECK = ("neck_01", "neck_02")
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")
+BARE = "finger"          # a finger joint named only "Finger" (`bare_finger` decides which)
 SIDES = ("l", "r")
 # what a retarget cannot do without: a refusal names the first missing
 CORE = ("pelvis", "head",
@@ -212,7 +213,10 @@ def parse(path, convention="generic"):
             if which < len(_BIPED_FINGERS):
                 segment = 1 + (int(code[1:]) if len(code) > 1 else 0)
                 return Info("finger", side, _BIPED_FINGERS[which], segment)
-        return Info("finger", side, "middle", int(digits[0]) if digits else None)
+        # a bare "Finger": the middle finger, unless the hand names its middle - then the index
+        # (Unity's PlayerMale, 2026-12-09: `Finger1..3` beside `Middle1..3` is the index; read as
+        # the middle it took the middle's motion and left his middle finger unmapped) - `_fingers`
+        return Info("finger", side, BARE, int(digits[0]) if digits else None)
 
     if "neck" in words_set:
         return Info("neck", "", None, None)
@@ -592,13 +596,21 @@ def _arm(side, info, parents, positions, main, notes):
     return out, branch
 
 
+def bare_finger(named):
+    """Which finger a bare "Finger" is, given the finger words the hand names: the middle, unless
+    the middle is named and the index is not - then the index. Pure."""
+    return "index" if "middle" in named and "index" not in named else "middle"
+
+
 def _fingers(side, hand, info, parents):
     out = {}
     if hand is None:
         return out
+    under = [p for p in _of(info, "finger", side, under=hand, parents=parents) if p != hand]
+    bare = bare_finger(set(info[p].finger for p in under))
     for finger in FINGERS:
-        joints = [p for p in _of(info, "finger", side, under=hand, parents=parents)
-                  if info[p].finger == finger and p != hand]
+        joints = [p for p in under
+                  if (bare if info[p].finger == BARE else info[p].finger) == finger]
         if not joints:
             continue
         joints.sort(key=lambda p: (depth(p, parents), p))

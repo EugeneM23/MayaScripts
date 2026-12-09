@@ -19097,3 +19097,12 @@ else clothing; **weapon bones as in UE5's skeleton**. Then «Делай все �
   the scene as it was); Outfit 3 in its three images; a pose card onto his second rig 0.0000 cm; FK -> IK keeping
   the hand on the keys; Delete character. `tests/test_playermale.py`. **Not seen in a GUI Maya hub or in Unity
   itself**; Walk Builder on him not run (its targets take any convention).
+- **…his index finger was read as the middle** (2026-12-09, port 7004: «При ретаргете анимаций на скелт лугаля
+  анимации ломаются», a UE clip on his skeleton through the skeleton road). `maya_skeletonmap` read a bare
+  `Finger` as the middle finger, so `Right_Finger1..3` (his INDEX) took `middle_0x`'s motion and his own
+  `Middle1..3` were not mapped at all: his middle finger up to 155 deg off the clip, his index 20, the hand aimed
+  at the wrong finger. `bare_finger(named)`: a bare `Finger` is the middle unless the hand names its middle and
+  not its index - then the index. On the same clip every finger, hand and forearm of his now points as the
+  clip's to 0.00 deg (the old map, the control: 155.34). `verify_skeleton_conventions.py` 122/122,
+  `verify_playermale.py` 13/13, `tests/test_playermale.BareFinger`. A skeleton already keyed the old way keeps
+  its broken fingers: transfer the clip again.

@@ -66,3 +66,37 @@ class Aliases(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BareFinger(unittest.TestCase):
+    """A bare "Finger" beside a named "Middle" is the index (Unity's PlayerMale, 2026-12-09: read as
+    the middle it took the middle's motion, his own middle finger left unmapped - 155 deg off)."""
+
+    def test_the_rule(self):
+        import maya_skeletonmap as sm
+        self.assertEqual(sm.bare_finger({"finger", "middle", "ring", "pinky", "thumb"}), "index")
+        self.assertEqual(sm.bare_finger({"finger"}), "middle")
+        self.assertEqual(sm.bare_finger({"finger", "index", "middle"}), "middle")
+
+    def test_his_skeleton_reads_index_and_middle_apart(self):
+        import json
+        import os
+        import maya_skeletonmap as sm
+        here = os.path.dirname(os.path.abspath(__file__))
+        rows = json.load(open(os.path.join(here, "..", "SkeldarAnim", "assets", "character_skeletons.json")))["rows"]
+        bones = rows["PlayerMale"]["bones"]
+        paths = {}
+
+        def path(leaf):
+            if leaf not in paths:
+                parent = bones[leaf][0]
+                paths[leaf] = (path(parent) if parent else "") + "|" + leaf
+            return paths[leaf]
+        for leaf in bones:
+            path(leaf)
+        result = sm.recognize(list(paths.values()), dict((paths[k], tuple(v[1:])) for k, v in bones.items()))
+        got = dict((k, v.split("|")[-1]) for k, v in result.mapping.items())
+        for side, ue in (("Right_", "_r"), ("Left_", "_l")):
+            for i in (1, 2, 3):
+                self.assertEqual(got["index_0%d%s" % (i, ue)], "%sFinger%d" % (side, i))
+                self.assertEqual(got["middle_0%d%s" % (i, ue)], "%sMiddle%d" % (side, i))
