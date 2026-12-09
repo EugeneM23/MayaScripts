@@ -394,6 +394,65 @@ def _images(keys):
 
 
 # ------------------------------------------------------------------ rig
+# 2026-12-09, «у рига очень маленькие контроллеры»: AdvancedSkeleton drew his controls at the fit's
+# own size (the file's 1/10), 0.05-0.12 of Manny's. Each is scaled about its own pivot to the size of
+# Manny_Rig's control of the same name (its drawing's largest world extent, cm, measured on the shipped
+# asset); a control Manny has none of takes the spine's factor. One drawing already near Manny's (Main,
+# the FK/IK switches, the finger dials, the IK feet) is left: `SIZE_LEFT` of Manny's or more.
+MANNY_SIZE = {
+    "FKAnkle": 24.80, "FKElbow": 21.29, "FKHead": 19.32, "FKHip": 26.47, "FKKnee": 25.60,
+    "FKNeck": 20.71, "FKRoot": 30.42, "FKScapula": 24.42, "FKShoulder": 23.88, "FKSpine1": 30.42,
+    "FKSpine2": 30.42, "FKSpine3": 30.42, "FKToes": 21.59, "FKWrist": 19.49, "HipSwinger": 16.12,
+    "IKArm": 15.70, "IKSpine1": 30.55, "IKSpine2": 36.50, "IKSpine3": 30.55, "IKToes": 14.17,
+    "IKcvSpine1": 31.93, "IKcvSpine2": 31.93, "IKcvSpine3": 31.93, "IKhybridSpine1": 30.51,
+    "IKhybridSpine2": 30.51, "IKhybridSpine3": 30.51, "PoleArm": 21.28, "PoleLeg": 21.81,
+    "RollHeel": 18.34, "RollToesEnd": 14.71, "RollToes": 14.71, "RootX": 48.59,
+    "FKIndexFinger1": 5.99, "FKIndexFinger2": 6.01, "FKIndexFinger3": 5.87,
+    "FKMiddleFinger1": 5.91, "FKMiddleFinger2": 5.81, "FKMiddleFinger3": 5.95,
+    "FKRingFinger1": 5.65, "FKRingFinger2": 5.66, "FKRingFinger3": 5.74,
+    "FKPinkyFinger1": 5.05, "FKPinkyFinger2": 5.19, "FKPinkyFinger3": 5.22,
+    "FKThumbFinger1": 5.37, "FKThumbFinger2": 5.77, "FKThumbFinger3": 5.77,
+}
+SIZE_LEFT = 0.5
+OWN_SIZE = {"AimEye_M": 25.0, "AimEye_L": 8.0, "AimEye_R": 8.0}    # the eyes' aim, Manny has none
+SIZE_OTHER = 30.42 / 3.31          # FKSpine1's factor, for a control Manny has none of
+
+
+def _extent(shapes):
+    bb = cmds.exactWorldBoundingBox(shapes)
+    return max(bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2])
+
+
+def size_controls():
+    """Every control of ControlSet drawn at Manny's size, scaled about its own pivot."""
+    done = []
+    for ctrl in cmds.sets("ControlSet", query=True) or []:
+        shapes = cmds.listRelatives(ctrl, shapes=True, type="nurbsCurve", fullPath=True) or []
+        if not shapes:
+            continue
+        name = pc.leaf(ctrl)
+        base = name.rsplit("_", 1)[0]
+        now = _extent(shapes)
+        if name in OWN_SIZE:
+            factor = OWN_SIZE[name] / now
+        elif base in MANNY_SIZE:
+            if now >= SIZE_LEFT * MANNY_SIZE[base]:
+                continue
+            factor = MANNY_SIZE[base] / now
+        elif base in ("Main", "FKIKArm", "FKIKLeg", "FKIKSpine", "Fingers", "IKLeg"):
+            continue
+        else:
+            factor = SIZE_OTHER
+        pivot = cmds.xform(ctrl, query=True, worldSpace=True, rotatePivot=True)
+        for shape in shapes:
+            cmds.scale(factor, factor, factor, shape + ".cv[*]", pivot=pivot, relative=True)
+        done.append((name, round(now, 2), round(_extent(shapes), 2)))
+    print("controls sized: %d" % len(done))
+    for row in done:
+        print("   %-20s %6.2f -> %6.2f" % row)
+    return done
+
+
 def build_rig():
     asset_dress.begin()
     cmds.file(BUILT, open=True, force=True, executeScriptNodes=False)
@@ -434,6 +493,7 @@ def build_rig():
         shown = sorted(l for l, t in meshes.items() if l.startswith("HEAD") and cmds.getAttr(t + ".visibility"))
         assert shown and all(l.startswith(head + "_") for l in shown), (head, shown)
     cmds.setAttr(main + ".head", 0)
+    size_controls()
     for t in meshes.values():
         for a in ("tx", "ty", "tz", "rx", "ry", "rz", "sx", "sy", "sz"):
             cmds.setAttr(t + "." + a, lock=True)
