@@ -1313,6 +1313,40 @@ def _from_first_person(header, options, line):
     return line
 
 
+def _helper_drivers(refs):
+    """[long path] of the nodes that drive the targets' weapon bones - the weapon in the hand or
+    on the floor, and an aimed one's two controllers (`helpers._weapon_of`, `_aim_of`) - which an
+    Original curves paste has no curve for. A weapon the hands ride (Connections) is left out."""
+    out = []
+    for ref in refs or ():
+        try:
+            bones = scene.skeleton(ref, [])[0]
+        except Exception:                                    # noqa: BLE001
+            continue
+        for leaf, _hand in helpers.CARRIERS:
+            path = (bones.get(leaf) or {}).get("path")
+            weapon = helpers._weapon_of(path) if path else None
+            if not weapon or helpers._followers(weapon):
+                continue
+            nodes = [weapon]
+            aimed = helpers._aim_of(weapon)
+            if aimed:
+                nodes += [aimed.target, aimed.up]
+            for node in nodes:
+                full = (cmds.ls(node, long=True) or [node])[0]
+                if full not in out:
+                    out.append(full)
+    return out
+
+
+def _driver_line(line):
+    """The weapons' part of the bones' press line («weapon_r keyed through LongSwordMesh»), else
+    the line itself."""
+    parts = [p.strip() for p in (line or "").split("|")]
+    kept = [p for p in parts if " keyed through " in p]
+    return " | ".join(kept) if kept else (line or "")
+
+
 def _press_curves(header, frames, refs, curves, mirror=False, alpha=1.0, options=None,
                   progress=None, only=None, loose=()):
     """The press under Paste as «Original curves»: the targets of the card's own model take its
@@ -1366,6 +1400,17 @@ def _press_curves(header, frames, refs, curves, mirror=False, alpha=1.0, options
         if not ok and (line == CANCELLED or line.startswith(CANCELLED_KEPT.split("%")[0])
                        or getattr(progress, "cancelled", False)):
             return False, line
+    if same and only is None:
+        # the weapons driving weapon_r / weapon_l (and an aimed one's controllers) hold no curve
+        # of the card's: they are keyed by the bones' road, cut to those nodes (2026-12-09 - an
+        # Original curves paste left the sword in the hand standing still)
+        drivers = _helper_drivers(same)
+        if drivers:
+            ok, line = _press_refs(dict(header, objects=[], weapons=[]), frames, same, False,
+                                   1.0, options._replace(paste_as="retarget", connect=False),
+                                   progress, drivers, ())
+            oks.append(ok)
+            notes.append(_driver_line(line))
     if other:
         rest = dict(header, objects=[]) if matched else header
         ok, line = _press_refs(rest, frames, other, False, 1.0,
