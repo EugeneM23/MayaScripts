@@ -18944,12 +18944,16 @@ numbers its groups `SG1..SG19`, so `slot_faces` takes a group's RANK.
   solver does it in the game); the skeleton asset `JOINT_COUNT` 206 under root (`pc.JOINT_COUNT`); each
   piece's skin keeps only the bones that weigh on it (`removeUnusedInfluence`), or the full mesh's 191
   influences named hand correctives and no Manny could wear a skirt.
-- An exported clip of the hero writes 207 bones (Unreal's skeleton has them). A clip retargeted onto
-  it leaves the correctives at their rest locals.
+- **An export leaves the correctives out** (`animexport.riding_correctives`: an Unreal corrective by
+  name, `maya_skeletonmap.is_corrective`, with no key, constraint or input on t/r/s and only such
+  below it): written in, Atone's import onto `SK_Mannequin_proto` listed each one as «exists in the
+  imported animation, but not in the Skeleton asset». The clip is Manny's 93 bones; the line says
+  how many were left out. A corrective something keys or drives still goes. A clip retargeted onto
+  the hero leaves the correctives at their rest locals.
 - **`maya_skeletonmap` ignores Unreal's corrective words** (`half mcp pip dip slide fwd bck inn in out
   inner outer bicep tricep`, and `palm` / `side` beside a finger word): read as limbs,
   `index_01_half_l` became index_02 and every finger of a card or a foreign retarget slid one phalanx.
-- Proof: `verify_mainhero.py` **18/18** on `AS_Dg_Atk_BLt_3P` (export gate: 207 joints); unit tests
+- Proof: `verify_mainhero.py` **18/18** on `AS_Dg_Atk_BLt_3P` (export gate: 93 joints, 114 left out); unit tests
   13455 (the two `test_sidepanel.EdgeKeepsMayaForms` errors fail on HEAD alone). Not redone: the portrait
   and armor icons (Skinned4's). A Main Hero added before this has the old mesh: re-add it.
 

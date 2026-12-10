@@ -365,6 +365,30 @@ def unity_skeleton(root):
                                        [j.split("|")[-1].split(":")[-1] for j in below])
 
 
+def riding_correctives(joints):
+    """The joints of `joints` that are Unreal corrective bones (maya_skeletonmap.is_corrective) and
+    carry nothing of their own - no key, no constraint, no input on t/r/s - with every joint below
+    them such a corrective too.  2026-12-10, the Main Hero (SK_MainHeroProto_Skinned5): its 114
+    correctives ride their game bones in Maya, and an animation exported onto Atone's
+    SK_Mannequin_proto made Unreal list each as «exists in the imported animation, but not in the
+    Skeleton asset».  They are left out of the clip: a still local says nothing."""
+    from maya_skeletonmap import is_corrective
+    chosen = set()
+    for j in sorted(joints, key=lambda p: -p.count("|")):
+        if not is_corrective(j.split("|")[-1]):
+            continue
+        driven = cmds.listConnections(
+            [j + "." + a for a in ("translate", "rotate", "scale", "tx", "ty", "tz",
+                                   "rx", "ry", "rz", "sx", "sy", "sz")],
+            source=True, destination=False) or []
+        if driven:
+            continue
+        kids = cmds.listRelatives(j, children=True, type="joint", fullPath=True) or []
+        if all(k in chosen for k in kids):
+            chosen.add(j)
+    return chosen
+
+
 def export_hierarchy(fbx_path, root=None, start=None, end=None, layout=LAYOUT):
     """Write `root`'s hierarchy (resolved when not given) to `fbx_path` with
     the animation baked in, and report what was written.
@@ -422,7 +446,11 @@ def _export_hierarchy(fbx_path, root, start, end, layout, shown=None):
     leaf = shown or root.split("|")[-1]
     previous = cmds.ls(selection=True, long=True) or []
     root_uuid = (cmds.ls(root, uuid=True) or [None])[0]
-    joint_ids = cmds.ls(joints, uuid=True) or []
+    left_out = riding_correctives(joints)
+    if left_out:
+        notes.append("%d corrective bones left out (they only ride their parents here, and the "
+                     "game's animation skeleton has none)" % len(left_out))
+    joint_ids = cmds.ls([j for j in joints if j not in left_out], uuid=True) or []
     exported_as = leaf
     # One name for every character since 2026-09-25's evening: `Armature`.
     name = fbxlayout.WRAPPER_NAME if layout == "cascadeur" else ""

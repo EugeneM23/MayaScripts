@@ -77,6 +77,12 @@ Info = collections.namedtuple("Info", "kind side finger segment")
 
 # ---------------------------------------------------------------- names
 
+# Unreal's corrective bones (2026-12-10, Atone's SK_MainHeroProto_Skinned5): finger
+# `index_01_half_l` / `_in` / `_mcp` / `_pip` / `_dip`, `index_metacarpal_slide_l`,
+# `lowerarm_fwd_l`, `upperarm_bicep_l`, `lowerarm_wrist_inner_l`, `thumb_01_side_inn_l`.
+CORRECTIVE_WORDS = frozenset(("half", "mcp", "pip", "dip", "slide", "fwd", "bck", "inn", "in",
+                              "out", "inner", "outer", "bicep", "tricep", "corrective"))
+
 _IGNORE = frozenset((
     "twist", "roll", "nub", "end", "site", "tip", "ik", "pole", "target", "weapon",
     "camera", "prop", "props", "eye", "eyes", "jaw", "tongue", "teeth", "breast",
@@ -88,12 +94,20 @@ _IGNORE = frozenset((
     # tokenises as up/vector/node, `Platform` is the foot platform. Both read
     # as limbs before this, and the UpVectorNodes carry nan positions.
     "vector", "node", "platform",
-    # Unreal's corrective bones (2026-12-10, Atone's SK_MainHeroProto_Skinned5): finger
-    # `index_01_half_l` / `_in` / `_mcp` / `_pip` / `_dip`, `index_metacarpal_slide_l`,
-    # `lowerarm_fwd_l`, `upperarm_bicep_l`, `lowerarm_wrist_inner_l`, `thumb_01_side_inn_l`.
-    # Read as limbs, a finger's first corrective child became its next phalanx.
-    "half", "mcp", "pip", "dip", "slide", "fwd", "bck", "inn", "in", "out",
-    "inner", "outer", "bicep", "tricep"))
+    # Unreal's correctives: read as limbs, a finger's first corrective child became its next
+    # phalanx
+    ) + tuple(CORRECTIVE_WORDS))
+
+
+def is_corrective(name):
+    """Whether a joint name is one of Unreal's corrective bones (the words above, or `palm` /
+    `side` beside a finger word). Pure."""
+    words = [w for w in tokens(name) if w not in ("l", "r", "left", "right")]
+    if set(words) & CORRECTIVE_WORDS:
+        return True
+    return bool(set(words) & _FINGER_HELPERS and set(words) & set(_FINGER_WORDS))
+
+
 # a finger bone with one of these is a corrective of that finger (`index_01_palm_l`), while
 # `palm` alone stays a hand (the Swordman's) and `side` alone a word of no bone
 _FINGER_HELPERS = frozenset(("palm", "side"))

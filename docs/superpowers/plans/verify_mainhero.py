@@ -268,7 +268,7 @@ mel.eval('FBXImport -f "%s";' % fbx)
 cmds.namespace(set=":")
 arrived = [n for n in cmds.ls(long=True) if n not in before_nodes]
 j_in, m_in = cmds.ls(arrived, type="joint") or [], cmds.ls(arrived, type="mesh") or []
-gate(10, len(j_in) == len(RIGJ) and not m_in, "the export read back: %d joints, %d meshes" % (len(j_in), len(m_in)))
+gate(10, len(j_in) == 93 and not m_in, "the export read back: %d joints (the %d correctives left out), %d meshes" % (len(j_in), len(RIGJ) - len(j_in), len(m_in)))
 cmds.delete([n for n in cmds.ls("exp:*", long=True, type="transform") or []
              if cmds.objExists(n) and not cmds.listRelatives(n, parent=True)])
 
