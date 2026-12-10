@@ -44,6 +44,9 @@ GROUPS = (
                                                  "forward and side"),
         ("head_tilt", "Head tilt, deg", 0.1, "The head (and neck) tilted, nodded and turned its own way each "
                                              "stride - on top of the gaze below"),
+        ("random_hold", "Random hold, strides", 1.0, "How many strides each random state holds before it eases "
+                                                     "into the next (over one stride): 1 a new state every stride, "
+                                                     "higher - calmer, less floating"),
         ("seed", "Seed", 1.0, "Another set of random strides"),
     )),
 )
@@ -104,7 +107,7 @@ def build_rows(changed, cmds=None):
         hubstyle.mark(cmds.text(label=heading, align="left"), "caption")
         for name, label, step, tip in rows:
             low, high = model.RANGES[name]
-            whole = name in ("strides", "seed")
+            whole = name in ("strides", "seed", "random_hold")
             cmds.floatSliderGrp(control(name), label=label, field=True, minValue=low, maxValue=high,
                                 fieldMinValue=low, fieldMaxValue=high, step=step, precision=0 if whole else 2,
                                 value=float(stored(name, defaults[name], cmds)),

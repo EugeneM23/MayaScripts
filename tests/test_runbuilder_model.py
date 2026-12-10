@@ -182,6 +182,16 @@ class Runner(unittest.TestCase):
         self.assertTrue(np.allclose(u @ m._turn_onto(u, v), v))
         self.assertTrue(np.allclose(m._turn_onto(u, u), np.eye(3)))
 
+    def test_a_held_state_stays_then_eases_into_the_next(self):
+        ends = np.arange(0.0, 13.0) * 10.0                     # 12 strides of 10 frames
+        values = np.array([[0.0], [1.0], [2.0], [3.0]])
+        t = np.arange(0.0, 120.0)
+        v = m.held_states(values, t, ends, 3)[:, 0]
+        self.assertTrue(np.all(v[:20] == 0.0))                 # strides 0-1 hold state 0
+        self.assertAlmostEqual(v[29], 1.0, delta=0.05)         # stride 2 eases into state 1
+        self.assertTrue(np.all(v[30:50] == 1.0))
+        self.assertAlmostEqual(m.held_states(values, np.array([120.0 - 1e-6]), ends, 3)[0, 0], 0.0, delta=1e-3)
+
 
 class WalkPassOrder(unittest.TestCase):
     def test_bones_are_ordered_parents_first_whatever_order_they_come_in(self):

@@ -46,7 +46,7 @@ DEFAULTS = (
     ("fingers_l", 1.0), ("fingers_random", 0.0),
     ("strides", 0.0), ("variation", 0.0), ("body_drift", 0.0), ("foot_angle", 0.0),
     ("spine_twist", 0.0), ("head_tilt", 0.0),
-    ("head_look", 0.0), ("look_distance", 600.0), ("look_height", 0.0), ("seed", 1.0),
+    ("head_look", 0.0), ("look_distance", 600.0), ("look_height", 0.0), ("random_hold", 1.0), ("seed", 1.0),
 )
 RANGES = {
     "air_time": (0.2, 4.0), "jump_time": (0.5, 2.5), "jump_height": (-15.0, 40.0), "jump_length": (0.3, 2.5),
@@ -54,7 +54,7 @@ RANGES = {
     "fingers_l": (0.0, 3.0), "fingers_random": (0.0, 1.0),
     "strides": (0.0, 60.0), "variation": (0.0, 1.0), "body_drift": (0.0, 40.0), "foot_angle": (0.0, 45.0),
     "spine_twist": (0.0, 40.0), "head_tilt": (0.0, 40.0),
-    "head_look": (0.0, 1.0), "look_distance": (100.0, 3000.0), "look_height": (-200.0, 200.0),
+    "head_look": (0.0, 1.0), "random_hold": (1.0, 12.0), "look_distance": (100.0, 3000.0), "look_height": (-200.0, 200.0),
     "seed": (1.0, 999.0),
 }
 
@@ -405,6 +405,7 @@ class Plan(object):
         turns = np.random.RandomState(int(k["seed"]) * 49979687 + 23)
         self.spine_rand = _periodic_values(n, turns, (3,))
         self.head_rand = _periodic_values(n, turns, (3,))
+        self.hold = max(1, int(round(k["random_hold"])))
         self.lanes = drift_lanes(n, np.random.RandomState(int(k["seed"]) * 2750159 + 5))
         fr = np.random.RandomState(int(k["seed"]) * 104729 + 3)
         self.foot_rand = fr.uniform(-1.0, 1.0, (4 * n + 8, 2))
@@ -447,6 +448,15 @@ class Plan(object):
         self.source = np.array(src)
         self.stride = np.array(which)
         self.shift = int(round(shift_t / squash)) % frames if shift_t is not None else 0
+
+    def random(self, values, t):
+        """A random value a stride read at the output frames `t`. Random hold 1: a new value every stride, eased
+        from stride centre to stride centre. Hold N: the value holds N strides, then turns into the next over
+        the last stride of the N - a state, then a change. Periodic over the loop."""
+        values = np.asarray(values, float)
+        if self.hold <= 1:
+            return _interp_strides(values, t, self.centres, float(self.frames))
+        return held_states(values, t, self.ends, self.hold)
 
 
 def _sample_locals(L, P, u):
@@ -507,15 +517,15 @@ def evaluate(analysis, k=None):
 
     # ---- locals: the left fingers, the arms, the spine ----
     fin_gain = k["fingers_l"] * np.clip(
-        1.0 + 1.6 * k["fingers_random"] * _interp_strides(rv["fingers"], t_out, plan.centres, total), 0.0, 4.0)
+        1.0 + 1.6 * k["fingers_random"] * plan.random(rv["fingers"], t_out), 0.0, 4.0)
     for j in a.fingers_l:
         for f in range(F):
             r = orthonormal(L[j, f])
             L[j, f, :3, :3] = scaled_about(a.mean[j], r, float(fin_gain[f])) * np.linalg.norm(L[j, f, :3, :3], axis=1)[:, None]
     if v > 0.0:
-        arm_gain = np.clip(1.0 + 1.3 * v * _interp_strides(rv["arms"], t_out, plan.centres, total), 0.0, 4.0)
-        arm_turn = _interp_strides(rv["arm_turn"], t_out, plan.centres, total) * math.radians(40.0) * v
-        spine_turn = _interp_strides(rv["spine_turn"], t_out, plan.centres, total) * math.radians(18.0) * v
+        arm_gain = np.clip(1.0 + 1.3 * v * plan.random(rv["arms"], t_out), 0.0, 4.0)
+        arm_turn = plan.random(rv["arm_turn"], t_out) * math.radians(40.0) * v
+        spine_turn = plan.random(rv["spine_turn"], t_out) * math.radians(18.0) * v
         for si, side in enumerate(("l", "r")):
             for j in a.arms[side]:
                 n = clip.names[j]
@@ -538,7 +548,7 @@ def evaluate(analysis, k=None):
         W0 = fk(clip.parents, L, clip.top)
         groups = []
         if k["spine_twist"] > 0.0:
-            sp = _interp_strides(plan.spine_rand, t_out, plan.centres, total) * math.radians(k["spine_twist"])
+            sp = plan.random(plan.spine_rand, t_out) * math.radians(k["spine_twist"])
             chain = [clip.joint(n) for n in SPINE_BONES[:5] if clip.joint(n) is not None]
             groups.append((chain, [1.0 / max(len(chain), 1)] * len(chain), sp, (1.0, 0.6, 0.6)))
         for chain, weights, rand, gain in groups:
@@ -560,7 +570,7 @@ def evaluate(analysis, k=None):
     for (fb, fl) in a.flights:
         lift = np.maximum(lift, _bump(src, fb - JUMP_PRE, fl + JUMP_POST, P))
         dip = np.maximum(dip, _dip_shape(src, fl % P, k["dip_time"], P))
-    height_var = _interp_strides(rv["height"], t_out, plan.centres, total) * 9.0 * v
+    height_var = plan.random(rv["height"], t_out) * 9.0 * v
     offset_y = k["jump_height"] * lift - k["dip"] * dip + height_var
     contact = dict((s, np.array([_cyc_interp(a.contact[s], P, u) for u in src])) for s in a.legs)
     room = dict((s, np.array([_cyc_interp(a.heights[s], P, u) for u in src])) for s in a.legs)
@@ -580,10 +590,11 @@ def evaluate(analysis, k=None):
         runs = _contact_runs(contact[side], F)
         if not runs:
             continue
-        place = [plan.foot_rand[(ri * 2 + si) % len(plan.foot_rand)] for ri in range(len(runs))]
+        hkey = lambda ri: (ri // plan.hold) * 2 + si
+        place = [plan.foot_rand[hkey(ri) % len(plan.foot_rand)] for ri in range(len(runs))]
         place = [(a.forward * p[0] * 22.0 + side_axis * p[1] * 14.0) * v for p in place]
         held = [drift[int(round((s0 + s1 - 1) / 2.0)) % F] for s0, s1 in runs]
-        turn = [plan.foot_turn[(ri * 2 + si) % len(plan.foot_turn)] * math.radians(k["foot_angle"])
+        turn = [plan.foot_turn[hkey(ri) % len(plan.foot_turn)] * math.radians(k["foot_angle"])
                 for ri in range(len(runs))]
         if len(runs) > 1 and runs[0][0] == 0 and runs[-1][1] == F:
             place[-1], held[-1], turn[-1] = place[0], held[0], turn[0]     # one contact across the seam
@@ -776,6 +787,26 @@ def cover(need, sigma=2.0, reach=3):
     return np.concatenate([out, out[:1]])
 
 
+def held_states(values, t, ends, hold):
+    """(len(t), ...): state s = stride // hold takes values[s]; the last stride of a state turns it into the next
+    state's (smoothstep over that stride); the last state turns into the first, so the loop closes."""
+    n = len(ends) - 1
+    states = max(1, int(math.ceil(n / float(hold))))
+    out = np.zeros((len(t),) + values.shape[1:])
+    for f, x in enumerate(np.asarray(t, float)):
+        i = min(max(int(np.searchsorted(ends, x, side="right")) - 1, 0), n - 1)
+        st = i // hold
+        here = values[st % len(values)]
+        last = min((st + 1) * hold, n) - 1
+        if i == last:
+            nxt = values[((st + 1) % states) % len(values)]
+            w = _smooth((x - ends[i]) / max(ends[i + 1] - ends[i], 1e-9))
+            out[f] = here * (1.0 - w) + nxt * w
+        else:
+            out[f] = here
+    return out
+
+
 def _sinks(want, room):
     """A foot's share of the body's vertical move: all of a lift, but a drop eased so the foot never goes
     under its own floor - `room` is how high the clip holds it over that floor on this frame."""
@@ -853,7 +884,7 @@ def _head_look(a, out, clip, k, plan, t_out, total, F):
             new[:3, :3] = hw[:3, :3] @ turn
             _carry(out, clip.parents, head, f, new)
     if k["head_tilt"] > 0.0:
-        hd = _interp_strides(plan.head_rand, t_out, plan.centres, total) * math.radians(k["head_tilt"])
+        hd = plan.random(plan.head_rand, t_out) * math.radians(k["head_tilt"])
         chain = [(clip.joint(n), w_) for n, w_ in HEAD_SHARES if clip.joint(n) is not None]
         norm = sum(w_ for _, w_ in chain) or 1.0
         for f in range(F):
