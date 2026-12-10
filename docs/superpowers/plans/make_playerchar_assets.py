@@ -56,6 +56,7 @@ VIEW = "view"
 LIMB_BONES = ("upperarm", "lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky",
               "thigh", "calf", "foot", "ball")
 ONE_P_SHARE = 0.35
+JOINT_COUNT = 92     # joints under |root in a skeleton asset (Manny's 93 less the root)
 BANNED = ("createNode script", "vaccine", "breed_gene", "C:/", "c:/", "D:/", "E:/", "e:/", "Downloads",
           "scratchpad", "Basechar_proxy_mat", "Merged_bodyLow", "skeldarColour", "srcP:")
 
@@ -521,7 +522,7 @@ def build_skeleton():
         cmds.setAttr(node + ".visibility", shown)
     print("deleted by type:", sorted(kinds.items(), key=lambda kv: -kv[1])[:20])
     root = cmds.ls("|root", type="joint", long=True)[0]
-    assert len(cmds.listRelatives(root, allDescendents=True, type="joint")) == 92
+    assert len(cmds.listRelatives(root, allDescendents=True, type="joint")) == JOINT_COUNT
     assert not cmds.listRelatives(root, allDescendents=True, type="constraint")
     skins = cmds.ls(type="skinCluster")
     worst = max(bind_error(sc) for sc in skins)

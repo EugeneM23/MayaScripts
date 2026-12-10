@@ -1,10 +1,46 @@
 {
  "materials": {
+  "/Game/Characters/Main_Hero/MainHero/Material/MI_Hero1PHands": {
+   "class": "MaterialInstanceConstant",
+   "parent": "/Game/Characters/Main_Hero/MainHero/Material/M_Hero_skin",
+   "scalars": {
+    "BaseColor Brightness": 1.0,
+    "BaseColor Contrast": 1.100000023841858,
+    "NormalFlat": 0.0,
+    "Roughness": 1.094364047050476,
+    "Scatter Intensty": 0.26933300495147705,
+    "ScatterMin": 0.06533300131559372,
+    "Specc": 0.3499999940395355
+   },
+   "textures": {
+    "Basecolor": "/Game/Characters/Main_Hero/MainHero/Textures/T_Hero_1PHands_BC",
+    "Normal": "/Game/Characters/Main_Hero/MainHero/Textures/T_Hero_1PHands_N",
+    "ORM": "/Game/Characters/Main_Hero/MainHero/Textures/T_Hero_1PHands_ORMS"
+   },
+   "used": [],
+   "vectors": {}
+  },
   "/Game/Characters/Main_Hero/MainHero/Material/MI_Hero_Chains": {
    "class": "MaterialInstanceConstant",
    "parent": "/Game/Characters/Main_Hero/MainHero/Material/M_Hero_chains",
    "scalars": {
-    "Emissive Value": 0.0
+    "CharacterFX_RevealEnabled": 0.0,
+    "Emissive Value": 0.0,
+    "Front": -100000.0,
+    "GlowFade": 0.0,
+    "GlowFadeCurve": 0.4000000059604645,
+    "GlowIntensity": 10.0,
+    "GlowWidth": 1.0,
+    "MaskAmount": 45.0,
+    "MaskScale": 7.0,
+    "Seed": 0.0,
+    "Soft": 4.0,
+    "Stretch": 70.0,
+    "StretchBand": 35.0,
+    "StretchColumn": 3.0,
+    "StretchDensity": 0.699999988079071,
+    "StretchMax": 5.0,
+    "StretchSkew": 50.0
    },
    "textures": {},
    "used": [],
@@ -14,13 +50,39 @@
      0.04434899985790253,
      0.265625,
      1.0
+    ],
+    "GlowColor": [
+     0.550000011920929,
+     0.10000000149011612,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "/Game/Characters/Main_Hero/MainHero/Material/MI_MainHero_Cape": {
+   "class": "MaterialInstanceConstant",
+   "parent": "/Game/Characters/Main_Hero/MainHero/Material/M_Hero_base",
+   "scalars": {
+    "TeamTintBrightness": 2.0
+   },
+   "textures": {},
+   "used": [],
+   "vectors": {
+    "Tint": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
     ]
    }
   },
   "/Game/Characters/Main_Hero/MainHero/Material/MI_MainHero_Eyes": {
    "class": "MaterialInstanceConstant",
    "parent": "/Game/Characters/Main_Hero/MainHero/Material/M_HeroBody",
-   "scalars": {},
+   "scalars": {
+    "Metallic": 0.0,
+    "Roughness": 0.699999988079071
+   },
    "textures": {},
    "used": [],
    "vectors": {
@@ -35,10 +97,19 @@
   "/Game/Characters/Main_Hero/MainHero/Material/MI_MainHero_outfit01": {
    "class": "MaterialInstanceConstant",
    "parent": "/Game/Characters/Main_Hero/MainHero/Material/M_Hero_base",
-   "scalars": {},
+   "scalars": {
+    "TeamTintBrightness": 2.0
+   },
    "textures": {},
    "used": [],
-   "vectors": {}
+   "vectors": {
+    "Tint": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
   },
   "/Game/Characters/Main_Hero/MainHero/Material/M_Chainmail": {
    "class": "Material",
@@ -310,85 +381,8 @@
    }
   }
  },
- "mesh": "/Game/Characters/Main_Hero/MainHero/SK_MainHeroProto_Skinned4",
- "sections": [
-  {
-   "cloth": true,
-   "index": 0
-  },
-  {
-   "cloth": false,
-   "index": 1
-  },
-  {
-   "cloth": true,
-   "index": 2
-  },
-  {
-   "cloth": true,
-   "index": 3
-  },
-  {
-   "cloth": false,
-   "index": 4
-  },
-  {
-   "cloth": true,
-   "index": 5
-  },
-  {
-   "cloth": true,
-   "index": 6
-  },
-  {
-   "cloth": true,
-   "index": 7
-  },
-  {
-   "cloth": false,
-   "index": 8
-  },
-  {
-   "cloth": false,
-   "index": 9
-  },
-  {
-   "cloth": false,
-   "index": 10
-  },
-  {
-   "cloth": false,
-   "index": 11
-  },
-  {
-   "cloth": false,
-   "index": 12
-  },
-  {
-   "cloth": false,
-   "index": 13
-  },
-  {
-   "cloth": false,
-   "index": 14
-  },
-  {
-   "cloth": false,
-   "index": 15
-  },
-  {
-   "cloth": false,
-   "index": 16
-  },
-  {
-   "cloth": false,
-   "index": 17
-  },
-  {
-   "cloth": false,
-   "index": 18
-  }
- ],
+ "mesh": "/Game/Characters/Main_Hero/MainHero/SK_MainHeroProto_Skinned5",
+ "sections": [],
  "slots": [
   [
    "artefacts_sim_3",
@@ -407,20 +401,16 @@
    "/Game/Characters/Main_Hero/MainHero/Material/MI_Hero_Chains"
   ],
   [
-   "helmet",
-   "/Game/Characters/Main_Hero/MainHero/Material/M_Hero_chains"
+   "artefacts_sim_1_proxy",
+   "/Game/Characters/Main_Hero/MainHero/we_4/artefacts_sim_1_proxy"
   ],
   [
-   "Cape_mat",
-   "/Game/Characters/Main_Hero/MainHero/Material/M_Hero_base"
+   "artefacts_sim_2_proxy",
+   "/Game/Characters/Main_Hero/MainHero/we_4/artefacts_sim_2_proxy"
   ],
   [
-   "Outfit_skirt",
-   "/Game/Characters/Main_Hero/MainHero/Material/MI_MainHero_outfit01"
-  ],
-  [
-   "Outfit_skirt_2",
-   "/Game/Characters/Main_Hero/MainHero/Material/MI_MainHero_outfit01"
+   "M_Hands",
+   "/Game/Characters/Main_Hero/MainHero/Material/MI_Hero1PHands"
   ],
   [
    "Eyes_mat",
@@ -435,27 +425,19 @@
    "/Game/Characters/Main_Hero/MainHero/Material/M_Hero_base"
   ],
   [
-   "Body_mat",
-   "/Game/Characters/Main_Hero/MainHero/Material/M_HeroBody"
-  ],
-  [
    "Chainmail_mat",
    "/Game/Characters/Main_Hero/MainHero/Material/M_Chainmail"
   ],
   [
-   "artefacts_sim_1_proxy",
-   "/Game/Characters/Main_Hero/MainHero/we_4/artefacts_sim_1_proxy"
+   "Cape_mat",
+   "/Game/Characters/Main_Hero/MainHero/Material/MI_MainHero_Cape"
   ],
   [
-   "artefacts_sim_2_proxy",
-   "/Game/Characters/Main_Hero/MainHero/we_4/artefacts_sim_2_proxy"
+   "helmet",
+   "/Game/Characters/Main_Hero/MainHero/Material/M_Hero_chains"
   ],
   [
-   "artefacts_sim_3_proxy",
-   "/Game/Characters/Main_Hero/MainHero/we_4/artefacts_sim_3_proxy"
-  ],
-  [
-   "M_Shoulders_B",
+   "M_Shoulders",
    "/Game/Characters/Main_Hero/MainHero/Material/MI_Hero_Chains"
   ],
   [
@@ -463,8 +445,20 @@
    "/Game/Characters/Main_Hero/MainHero/Material/MI_Hero_Chains"
   ],
   [
-   "M_Shoulders",
+   "M_Shoulders_B",
    "/Game/Characters/Main_Hero/MainHero/Material/MI_Hero_Chains"
+  ],
+  [
+   "Outfit_skirt",
+   "/Game/Characters/Main_Hero/MainHero/Material/MI_MainHero_outfit01"
+  ],
+  [
+   "artefacts_sim_3_proxy",
+   "/Game/Characters/Main_Hero/MainHero/we_4/artefacts_sim_3_proxy"
+  ],
+  [
+   "Outfit_skirt_2",
+   "/Game/Characters/Main_Hero/MainHero/Material/MI_MainHero_outfit01"
   ]
  ],
  "textures": {
@@ -491,6 +485,30 @@
     2048
    ],
    "srgb": false
+  },
+  "T_Hero_1PHands_BC": {
+   "path": "/Game/Characters/Main_Hero/MainHero/Textures/T_Hero_1PHands_BC",
+   "size": [
+    4096,
+    4096
+   ],
+   "srgb": true
+  },
+  "T_Hero_1PHands_N": {
+   "path": "/Game/Characters/Main_Hero/MainHero/Textures/T_Hero_1PHands_N",
+   "size": [
+    4096,
+    4096
+   ],
+   "srgb": false
+  },
+  "T_Hero_1PHands_ORMS": {
+   "path": "/Game/Characters/Main_Hero/MainHero/Textures/T_Hero_1PHands_ORMS",
+   "size": [
+    4096,
+    4096
+   ],
+   "srgb": true
   },
   "T_MainHero_Chains01_BC": {
    "path": "/Game/Characters/Main_Hero/MainHero/Textures/T_MainHero_Chains01_BC",

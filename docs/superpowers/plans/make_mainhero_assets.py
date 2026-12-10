@@ -9,10 +9,15 @@
 
 2026-11-20, the animator: «взяти актуального головного перонажа з проекту Атон і додати в плагін
 Skeldar по всім правилам пайплайну, і скелет і ріг і одяг, наплічники окремо».  The hero is what
-Atone's BP_Character wears, /Game/Characters/Main_Hero/MainHero/SK_MainHeroProto_Skinned4, on
-SK_Mannequin_proto: its body bones are Manny's to 0.07 cm (Manny's own calf offset), so this is the
-Playerchar's road (make_playerchar_assets.py, whose helpers it uses): Manny_Rig with Manny's meshes
-out and the hero's body in, its skeleton, and the outfit as skinned clothing.
+Atone's BP_Character wears.  2026-12-10, «заміни Main Hero на актуальну модель разом зі скелетом»:
+/Game/Characters/Main_Hero/MainHero/SK_MainHeroProto_Skinned5 on its own skeleton
+SK_MainHeroProto_Skinned5_Skeleton - Manny's 93 bones where they stood (to 0.09 cm) plus 117
+corrective bones (finger half / in / dip / pip / mcp / palm, metacarpal slides, forearm and
+upper-arm correctives) that carry skin weight.  So it is still the Playerchar's road
+(make_playerchar_assets.py, whose helpers it uses): Manny_Rig with Manny's meshes out and the hero's
+body in, the correctives added under their game bones at the hero's bind (they ride their parents:
+nothing in Maya drives them, as Unreal's correctives solver does), its skeleton, and the outfit as
+skinned clothing.
 
 Unreal's FBX export drops the six sections that run cloth simulation (cape, skirts, three chain
 strands), so sources/mainhero/SK_MainHero_Full.fbx was written from a Geometry Script copy of the
@@ -20,10 +25,11 @@ mesh (export_mainhero_from_unreal.py + the full-mesh step): 19 material slots, L
 vertex order, the same skeleton.  The three `artefacts_sim_*_proxy` slots are the cloth simulation's
 cages (trap 92) and are left out; the bones `joint`, `AB_Armor_Shoulder_L/R` carry no weight and go.
 
-- body (the character, as the Playerchar: «по умолчанию без одягу» is the rule): the head (slot 9),
-  eyes (8), arms (11) and the suit with its boots (10) -- without the suit the body is a head and
-  arms -- one mesh `Body`, three materials: the suit in its own colour and normal maps, the skin and
-  the eyes in flat colours (M_HeroBody has no texture).  `Body_1P` the Playerchar's limb rule.
+- body (the character, as the Playerchar: «по умолчанию без одягу» is the rule): the head (slot 8),
+  eyes (7), the hands and arms (6, textured since Skinned5) and the suit with its boots (9) -- one
+  mesh `Body`, four materials: the suit and the hands in their own colour and normal maps, the
+  head and the eyes in flat colours (M_HeroBody has no texture).  `Body_1P` the Playerchar's limb
+  rule.
 - clothing (PIECES): helmet, chainmail (coif + neck chains), chains (the three hanging strands),
   cape, skirt, shoulders -- the three shoulder layers, a piece of their own as asked.
 """
@@ -46,23 +52,27 @@ OUTFIT = "MainHero_Outfit_Color.jpg"
 OUTFIT_N = "MainHero_Outfit_Normal.jpg"
 CHAINS = "MainHero_Chains_Color.jpg"
 CHAINS_N = "MainHero_Chains_Normal.jpg"
+HANDS = "MainHero_Hands_Color.jpg"
+HANDS_N = "MainHero_Hands_Normal.jpg"
 TEXTURES = {OUTFIT: ("T_MainHero_Outfit01_BC", False), OUTFIT_N: ("T_MainHero_Outfit01_N", True),
-            CHAINS: ("T_MainHero_Chains01_BC", False), CHAINS_N: ("T_mainHero_chains01_N", True)}
+            CHAINS: ("T_MainHero_Chains01_BC", False), CHAINS_N: ("T_mainHero_chains01_N", True),
+            HANDS: ("T_Hero_1PHands_BC", False), HANDS_N: ("T_Hero_1PHands_N", True)}
 GROUP = "SKM_MainHero"
 SKIN_RGB = (0.62, 0.47, 0.40)
 EYES_RGB = (0.32, 0.25, 0.22)
-# slot -> what it is (Unreal's material slot index on SK_MainHeroProto_Skinned4)
-BODY_SLOTS = {9: "skin", 11: "skin", 8: "eyes", 10: "outfit"}
+# slot -> what it is (Unreal's material slot index on SK_MainHeroProto_Skinned5)
+BODY_SLOTS = {8: "skin", 6: "hands", 7: "eyes", 9: "outfit"}
 PIECES = {
-    "MainHero_Helmet": [4],
-    "MainHero_Chainmail": [12, 1],
+    "MainHero_Helmet": [12],
+    "MainHero_Chainmail": [10, 1],
     "MainHero_Chains": [0, 2, 3],
-    "MainHero_Cape": [5],
-    "MainHero_Skirt": [6, 7],
-    "MainHero_Shoulders": [16, 17, 18],
+    "MainHero_Cape": [11],
+    "MainHero_Skirt": [16, 18],
+    "MainHero_Shoulders": [13, 14, 15],
 }
-DROPPED = (13, 14, 15)
+DROPPED = (4, 5, 17)
 EXTRA_JOINTS = ("joint", "AB_Armor_Shoulder_L", "AB_Armor_Shoulder_R")
+JOINT_COUNT = 206        # under |root: Skinned5's 210 bones less the root and the three above
 
 
 def drive():
@@ -118,14 +128,18 @@ BANNED = pc.BANNED + ("srcH:", "SK_MainHero_Full", "artefacts_sim")
 
 
 def slot_faces(transform):
-    """{slot index: [face ids]} read off the FBX's shading groups (`<mesh>SG<n>` is slot n)."""
+    """{slot index: [face ids]} read off the FBX's shading groups: `<mesh>SG<n>` in slot order, the
+    numbers starting at nothing (Skinned4's export) or at 1 (Skinned5's: its materials came out as
+    "Default Material"), so a slot is its group's rank."""
     fn = pc.mfn(transform)
     shaders, ids = fn.getConnectedShaders(pc.dag(transform).instanceNumber())
     names = [om.MFnDependencyNode(s).name() for s in shaders]
-    slot_of = []
+    numbers = []
     for n in names:
         tail = n.rsplit("SG", 1)[1]
-        slot_of.append(int(tail) if tail else 0)
+        numbers.append(int(tail) if tail else 0)
+    rank = dict((num, i) for i, num in enumerate(sorted(numbers)))
+    slot_of = [rank[num] for num in numbers]
     out = {}
     for f, i in enumerate(ids):
         out.setdefault(slot_of[i], []).append(f)
@@ -175,6 +189,9 @@ def build_source():
             [(key.split("_", 1)[1], sorted(f for s in sl for f in slots[s]), None) for key, sl in PIECES.items()]:
         copy, kept = pc.copy_mesh(mesh, name, faces, tol=1e-3)
         sk = pc.bind_like(copy, kept, mesh, names, name)
+        # a piece keeps only the bones that weigh on it: the full mesh's 191 influences include the
+        # hands' correctives, and a piece naming them could be worn by nobody but the hero
+        cmds.skinCluster(sk, e=True, removeUnusedInfluence=True)
         copy = cmds.ls(cmds.parent(copy, "|MESH")[0], long=True)[0]
         if face_kinds:
             cmds.addAttr(copy, longName="skeldarFaceKinds", dataType="string")
@@ -212,9 +229,10 @@ def flat_material(key, rgb):
 def dress_body(meshes_kinds):
     """The suit in its maps, the skin and the eyes flat, face by face."""
     _m, outfit = asset_dress.material(MAPS, "MainHero_Outfit", OUTFIT, OUTFIT_N)
+    _m, hands = asset_dress.material(MAPS, "MainHero_Hands", HANDS, HANDS_N)
     _m, skin = flat_material("MainHero_Skin", SKIN_RGB)
     _m, eyes = flat_material("MainHero_Eyes", EYES_RGB)
-    engines = {"outfit": outfit, "skin": skin, "eyes": eyes}
+    engines = {"outfit": outfit, "hands": hands, "skin": skin, "eyes": eyes}
     for mesh, kinds in meshes_kinds:
         for kind, engine in engines.items():
             faces = ["%s.f[%d]" % (mesh, f) for f, k in enumerate(kinds) if k == kind]
@@ -246,6 +264,8 @@ def build_rig():
     cmds.file(SOURCE, i=True, type="mayaBinary", namespace="srcH", ignoreVersion=True)
     src_body = cmds.ls("srcH:Body", type="transform", long=True)[0]
     src_skin = pc.skin_of(src_body)
+    added = add_correctives(game)
+    print("correctives added under their game bones: %d (%d game joints now)" % (added, len(game)))
     worst = 0.0
     for idx in cmds.getAttr(src_skin + ".matrix", multiIndices=True):
         joint = cmds.listConnections("%s.matrix[%d]" % (src_skin, idx), s=True, d=False)[0]
@@ -293,9 +313,33 @@ def build_rig():
     print("shading taken out:", sorted(set(t for _n, t in gone)))
     assert sorted(cmds.ls(type="skinCluster")) == sorted([skin, skin1]), cmds.ls(type="skinCluster")
     assert cmds.ls(type="dagPose") == ["bindPose1"], cmds.ls(type="dagPose")
-    print("images:", asset_dress.check_images(MAPS, [OUTFIT, OUTFIT_N]))
+    print("images:", asset_dress.check_images(MAPS, [OUTFIT, OUTFIT_N, HANDS, HANDS_N]))
     print("assemblies:", cmds.ls(assemblies=True))
     pc.save_ascii(RIG, BANNED)
+
+
+def add_correctives(game):
+    """Every joint of the hero's skeleton the rig's game skeleton lacks, made under its parent with
+    the LOCAL matrix it has on the hero's bind (so it rides its game bone; the rig's calf_l stands
+    0.07 cm off the hero's, and a corrective keeps its place on it).  `game` gains them."""
+    src = dict((pc.leaf(j), j) for j in cmds.ls("srcH:root", dag=True, type="joint", long=True))
+    order = sorted(src.values(), key=lambda j: j.count("|"))
+    made = 0
+    for j in order:
+        name = pc.leaf(j).split(":")[-1]
+        if name in game:
+            continue
+        parent = pc.leaf(cmds.listRelatives(j, parent=True, fullPath=True)[0]).split(":")[-1]
+        local = pc.wm(j) * pc.wm(cmds.listRelatives(j, parent=True, fullPath=True)[0]).inverse()
+        new = cmds.createNode("joint", name=name, parent=game[parent], skipSelect=True)
+        new = cmds.ls(new, long=True)[0]
+        cmds.setAttr(new + ".rotateOrder", cmds.getAttr(j + ".rotateOrder"))
+        cmds.setAttr(new + ".radius", cmds.getAttr(j + ".radius"))
+        cmds.xform(new, worldSpace=True, matrix=list(local * pc.wm(game[parent])))
+        cmds.makeIdentity(new, apply=True, rotate=True)   # the turn into jointOrient, as the FBX's
+        game[name] = new
+        made += 1
+    return made
 
 
 # ------------------------------------------------------------------ skeleton
@@ -303,8 +347,9 @@ def build_skeleton():
     pc.RIG, pc.SKELETON, pc.GROUP = RIG, SKELETON, GROUP
     pc.MAPS, pc.ATLAS = MAPS, OUTFIT
     pc.BANNED = BANNED
+    pc.JOINT_COUNT = JOINT_COUNT
     check = asset_dress.check_images
-    asset_dress.check_images = lambda maps, _images: check(maps, [OUTFIT, OUTFIT_N])
+    asset_dress.check_images = lambda maps, _images: check(maps, [OUTFIT, OUTFIT_N, HANDS, HANDS_N])
     pc.build_skeleton()
 
 

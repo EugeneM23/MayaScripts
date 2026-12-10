@@ -87,7 +87,16 @@ _IGNORE = frozenset((
     # 3ds Max Biped's own helpers (2026-11-01, the Swordman): `UpVectorNode`
     # tokenises as up/vector/node, `Platform` is the foot platform. Both read
     # as limbs before this, and the UpVectorNodes carry nan positions.
-    "vector", "node", "platform"))
+    "vector", "node", "platform",
+    # Unreal's corrective bones (2026-12-10, Atone's SK_MainHeroProto_Skinned5): finger
+    # `index_01_half_l` / `_in` / `_mcp` / `_pip` / `_dip`, `index_metacarpal_slide_l`,
+    # `lowerarm_fwd_l`, `upperarm_bicep_l`, `lowerarm_wrist_inner_l`, `thumb_01_side_inn_l`.
+    # Read as limbs, a finger's first corrective child became its next phalanx.
+    "half", "mcp", "pip", "dip", "slide", "fwd", "bck", "inn", "in", "out",
+    "inner", "outer", "bicep", "tricep"))
+# a finger bone with one of these is a corrective of that finger (`index_01_palm_l`), while
+# `palm` alone stays a hand (the Swordman's) and `side` alone a word of no bone
+_FINGER_HELPERS = frozenset(("palm", "side"))
 _DROP = frozenset(("mixamorig", "def", "org", "cc", "base", "j", "bip", "jnt",
                    "bend", "stretch", "f", "c", "x", "m", "character",
                    "bn", "b", "bone", "joint"))
@@ -190,6 +199,8 @@ def parse(path, convention="generic"):
         else:
             rest.append(word)
     if any(word in _IGNORE for word in rest) and "neck" not in rest:
+        return Info("ignore", side, None, None)
+    if set(rest) & _FINGER_HELPERS and set(rest) & set(_FINGER_WORDS):
         return Info("ignore", side, None, None)
     body = [w for w in rest if w not in _DROP]
     digits = [w for w in body if w.isdigit()]

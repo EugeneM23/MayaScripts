@@ -18928,6 +18928,31 @@ The animator (port 7003, the Atone editor open): «взяти актуально
   stand up to 0.016 cm off the source (the rig's calf_l); refused on the Creep; the Manny skeleton wears
   the skirt; Delete. Not seen in a GUI Maya hub; not done: normal maps on the clothing, the cloth sim.
 
+**…replaced by SK_MainHeroProto_Skinned5 with its own skeleton** (2026-12-10, «Заміни мені Main Hero на
+актуальну модель разом зі скелетом з проекту Atone»). BP_Character now wears Skinned5 on
+`SK_MainHeroProto_Skinned5_Skeleton`: Manny's 93 bones at the same places (calf_l 0.09 cm) plus **114
+corrective bones** that carry weight - finger `_half` / `_in` / `_mcp` / `_pip` / `_dip` / `_palm`,
+`*_metacarpal_slide`, `thumb_01_side_inn/out`, `lowerarm_fwd/bck/in/out` under `lowerarm_correctiveRoot`,
+`upperarm_bicep/tricep`, `lowerarm_wrist_inner/outer` (`joint`, `AB_Armor_Shoulder_L/R` unweighted, dropped
+as before). The slots moved: head 8, the arms 6 (now `MI_Hero1PHands`, textured: `MainHero_Hands_Color/
+Normal.jpg` from the 4096 maps), eyes 7, suit 9; pieces Helmet 12, Chainmail 10+1, Chains 0+2+3, Cape 11,
+Skirt 16+18, Shoulders 13-15, proxies 4/5/17. Skinned5's FBX names its materials «Default Material» and
+numbers its groups `SG1..SG19`, so `slot_faces` takes a group's RANK.
+- `export_mainhero_from_unreal.py [mesh] [out dir]` (Skinned5 by default); `make_mainhero_assets.py`:
+  the rig's game skeleton gains the correctives under their game bones at the hero's bind local
+  (`add_correctives`) - **nothing drives them in Maya, they ride their parents** (Unreal's correctives
+  solver does it in the game); the skeleton asset `JOINT_COUNT` 206 under root (`pc.JOINT_COUNT`); each
+  piece's skin keeps only the bones that weigh on it (`removeUnusedInfluence`), or the full mesh's 191
+  influences named hand correctives and no Manny could wear a skirt.
+- An exported clip of the hero writes 207 bones (Unreal's skeleton has them). A clip retargeted onto
+  it leaves the correctives at their rest locals.
+- **`maya_skeletonmap` ignores Unreal's corrective words** (`half mcp pip dip slide fwd bck inn in out
+  inner outer bicep tricep`, and `palm` / `side` beside a finger word): read as limbs,
+  `index_01_half_l` became index_02 and every finger of a card or a foreign retarget slid one phalanx.
+- Proof: `verify_mainhero.py` **18/18** on `AS_Dg_Atk_BLt_3P` (export gate: 207 joints); unit tests
+  13455 (the two `test_sidepanel.EdgeKeepsMayaForms` errors fail on HEAD alone). Not redone: the portrait
+  and armor icons (Skinned4's). A Main Hero added before this has the old mesh: re-add it.
+
 ## Walk Builder: the rig pose's layer bends a straight leg its own way (2026-11-30)
 
 The animator, port 7003: «на скелете Fighter_Skeleton_Character в 114 кадре ломается левая нога». Read off the

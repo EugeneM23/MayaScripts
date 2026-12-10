@@ -270,7 +270,9 @@ class ClothingRows(unittest.TestCase):
                 self.assertEqual(text.count('createNode joint -n "'), 59, row.key)
                 continue
             self.assertIn('createNode joint -n "root";', text)
-            self.assertEqual(text.count('createNode joint -n "'), 93, row.key)
+            # the piece's own skeleton: Manny's 93, the Main Hero's with its 114 correctives (Skinned5)
+            self.assertEqual(text.count('createNode joint -n "'),
+                             207 if row.key.startswith("MainHero_") else 93, row.key)
             self.assertIn("createNode skinCluster", text)
             self.assertIn('setAttr ".it" no;', text)       # the meshes do not inherit
             for word in ("createNode script", "C:/", "Downloads", "vaccine"):

@@ -24,9 +24,9 @@ REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "SkeldarAnim"))
 from maya_uebridge import uelink  # noqa: E402
 
-OUT_DIR = os.path.join(REPO, "sources", "mainhero").replace("\\", "/")
+OUT_DIR = (sys.argv[2] if len(sys.argv) > 2 else os.path.join(REPO, "sources", "mainhero")).replace("\\", "/")
 REPLY = os.path.join(OUT_DIR, "_export_reply.json").replace("\\", "/")
-MESH = "/Game/Characters/Main_Hero/MainHero/SK_MainHeroProto_Skinned4"
+MESH = sys.argv[1] if len(sys.argv) > 1 else "/Game/Characters/Main_Hero/MainHero/SK_MainHeroProto_Skinned5"
 
 UE = r'''
 import json, os, unreal
