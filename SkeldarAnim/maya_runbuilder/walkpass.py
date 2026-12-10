@@ -26,6 +26,12 @@ GROUPS = (
         ("fingers_l", "Strength, x", 0.01, "The left fingers' own motion: 0 still, 1 the clip's, 2 twice as much"),
         ("fingers_random", "Random", 0.01, "Each stride its own finger strength, at random"),
     )),
+    ("Head", (
+        ("head_look", "Gaze lock", 0.01, "How much the head keeps looking at one point ahead while the body bobs, "
+                                         "sways and twists: 0 the clip's head, 1 locked"),
+        ("look_distance", "Look ahead, cm", 1.0, "How far ahead of the run's line the point is"),
+        ("look_height", "Look height, cm", 0.5, "The point above (or below) the head's own height"),
+    )),
     ("Loop and randomness", (
         ("strides", "Strides", 1.0, "How many strides the loop runs (0: as many as the clip has)"),
         ("variation", "Variation", 0.01, "Every stride a little different - arms, spine, pelvis height, foot "
@@ -37,7 +43,7 @@ GROUPS = (
         ("spine_twist", "Spine twist, deg", 0.1, "The spine twisted and bent its own way each stride, about up, "
                                                  "forward and side"),
         ("head_tilt", "Head tilt, deg", 0.1, "The head (and neck) tilted, nodded and turned its own way each "
-                                             "stride"),
+                                             "stride - on top of the gaze below"),
         ("seed", "Seed", 1.0, "Another set of random strides"),
     )),
 )

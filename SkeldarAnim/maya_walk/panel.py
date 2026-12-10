@@ -2758,8 +2758,9 @@ def build_panel():
         value=whole_on(), changeCommand=whole_changed), "chip")
     from . import followcam
     hubstyle.mark(cmds.checkBox(FOLLOW_BOX, label="Follow cam", annotation=(
-        "The viewport's camera follows the walker (the selected one, else the first working one) on the floor, so a "
-        "walk that travels is watched in motion; tumble, pan and zoom as usual. Height is not followed."),
+        "While Maya plays, the viewport's camera follows the walker (the selected one, else the first working one) "
+        "on the floor, so a walk that travels is watched in motion; a tumble orbits the walker's pelvis. Scrubbing "
+        "moves nothing. Height is not followed."),
         value=followcam.active(), changeCommand=follow_changed), "chip")
     cmds.setParent("..")
     _walker_list()

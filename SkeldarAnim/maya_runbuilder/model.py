@@ -45,7 +45,8 @@ DEFAULTS = (
     ("dip", 0.0), ("dip_time", 6.0),
     ("fingers_l", 1.0), ("fingers_random", 0.0),
     ("strides", 0.0), ("variation", 0.0), ("body_drift", 0.0), ("foot_angle", 0.0),
-    ("spine_twist", 0.0), ("head_tilt", 0.0), ("seed", 1.0),
+    ("spine_twist", 0.0), ("head_tilt", 0.0),
+    ("head_look", 0.0), ("look_distance", 600.0), ("look_height", 0.0), ("seed", 1.0),
 )
 RANGES = {
     "air_time": (0.2, 4.0), "jump_time": (0.5, 2.5), "jump_height": (-15.0, 40.0), "jump_length": (0.3, 2.5),
@@ -53,6 +54,7 @@ RANGES = {
     "fingers_l": (0.0, 3.0), "fingers_random": (0.0, 1.0),
     "strides": (0.0, 60.0), "variation": (0.0, 1.0), "body_drift": (0.0, 40.0), "foot_angle": (0.0, 45.0),
     "spine_twist": (0.0, 40.0), "head_tilt": (0.0, 40.0),
+    "head_look": (0.0, 1.0), "look_distance": (100.0, 3000.0), "look_height": (-200.0, 200.0),
     "seed": (1.0, 999.0),
 }
 
@@ -530,7 +532,7 @@ def evaluate(analysis, k=None):
                 L[j, f, :3, :3] = orthonormal(L[j, f]) @ _exp3(spine_turn[f] * share)
 
     # ---- the spine's twist and bends, the head's tilts: per stride, about the body's own axes ----
-    if k["spine_twist"] > 0.0 or k["head_tilt"] > 0.0:
+    if k["spine_twist"] > 0.0:
         up_ = np.array([0.0, 1.0, 0.0])
         side_ = _unit(np.cross(up_, a.forward))
         W0 = fk(clip.parents, L, clip.top)
@@ -539,13 +541,6 @@ def evaluate(analysis, k=None):
             sp = _interp_strides(plan.spine_rand, t_out, plan.centres, total) * math.radians(k["spine_twist"])
             chain = [clip.joint(n) for n in SPINE_BONES[:5] if clip.joint(n) is not None]
             groups.append((chain, [1.0 / max(len(chain), 1)] * len(chain), sp, (1.0, 0.6, 0.6)))
-        if k["head_tilt"] > 0.0:
-            hd = _interp_strides(plan.head_rand, t_out, plan.centres, total) * math.radians(k["head_tilt"])
-            chain = [clip.joint(n) for n in ("neck_01", "neck_02", "head") if clip.joint(n) is not None]
-            shares = {"neck_01": 0.2, "neck_02": 0.2, "head": 0.6}
-            ws_ = [shares[clip.names[j]] for j in chain]
-            ws_ = [w_ / sum(ws_) for w_ in ws_] if ws_ else ws_
-            groups.append((chain, ws_, hd, (0.7, 1.0, 1.0)))
         for chain, weights, rand, gain in groups:
             for f in range(F):
                 v3 = rand[f]
@@ -686,7 +681,8 @@ def evaluate(analysis, k=None):
             _carry(out, clip.parents, th, f, new_th, stop=ca)
             _carry(out, clip.parents, ca, f, new_ca, stop=fo)
             _carry(out, clip.parents, fo, f, foot_world)
-    info = {"strides": plan.count, "source_strides": len(a.strides), "frames": plan.frames,
+    look = _head_look(a, out, clip, k, plan, t_out, total, F)
+    info = {"strides": plan.count, "source_strides": len(a.strides), "frames": plan.frames, "look": look,
             "flights": [(float(b), float(l)) for b, l in a.flights], "short": short,
             "fingers": (float(fin_gain.min()), float(fin_gain.max()))}
     core = np.roll(out[:, :plan.frames], -plan.shift, axis=1)
@@ -814,6 +810,62 @@ def _per_contact(runs, vals, F):
     return out
 
 
+HEAD_SHARES = (("neck_01", 0.2), ("neck_02", 0.2), ("head", 0.6))
+
+
+def _turn_onto(u, v):
+    """The least rotation (row-vector) taking unit u onto unit v."""
+    axis = np.cross(u, v)
+    s = float(np.linalg.norm(axis))
+    c = float(np.dot(u, v))
+    if s < 1e-12:
+        return np.eye(3)
+    return _exp3(axis / s * math.atan2(s, c))
+
+
+def _head_look(a, out, clip, k, plan, t_out, total, F):
+    """The head's gaze, then its random tilts, laid on the finished worlds (in place).
+
+    Head look: the head turned (its share, Head look 0..1) so the way it faces at the clip's mean points at a
+    target `look_distance` ahead of the run's line at the head's mean height plus `look_height` - the gaze held
+    on one point while the body bobs, sways and twists. Head tilt: per stride, the head and neck turned their own
+    way about the body's up, forward and side, on top of the gaze. Returns the gaze's largest turn (degrees)."""
+    head = clip.joint("head")
+    if head is None or (k["head_look"] <= 0.0 and k["head_tilt"] <= 0.0):
+        return 0.0
+    P = a.period
+    up = np.array([0.0, 1.0, 0.0])
+    side = _unit(np.cross(up, a.forward))
+    W = clip.worlds
+    facing = a.forward @ mean_rot([orthonormal(W[head, f]) for f in range(P)]).T     # in the head's own frame
+    centre = W[head, :P, 3, :3].mean(axis=0)
+    target = np.array([centre[0], centre[1] + k["look_height"], centre[2]]) + a.forward * k["look_distance"]
+    biggest = 0.0
+    if k["head_look"] > 0.0:
+        for f in range(F):
+            hw = out[head, f]
+            now = _unit(facing @ orthonormal(hw))
+            want = _unit(target - hw[3, :3])
+            full = _turn_onto(now, want)
+            turn = _exp3(_log3(full) * k["head_look"])
+            biggest = max(biggest, math.degrees(float(np.linalg.norm(_log3(turn)))))
+            new = hw.copy()
+            new[:3, :3] = hw[:3, :3] @ turn
+            _carry(out, clip.parents, head, f, new)
+    if k["head_tilt"] > 0.0:
+        hd = _interp_strides(plan.head_rand, t_out, plan.centres, total) * math.radians(k["head_tilt"])
+        chain = [(clip.joint(n), w_) for n, w_ in HEAD_SHARES if clip.joint(n) is not None]
+        norm = sum(w_ for _, w_ in chain) or 1.0
+        for f in range(F):
+            v3 = hd[f]
+            axis = up * v3[0] * 0.7 + a.forward * v3[1] + side * v3[2]
+            for j, w_ in chain:
+                new = out[j, f].copy()
+                new[:3, :3] = out[j, f, :3, :3] @ _exp3(axis * (w_ / norm))
+                _carry(out, clip.parents, j, f, new)
+    return biggest
+
+
 def _rot_plane(n0, e0, e1):
     """n0 (perpendicular to e0) carried by the least turn taking e0 onto e1."""
     c = float(np.dot(e0, e1))
@@ -858,6 +910,8 @@ def line(result):
     lo, hi = info["fingers"]
     if abs(lo - 1.0) > 1e-6 or abs(hi - 1.0) > 1e-6:
         parts.append("left fingers x%.2f..%.2f" % (lo, hi))
+    if info.get("look"):
+        parts.append("the head holds its gaze (turned up to %.0f deg)" % info["look"])
     worst = max(info["short"].values())
     if worst > 0.5:
         parts.append("a planted foot fell %.1f cm short of its place (the hips cannot come down further)" % worst)

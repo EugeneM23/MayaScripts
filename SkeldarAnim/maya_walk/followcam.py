@@ -1,15 +1,20 @@
-"""Follow camera (2026-12-10): the viewport's camera carried along with a walker, so a walk that travels (In place
-off) is watched in motion while the camera can still be tumbled, panned and zoomed as usual.
+"""Follow cam (2026-12-10): the viewport's camera carried along with a walker during playback, and tumbled about
+the walker, so a walk that travels (In place off) is watched in motion.
 
-On every time change (playback, scrubbing, a step) the camera is moved by how far the walker's pelvis moved on
-the floor since the last one - only that much, so the animator's own orbit and framing are kept. Height is not
-followed (the bob would shake the view). The move goes through the API: no undo step, no key, autoKey left alone.
-The state lives on sys (a reloaded module must find its callback).
+- While Maya plays, on every frame the camera moves by how far the walker's pelvis moved on the floor since the
+  last frame - only that much, so the animator's orbit and framing are kept. Height is not followed (the bob
+  would shake the view). Scrubbing and stepping move nothing: the camera only rides the playback.
+- On every time change, playing or not, the camera's tumble pivot is put on the pelvis, and while the chip is on
+  the tumble tool turns about the tumble pivot (`tumbleCtx -localTumble 0`, autoSetPivot off): a tumble orbits
+  the walker. The tool's own settings are kept and given back when the chip goes off.
+- Moves and the pivot go through the API: no undo step, no key, autoKey left alone. State on sys (a reloaded
+  module must find its callback).
 """
 
 import sys
 
 FOLLOW = ("pelvis", "root")       # the bone a walker is followed by, the first its skeleton has
+TUMBLE = "tumbleContext"
 
 
 def _cmds():
@@ -25,8 +30,10 @@ def _om():
 def _state():
     st = getattr(sys, "_skeldar_followcam", None)
     if st is None:
-        st = {"callback": None, "camera": None, "target": None, "last": None}
+        st = {}
         sys._skeldar_followcam = st
+    for key in ("callback", "camera", "target", "last", "tumble"):     # a state an older module left on sys
+        st.setdefault(key, None)
     return st
 
 
@@ -58,15 +65,15 @@ def viewport_camera():
     return cmds.ls(camera, long=True)[0]
 
 
-def _floor(path, time=None):
-    """Where `path` stands on the floor (x, z) at `time` (a frame; None: the current one). Read at the time
-    itself: inside a time change the DG has not evaluated the new frame yet, and a plain read answers the old
-    one. A walker's bones are keyed curves, so a context read is exact (no constraint to chase - trap 69)."""
+def _where(path, time=None):
+    """Where `path` stands (x, y, z) at `time` (a frame; None: the current one). Read at the time itself: inside a
+    time change the DG has not evaluated the new frame yet, and a plain read answers the old one. A walker's bones
+    are keyed curves, so a context read is exact (no constraint to chase - trap 69)."""
     cmds = _cmds()
     if time is None:
         time = cmds.currentTime(query=True)
     m = cmds.getAttr(path + ".worldMatrix[0]", time=time)
-    return float(m[12]), float(m[14])
+    return float(m[12]), float(m[13]), float(m[14])
 
 
 def _dag(path):
@@ -74,6 +81,24 @@ def _dag(path):
     sel = om.MSelectionList()
     sel.add(path)
     return sel.getDagPath(0)
+
+
+def _playing():
+    try:
+        return bool(_cmds().play(query=True, state=True))
+    except Exception:                                       # noqa: BLE001
+        return False
+
+
+def _set_pivot(camera, point):
+    """The camera's tumble pivot on `point` (world), through the API."""
+    om = _om()
+    shapes = _cmds().listRelatives(camera, shapes=True, type="camera", fullPath=True) or []
+    if not shapes:
+        return
+    plug = om.MFnDependencyNode(_dag(shapes[0]).node()).findPlug("tumblePivot", False)
+    for i, v in enumerate(point):
+        plug.child(i).setDouble(v)
 
 
 def _on_time(time=None, *_):
@@ -85,31 +110,62 @@ def _on_time(time=None, *_):
         return
     try:
         frame = time.asUnits(_om().MTime.uiUnit()) if time is not None else None
-        x, z = _floor(target, frame)
+        x, y, z = _where(target, frame)
         last = st["last"]
         st["last"] = (x, z)
-        if last is None:
-            return
-        dx, dz = x - last[0], z - last[1]
-        if abs(dx) < 1e-9 and abs(dz) < 1e-9:
-            return
-        om = _om()
-        om.MFnTransform(_dag(camera)).translateBy(om.MVector(dx, 0.0, dz), om.MSpace.kWorld)
+        if _playing() and last is not None:
+            dx, dz = x - last[0], z - last[1]
+            if abs(dx) > 1e-9 or abs(dz) > 1e-9:
+                om = _om()
+                om.MFnTransform(_dag(camera)).translateBy(om.MVector(dx, 0.0, dz), om.MSpace.kWorld)
+        _set_pivot(camera, (x, y, z))
     except Exception:                                       # noqa: BLE001 - never break playback
         pass
 
 
+def _tumble_about_pivot():
+    """The tumble tool turned about the camera's tumble pivot; its own settings kept to give back."""
+    cmds = _cmds()
+    st = _state()
+    try:
+        if st["tumble"] is None:
+            st["tumble"] = (cmds.tumbleCtx(TUMBLE, query=True, localTumble=True),
+                            cmds.tumbleCtx(TUMBLE, query=True, autoSetPivot=True))
+        cmds.tumbleCtx(TUMBLE, edit=True, localTumble=0)
+        cmds.tumbleCtx(TUMBLE, edit=True, autoSetPivot=False)
+    except Exception:                                       # noqa: BLE001 - no UI (batch)
+        pass
+
+
+def _tumble_back():
+    st = _state()
+    if st.get("tumble") is None:
+        return
+    local, auto = st["tumble"]
+    try:
+        cmds = _cmds()
+        cmds.tumbleCtx(TUMBLE, edit=True, localTumble=int(local))
+        cmds.tumbleCtx(TUMBLE, edit=True, autoSetPivot=bool(auto))
+    except Exception:                                       # noqa: BLE001
+        pass
+    st["tumble"] = None
+
+
 def start(root, camera=None):
-    """The viewport's camera follows the walker `root` (its pelvis) from now on. Returns the line."""
+    """The viewport's camera follows the walker `root` (its pelvis) during playback and tumbles about it. Returns
+    the line."""
     stop()
     st = _state()
     om = _om()
     st["target"] = target_of(root)
     st["camera"] = camera or viewport_camera()
-    st["last"] = _floor(st["target"])
+    x, y, z = _where(st["target"])
+    st["last"] = (x, z)
+    _set_pivot(st["camera"], (x, y, z))
+    _tumble_about_pivot()
     st["callback"] = om.MDGMessage.addTimeChangeCallback(_on_time)
     short = lambda p: p.rsplit("|", 1)[-1]
-    return "the camera %s follows %s - tumble it as usual" % (short(st["camera"]), short(st["target"]))
+    return "the camera %s follows %s in playback and tumbles about it" % (short(st["camera"]), short(st["target"]))
 
 
 def stop():
@@ -119,5 +175,6 @@ def stop():
             _om().MMessage.removeCallback(st["callback"])
         except Exception:                                   # noqa: BLE001
             pass
+    _tumble_back()
     st.update(callback=None, target=None, last=None)
-    return "the camera follows nothing"
+    return "the camera follows nothing; the tumble tool as it was"

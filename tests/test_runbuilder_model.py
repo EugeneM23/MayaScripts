@@ -177,6 +177,11 @@ class Runner(unittest.TestCase):
             self.assertLess(float(np.abs(r[1] - base[1]).max()), 1e-9)      # the pelvis untouched
             self.assertLess(float(np.abs(r[:, 0] - r[:, -1]).max()), 1e-9)
 
+    def test_the_turn_onto_takes_one_direction_onto_another(self):
+        u, v = np.array([1.0, 0.0, 0.0]), np.array([0.0, 0.6, 0.8])
+        self.assertTrue(np.allclose(u @ m._turn_onto(u, v), v))
+        self.assertTrue(np.allclose(m._turn_onto(u, u), np.eye(3)))
+
 
 class WalkPassOrder(unittest.TestCase):
     def test_bones_are_ordered_parents_first_whatever_order_they_come_in(self):
