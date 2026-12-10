@@ -14,9 +14,12 @@ from one flight's start to the next's. Everything a knob does is laid on those s
 - Landing dip: the pelvis sinks after the landing and comes back; planted feet stay.
 - Left fingers: each left finger joint's motion about its mean scaled, and scaled again per stride at random.
 - Strides: the output runs as many strides as asked, going round the clip's own strides in order, so every
-  seam is the clip's own; Variation gives every stride its own timing, arm swing, arm and spine turns,
-  pelvis height and foot placement - from nothing to broken. Every random value is periodic over the
-  output, so the output loops too.
+  seam is the clip's own; Variation gives every stride its own arm swing, arm and spine turns, pelvis
+  height and foot placement - from nothing to broken - and never its timing. Body drift holds the whole body on
+  one line for a few strides, then steps it sideways (and a little fore and aft) to another within one stride
+  - only while a foot is on the ground, never in the air - and holds that (a planted foot holds where it landed); Foot angle sets each foot down turned its own way about up. Spine twist and Head
+  tilt turn the spine and the head their own way each stride, about the body's up, forward and side. Every random value is periodic over
+  the output, so the output loops too.
 
 At the defaults (and as many strides as the clip has) the output IS the clip.
 """
@@ -41,13 +44,16 @@ DEFAULTS = (
     ("air_time", 1.0), ("jump_time", 1.0), ("jump_height", 0.0), ("jump_length", 1.0),
     ("dip", 0.0), ("dip_time", 6.0),
     ("fingers_l", 1.0), ("fingers_random", 0.0),
-    ("strides", 0.0), ("variation", 0.0), ("seed", 1.0),
+    ("strides", 0.0), ("variation", 0.0), ("body_drift", 0.0), ("foot_angle", 0.0),
+    ("spine_twist", 0.0), ("head_tilt", 0.0), ("seed", 1.0),
 )
 RANGES = {
     "air_time": (0.2, 4.0), "jump_time": (0.5, 2.5), "jump_height": (-15.0, 40.0), "jump_length": (0.3, 2.5),
     "dip": (-10.0, 30.0), "dip_time": (2.0, 20.0),
     "fingers_l": (0.0, 3.0), "fingers_random": (0.0, 1.0),
-    "strides": (0.0, 60.0), "variation": (0.0, 1.0), "seed": (1.0, 999.0),
+    "strides": (0.0, 60.0), "variation": (0.0, 1.0), "body_drift": (0.0, 40.0), "foot_angle": (0.0, 45.0),
+    "spine_twist": (0.0, 40.0), "head_tilt": (0.0, 40.0),
+    "seed": (1.0, 999.0),
 }
 
 
@@ -150,11 +156,24 @@ def _side(bend, e):
     return _unit(np.cross(e, np.eye(3)[int(np.argmin(np.abs(e)))]))
 
 
-def two_bone(hip, ankle, l1, l2, bend, reach=REACH):
+SOFT_BAND = 0.03      # share of a leg's length over which it eases into its straightest
+
+
+def soft_length(d, start, hard):
+    """d up to `start` as it is, then eased so it never passes `hard` (C1 at `start`)."""
+    if d <= start or hard <= start + 1e-9:
+        return min(d, max(hard, start))
+    band = hard - start
+    return hard - band * math.exp(-(d - start) / band)
+
+
+def two_bone(hip, ankle, l1, l2, bend, reach=REACH, start=None):
     v = np.asarray(ankle, float) - hip
     d = float(np.linalg.norm(v))
     e = v / d if d > 1e-9 else np.array([0.0, -1.0, 0.0])
-    d_eff = max(min(d, reach * (l1 + l2)), abs(l1 - l2) + 1e-6)
+    hard = reach * (l1 + l2)
+    d_eff = soft_length(d, hard if start is None else start, hard)
+    d_eff = max(d_eff, abs(l1 - l2) + 1e-6)
     p = _side(bend, e)
     along = (l1 * l1 - l2 * l2 + d_eff * d_eff) / (2.0 * d_eff)
     height = math.sqrt(max(0.0, l1 * l1 - along * along))
@@ -278,9 +297,14 @@ class Analysis(object):
         for i, (b, land) in enumerate(runs):
             nxt = starts[(i + 1) % len(starts)] + (P if i + 1 == len(starts) else 0)
             self.strides.append((float(b), float(land), float(nxt)))
+        self.straight = {}
         self.length = dict((s, (float(np.linalg.norm(W[self.legs[s][1], 0, 3, :3] - W[self.legs[s][0], 0, 3, :3])),
                                 float(np.linalg.norm(W[self.legs[s][2], 0, 3, :3] - W[self.legs[s][1], 0, 3, :3]))))
                            for s in self.legs)
+        for side, (th, ca, fo, ba) in self.legs.items():
+            l1, l2 = self.length[side]
+            d = np.linalg.norm(W[fo, :P, 3, :3] - W[th, :P, 3, :3], axis=1)
+            self.straight[side] = float(min(d.max() / (l1 + l2), REACH))    # the clip's straightest
         fwd = np.zeros(3)
         for side, (th, ca, fo, ba) in self.legs.items():
             if ba is not None:
@@ -376,8 +400,13 @@ class Plan(object):
             "height": _periodic_values(n, rng),
             "fingers": _periodic_values(n, rng),
         }
+        turns = np.random.RandomState(int(k["seed"]) * 49979687 + 23)
+        self.spine_rand = _periodic_values(n, turns, (3,))
+        self.head_rand = _periodic_values(n, turns, (3,))
+        self.lanes = drift_lanes(n, np.random.RandomState(int(k["seed"]) * 2750159 + 5))
         fr = np.random.RandomState(int(k["seed"]) * 104729 + 3)
         self.foot_rand = fr.uniform(-1.0, 1.0, (4 * n + 8, 2))
+        self.foot_turn = np.random.RandomState(int(k["seed"]) * 15485863 + 11).uniform(-1.0, 1.0, 4 * n + 8)
         self.source = []                   # per output frame: cyclic source time
         stride_of, ends, cursor = [], [0.0], 0.0
         tables = []
@@ -392,7 +421,6 @@ class Plan(object):
                 narrow = np.maximum(narrow, _window(uc, fb, fl, NARROW_EDGE, P))
                 wide = np.maximum(wide, _window(uc, fb - JUMP_PRE, fl + JUMP_POST, 3.0, P))
             scale = (1.0 + (k["air_time"] - 1.0) * narrow) * (1.0 + (k["jump_time"] - 1.0) * wide)
-            scale *= max(0.2, 1.0 + 0.45 * v * self.rng_values["timing"][i])
             out_t = cursor + np.concatenate([[0.0], np.cumsum(scale[:-1] * WARP_STEP)])
             tables.append((out_t, u))
             if shift_t is None and b < P <= nxt + 1e-9:
@@ -501,6 +529,33 @@ def evaluate(analysis, k=None):
             for f in range(F):
                 L[j, f, :3, :3] = orthonormal(L[j, f]) @ _exp3(spine_turn[f] * share)
 
+    # ---- the spine's twist and bends, the head's tilts: per stride, about the body's own axes ----
+    if k["spine_twist"] > 0.0 or k["head_tilt"] > 0.0:
+        up_ = np.array([0.0, 1.0, 0.0])
+        side_ = _unit(np.cross(up_, a.forward))
+        W0 = fk(clip.parents, L, clip.top)
+        groups = []
+        if k["spine_twist"] > 0.0:
+            sp = _interp_strides(plan.spine_rand, t_out, plan.centres, total) * math.radians(k["spine_twist"])
+            chain = [clip.joint(n) for n in SPINE_BONES[:5] if clip.joint(n) is not None]
+            groups.append((chain, [1.0 / max(len(chain), 1)] * len(chain), sp, (1.0, 0.6, 0.6)))
+        if k["head_tilt"] > 0.0:
+            hd = _interp_strides(plan.head_rand, t_out, plan.centres, total) * math.radians(k["head_tilt"])
+            chain = [clip.joint(n) for n in ("neck_01", "neck_02", "head") if clip.joint(n) is not None]
+            shares = {"neck_01": 0.2, "neck_02": 0.2, "head": 0.6}
+            ws_ = [shares[clip.names[j]] for j in chain]
+            ws_ = [w_ / sum(ws_) for w_ in ws_] if ws_ else ws_
+            groups.append((chain, ws_, hd, (0.7, 1.0, 1.0)))
+        for chain, weights, rand, gain in groups:
+            for f in range(F):
+                v3 = rand[f]
+                axis = up_ * v3[0] * gain[0] + a.forward * v3[1] * gain[1] + side_ * v3[2] * gain[2]
+                for j, wgt in zip(chain, weights):
+                    p_ = clip.parents[j]
+                    P_ = orthonormal(W0[p_, f]) if p_ >= 0 else orthonormal(clip.top)
+                    scale = np.linalg.norm(L[j, f, :3, :3], axis=1)[:, None]
+                    L[j, f, :3, :3] = orthonormal(L[j, f]) @ P_ @ _exp3(axis * wgt) @ P_.T * scale
+
     W = fk(clip.parents, L, clip.top)
 
     # ---- the body's vertical offset: the jump's lift, the landing dip, the stride's own height ----
@@ -513,46 +568,68 @@ def evaluate(analysis, k=None):
     height_var = _interp_strides(rv["height"], t_out, plan.centres, total) * 9.0 * v
     offset_y = k["jump_height"] * lift - k["dip"] * dip + height_var
     contact = dict((s, np.array([_cyc_interp(a.contact[s], P, u) for u in src])) for s in a.legs)
+    room = dict((s, np.array([_cyc_interp(a.heights[s], P, u) for u in src])) for s in a.legs)
     narrow = np.zeros(F)
     for (fb, fl) in a.flights:
         narrow = np.maximum(narrow, _window(src, fb - JUMP_PRE, fl + JUMP_POST, 3.0, P))
 
-    # foot placement per contact
-    foot_off = dict((s, np.zeros((F, 3))) for s in a.legs)
-    if v > 0.0:
-        side_axis = _unit(np.cross(np.array([0.0, 1.0, 0.0]), a.forward))
-        for si, side in enumerate(("l", "r")):
-            down = contact[side] > 0.5
-            runs = _runs(down)
-            if runs and runs[0][0] == 0 and runs[-1][1] == F and len(runs) > 1:
-                pass
-            if not runs:
-                continue
-            vals = []
-            for ri, (s0, s1) in enumerate(runs):
-                rr = plan.foot_rand[(ri * 2 + si) % len(plan.foot_rand)]
-                vals.append(rr)
-            if runs[0][0] == 0 and runs[-1][1] == F and len(runs) > 1:
-                vals[-1] = vals[0]          # the run across the seam is one contact: one offset
-            centres = [(s0 + s1 - 1) / 2.0 for s0, s1 in runs]
-            starts = [s0 for s0, _ in runs]
-            ends_ = [s1 - 1 for _, s1 in runs]
-            for f in range(F):
-                inside = [i for i, (s0, s1) in enumerate(runs) if s0 <= f < s1]
-                if inside:
-                    val = vals[inside[0]]
-                else:
-                    prev = max([i for i, e in enumerate(ends_) if e < f], default=len(runs) - 1)
-                    nxt = min([i for i, s0 in enumerate(starts) if s0 > f], default=0)
-                    e0 = ends_[prev] - (F - 1 if ends_[prev] > f else 0)
-                    s1_ = starts[nxt] + (F - 1 if starts[nxt] < f else 0)
-                    w = _smooth((f - e0) / max(s1_ - e0, 1e-9))
-                    val = vals[prev] * (1 - w) + vals[nxt] * w
-                foot_off[side][f] = (a.forward * val[0] * 22.0 + side_axis * val[1] * 14.0) * v
+    # per contact: a foot's placement offset (Variation), the body's drift held under it, its turn about up
+    side_axis = _unit(np.cross(np.array([0.0, 1.0, 0.0]), a.forward))
+    drift = np.zeros((F, 3))
+    if k["body_drift"] > 0.0:
+        d2 = lane_track(plan.lanes, plan.ends, t_out, np.maximum(contact["l"], contact["r"]))
+        drift = (side_axis[None] * d2[:, :1] + a.forward[None] * 0.35 * d2[:, 1:2]) * k["body_drift"]
+    foot_off = dict((s_, np.zeros((F, 3))) for s_ in a.legs)
+    foot_yaw = dict((s_, np.zeros(F)) for s_ in a.legs)
+    for si, side in enumerate(("l", "r")):
+        runs = _contact_runs(contact[side], F)
+        if not runs:
+            continue
+        place = [plan.foot_rand[(ri * 2 + si) % len(plan.foot_rand)] for ri in range(len(runs))]
+        place = [(a.forward * p[0] * 22.0 + side_axis * p[1] * 14.0) * v for p in place]
+        held = [drift[int(round((s0 + s1 - 1) / 2.0)) % F] for s0, s1 in runs]
+        turn = [plan.foot_turn[(ri * 2 + si) % len(plan.foot_turn)] * math.radians(k["foot_angle"])
+                for ri in range(len(runs))]
+        if len(runs) > 1 and runs[0][0] == 0 and runs[-1][1] == F:
+            place[-1], held[-1], turn[-1] = place[0], held[0], turn[0]     # one contact across the seam
+        foot_off[side] = _per_contact(runs, [pl + h for pl, h in zip(place, held)], F)
+        foot_yaw[side] = _per_contact(runs, turn, F)
+
+    up = np.array([0.0, 1.0, 0.0])
+
+    def foot_target(side, f, dy):
+        th, ca, fo, ba = a.legs[side]
+        c = float(contact[side][f])
+        orig = W[fo, f, 3, :3]
+        shift = up * dy + drift[f]
+        target = orig + (shift - up * dy) * (1.0 - c) + up * _sinks(dy * (1.0 - c), room[side][f])
+        if k["jump_length"] != 1.0:
+            pel = W[a.pelvis, f, 3, :3] + shift
+            along = float(np.dot(target - pel, a.forward))
+            target = target + a.forward * along * (k["jump_length"] - 1.0) * (1.0 - c) * narrow[f]
+        return target + foot_off[side][f], W[th, f, 3, :3] + shift, c
+
+    # the hips come down where a foot on the ground could not be reached - never a foot pulled off its place
+    sink = np.zeros(F)
+    for _round in range(2):
+        need = np.zeros(F)
+        for f in range(F):
+            for side, (th, ca, fo, ba) in a.legs.items():
+                target, hip, c = foot_target(side, f, offset_y[f] - sink[f])
+                if c < 0.05:
+                    continue
+                l1, l2 = a.length[side]
+                _start, reach = leg_limit(a, side, f, W)
+                reach = _start
+                d = hip - target
+                flat = d[0] * d[0] + d[2] * d[2]
+                lower = d[1] - math.sqrt(max(reach * reach - flat, 0.0))
+                need[f] = max(need[f], c * max(lower, 0.0))
+        sink = sink + cover(need)
+    offset_y = offset_y - sink
 
     # ---- apply: the body moved, the legs solved ----
     out = W.copy()
-    up = np.array([0.0, 1.0, 0.0])
     pelvis = a.pelvis
     pel_parent = clip.parents[pelvis]
     leg_joints = set()
@@ -562,22 +639,23 @@ def evaluate(analysis, k=None):
     short = dict((s, 0.0) for s in a.legs)
     for f in range(F):
         dy = offset_y[f]
-        if abs(dy) > 1e-9:
+        shift = up * dy + drift[f]
+        if float(np.abs(shift).max()) > 1e-9:
             for j in body:
-                out[j, f, 3, :3] += up * dy
+                out[j, f, 3, :3] += shift
         pel_world = out[pelvis, f]
         for side, (th, ca, fo, ba) in a.legs.items():
             c = float(contact[side][f])
             orig_ankle = W[fo, f, 3, :3]
-            moved_ankle = orig_ankle + up * dy
-            target = orig_ankle * c + moved_ankle * (1.0 - c)
+            target = orig_ankle + (shift - up * dy) * (1.0 - c) + up * _sinks(dy * (1.0 - c), room[side][f])
             if k["jump_length"] != 1.0:
                 rel = target - pel_world[3, :3]
                 along = float(np.dot(rel, a.forward))
                 target = target + a.forward * along * (k["jump_length"] - 1.0) * (1.0 - c) * narrow[f]
             target = target + foot_off[side][f]
             hip = out[th, f, 3, :3]
-            if np.linalg.norm(target - orig_ankle) < 1e-7 and np.linalg.norm(hip - W[th, f, 3, :3]) < 1e-7:
+            yaw = float(foot_yaw[side][f])
+            if np.linalg.norm(target - orig_ankle) < 1e-7 and np.linalg.norm(hip - W[th, f, 3, :3]) < 1e-7                     and abs(yaw) < 1e-9:
                 continue
             l1, l2 = a.length[side]
             knee0 = W[ca, f, 3, :3]
@@ -586,9 +664,10 @@ def evaluate(analysis, k=None):
             n0 = _side(knee0 - hip0, e0)
             e_t = _unit(target - hip)
             n1 = _rot_plane(n0, e0, e_t)
-            ratio = float(np.linalg.norm(orig_ankle - hip0)) / (l1 + l2)
-            knee, reached, miss = two_bone(hip, target, l1, l2, n1, max(REACH, min(ratio, 1.0)))
-            short[side] = max(short[side], miss)
+            start, hard = leg_limit(a, side, f, W)
+            knee, reached, miss = two_bone(hip, target, l1, l2, n1, hard / (l1 + l2), start)
+            if c > 0.5:
+                short[side] = max(short[side], miss)          # a foot in the air drawn in is no miss
             R_th = align(_unit(knee0 - hip0), _side(n0, _unit(knee0 - hip0)),
                          _unit(knee - hip), _side(n1, _unit(knee - hip)))
             R_ca = align(_unit(orig_ankle - knee0), _side(n0, _unit(orig_ankle - knee0)),
@@ -600,6 +679,8 @@ def evaluate(analysis, k=None):
             new_ca[:3, :3] = W[ca, f, :3, :3] @ R_ca
             new_ca[3, :3] = knee
             foot_world = W[fo, f].copy()
+            if abs(yaw) > 1e-9:
+                foot_world[:3, :3] = W[fo, f, :3, :3] @ _exp3(up * yaw)
             foot_world[3, :3] = reached
             # the rest of the thigh's and calf's subtrees ride them
             _carry(out, clip.parents, th, f, new_th, stop=ca)
@@ -611,6 +692,126 @@ def evaluate(analysis, k=None):
     core = np.roll(out[:, :plan.frames], -plan.shift, axis=1)
     out = np.concatenate([core, core[:, :1]], axis=1)
     return Result(out, None, plan.frames, info)
+
+
+HOLD_STRIDES = (2, 4)    # Body drift holds a line this many strides (inclusive) before it steps to the next
+
+
+def drift_lanes(n, rng):
+    """Body drift's lines: per output stride (the line it starts on, the line it ends on). The body holds a line
+    for HOLD_STRIDES strides, then steps to a new one over a single stride; the last step goes back to the first
+    line, so the loop closes. Lines are (side, fore-aft) in -1..1, each step a clear move off the last."""
+    if n < 2:
+        return [(np.zeros(2), np.zeros(2))]
+    steps = []
+    i = int(rng.randint(HOLD_STRIDES[0], HOLD_STRIDES[1] + 1)) - 1
+    while i < n - 1:
+        steps.append(i)
+        i += int(rng.randint(HOLD_STRIDES[0], HOLD_STRIDES[1] + 1))
+    while steps and n - 1 - steps[-1] < HOLD_STRIDES[0]:
+        steps.pop()                                           # no step right before the closing one
+    steps.append(n - 1)                                       # the closing step, back to the first line
+    lines = [np.array([rng.uniform(-1.0, 1.0), rng.uniform(-1.0, 1.0)])]
+    for _ in steps[:-1]:
+        prev = lines[-1]
+        side = prev[0] + rng.choice([-1.0, 1.0]) * rng.uniform(0.5, 1.2)
+        if abs(side) > 1.0:
+            side = prev[0] - math.copysign(rng.uniform(0.5, 1.2), side)
+        lines.append(np.array([max(-1.0, min(1.0, side)), rng.uniform(-1.0, 1.0)]))
+    out, li = [], 0
+    for s_i in range(n):
+        start = lines[li]
+        if s_i in steps:
+            li = (li + 1) % len(lines)
+        out.append((start, lines[li]))
+    return out
+
+
+def lane_track(lanes, ends, t, ground=None):
+    """(F, 2): the line held in each stride, stepped over a stride that changes it - only while a foot is on
+    the ground (`ground`, 0..1 a frame): in the air the body keeps the line it took off on, so its flight's
+    direction is the clip's. Without `ground` the step runs over the whole stride."""
+    t = np.asarray(t, float)
+    g = np.ones(len(t)) if ground is None else np.clip(np.asarray(ground, float), 0.0, 1.0)
+    which = np.array([min(max(int(np.searchsorted(ends, x, side="right")) - 1, 0), len(lanes) - 1) for x in t])
+    out = np.zeros((len(t), 2))
+    for i, (a, b) in enumerate(lanes):
+        fs = np.nonzero(which == i)[0]
+        if not len(fs):
+            continue
+        if np.abs(a - b).max() <= 1e-12:
+            out[fs] = a
+            continue
+        cum = np.cumsum(g[fs])
+        total = cum[-1]
+        w = _smooth(cum / total) if total > 1e-9 else _smooth((t[fs] - ends[i]) / max(ends[i + 1] - ends[i], 1e-9))
+        out[fs] = a[None] * (1.0 - w[:, None]) + b[None] * w[:, None]
+    return out
+
+
+def leg_limit(a, side, f, W):
+    """(where a leg starts easing, the straightest it may get) in cm on frame f: never straighter than the
+    clip ever holds it (Walk Builder's rule), nor than it stands on this frame of the clip."""
+    th, ca, fo, ba = a.legs[side]
+    l1, l2 = a.length[side]
+    L = l1 + l2
+    own = float(np.linalg.norm(W[fo, f, 3, :3] - W[th, f, 3, :3]))
+    hard = max(a.straight[side] * L, own)
+    start = max(hard - SOFT_BAND * L, own)
+    return start, hard
+
+
+def cover(need, sigma=2.0, reach=3):
+    """A smooth curve at or over `need` (cyclic over the loop): the peaks widened `reach` frames each side,
+    blurred, then scaled up until it covers every frame."""
+    need = np.asarray(need, float)
+    if need.max() <= 1e-9:
+        return np.zeros_like(need)
+    n = len(need) - 1                         # the last frame is the first
+    core = need[:n]
+    wide = np.max([np.roll(core, i) for i in range(-reach, reach + 1)], axis=0)
+    x = np.arange(-3 * int(math.ceil(sigma)), 3 * int(math.ceil(sigma)) + 1)
+    kern = np.exp(-0.5 * (x / sigma) ** 2)
+    kern /= kern.sum()
+    smooth = sum(w * np.roll(wide, int(i)) for i, w in zip(x, kern))
+    hit = core > 1e-9
+    scale = max(1.0, float(np.max(core[hit] / np.maximum(smooth[hit], 1e-9))))
+    out = smooth * scale
+    return np.concatenate([out, out[:1]])
+
+
+def _sinks(want, room):
+    """A foot's share of the body's vertical move: all of a lift, but a drop eased so the foot never goes
+    under its own floor - `room` is how high the clip holds it over that floor on this frame."""
+    if want >= 0.0:
+        return want
+    room = max(float(room), 1e-3)
+    return -room * (1.0 - math.exp(want / room))
+
+
+def _contact_runs(c, F):
+    """The frames a foot is down (contact weight over a half), as [s0, s1) runs."""
+    return _runs(np.asarray(c) > 0.5)
+
+
+def _per_contact(runs, vals, F):
+    """A value held over each contact and eased between them in the swing (cyclic over the loop)."""
+    vals = [np.asarray(v_, float) for v_ in vals]
+    out = np.zeros((F,) + vals[0].shape)
+    starts = [r[0] for r in runs]
+    ends = [r[1] - 1 for r in runs]
+    for f in range(F):
+        inside = [i for i, (s0, s1) in enumerate(runs) if s0 <= f < s1]
+        if inside:
+            out[f] = vals[inside[0]]
+            continue
+        prev = max([i for i, e in enumerate(ends) if e < f], default=len(runs) - 1)
+        nxt = min([i for i, s0 in enumerate(starts) if s0 > f], default=0)
+        e0 = ends[prev] - (F - 1 if ends[prev] > f else 0)
+        s1 = starts[nxt] + (F - 1 if starts[nxt] < f else 0)
+        w = _smooth((f - e0) / max(s1 - e0, 1e-9))
+        out[f] = vals[prev] * (1 - w) + vals[nxt] * w
+    return out
 
 
 def _rot_plane(n0, e0, e1):
@@ -659,5 +860,5 @@ def line(result):
         parts.append("left fingers x%.2f..%.2f" % (lo, hi))
     worst = max(info["short"].values())
     if worst > 0.5:
-        parts.append("a foot fell %.1f cm short of its place (the leg at full stretch)" % worst)
+        parts.append("a planted foot fell %.1f cm short of its place (the hips cannot come down further)" % worst)
     return " | ".join(parts)

@@ -9,6 +9,8 @@ import sys
 import tempfile
 import unittest
 
+from maya_runbuilder import model as runmodel, walkpass
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(os.path.dirname(HERE), "SkeldarAnim")
 if PLUGIN not in sys.path:
@@ -421,7 +423,8 @@ class CardTests(unittest.TestCase):
         sliders = [c[1] for c in self.made("floatSliderGrp")]
         self.assertEqual(sorted(sliders), sorted([panel._control(p.name) for p in gait.PARAMS if p.kind != "toggle"]
                                                  + [panel._control(k) for k in ("pose", "seam", "smooth")]
-                                                 + [panel.SPEED, panel.WEIGHT, panel.STRENGTH]))
+                                                 + [panel.SPEED, panel.WEIGHT, panel.STRENGTH]
+                                             + [walkpass.control(n) for n, _ in runmodel.DEFAULTS]))
         self.assertEqual(self.made("intSliderGrp"), [])
         #  every parameter at the active cycle's own value, in its unit
         self.assertAlmostEqual(self.fake.values[panel._control("step")], self.own["step"], places=6)

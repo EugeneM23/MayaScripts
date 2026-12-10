@@ -552,10 +552,11 @@ def _head_again(rig, standing):
 def rekey_root(root):
     """The walker `root` keyed again, unrecorded, as it was keyed last (its own memo): « -> ...»."""
     memo = scene.memo_of(root)
+    more = {"run": memo["run"]} if isinstance(memo.get("run"), dict) else {}     # its own Run block (2026-12-10)
     scene.apply(root, memo["walk"], memo.get("knobs"), memo.get("pose") or None,
                 tuple(memo.get("parts", scene.ALL_PARTS)), record=False,
                 pose_card=memo.get("pose_card") or None,
-                params=scene.memo_params(root, memo, translate=False), whole=bool(memo.get("whole")))
+                params=scene.memo_params(root, memo, translate=False), whole=bool(memo.get("whole")), **more)
     return " -> %s keyed again" % scene.walker_label(root)
 
 

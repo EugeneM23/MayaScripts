@@ -135,10 +135,12 @@ MAIN_PARAMS = _names(gait.MAIN)
 GROUPS = tuple((g, gait.GROUP_LABELS[g], _names(g)) for g in gait.GROUPS if g != gait.MAIN) + (
     ("clean", "Clean", ("seam", "smooth")),
     ("rigpose", "Rig pose", ()),           # buttons, not knobs: the walk's mean pose on a Manny rig
+    ("run", "Run", ()),                    # Run Builder's knobs (2026-12-10): flights, landing, fingers, strides
 )
 #  The tabs on two rows (nine in a 360 px dock would not read)
 GROUP_ROWS = (("timing", "pelvis", "legs", "trunk", "head"),
-              ("arms", "weapon", "physics", "clean", "rigpose"))
+              ("arms", "weapon", "physics", "clean", "rigpose"),
+              ("run",))
 OLD_GROUPS = {"step": "timing", "chest": "trunk", "weight": "physics"}      # a tab remembered from before
 PART_LABELS = (("torso", "Torso"), ("pelvis", "Pelvis"), ("knees", "Knees"), ("arm_l", "Arm L"),
                ("arm_r", "Arm R"), ("feet", "Feet"))
@@ -1509,6 +1511,12 @@ def _take(root):
                 if cmds.checkBox(box, exists=True):
                     cmds.checkBox(box, edit=True, value=bool(params.get(flag, True)))
             _set_knobs(dict(params["clean"], pose=params["pose"], in_place=params["in_place"]))
+            if isinstance(memo.get("run"), dict):     # its Run block (2026-12-10)
+                from maya_runbuilder import walkpass
+                for rname, rvalue in memo["run"].items():
+                    if cmds.floatSliderGrp(walkpass.control(rname), exists=True):
+                        cmds.floatSliderGrp(walkpass.control(rname), edit=True, value=float(rvalue))
+                    cmds.optionVar(floatValue=(walkpass.OPTION + rname, float(rvalue)))
             _set_preset("")                           # the walker's own settings, not a preset's
             if scene.walk_exists(name):
                 show_report(scene.load_walk(name, values())[3])
@@ -2293,6 +2301,10 @@ def press_reset_group(key):
     from . import keyrig, meanrig
 
     def run():
+        if key == "run":
+            from maya_runbuilder import walkpass
+            walkpass.reset(_cmds())
+            return _rekey("Run back to its defaults")
         if key == "rigpose":
             root = _working_root()
             line = meanrig.reset(root, values(), rekey=lambda r: "")
@@ -2771,7 +2783,9 @@ def build_panel():
         hubstyle.mark(segments, "segments", layout=True)
         for key in row:
             label, names = labels[key]
-            what = ", ".join(gait.P[n].label if n in gait.P else LABELS[n][0] for n in names) or "the walk's mean pose"
+            what = ", ".join(gait.P[n].label if n in gait.P else LABELS[n][0] for n in names) or (
+                "a run's flights, landing, left fingers, strides and randomness" if key == "run"
+                else "the walk's mean pose")
             hubstyle.mark(cmds.iconTextRadioButton(
                 _group_tab(key), style="textOnly", label=label, height=hubstyle.height("segment", 24),
                 select=key == shown, collection=GROUP_TABS, annotation="%s: %s" % (label, what),
@@ -2795,6 +2809,9 @@ def build_panel():
                                         changeCommand=knee_pops_changed), "chip")
         if key == "rigpose":              # the walk's mean pose on a Manny rig: create, pose it, Update
             _rig_pose_buttons()
+        if key == "run":                  # Run Builder in Walk Builder (2026-12-10)
+            from maya_runbuilder import walkpass
+            walkpass.build_rows(slider_changed, cmds)
         if key == "clean":                # the posture set right once, then what the clean found
             hubstyle.mark(cmds.button(FIX_BTN, label="Fix posture", height=hubstyle.height("button", 26),
                                       annotation=TIPS["fix_posture"], command=lambda *_: press_fix_posture()),

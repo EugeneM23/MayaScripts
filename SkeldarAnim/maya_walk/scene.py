@@ -1788,7 +1788,7 @@ def _direction_sets(root, walk_name, anim, given, pose_name, parts, pose_card, p
 
 
 def apply(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, record=True, pose_card=None, params=None,
-          whole=False):
+          whole=False, run=None):
     """The saved walk `walk_name` - read under the clean knobs in `given` and the walker's own edits - keyed onto
     the skeleton under `root` with the model's knobs in `given` (and the pose `pose_name`'s `parts` - walkpose.PARTS
     - at the knob `pose`'s share), from the place it stood when a walk was first put on it (else where it
@@ -1838,8 +1838,15 @@ def apply(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, record=T
         frames, info = retarget.frames(result, knee_pops=knee_pops)
         written, translated = retarget.written(), set(retarget.translated())
         place = wt.pm.flat(retarget.place)
+    #  the Run block (2026-12-10, Run Builder in Walk Builder): the run model laid on the result before it is keyed
+    from maya_runbuilder import walkpass
+    run = walkpass.knobs(_cmds()) if run is None else dict(run)
+    walked = len(frames)
+    frames, run_line = walkpass.process(frames, written, bones, run)
     values, static = channel_values(bones, frames, written, translated)
     with (_Chunk("skeldarWalkApply") if record else Unrecorded()):
+        if len(frames) != walked:        # the run block made the loop longer or shorter: the range follows it
+            _cmds().playbackOptions(min=start, max=start + len(frames) - 1, ast=start, aet=start + len(frames) - 1)
         _, driven = write_curves(values, static, start, in_place=not record)
         if anim.packed is not None and anim.packed != pose_copy(root):
             if not _cmds().attributeQuery(POSE_COPY, node=root, exists=True):
@@ -1849,7 +1856,8 @@ def apply(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, record=T
                   "parts": list(parts),
                   "knobs": dict(result.info["knobs"], **wc.knobs(given)),
                   "place": place, "start": start, "version": VERSION, "whole": bool(whole),
-                  "listed": True, "keys": keys_print(root), "working": bool(memo.get("working"))}
+                  "listed": True, "keys": keys_print(root), "working": bool(memo.get("working")),
+                  "run": dict(run)}
         if params is not None:
             stored["params"] = plain_params(params)
         _set_memo(root, stored)
@@ -1872,6 +1880,8 @@ def apply(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, record=T
             text += " | in place (the root's %.0f cm of travel taken off)" % whole_info["in_place"]
     if direction_text:
         text += " | " + direction_text
+    if run_line:
+        text += " | " + run_line
     if anim.pose is not None:
         text += " | pose %s x%.2f%s" % (anim.pose_label, result.info["knobs"]["pose"],
                                          "" if tuple(parts) == ALL_PARTS else " (%s)" % (", ".join(parts) or "no part"))

@@ -96,6 +96,119 @@ class Runner(unittest.TestCase):
         up = m.evaluate(self.a, {"jump_height": 10.0}).worlds[1, 11, 3, 1]
         self.assertGreater(up, base + 5.0)
 
+    def test_variation_never_changes_the_timing(self):
+        for v in (0.3, 1.0):
+            self.assertEqual(m.evaluate(self.a, {"variation": v, "body_drift": 20, "foot_angle": 30}).frames, 24)
+        self.assertEqual(m.evaluate(self.a, {"strides": 4, "variation": 1.0}).frames, 96)
+
+    def test_body_drift_moves_the_pelvis_off_its_line(self):
+        a = m.evaluate(self.a, {"strides": 4}).worlds[1, :, 3, :]
+        b = m.evaluate(self.a, {"strides": 4, "body_drift": 15.0}).worlds[1, :, 3, :]
+        moved = np.linalg.norm((b - a)[:, [0, 2]], axis=1)
+        self.assertGreater(float(moved.max()), 3.0)
+        self.assertLessEqual(float(moved.max()), 15.0 * 1.2)
+
+    def test_foot_angle_turns_the_feet_about_up(self):
+        base = m.evaluate(self.a, {"strides": 4}).worlds
+        r = m.evaluate(self.a, {"strides": 4, "foot_angle": 30.0}).worlds
+        foot = self.a.legs["l"][2]
+        turns = []
+        for f in range(r.shape[1]):
+            d = base[foot, f, :3, :3].T @ r[foot, f, :3, :3]
+            turns.append(abs(math.degrees(math.atan2(d[2, 0], d[0, 0]))))
+            self.assertAlmostEqual(float(d[1, 1]), 1.0, places=6)          # about up only
+        self.assertGreater(max(turns), 3.0)
+        self.assertLessEqual(max(turns), 30.0 + 1e-6)
+
+    def test_a_deep_dip_never_puts_a_foot_under_its_floor(self):
+        """2026-12-10: Pelvis dip carried a foot not fully planted down with the body - 14 cm under the floor."""
+        W = self.a.clip.worlds
+        r = m.evaluate(self.a, {"dip": 25.0, "dip_time": 15.0, "strides": 3}).worlds
+        for side in ("l", "r"):
+            for j in self.a.legs[side][2:]:
+                self.assertGreaterEqual(float(r[j, :, 3, 1].min()), float(W[j, :, 3, 1].min()) - 1e-6)
+
+    def test_a_drop_eases_into_the_room_the_foot_has(self):
+        self.assertEqual(m._sinks(3.0, 1.0), 3.0)
+        self.assertGreater(m._sinks(-50.0, 2.0), -2.0)
+        self.assertAlmostEqual(m._sinks(-0.01, 10.0), -0.01, places=4)
+
+    def test_body_drift_holds_a_line_then_steps(self):
+        lanes = m.drift_lanes(22, np.random.RandomState(3))
+        steps = [i for i, (a, b) in enumerate(lanes) if np.abs(a - b).max() > 1e-12]
+        held = [i for i, (a, b) in enumerate(lanes) if np.abs(a - b).max() <= 1e-12]
+        self.assertGreater(len(held), len(steps))                  # most strides hold their line
+        gaps = np.diff(steps)
+        self.assertGreaterEqual(int(gaps.min()), m.HOLD_STRIDES[0])
+        self.assertTrue(np.allclose(lanes[-1][1], lanes[0][0]))    # the loop closes on the first line
+        for i in range(21):
+            self.assertTrue(np.allclose(lanes[i][1], lanes[i + 1][0]))
+
+    def test_body_drift_never_moves_the_body_in_the_air(self):
+        """2026-12-10: in the air the body keeps the line it took off on; it steps only with a foot down."""
+        ground = np.array([0.0, 0.0, 1.0, 1.0, 0.5, 0.0, 0.0, 1.0, 1.0, 1.0])
+        lanes = [(np.array([0.0, 0.0]), np.array([1.0, 0.0]))]
+        d = m.lane_track(lanes, [0.0, 10.0], np.arange(10.0), ground)[:, 0]
+        self.assertEqual(d[0], d[1])                     # flight: held
+        self.assertEqual(d[4], d[5])
+        self.assertEqual(d[5], d[6])
+        self.assertAlmostEqual(d[-1], 1.0)
+        self.assertTrue(np.all(np.diff(d) >= 0.0))
+
+    def test_no_leg_is_ever_straighter_than_the_clip_holds_it(self):
+        """2026-12-10, the animator: legs overstretched under Jump length, Variation and Body drift."""
+        r = m.evaluate(self.a, {"jump_length": 2.0, "variation": 1.0, "body_drift": 40.0, "strides": 4}).worlds
+        for side in ("l", "r"):
+            th, ca, fo, ba = self.a.legs[side]
+            ratio = np.linalg.norm(r[fo, :, 3, :3] - r[th, :, 3, :3], axis=1) / sum(self.a.length[side])
+            self.assertLessEqual(float(ratio.max()), self.a.straight[side] + 1e-9)
+
+    def test_the_soft_limit_eases_and_never_passes(self):
+        self.assertEqual(m.soft_length(5.0, 8.0, 10.0), 5.0)
+        self.assertLess(m.soft_length(50.0, 8.0, 10.0), 10.0)
+        self.assertGreater(m.soft_length(8.1, 8.0, 10.0), 8.0)
+
+    def test_spine_twist_and_head_tilt_turn_only_their_bones(self):
+        names = ["root", "pelvis", "spine_01", "spine_02", "neck_01", "head"]
+        a = self.a
+        base = m.evaluate(a, {"strides": 3}).worlds
+        for knob in ("spine_twist", "head_tilt"):
+            r = m.evaluate(a, {"strides": 3, knob: 20.0}).worlds
+            self.assertLess(float(np.abs(r[1] - base[1]).max()), 1e-9)      # the pelvis untouched
+            self.assertLess(float(np.abs(r[:, 0] - r[:, -1]).max()), 1e-9)
+
+
+class WalkPassOrder(unittest.TestCase):
+    def test_bones_are_ordered_parents_first_whatever_order_they_come_in(self):
+        """2026-12-10: the order was read off the list while it was sorted (empty then) - children before
+        parents, and the model met a singular matrix."""
+        import sys, types
+        clip = _runner()
+        fake = types.ModuleType("maya.api.OpenMaya")
+        fake.MMatrix = lambda vals: np.array(vals, float).reshape(4, 4)
+        api = types.ModuleType("maya.api")
+        api.OpenMaya = fake
+        saved = dict((k, sys.modules.get(k)) for k in ("maya", "maya.api", "maya.api.OpenMaya"))
+        if "maya" not in sys.modules:
+            sys.modules["maya"] = types.ModuleType("maya")
+        sys.modules["maya.api"], sys.modules["maya.api.OpenMaya"] = api, fake
+        try:
+            from maya_runbuilder import walkpass
+            names = clip.names
+            bones = dict((n, {"parent": names[p] if p >= 0 else None}) for n, p in zip(names, clip.parents))
+            frames = [dict((n, clip.worlds[j, f].reshape(16).tolist()) for j, n in enumerate(names))
+                      for f in range(clip.worlds.shape[1])]
+            reversed_names = list(reversed(names))           # children first
+            out, line = walkpass.process(frames, reversed_names, bones, {"air_time": 2.0})
+            self.assertTrue(line.startswith("Run: "), line)
+            self.assertGreater(len(out), len(frames))
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    sys.modules.pop(k, None)
+                else:
+                    sys.modules[k] = v
+
 
 if __name__ == "__main__":
     unittest.main()
