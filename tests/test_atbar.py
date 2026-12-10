@@ -643,3 +643,29 @@ class Recovery(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DropStrips(unittest.TestCase):
+    """2026-12-10: an install rebuilds the bar, so its buttons call the new module, not the old one."""
+
+    def test_only_the_named_strips_go(self):
+        class W(object):
+            def __init__(self, name, dead=False):
+                self.name, self.dead, self.parent, self.deleted = name, dead, "host", False
+
+            def objectName(self):
+                if self.dead:
+                    raise RuntimeError("Internal C++ object already deleted")
+                return self.name
+
+            def setParent(self, p):
+                self.parent = p
+
+            def deleteLater(self):
+                self.deleted = True
+        full, compact, other, dead = W("skeldarATBarRoot"), W("skeldarATBarCompact"), W("x"), W("y", True)
+        import maya_atbar
+        self.assertEqual(maya_atbar.drop_strips([full, compact, other, dead],
+                                                ("skeldarATBarRoot", "skeldarATBarCompact")), 2)
+        self.assertTrue(full.deleted and compact.deleted and full.parent is None)
+        self.assertFalse(other.deleted)

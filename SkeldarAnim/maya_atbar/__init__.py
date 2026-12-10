@@ -185,6 +185,37 @@ def set_on(on):
     return set_layout(_kept_layout() if on else "off")
 
 
+def drop_strips(widgets, names):
+    """Every widget named one of `names` taken out and deleted; how many. Their own module's classes
+    may be an OLDER build's, so they are found by name, never by class."""
+    gone = 0
+    for w in list(widgets):
+        try:
+            if w.objectName() in names:
+                w.setParent(None)
+                w.deleteLater()
+                gone += 1
+        except RuntimeError:                                 # a wrapper of a widget already gone
+            pass
+    return gone
+
+
+def reload_live():
+    """After an install (2026-12-10: «в іншій сцені все одно копіюється вся анімація»): the strip an older
+    module built keeps that module's buttons, so it is dropped and built again from this one. True when
+    the bar stands again; nothing when the animator left it off."""
+    import maya.cmds as cmds
+    if cmds.about(batch=True) or not wanted():
+        return False
+    from PySide6 import QtWidgets
+    from . import bar
+    drop_strips(QtWidgets.QApplication.allWidgets(), (bar.BAR_NAME, bar.COMPACT_NAME))
+    tabs = bar.compact_host()
+    if tabs is not None and hasattr(tabs, "extra_room"):
+        tabs.extra_room = 0
+    return bool(ensure())
+
+
 def ensure_wanted():
     """At the hub's build: the bar back when the animator left it on."""
     return ensure() if wanted() else None

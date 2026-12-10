@@ -123,7 +123,7 @@ def reload_live():
     install, 2026-10-19: «при установки обновления наш плагин обнавлял интерфейс
     в реальном времени»). Never raises; returns what was rebuilt."""
     done = []
-    for name in ("maya_sidepanel", "maya_timebar", "maya_viewportbar",
+    for name in ("maya_sidepanel", "maya_timebar", "maya_atbar", "maya_viewportbar",
                  "maya_mainbar"):
         try:
             module = __import__(name)
