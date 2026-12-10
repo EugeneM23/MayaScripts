@@ -260,6 +260,13 @@ def _walk(func):
     return message if module.is_open() else _report(message)
 
 
+def _runbuilder(func):
+    """Press a Run Builder button (2026-12-10); with the card closed it reads the remembered knobs."""
+    from maya_runbuilder import panel
+    message = getattr(panel, func)()
+    return message if panel.is_open() else _report(message)
+
+
 def _startstop_module():
     from maya_startstop import panel
     return panel
@@ -1163,6 +1170,12 @@ _OURS = (
     ("startstop.apply", "Start/Stop Builder", "Apply Start/Stop Builder",
      "The selected skeletons' starts and stops rebuilt on the card's poses and knobs",
      partial(_startstop, "press_apply")),
+    ("window.runbuilder", "Windows", "Run Builder",
+     "Open the Run Builder section: a looping run's flights, landing, fingers and strides from knobs",
+     partial(_show, "maya_runbuilder.panel", "show_window")),
+    ("runbuilder.apply", "Run Builder", "Apply Run Builder",
+     "The selected looping run rebuilt with the card's knobs",
+     partial(_runbuilder, "press_apply")),
     ("window.camshake", "Windows", "Camera Shake",
      "Open the Camera Shake section: handheld filming or an impact, on a layer of its own",
      partial(_show, "maya_camshake", "show_window")),

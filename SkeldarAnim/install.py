@@ -140,6 +140,7 @@ _PAYLOAD = (
     "maya_walk",                # the Walk Builder card: a walk cycle rebuilt from knobs (2026-10-13)
     "maya_idle",                # the Idle Builder card: an idle rebuilt on a pose card (2026-11-06)
     "maya_startstop",           # the Start/Stop Builder card: a start or a stop rebuilt on pose cards (2026-11-17)
+    "maya_runbuilder",          # the Run Builder card: a looping run rebuilt from knobs (2026-12-10)
     "maya_scenetabs",           # scene tabs: several scenes in one Maya (2026-10-15)
     "maya_radial.py",           # the radial menu under alt+q and its editor card (2026-10-15)
     "maya_radial_rules.py",     # the radial menu's pure half: slots, items, the release rule (2026-10-15)

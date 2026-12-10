@@ -175,6 +175,10 @@ SECTIONS = (
     Section("startstop", "Start/Stop Builder", "maya_startstop.panel",
             "build_panel", "skeldarHubFrameStartStop",
             "animation", "run"),
+    #  2026-12-10: a looping run's flights, landing, left fingers, strides and variation, from knobs.
+    Section("runbuilder", "Run Builder", "maya_runbuilder.panel",
+            "build_panel", "skeldarHubFrameRunBuilder",
+            "animation", "run"),
     #  2026-10-13: handheld filming and an impact on a layer each, out of its standalone script.
     Section("camshake", "Camera Shake", "maya_camshake",
             "build_panel", "skeldarHubFrameCamShake",
