@@ -424,6 +424,11 @@ class Plan(object):
                 narrow = np.maximum(narrow, _window(uc, fb, fl, NARROW_EDGE, P))
                 wide = np.maximum(wide, _window(uc, fb - JUMP_PRE, fl + JUMP_POST, 3.0, P))
             scale = (1.0 + (k["air_time"] - 1.0) * narrow) * (1.0 + (k["jump_time"] - 1.0) * wide)
+            # the stride keeps its own length in frames (2026-12-10): a longer flight takes its time from the
+            # ground phase of the same stride, so the loop's timing never changes with the flight knobs
+            spent = float(np.sum(scale[:-1]) * WARP_STEP)
+            if spent > 1e-9:
+                scale = scale * ((u[-1] - u[0]) / spent)
             out_t = cursor + np.concatenate([[0.0], np.cumsum(scale[:-1] * WARP_STEP)])
             tables.append((out_t, u))
             if shift_t is None and b < P <= nxt + 1e-9:
@@ -526,6 +531,7 @@ def evaluate(analysis, k=None, parts=None):
     feet_on = 1.0 if "feet" in on else 0.0
 
     # ---- locals: the left fingers, the arms, the spine ----
+    before = L.copy()          # an arm whose filter is off keeps the world turn it has here (no torso random)
     fin_gain = k["fingers_l"] * np.clip(
         1.0 + 1.6 * k["fingers_random"] * side_on["l"] * plan.random(rv["fingers"], t_out), 0.0, 4.0)
     for j in a.fingers_l:
@@ -572,6 +578,8 @@ def evaluate(analysis, k=None, parts=None):
                     scale = np.linalg.norm(L[j, f, :3, :3], axis=1)[:, None]
                     L[j, f, :3, :3] = orthonormal(L[j, f]) @ P_ @ _exp3(axis * wgt) @ P_.T * scale
 
+    _arms_hold_world(clip, a, L, before, [s_ for s_ in ("l", "r") if not side_on[s_]],
+                     torso_on and (v > 0.0 or k["spine_twist"] > 0.0))
     W = fk(clip.parents, L, clip.top)
 
     # ---- the body's vertical offset: the jump's lift, the landing dip, the stride's own height ----
@@ -850,6 +858,23 @@ def _per_contact(runs, vals, F):
         w = _smooth((f - e0) / max(s1 - e0, 1e-9))
         out[f] = vals[prev] * (1 - w) + vals[nxt] * w
     return out
+
+
+def _arms_hold_world(clip, a, L, before, sides, torso_moved):
+    """An arm whose part filter is off (2026-12-10): its clavicle rides the chest, its upper arm keeps the world
+    turn it has with no torso randomness, so the spine's random twist and bends do not swing it. In place on L."""
+    if not sides or not torso_moved:
+        return
+    W0 = fk(clip.parents, before, clip.top)
+    W1 = fk(clip.parents, L, clip.top)
+    for side in sides:
+        for j in a.arms.get(side, []):
+            if not clip.names[j].startswith("upperarm"):
+                continue
+            p = clip.parents[j]
+            for f in range(L.shape[1]):
+                scale = np.linalg.norm(L[j, f, :3, :3], axis=1)[:, None]
+                L[j, f, :3, :3] = orthonormal(W0[j, f]) @ orthonormal(W1[p, f]).T * scale
 
 
 HEAD_SHARES = (("neck_01", 0.2), ("neck_02", 0.2), ("head", 0.6))

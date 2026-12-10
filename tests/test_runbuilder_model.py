@@ -83,8 +83,17 @@ class Runner(unittest.TestCase):
         self.assertEqual(r.frames, 24)
         self.assertLess(float(np.abs(r.worlds - self.a.clip.worlds).max()), 1e-6)
 
-    def test_air_time_lengthens_the_loop(self):
-        self.assertGreater(m.evaluate(self.a, {"air_time": 3.0}).frames, 24)
+    def test_air_time_keeps_the_loop_timing(self):
+        base = m.Plan(self.a, m.knobs())
+        for k in ({"air_time": 3.0}, {"air_time": 0.5}, {"jump_time": 2.0}):
+            plan = m.Plan(self.a, m.knobs(**k))
+            self.assertEqual(plan.frames, base.frames)
+            self.assertTrue(np.allclose(plan.ends, base.ends))
+
+    def test_air_time_takes_its_time_from_the_ground_phase(self):
+        base = m.Plan(self.a, m.knobs())
+        longer = m.Plan(self.a, m.knobs(air_time=3.0))
+        self.assertGreater(float(np.abs(longer.source - base.source).max()), 0.1)
 
     def test_more_strides_and_variation_still_loop(self):
         r = m.evaluate(self.a, {"strides": 5, "variation": 1.0})
@@ -193,6 +202,25 @@ class Runner(unittest.TestCase):
         self.assertAlmostEqual(m.held_states(values, np.array([120.0 - 1e-6]), ends, 3)[0, 0], 0.0, delta=1e-3)
 
 
+    def test_an_arm_filter_off_keeps_its_upper_arm_still_in_the_world(self):
+        import types
+        names = ["root", "spine_01", "clavicle_l", "upperarm_l", "lowerarm_l"]
+        clip = types.SimpleNamespace(names=names, parents=[-1, 0, 1, 2, 3], top=np.eye(4))
+        a = types.SimpleNamespace(arms={"l": [2, 3, 4], "r": []})
+        F = 3
+        before = np.tile(np.eye(4), (5, F, 1, 1))
+        for j in range(1, 5):
+            before[j, :, 0, 3] = 0.0
+            before[j, :, 3, 0] = 10.0
+        L = before.copy()
+        for f in range(F):                                   # the torso's random: the spine turned each frame
+            L[1, f, :3, :3] = m._exp3(np.array([0.0, 0.2 * (f + 1), 0.1]))
+        m._arms_hold_world(clip, a, L, before, ["l"], True)
+        W0 = m.fk(clip.parents, before, clip.top)
+        W1 = m.fk(clip.parents, L, clip.top)
+        self.assertLess(float(np.abs(W1[3, :, :3, :3] - W0[3, :, :3, :3]).max()), 1e-9)      # upper arm still
+        self.assertGreater(float(np.abs(W1[2, :, :3, :3] - W0[2, :, :3, :3]).max()), 0.05)    # clavicle rides
+
     def test_every_filter_off_takes_all_the_randomness_away(self):
         k = {"strides": 4, "variation": 0.8, "fingers_random": 0.8, "body_drift": 15, "foot_angle": 15,
              "spine_twist": 15, "head_tilt": 15}
@@ -225,7 +253,11 @@ class WalkPassOrder(unittest.TestCase):
             reversed_names = list(reversed(names))           # children first
             out, line = walkpass.process(frames, reversed_names, bones, {"air_time": 2.0})
             self.assertTrue(line.startswith("Run: "), line)
-            self.assertGreater(len(out), len(frames))
+            self.assertEqual(len(out), len(frames))
+            moved = max(float(np.abs(np.asarray(list(f0[n]), float).ravel()
+                                     - np.asarray(list(f1[n]), float).ravel()).max())
+                        for f0, f1 in zip(frames, out) for n in names)
+            self.assertGreater(moved, 1e-3)                  # the run model really rebuilt the frames
         finally:
             for k, v in saved.items():
                 if v is None:
