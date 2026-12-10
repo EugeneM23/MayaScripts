@@ -926,6 +926,79 @@ class AnimationClipboard(CoreTest):
         self.assertIn("select animated controls", self.fake.warnings[-1])
 
 
+class SelectedKeysClipboard(CoreTest):
+    """2026-12-10: only the selected keys travel - the Graph Editor's, else the Time Bar's highlight."""
+
+    def setUp(self):
+        super(SelectedKeysClipboard, self).setUp()
+        self.src = self.fake.add_curve("src.translateX", [(0, 1), (5, 2), (10, 3), (15, 4), (20, 5)])
+        self.fake.values.update({self.src + ".preInfinity": 3, self.src + ".postInfinity": 4})
+        self.fake.selected = ["src"]
+        self.graph = mock.patch.object(core, "graph_editor_visible", return_value=True)
+        self.graph.start()
+        self.addCleanup(self.graph.stop)
+        self.span = mock.patch.object(core, "highlighted_range", return_value=None)
+        self.span.start()
+        self.addCleanup(self.span.stop)
+
+    def target(self):
+        dst = self.fake.add_curve("dst.translateX", [(0, 7), (30, 7), (50, 7)])
+        self.fake.values.update({"dst.translateX": 7.0, dst + ".preInfinity": 0, dst + ".postInfinity": 0})
+        self.fake.selected = ["dst"]
+        return dst
+
+    def test_the_graph_editor_s_selected_keys_alone_are_copied(self):
+        self.fake.curves[self.src]["sel"] = {1, 2}
+        core.copy_animation()
+        name, attrs = core._clip["anim"][0]
+        d = attrs["translateX"]
+        self.assertEqual((name, d["times"], d["values"], d["part"]), ("src", [5.0, 10.0], [2.0, 3.0], True))
+        self.assertIn("2 selected keys", self.fake.messages[-1])
+
+    def test_selected_keys_copy_with_no_control_selected(self):
+        self.fake.curves[self.src]["sel"] = {3}
+        self.fake.selected = []
+        core.copy_animation()
+        self.assertEqual(core._clip["anim"][0][1]["translateX"]["times"], [15.0])
+
+    def test_a_hidden_graph_editor_s_selection_is_ignored(self):
+        self.fake.curves[self.src]["sel"] = {1}
+        self.graph.stop()
+        with mock.patch.object(core, "graph_editor_visible", return_value=False):
+            core.copy_animation()
+        self.graph.start()
+        self.assertEqual(len(core._clip["anim"][0][1]["translateX"]["times"]), 5)
+
+    def test_the_highlight_copies_the_keys_inside_it(self):
+        with mock.patch.object(core, "highlighted_range", return_value=(5.0, 15.0)):
+            core.copy_animation()
+        d = core._clip["anim"][0][1]["translateX"]
+        self.assertEqual(d["times"], [5.0, 10.0, 15.0])
+        self.assertIn("frames 5-15", self.fake.messages[-1])
+
+    def test_a_highlight_with_no_keys_says_so(self):
+        with mock.patch.object(core, "highlighted_range", return_value=(1.0, 3.0)):
+            core.copy_animation()
+        self.assertIn("no keys", self.fake.warnings[-1])
+
+    def test_a_part_pastes_at_the_current_frame_and_keeps_the_rest(self):
+        self.fake.curves[self.src]["sel"] = {1, 2}
+        core.copy_animation()
+        dst = self.target()
+        self.fake.time = 40.0
+        core.paste_animation()
+        self.assertEqual(self.fake.keys_of("dst.translateX"), [(0, 7), (30, 7), (40, 2), (45, 3), (50, 7)])
+        self.assertEqual(self.fake.values[dst + ".preInfinity"], 0)
+
+    def test_a_part_in_original_mode_replaces_only_its_own_span(self):
+        self.fake.curves[self.src]["sel"] = {1, 2}
+        core.copy_animation()
+        dst = self.target()
+        core.paste_animation("original")
+        self.assertEqual(self.fake.keys_of("dst.translateX"), [(0, 7), (5, 2), (10, 3), (30, 7), (50, 7)])
+        self.assertEqual(self.fake.values[dst + ".postInfinity"], 0)
+
+
 # ---------------------------------------------------------------- mirror
 
 class Mirror(CoreTest):

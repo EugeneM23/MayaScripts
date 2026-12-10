@@ -18491,6 +18491,15 @@ animation (from frame 20) pasted back from the file; and two mayapy sessions wit
 `MAYA_APP_DIR`: copied from `Manny_Rig:`, pasted onto `tab_x:Manny_Rig1:` picked in reverse order - every
 control by name, the animation from frame 100.
 
+**…and only the selected keys** (2026-12-10, «копіювати ... лише виділені ключі»): Copy Animation takes the
+keys selected in a Graph Editor on screen (a hidden one's selection is stale; no control need be selected),
+else the keys inside the Time Bar's highlight, else every key as before (`_graph_keys`, `_curve_data(curve,
+indices)` marks such a copy `part`). A part pastes from the current frame as any copy; in Original mode it
+replaces only its own span, and it never sets the target's infinity or weighting. Selecting an object clears
+Maya's key selection, so select the controls first, then the keys. Proof: `test_atbar_core.SelectedKeysClipboard`;
+mayapy: 5 keys selected, copied, `file -new`, pasted at 100 onto another cube between its own keys - exact,
+its other keys kept, rotateY untouched.
+
 ## AT bar: motion trails on our own engine (2026-11-05)
 
 «чому так сильно тормозить сцена?» -> moving controls: measured live, FKWrist_R with Auto Key cost

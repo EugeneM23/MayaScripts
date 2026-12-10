@@ -711,9 +711,14 @@ def load_pose_file():
     message("pose loaded - select controls and Paste Pose")
 
 
-def _curve_data(curve):
+KEY_FIELDS = ("times", "values", "itt", "ott", "ia", "oa", "iw", "ow", "lock")
+
+
+def _curve_data(curve, indices=None):
+    """A curve's keys with their tangents; with `indices`, only those keys, marked "part" (a paste then
+    leaves the target's keys outside the copied span alone, and its infinity too)."""
     q = {"q": True}
-    return {
+    d = {
         "times": cmds.keyframe(curve, tc=True, **q),
         "values": cmds.keyframe(curve, vc=True, **q),
         "itt": cmds.keyTangent(curve, itt=True, **q), "ott": cmds.keyTangent(curve, ott=True, **q),
@@ -723,22 +728,67 @@ def _curve_data(curve):
         "weighted": cmds.keyTangent(curve, weightedTangents=True, **q)[0],
         "pre": cmds.getAttr(curve + ".preInfinity"), "post": cmds.getAttr(curve + ".postInfinity"),
     }
+    if indices is None:
+        return d
+    keep = sorted(int(i) for i in indices)
+    for k in KEY_FIELDS:
+        d[k] = [d[k][i] for i in keep]
+    d["part"] = True
+    return d
+
+
+def _graph_keys():
+    """{curve: [index]} of the keys selected in a Graph Editor on screen (a hidden one's selection is stale)."""
+    if not graph_editor_visible():
+        return {}
+    picked = {}
+    for c in cmds.ls(cmds.keyframe(q=True, sl=True, name=True) or [], type=ANIM_CURVE_TYPES) or []:
+        idx = cmds.keyframe(c, q=True, sl=True, indexValue=True) or []
+        if idx:
+            picked[c] = idx
+    return picked
 
 
 def copy_animation():
-    sel = selection()
-    if not sel:
-        return warn("select animated controls")
-    items = []
-    for n in sel:
-        attrs = {}
-        for c in node_curves(n):
+    """2026-12-10 «копіювати ... лише виділені ключі»: the keys selected in the Graph Editor, else those
+    inside the Time Bar's highlight, else every key of the selected controls."""
+    picked = _graph_keys()
+    span = None if picked else highlighted_range()
+    by_node = {}
+    if picked:
+        for c, idx in picked.items():
             plug = driven_plug(c)
             if plug:
-                attrs[plug.split(".", 1)[1]] = _curve_data(c)
-        items.append([strip_ns(n), attrs])
+                node, attr = plug.split(".", 1)
+                by_node.setdefault(node, {})[attr] = _curve_data(c, idx)
+        nodes = list(by_node)
+    else:
+        nodes = selection()
+        if not nodes:
+            return warn("select animated controls, or keys in the Graph Editor")
+        for n in nodes:
+            attrs = by_node.setdefault(n, {})
+            for c in node_curves(n):
+                plug = driven_plug(c)
+                if not plug:
+                    continue
+                idx = None
+                if span is not None:
+                    idx = cmds.keyframe(c, q=True, t=span, indexValue=True) or []
+                    if not idx:
+                        continue
+                attrs[plug.split(".", 1)[1]] = _curve_data(c, idx)
+    items = [[strip_ns(n), by_node[n]] for n in nodes]
+    keys = sum(len(d["times"] or []) for _n, attrs in items for d in attrs.values())
+    if (picked or span is not None) and not keys:
+        return warn("no keys of the selected controls in the highlighted frames")
     store_clip("anim", items)
-    message("animation copied: %d controls" % len(sel))
+    if picked:
+        message("animation copied: %d selected keys on %d controls" % (keys, len(nodes)))
+    elif span is not None:
+        message("animation copied: %d keys of frames %g-%g on %d controls" % (keys, span[0], span[1], len(nodes)))
+    else:
+        message("animation copied: %d controls" % len(nodes))
 
 
 PASTE_MODES = ("current", "insert", "original")
@@ -797,7 +847,10 @@ def paste_animation(mode="current"):
             keyed = cmds.keyframe(plug, q=True, name=True)
             if not keyed and not cmds.getAttr(plug, settable=True):
                 continue
-            if keyed and mode == "original":
+            part = d.get("part")
+            if keyed and mode == "original" and part:
+                cmds.cutKey(plug, time=(min(d["times"]), max(d["times"])), clear=True)
+            elif keyed and mode == "original":
                 cmds.cutKey(plug, clear=True)
             elif keyed and mode == "insert":
                 _make_room(plug, first + offset, last - first + 1)
@@ -808,11 +861,11 @@ def paste_animation(mode="current"):
             curve = (cmds.keyframe(plug, q=True, name=True) or [None])[0]
             if not curve:
                 continue
-            if mode == "original" or not keyed:
+            if (mode == "original" and not part) or not keyed:
                 cmds.keyTangent(curve, e=True, weightedTangents=d["weighted"])
             weighted = cmds.keyTangent(curve, q=True, weightedTangents=True)[0]
             _paste_tangents(curve, d, offset, weighted and d["weighted"])
-            if mode == "original" or not keyed:
+            if not part and (mode == "original" or not keyed):
                 cmds.setAttr(curve + ".preInfinity", d["pre"])
                 cmds.setAttr(curve + ".postInfinity", d["post"])
             pasted.add(node)

@@ -1012,7 +1012,7 @@ class ATBar(QtWidgets.QWidget):
         return [
             self._row("POSE", POSE, [
                 self.sets_btn,
-                b("copy_anim", POSE, "Copy Animation of the selected controls", core.copy_animation),
+                b("copy_anim", POSE, "Copy Animation: the keys selected in the Graph Editor, else the highlighted frames, else every key of the selected controls", core.copy_animation),
                 b("paste_anim", POSE, "Paste Animation at the current frame (matched by name, else by selection order)\n"
                                       "Right click: insert at the current frame, or replace at the copied frames",
                   core.paste_animation, menu=self._paste_anim_menu),
