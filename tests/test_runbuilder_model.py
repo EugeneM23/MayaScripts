@@ -210,5 +210,28 @@ class WalkPassOrder(unittest.TestCase):
                     sys.modules[k] = v
 
 
+class Travel(unittest.TestCase):
+    def test_a_travelling_cycle_loses_its_travel_and_gets_it_back(self):
+        """2026-12-10: with In place off the run block refused every walk ("the clip does not loop")."""
+        from maya_runbuilder import walkpass
+        W = _runner().worlds
+        F = W.shape[1]
+        step = np.array([0.0, 0.0, 11.5])
+        moving = W.copy()
+        moving[:, :, 3, :3] += np.arange(F)[None, :, None] * step
+        back, got = walkpass.without_travel(moving)
+        self.assertTrue(np.allclose(got, step))
+        self.assertLess(float(np.abs(back - W).max()), 1e-9)
+        out = walkpass.with_travel(back[:, :10], got)
+        self.assertTrue(np.allclose(np.diff(out[1, :, 3, 2]), 11.5 + np.diff(W[1, :10, 3, 2])))
+
+    def test_an_in_place_cycle_is_left_alone(self):
+        from maya_runbuilder import walkpass
+        W = _runner().worlds
+        back, got = walkpass.without_travel(W)
+        self.assertEqual(float(np.linalg.norm(got)), 0.0)
+        self.assertIs(back, W)
+
+
 if __name__ == "__main__":
     unittest.main()

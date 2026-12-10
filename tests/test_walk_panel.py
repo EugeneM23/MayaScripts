@@ -411,7 +411,7 @@ class CardTests(unittest.TestCase):
         chips = [c[1] for c in self.made("checkBox")]
         toggles = [panel._control(p.name) for key, _, names in panel.GROUPS for p in gait.PARAMS
                    if p.name in names and p.kind == "toggle"]
-        self.assertEqual(chips, [panel._part_control(p) for p, _ in panel.PART_LABELS] + [panel.IN_PLACE_BOX, panel.WHOLE_BOX]
+        self.assertEqual(chips, [panel._part_control(p) for p, _ in panel.PART_LABELS] + [panel.IN_PLACE_BOX, panel.WHOLE_BOX, panel.FOLLOW_BOX]
                          + toggles + [panel.PHYSICS_BOX, panel.KNEE_POPS_BOX])
         self.assertTrue(all(marks[c][0] == "chip" for c in chips))
         tabs = [(c[1], c[2]["collection"]) for c in self.made("iconTextRadioButton")]

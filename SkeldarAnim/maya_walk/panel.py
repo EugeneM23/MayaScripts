@@ -61,6 +61,7 @@ SIDE_TABS = "skeldarWalkSides"
 FIX_BTN = "skeldarWalkFixPosture"
 CLEAN_REPORT = "skeldarWalkCleanReport"
 IN_PLACE_BOX = "skeldarWalkInPlace"
+FOLLOW_BOX = "skeldarWalkFollowCam"     # the viewport's camera follows the walker (2026-12-10)
 WHOLE_BOX = "skeldarWalkWhole"        # Whole clip (2026-11-17): a walker's own clip keyed whole, its start and stop too
 #  The Rig pose tab (2026-10-15): the walk's mean pose on a Manny rig, its edit taken by Update
 MEAN_CREATE_BTN = "skeldarWalkMeanCreate"
@@ -1888,6 +1889,26 @@ def whole_changed(*_):
     return slider_changed()
 
 
+def follow_changed(*_):
+    """The Follow cam chip: the viewport's camera follows the selected walker (else the first working one), or
+    stops following."""
+    from . import followcam
+    cmds = _cmds()
+    on = bool(cmds.checkBox(FOLLOW_BOX, query=True, value=True)) if cmds.checkBox(FOLLOW_BOX, exists=True) else         not followcam.active()
+
+    def run():
+        if not on:
+            return followcam.stop()
+        listed = scene.walkers()
+        roots = _selected_walkers(listed) or scene.working() or listed
+        if not roots:
+            if cmds.checkBox(FOLLOW_BOX, exists=True):
+                cmds.checkBox(FOLLOW_BOX, edit=True, value=False)
+            return "no walker to follow - Pick a skeleton first"
+        return followcam.start(roots[0])
+    return _press(run)
+
+
 def in_place_changed(*_):
     """The In place chip: remembered, the selected walkers keyed again."""
     if _QUIET[0]:
@@ -2715,8 +2736,9 @@ def build_panel():
     for part, label in PART_LABELS:
         chip(part, label)
     cmds.setParent("..")
-    hubstyle.mark(cmds.rowLayout(numberOfColumns=4, adjustableColumn=1,
-                                 columnAttach=[(1, "both", 0), (2, "both", 4), (3, "both", 4), (4, "both", 4)]),
+    hubstyle.mark(cmds.rowLayout(numberOfColumns=5, adjustableColumn=1,
+                                 columnAttach=[(1, "both", 0), (2, "both", 4), (3, "both", 4), (4, "both", 4),
+                                               (5, "both", 4)]),
                   "fill", layout=True)
     pick = hubstyle.mark(cmds.button(APPLY_BTN, label="Pick", height=hubstyle.height("button", 28),
                                      annotation=TIPS["apply"], command=lambda *_: press_apply()), "primary", "walk")
@@ -2734,6 +2756,11 @@ def build_panel():
         "walk's settings on its strides, the pose's stance where it stands. It keeps its own timing: Step, Tempo, "
         "Speed and Ground time do nothing on it; In place puts it on the spot"),
         value=whole_on(), changeCommand=whole_changed), "chip")
+    from . import followcam
+    hubstyle.mark(cmds.checkBox(FOLLOW_BOX, label="Follow cam", annotation=(
+        "The viewport's camera follows the walker (the selected one, else the first working one) on the floor, so a "
+        "walk that travels is watched in motion; tumble, pan and zoom as usual. Height is not followed."),
+        value=followcam.active(), changeCommand=follow_changed), "chip")
     cmds.setParent("..")
     _walker_list()
     side = side_mode()

@@ -126,11 +126,42 @@ def process(frames, written, bones, k):
     index = dict((n, i) for i, n in enumerate(names))
     parents = [index.get(bones[n]["parent"], -1) for n in names]
     W = np.array([[list(f[n]) for f in frames] for n in names], float).reshape(len(names), len(frames), 4, 4)
+    W, step = without_travel(W)
     try:
         analysis = model.Analysis(model.Clip(names, parents, W))
     except model.Refusal as error:
         return frames, "Run: %s" % error
     result = model.evaluate(analysis, k)
-    out = [dict((n, om.MMatrix([float(v) for v in result.worlds[i, f].reshape(16)])) for i, n in enumerate(names))
-           for f in range(result.worlds.shape[1])]
-    return out, "Run: " + model.line(result)
+    worlds = with_travel(result.worlds, step)
+    out = [dict((n, om.MMatrix([float(v) for v in worlds[i, f].reshape(16)])) for i, n in enumerate(names))
+           for f in range(worlds.shape[1])]
+    line = "Run: " + model.line(result)
+    if float(np.linalg.norm(step)) > 1e-6:
+        line += " (travelling %.1f cm a frame)" % float(np.linalg.norm(step))
+    return out, line
+
+
+def without_travel(W):
+    """A travelling cycle (In place off) as the run model reads it: its last frame is its first moved by the
+    walk's travel, so that travel, spread evenly over the frames, is taken off every joint. Returns (worlds, the
+    travel a frame); an in-place cycle comes back as it was with a zero step."""
+    J, F = W.shape[:2]
+    if F < 2:
+        return W, np.zeros(3)
+    moved = W[:, -1, 3, :3] - W[:, 0, 3, :3]
+    step = np.median(moved, axis=0) / (F - 1)
+    turned = np.abs(W[:, -1, :3, :3] - W[:, 0, :3, :3]).max()
+    if float(np.linalg.norm(step)) < 1e-9 or turned > 1e-3 or np.abs(moved - step * (F - 1)).max() > 0.05:
+        return W, np.zeros(3)                 # in place, or not a straight travel: left as it is
+    out = W.copy()
+    out[:, :, 3, :3] -= np.arange(F)[None, :, None] * step[None, None, :]
+    return out, step
+
+
+def with_travel(W, step):
+    """The travel put back at the same speed a frame, over however many frames the run made."""
+    if float(np.linalg.norm(step)) < 1e-12:
+        return W
+    out = W.copy()
+    out[:, :, 3, :3] += np.arange(W.shape[1])[None, :, None] * step[None, None, :]
+    return out
