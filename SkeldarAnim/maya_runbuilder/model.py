@@ -498,7 +498,12 @@ class Result(object):
         self.info = info
 
 
-def evaluate(analysis, k=None):
+# which body part's randomness each of Walk Builder's part filters lets through (2026-12-10): a filter off,
+# that part takes no random of the run's (its own strength, timing and the other knobs stay)
+RANDOM_PARTS = ("torso", "pelvis", "knees", "arm_l", "arm_r", "feet")
+
+
+def evaluate(analysis, k=None, parts=None):
     """The output: (J, frames + 1, 4, 4) worlds of the rebuilt loop."""
     a = analysis
     k = knobs(**(k or {}))
@@ -514,18 +519,24 @@ def evaluate(analysis, k=None):
     t_out = np.arange(F, dtype=float)
     total = float(plan.frames)
     rv = plan.rng_values
+    on = set(RANDOM_PARTS if parts is None else parts)
+    side_on = {"l": 1.0 if "arm_l" in on else 0.0, "r": 1.0 if "arm_r" in on else 0.0}
+    torso_on = 1.0 if "torso" in on else 0.0
+    pelvis_on = 1.0 if "pelvis" in on else 0.0
+    feet_on = 1.0 if "feet" in on else 0.0
 
     # ---- locals: the left fingers, the arms, the spine ----
     fin_gain = k["fingers_l"] * np.clip(
-        1.0 + 1.6 * k["fingers_random"] * plan.random(rv["fingers"], t_out), 0.0, 4.0)
+        1.0 + 1.6 * k["fingers_random"] * side_on["l"] * plan.random(rv["fingers"], t_out), 0.0, 4.0)
     for j in a.fingers_l:
         for f in range(F):
             r = orthonormal(L[j, f])
             L[j, f, :3, :3] = scaled_about(a.mean[j], r, float(fin_gain[f])) * np.linalg.norm(L[j, f, :3, :3], axis=1)[:, None]
     if v > 0.0:
-        arm_gain = np.clip(1.0 + 1.3 * v * plan.random(rv["arms"], t_out), 0.0, 4.0)
-        arm_turn = plan.random(rv["arm_turn"], t_out) * math.radians(40.0) * v
-        spine_turn = plan.random(rv["spine_turn"], t_out) * math.radians(18.0) * v
+        sides = np.array([side_on["l"], side_on["r"]])
+        arm_gain = np.clip(1.0 + 1.3 * v * plan.random(rv["arms"], t_out) * sides, 0.0, 4.0)
+        arm_turn = plan.random(rv["arm_turn"], t_out) * math.radians(40.0) * v * sides[None, :, None]
+        spine_turn = plan.random(rv["spine_turn"], t_out) * math.radians(18.0) * v * torso_on
         for si, side in enumerate(("l", "r")):
             for j in a.arms[side]:
                 n = clip.names[j]
@@ -542,12 +553,12 @@ def evaluate(analysis, k=None):
                 L[j, f, :3, :3] = orthonormal(L[j, f]) @ _exp3(spine_turn[f] * share)
 
     # ---- the spine's twist and bends, the head's tilts: per stride, about the body's own axes ----
-    if k["spine_twist"] > 0.0:
+    if k["spine_twist"] * torso_on > 0.0:
         up_ = np.array([0.0, 1.0, 0.0])
         side_ = _unit(np.cross(up_, a.forward))
         W0 = fk(clip.parents, L, clip.top)
         groups = []
-        if k["spine_twist"] > 0.0:
+        if k["spine_twist"] * torso_on > 0.0:
             sp = plan.random(plan.spine_rand, t_out) * math.radians(k["spine_twist"])
             chain = [clip.joint(n) for n in SPINE_BONES[:5] if clip.joint(n) is not None]
             groups.append((chain, [1.0 / max(len(chain), 1)] * len(chain), sp, (1.0, 0.6, 0.6)))
@@ -570,7 +581,7 @@ def evaluate(analysis, k=None):
     for (fb, fl) in a.flights:
         lift = np.maximum(lift, _bump(src, fb - JUMP_PRE, fl + JUMP_POST, P))
         dip = np.maximum(dip, _dip_shape(src, fl % P, k["dip_time"], P))
-    height_var = plan.random(rv["height"], t_out) * 9.0 * v
+    height_var = plan.random(rv["height"], t_out) * 9.0 * v * pelvis_on
     offset_y = k["jump_height"] * lift - k["dip"] * dip + height_var
     contact = dict((s, np.array([_cyc_interp(a.contact[s], P, u) for u in src])) for s in a.legs)
     room = dict((s, np.array([_cyc_interp(a.heights[s], P, u) for u in src])) for s in a.legs)
@@ -581,7 +592,7 @@ def evaluate(analysis, k=None):
     # per contact: a foot's placement offset (Variation), the body's drift held under it, its turn about up
     side_axis = _unit(np.cross(np.array([0.0, 1.0, 0.0]), a.forward))
     drift = np.zeros((F, 3))
-    if k["body_drift"] > 0.0:
+    if k["body_drift"] * pelvis_on > 0.0:
         d2 = lane_track(plan.lanes, plan.ends, t_out, np.maximum(contact["l"], contact["r"]))
         drift = (side_axis[None] * d2[:, :1] + a.forward[None] * 0.35 * d2[:, 1:2]) * k["body_drift"]
     foot_off = dict((s_, np.zeros((F, 3))) for s_ in a.legs)
@@ -592,9 +603,9 @@ def evaluate(analysis, k=None):
             continue
         hkey = lambda ri: (ri // plan.hold) * 2 + si
         place = [plan.foot_rand[hkey(ri) % len(plan.foot_rand)] for ri in range(len(runs))]
-        place = [(a.forward * p[0] * 22.0 + side_axis * p[1] * 14.0) * v for p in place]
+        place = [(a.forward * p[0] * 22.0 + side_axis * p[1] * 14.0) * v * feet_on for p in place]
         held = [drift[int(round((s0 + s1 - 1) / 2.0)) % F] for s0, s1 in runs]
-        turn = [plan.foot_turn[hkey(ri) % len(plan.foot_turn)] * math.radians(k["foot_angle"])
+        turn = [plan.foot_turn[hkey(ri) % len(plan.foot_turn)] * math.radians(k["foot_angle"]) * feet_on
                 for ri in range(len(runs))]
         if len(runs) > 1 and runs[0][0] == 0 and runs[-1][1] == F:
             place[-1], held[-1], turn[-1] = place[0], held[0], turn[0]     # one contact across the seam
@@ -692,7 +703,7 @@ def evaluate(analysis, k=None):
             _carry(out, clip.parents, th, f, new_th, stop=ca)
             _carry(out, clip.parents, ca, f, new_ca, stop=fo)
             _carry(out, clip.parents, fo, f, foot_world)
-    look = _head_look(a, out, clip, k, plan, t_out, total, F)
+    look = _head_look(a, out, clip, dict(k, head_tilt=k["head_tilt"] * torso_on), plan, t_out, total, F)
     info = {"strides": plan.count, "source_strides": len(a.strides), "frames": plan.frames, "look": look,
             "flights": [(float(b), float(l)) for b, l in a.flights], "short": short,
             "fingers": (float(fin_gain.min()), float(fin_gain.max()))}

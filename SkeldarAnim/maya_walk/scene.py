@@ -1842,7 +1842,7 @@ def apply(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, record=T
     from maya_runbuilder import walkpass
     run = walkpass.knobs(_cmds()) if run is None else dict(run)
     walked = len(frames)
-    frames, run_line = walkpass.process(frames, written, bones, run)
+    frames, run_line = walkpass.process(frames, written, bones, run, parts=parts)
     values, static = channel_values(bones, frames, written, translated)
     with (_Chunk("skeldarWalkApply") if record else Unrecorded()):
         if len(frames) != walked:        # the run block made the loop longer or shorter: the range follows it

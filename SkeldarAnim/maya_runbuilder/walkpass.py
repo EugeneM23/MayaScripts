@@ -115,7 +115,7 @@ def build_rows(changed, cmds=None):
                                 height=hubstyle.height("small", 22), annotation=tip, changeCommand=changed)
 
 
-def process(frames, written, bones, k):
+def process(frames, written, bones, k, parts=None):
     """Walk Builder's frames rebuilt by the run model. Returns (frames, line); frames unchanged (and a line
     saying why) where the model cannot read the walk."""
     import maya.api.OpenMaya as om
@@ -140,7 +140,7 @@ def process(frames, written, bones, k):
         analysis = model.Analysis(model.Clip(names, parents, W))
     except model.Refusal as error:
         return frames, "Run: %s" % error
-    result = model.evaluate(analysis, k)
+    result = model.evaluate(analysis, k, parts=parts)
     worlds = with_travel(result.worlds, step)
     out = [dict((n, om.MMatrix([float(v) for v in worlds[i, f].reshape(16)])) for i, n in enumerate(names))
            for f in range(worlds.shape[1])]

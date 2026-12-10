@@ -193,6 +193,15 @@ class Runner(unittest.TestCase):
         self.assertAlmostEqual(m.held_states(values, np.array([120.0 - 1e-6]), ends, 3)[0, 0], 0.0, delta=1e-3)
 
 
+    def test_every_filter_off_takes_all_the_randomness_away(self):
+        k = {"strides": 4, "variation": 0.8, "fingers_random": 0.8, "body_drift": 15, "foot_angle": 15,
+             "spine_twist": 15, "head_tilt": 15}
+        calm = m.evaluate(self.a, {"strides": 4}).worlds
+        none_on = m.evaluate(self.a, k, parts=["knees"]).worlds
+        every = m.evaluate(self.a, k).worlds
+        self.assertLess(float(np.abs(none_on - calm).max()), 1e-3)
+        self.assertGreater(float(np.abs(every - calm).max()), 1.0)
+
 class WalkPassOrder(unittest.TestCase):
     def test_bones_are_ordered_parents_first_whatever_order_they_come_in(self):
         """2026-12-10: the order was read off the list while it was sorted (empty then) - children before
