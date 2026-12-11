@@ -88,7 +88,28 @@ def keys_in_range(times, first, last):
     return sorted(t for t in set(times) if first - 1e-6 <= t <= last + 1e-6)
 
 
+def our_channelbox_attrs():
+    """The channels selected in our Channel Box (the side panel's), or None when ours is not standing.
+    While ours shows, Maya's own box is hidden with empty object lists and answers no selection at all
+    (measured 2026-12-11), so the Tween Machine keyed every channel whatever was picked in ours."""
+    import sys
+    module = sys.modules.get("maya_channelbox")
+    if module is None:
+        return None
+    try:
+        box = module.current()
+        if box is None:
+            return None
+        plugs = box.selected_plugs()
+    except Exception:                                        # noqa: BLE001
+        return None
+    return list(dict.fromkeys(p.split(".", 1)[1] for p in plugs if "." in p))
+
+
 def channelbox_attrs():
+    ours = our_channelbox_attrs()
+    if ours is not None:
+        return ours
     cb = mel.eval("$t=$gChannelBoxName")
     attrs = []
     for flag in ("sma", "ssa", "sha", "soa"):

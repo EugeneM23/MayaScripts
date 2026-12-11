@@ -418,6 +418,18 @@ class Helpers(CoreTest):
         self.fake.box = {"sma": ["tx"], "sha": ["visibility"], "soa": ["outX"]}
         self.assertEqual(core.channelbox_attrs(), ["tx", "visibility", "outX"])
 
+    def test_our_channel_box_s_selection_wins_over_maya_s_hidden_one(self):
+        box = mock.MagicMock()
+        box.selected_plugs.return_value = ["knot.rotateX", "knot.rotateY", "other.rotateX"]
+        ours = mock.MagicMock(current=mock.MagicMock(return_value=box))
+        self.fake.box = {"sma": ["tx"]}
+        with mock.patch.dict(sys.modules, {"maya_channelbox": ours}):
+            self.assertEqual(core.channelbox_attrs(), ["rotateX", "rotateY"])
+            box.selected_plugs.return_value = []
+            self.assertEqual(core.channelbox_attrs(), [])
+            ours.current.return_value = None
+            self.assertEqual(core.channelbox_attrs(), ["tx"])
+
     def test_the_graph_editor_counts_while_it_shows(self):
         self.assertFalse(core.graph_editor_visible())
         self.fake.panels = ["modelPanel4", "graphEditor1"]
