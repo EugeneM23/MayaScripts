@@ -33,7 +33,8 @@ GROUPS = (
         ("look_height", "Look height, cm", 0.5, "The point above (or below) the head's own height"),
     )),
     ("Loop and randomness", (
-        ("strides", "Strides", 1.0, "How many strides the loop runs (0: as many as the clip has)"),
+        ("strides", "Strides", 1.0, "How many strides the loop runs, rounded to a whole number of the clip's own "
+                                    "so every seam is the clip's (0: as many as the clip has)"),
         ("variation", "Variation", 0.01, "Every stride a little different - arms, spine, pelvis height, foot "
                                          "placement; never the timing. 0 none, 1 broken"),
         ("body_drift", "Body drift, cm", 0.1, "The body holds a line for a few strides, then steps to another while a "

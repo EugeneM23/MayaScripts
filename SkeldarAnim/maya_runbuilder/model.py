@@ -13,8 +13,8 @@ from one flight's start to the next's. Everything a knob does is laid on those s
 - Jump length: the feet in the air spread further fore and aft of the pelvis.
 - Landing dip: the pelvis sinks after the landing and comes back; planted feet stay.
 - Left fingers: each left finger joint's motion about its mean scaled, and scaled again per stride at random.
-- Strides: the output runs as many strides as asked, going round the clip's own strides in order, so every
-  seam is the clip's own; Variation gives every stride its own arm swing, arm and spine turns, pelvis
+- Strides: the output runs as many strides as asked - rounded to a whole number of the clip's own - going round
+  them in order, so every seam is the clip's own; Variation gives every stride its own arm swing, arm and spine turns, pelvis
   height and foot placement - from nothing to broken - and never its timing. Body drift holds the whole body on
   one line for a few strides, then steps it sideways (and a little fore and aft) to another within one stride
   - only while a foot is on the ground, never in the air - and holds that (a planted foot holds where it landed); Foot angle sets each foot down turned its own way about up. Spine twist and Head
@@ -390,8 +390,13 @@ class Plan(object):
         a = analysis
         P = a.period
         S = len(a.strides)
-        n = int(round(k["strides"])) or S
+        asked = int(round(k["strides"]))
+        # a whole number of the clip's strides (2026-12-14): going round them part way, the loop's own seam came
+        # back from a middle stride to the first - not a seam of the clip's - and every joint jumped there (8
+        # strides asked 20: clavicles 52 deg in one frame, the pelvis 4.8 cm)
+        n = S * max(1, int(math.floor(asked / float(S) + 0.5))) if asked else S
         self.count = n
+        self.asked = asked if asked and asked != n else None
         v = k["variation"]
         rng = np.random.RandomState(int(k["seed"]) * 7919 + 17)
         self.rng_values = {
@@ -712,7 +717,8 @@ def evaluate(analysis, k=None, parts=None):
             _carry(out, clip.parents, ca, f, new_ca, stop=fo)
             _carry(out, clip.parents, fo, f, foot_world)
     look = _head_look(a, out, clip, dict(k, head_tilt=k["head_tilt"] * torso_on), plan, t_out, total, F)
-    info = {"strides": plan.count, "source_strides": len(a.strides), "frames": plan.frames, "look": look,
+    info = {"strides": plan.count, "asked": plan.asked, "source_strides": len(a.strides), "frames": plan.frames,
+            "look": look,
             "flights": [(float(b), float(l)) for b, l in a.flights], "short": short,
             "fingers": (float(fin_gain.min()), float(fin_gain.max()))}
     core = np.roll(out[:, :plan.frames], -plan.shift, axis=1)
@@ -974,6 +980,8 @@ def line(result):
     info = result.info
     parts = ["%d strides, %d frames a loop (the clip: %d strides)" % (info["strides"], info["frames"],
                                                                       info["source_strides"])]
+    if info.get("asked"):
+        parts[0] += " - %d asked: a whole number of the clip's strides keeps every seam its own" % info["asked"]
     lo, hi = info["fingers"]
     if abs(lo - 1.0) > 1e-6 or abs(hi - 1.0) > 1e-6:
         parts.append("left fingers x%.2f..%.2f" % (lo, hi))
