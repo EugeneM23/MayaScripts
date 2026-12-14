@@ -3881,7 +3881,10 @@ class Walk(object):
         fo = self.index["foot_" + side]
         pitch = lambda u: self.sole_pitch(side, self.wrot(fo, hs + u))
         own = pitch(r)
-        if r <= F2:
+        # F2 0: a Foot flat asked no longer than none (a walk's preset on a run, whose own foot-flat is a frame or
+        # two): flat at the strike - the "sooner" branch, which meets this one at r = F2; a sample exactly on the
+        # strike would otherwise be 0 / 0 (2026-12-14)
+        if F2 > 0.0 and r <= F2:
             return pitch(r * F / F2) - own
         if F2 < F:          # sooner: the clip's own from its foot-flat on, rejoining the clip's time over what was cut
             span = (F - F2) + max(frame, 1e-6)
