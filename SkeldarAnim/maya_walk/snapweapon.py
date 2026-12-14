@@ -145,6 +145,37 @@ def summary(snap):
     return text + (" + the other" if snap.get("other") else "")
 
 
+def elbow_on_clavicle(walk, kin, n, chain, want):
+    """(n+1, 3) world directions the snapped arm's elbow bends toward: ONE way in the frame of the clavicle its
+    shoulder hangs from, the frames' own elbow - squared to the new shoulder-hand line - averaged over the cycle
+    in that frame, each frame weighted by how clearly it says it. None where nothing says it.
+
+    The snapped hand rides its clavicle, so its elbow does too. Read per frame instead (`_arm_to_hand`'s own
+    rule) the elbow followed the frames' swinging arm, and twice a stride that elbow ran almost along the new
+    line (170 deg, its square part 0.15): the elbow jumped round the line - the right forearm 71 deg in one
+    frame on the animator's backward run (2026-12-14)."""
+    from . import model as wm
+    up_j, low_j, hand_j = chain
+    pj = walk.parents[up_j]
+    if pj < 0:
+        return None
+    acc = np.zeros(3)
+    for f in range(n + 1):
+        sh, el, wr = kin[up_j, f, 3, :3], kin[low_j, f, 3, :3], kin[hand_j, f, 3, :3]
+        e = _unit(wr - sh)
+        b = (el - sh) - np.dot(el - sh, e) * e
+        if float(np.linalg.norm(b)) < 1e-4:
+            continue
+        b = _unit(b)
+        e2 = _unit(want[f, 3, :3] - sh)
+        square = b - np.dot(b, e2) * e2            # its length: how clearly this frame says the way
+        acc += float(np.linalg.norm(square)) * (square @ wm.orthonormal(kin[pj, f, :3, :3]).T)
+    if float(np.linalg.norm(acc)) < 1e-6:
+        return None
+    local = _unit(acc)
+    return np.array([local @ wm.orthonormal(kin[pj, f, :3, :3]) for f in range(n + 1)])
+
+
 def weapon_knobs(walk, knobs, side):
     """(inherit, lag in frames, aim keep) the Weapon tab asks of the snapped hand's side, or the identity when
     Hold is off there or no knobs are given. 2026-12-09 («снап должен сработать и в тоже время кисть должна
@@ -212,7 +243,9 @@ def apply(walk, worlds, snap, knobs=None):
     hands = {s: H}
     if snap.get("other") is not None and o in chains:
         hands[o] = np.array([_m(snap["other"]) @ H[f] for f in range(n + 1)])
-    new = walk._arm_to_hand(kin, n, dict((k, chains[k]) for k in hands), hands)
+    hints = dict((side, elbow_on_clavicle(walk, kin, n, chains[side], hands[side])) for side in hands)
+    hints = dict((side, h) for side, h in hints.items() if h is not None)
+    new = walk._arm_to_hand(kin, n, dict((k, chains[k]) for k in hands), hands, hints=hints or None)
     walk._reattach(out, kin, new)
     off = 0.0
     for side, want in hands.items():
