@@ -15,7 +15,8 @@ Clean tab (KNOBS). Kept after a try (the same day: «полезным оказа
    half a stride on, else the reference's mean with its own motion;
 4. smooth (Smooth, frames);
 5. the derived bones - a helper or a twist bone that does not loop put back on its bone / rebuilt by the UE
-   twist rule (a body joint merely keyed short is refilled at the seam instead).
+   twist rule (a body joint merely keyed short is refilled at the seam instead); a helper that does not HOLD its
+   bone, looping or not, put back on it too (loose_helpers, 2026-12-14) - the camera's excepted.
 
 Nothing found, nothing changed: a clean cycle comes back as it went in (the same worlds).
 numpy only (a test pins it). Maya's row vectors: world = local . parent, a position its row 3.
@@ -51,6 +52,7 @@ CLAVICLE_FORWARD = 30.0         # degrees either way
 FOOT_PITCH = 35.0               # degrees: the toe down / up against the shin
 FOOT_OUT = 35.0                 # degrees: the toe out / in
 FOLLOW_TOL = 1e-3          # matrix elements: a helper holding its relation to its bone this well follows it
+CAMERA_HELPERS = ("camera_root", "camera_bone")     # their motion against the root is the shot: never put back
 HELPER_BONES = (("ik_foot_root", "root"), ("ik_hand_root", "root"), ("interaction", "root"),
                 ("center_of_mass", "root"), ("camera_root", "root"), ("camera_bone", "camera_root"),
                 ("ik_foot_l", "foot_l"), ("ik_foot_r", "foot_r"), ("ik_hand_gun", "hand_r"),
@@ -828,11 +830,28 @@ def _helper_bones(c):
     return [(c.index[h], c.index[b]) for h, b in HELPER_BONES if c.has(h, b)]
 
 
+def loose_helpers(worlds, c, statics):
+    """The helpers (HELPER_BONES) whose relation to their bone moves over the cycle by more than FOLLOW_TOL: the
+    walk does not hold them, so the retarget would leave them their keys from before the press (2026-12-14, the
+    Brute's backward walk: `weapon_l` five metres off its hand, `interaction` keyed 0-122 under a 0-114 cycle).
+    Read after Smooth, which moves a bone and not the helper riding it from elsewhere (ik_foot_l under
+    ik_foot_root). Not the camera's: its motion against the root is the shot. Indices."""
+    out = set()
+    rig = Rig(c.names, c.parents, worlds)
+    for h, b in _helper_bones(c):
+        if c.names[h] in CAMERA_HELPERS or not _can_rebuild(rig, statics, c.names[h]):
+            continue
+        rel = worlds[h] @ np.linalg.inv(worlds[b])
+        if float(np.abs(rel - rel[0]).max()) > FOLLOW_TOL:
+            out.add(h)
+    return out
+
+
 # ---- 5. the derived bones ----
 
 def derived(worlds, c, statics, rebuild, report):
-    """The helpers and twist bones in `rebuild` (they did not loop and were not keyed short - close_seam): a
-    helper put back on its bone at their rest relation (the helpers riding it with it), a twist bone rebuilt
+    """The helpers and twist bones in `rebuild` (they did not loop and were not keyed short - close_seam; a
+    helper that does not hold its bone - loose_helpers): a helper put back on its bone at their rest relation (the helpers riding it with it), a twist bone rebuilt
     by the UE twist rule."""
     if not rebuild:
         return worlds
@@ -929,6 +948,7 @@ def clean(clip, statics=None, reference=None, given=None, posture_fix=False):
     smooth(rig, c.root, k["smooth"], report)
     if len(report.lines) > lines or touched:
         worlds = rig.worlds()
+    rebuild = set(rebuild) | loose_helpers(worlds, c, statics)
     worlds = derived(worlds, c, statics, rebuild, report)
     if not report.changed:
         return clip, report

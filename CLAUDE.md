@@ -11898,6 +11898,31 @@ leaping back into motion (the hand 4.3 cm out of frame 0 against 0.37 cm into fr
      repeated-frame trim sat after the clean's smoothing, so one copied frame survived any Smooth above 0 -
      in 50 of the animator's captures, found only when Weapon overlap made the frozen frame visible.
 
+## Walk Builder: a helper bone that does not hold its bone goes back on it (2026-12-14)
+
+The animator's Brute walking backward (`M_Neutral_Walk_Loop_B`, port 7003): after Pick, `weapon_l` and
+`interaction` still carried the clip's own keys (0-122 under a 0-114 cycle), `weapon_l` five metres off its hand.
+The retarget writes only the helpers the walk holds rigidly on a body bone (`model.Walk._helpers`, `target.written`),
+and the clean put back only a helper that did not LOOP - so a looping helper off its bone was neither held nor
+written, and the skeleton kept whatever keys it had before the press. **620 of the animator's 844 saved walks** carry
+such a helper: Unreal's motion-matching clips keep `weapon_l` and `interaction` metres from their bones (up to 17 m,
+pure translation: travel). The strafe walks got re-seated only because theirs happened not to loop.
+- **`clean.loose_helpers`**: a helper (HELPER_BONES) whose relation to its bone moves by more than `FOLLOW_TOL` over
+  the cycle is put back on its bone at their rest relation, looping or not - the same `derived` step that puts back
+  one that does not loop. Read AFTER Smooth: Smooth moves a bone and not a helper riding it from elsewhere
+  (`ik_foot_l` under `ik_foot_root`), which then stood off its foot 0.84 cm on the synthetic walker and was no
+  longer written either. **`CAMERA_HELPERS`** (camera_root, camera_bone) are never put back: their motion against
+  the root is the shot (and after an Animation Setup import Camera Setup drives camera_root anyway).
+- **What changes on walkers**: `weapon_*`, `interaction` and the `ik_*` helpers follow their bone (ik_foot on the
+  foot, ik_hand on the hand, as Unreal's own bones stand) where they used to keep their pre-press keys, or stand at
+  the bind on a skeleton the import left them unkeyed on. A walk whose helpers hold their bones comes back as it went in.
+- Proof: `tests/test_walk_loose_helpers.py` (5; three red before); 1368 walk tests, run builder 31, start/stop 118,
+  gait 71 green; every one of the 844 saved walks cleaned with the Brute's knobs leaves no helper unheld but the
+  camera's (the 16 that do not read refuse as before, the same 16); end to end in mayapy on the backward walk keyed
+  onto a fresh Fighter skeleton whose `weapon_l` / `interaction` carried keys of their own: before, they drifted
+  **290 / 295 cm** off their parents over the cycle; after, **0.000 cm**. **Not seen in a GUI Maya** - in the
+  animator's scene the two bones were put back by hand the same day.
+
 ## Walk Builder: the Weapon tab rebuilt — the hand on the chest, late (2026-11-05)
 
 The animator, step by step in a scene on port 7002: «Manny_Rig_Character на этом шаге мы используем анимацию
