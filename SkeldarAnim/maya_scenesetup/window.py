@@ -827,6 +827,17 @@ def camera_setup():
     _status(camera.setup(bone, start, end), _CHARACTER_STATUS)
 
 
+def wall_collision():
+    """Wall collision on / off (2026-12-14): Atone's character capsule drawn round the
+    character, following its root (`wallcollision`)."""
+    from maya_scenesetup import wallcollision
+    root = _bound_root()
+    if not root:
+        _status(NO_CHARACTER, _CHARACTER_STATUS)
+        return
+    _status(wallcollision.toggle(root), _CHARACTER_STATUS)
+
+
 def _weapon_front(key, linked_text):
     """(root, weapon in the hand) for Add / Remove on hand `key`, or None
     with the refusal on the line - the character, the bone, its parent, the
@@ -1176,9 +1187,9 @@ def build_characters_panel():
 
     #  [Add Manny rig] [Camera] [Delete]: the Add button names what it brings
     #  (`add_label`), the other two carry their words in both hubs
-    cmds.rowLayout(numberOfColumns=3, adjustableColumn=1,
+    cmds.rowLayout(numberOfColumns=4, adjustableColumn=1,
                    columnAttach=[(1, "both", 0), (2, "left", 3),
-                                 (3, "left", 3)])
+                                 (3, "left", 3), (4, "left", 3)])
     hubstyle.mark(cmds.button(
         _ADD, label=add_label(),
         height=hubstyle.height("button", 32),
@@ -1198,6 +1209,15 @@ def build_characters_panel():
                    "camera.",
         command=lambda *_args: _run(camera_setup, _CHARACTER_STATUS)),
         "secondary", "camera")
+    hubstyle.mark(cmds.button(
+        "mayaSceneSetupWallCollision", label="Wall",
+        height=hubstyle.height("button", 32), width=hubstyle.pick(70, 56),
+        annotation="Wall collision on / off: the game's character capsule "
+                   "(Atone's BP_Character, radius 54, height 176 cm) drawn round "
+                   "the character and following its root - nothing of the body "
+                   "passes its round side into a wall.",
+        command=lambda *_args: _run(wall_collision, _CHARACTER_STATUS)),
+        "secondary", "wall")
     hubstyle.mark(cmds.button(
         label="Delete",
         height=hubstyle.height("button", 32), width=hubstyle.pick(80, 64),

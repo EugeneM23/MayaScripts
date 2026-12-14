@@ -8032,6 +8032,19 @@ leaving the list and destroying the window; a failing drawing; animations off; t
 `open_at`'s and the X's points). 7040 unit tests OK. `docs/superpowers/plans/render_popup_burst.py` ->
 `popup_burst.png`, a filmstrip of both on the test seams. **Not seen in a GUI Maya.**
 
+## Animation Setup > Wall: the game's collision capsule round a character (2026-12-14)
+
+«поруч камерою кнопку вмикання і вимикання колізії стіни ... з проекту Atone (wall colision)».
+`maya_scenesetup/wallcollision.py`, the **Wall** button beside Camera (`window.wall_collision`,
+icon `wall`): a wire capsule `<ns>:WallCollision` on the selected / only character, toggled. It is
+Atone's `BP_Character.CollisionCylinder` - radius 54, half height 88 (the engine's ACharacter
+default; the blueprint does not override it), centre 90 cm over `root` (the mesh hangs at -90) -
+the one capsule that stops the player at a wall. Following the root by a pointConstraint, reference
+display (unselectable), marked `skeldarWallCollision` = the root's UUID, parked in the character
+group (Delete takes it, an export never sees it). The other «capsule» the game has is SoftPush's
+soft radius between characters (CVar `AtoneCharacterMovement.SoftPush.Radius` 75, player only,
+horizontal) - not drawn. Seen live on port 7008 on MainHero_Rig.
+
 ## Characters > Delete: a character out of the scene, whole (2026-10-01)
 
 The animator: «Давай в разделе character сделаем кнопку удаления. Суть такая - я выделяю любую часть
