@@ -272,9 +272,17 @@ def reimport_line(payload):
     payload = payload or {}
     frames = payload.get("frames")
     tail = " ({0} frames)".format(frames) if frames is not None else ""
+    tail += cleared_note(payload)
     if not payload.get("saved"):
         return "reimported, NOT saved - save it in the editor" + tail
     return "reimported and saved" + tail
+
+
+def cleared_note(payload):
+    """", bone keys set in Unreal removed: a, b" when the reimport took the asset's TRANSFORM
+    curves off (2026-12-15: they sit on top of the imported bones and kept the old pose). Pure."""
+    cleared = (payload or {}).get("cleared") or []
+    return ", bone keys set in Unreal removed: " + ", ".join(cleared) if cleared else ""
 
 
 def unchanged_warning(payload):

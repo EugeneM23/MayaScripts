@@ -354,6 +354,24 @@ try:
         raise RuntimeError("the asset vanished after the reimport: "
                            + str(_PACKAGE))
 
+    # 2026-12-15: keys set on a bone in Unreal's animation editor live as
+    # TRANSFORM curves added on top of the bone tracks, and a replace-import
+    # keeps them - AS_BowRig_Ready played the scene's string 1.8 cm off and
+    # its arrow 3 cm off, over FBX data that was exact. The scene is what is
+    # being written, so they go, and the reply names them.
+    kind = attempt(lambda: unreal.RawCurveTrackTypes.RCT_TRANSFORM)
+    if kind is not None:
+        stale = [str(name) for name in attempt(
+            lambda: unreal.AnimationLibrary.get_animation_curve_names(anim, kind), []) or []]
+        if stale:
+            controller = attempt(lambda: anim.get_editor_property("controller"))
+            if controller is not None and attempt(lambda: controller.remove_all_curves_of_type(
+                    kind, True) or True):
+                result["cleared"] = stale
+            else:
+                result["notes"].append("bone keys added in Unreal stay on top: "
+                                       + ", ".join(stale))
+
     result["saved"] = bool(attempt(lambda: unreal.EditorAssetLibrary.save_asset(
         _PACKAGE, only_if_is_dirty=False)))
 

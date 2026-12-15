@@ -119,7 +119,8 @@ def fragment(name, payload):
         return "bow: {0} failed - {1}".format(name, payload.get("error") or "the import did not run")
     done = "created" if payload.get("created") else "reimported"
     frames = payload.get("frames")
-    return "bow: {0} {1}{2}".format(name, done, " ({0} frames)".format(frames) if frames else "")
+    return "bow: {0} {1}{2}{3}".format(name, done, " ({0} frames)".format(frames) if frames else "",
+                                      records.cleared_note(payload))
 
 
 def after_character(clip, start, end, content_dir, project, temp_folder, asks=None):
