@@ -30,8 +30,13 @@ ROOT_ORIENT = (-90.0, 0.0, 0.0)
 
 
 def find_bow():
-    """The scene's rigged bow root (`bow_base` wearing the marker), else None."""
-    for joint in cmds.ls("bow_base", "*:bow_base", type="joint", long=True) or []:
+    """The active tab's rigged bow root (`bow_base` wearing the marker), else None.
+
+    Searched recursively: in a scene tab the bow is `tab_x:Sparrow_Bow1:bow_base`, two namespaces
+    deep, which `*:bow_base` never reaches (trap 70) - the bow went unexported (2026-12-15)."""
+    from maya_scenetabs import scope
+    joints = cmds.ls("bow_base", recursive=True, type="joint", long=True) or []
+    for joint in scope.active_only(joints, cmds):
         if animimport.is_rigged_weapon(joint):
             return joint
     return None
