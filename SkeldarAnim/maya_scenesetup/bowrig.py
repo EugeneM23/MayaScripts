@@ -36,21 +36,29 @@ _YELLOW, _CYAN, _BLUE, _RED = 17, 18, 6, 13
 
 def free_namespace(base=NAMESPACE):
     """`base`, or `base1`, `base2`... - the first name neither a namespace nor a node holds
-    (trap 183: a node of the same name silently blocks the namespace)."""
+    (trap 183: a node of the same name silently blocks the namespace). Made under the CURRENT
+    namespace and answered as its full name with no leading colon: in a scene tab the current
+    namespace is the tab's, the bow belongs in it, and an import or a createNode resolves its
+    namespace against the current one while a lookup goes from the root (trap 254) - the bow
+    landed in `tab:Sparrow_Bow` and was looked for in `Sparrow_Bow` (2026-12-15).
+    """
+    current = (cmds.namespaceInfo(currentNamespace=True, absoluteName=True) or ":").strip(":")
+    prefix = current + ":" if current else ""
     name, n = base, 0
-    while cmds.namespace(exists=":" + name) or cmds.objExists(":" + name):
+    while cmds.namespace(exists=":" + prefix + name) or cmds.objExists(":" + prefix + name):
         n += 1
         name = "{0}{1}".format(base, n)
-    return name
+    return prefix + name
 
 
 def import_bow(bow_path, arrow_path, namespace):
     """Both FBX files into `namespace` (made here). Returns (bow_root, arrow), long names."""
-    cmds.namespace(add=namespace, parent=":")
-    fbximport.import_nodes(bow_path, namespace=namespace)
+    parent, _, leaf = namespace.rpartition(":")
+    cmds.namespace(add=leaf, parent=":" + parent)
+    fbximport.import_nodes(bow_path, namespace=":" + namespace)
     base = joint(namespace, "bow_base")
     bow_root = "|" + base.split("|")[1]
-    new = fbximport.import_nodes(arrow_path, namespace=namespace)
+    new = fbximport.import_nodes(arrow_path, namespace=":" + namespace)
     meshes = [m for m in cmds.ls(new, type="mesh", long=True) or []
               if not cmds.getAttr(m + ".intermediateObject")]
     if not meshes:

@@ -365,7 +365,7 @@ def _import_rigged(entry, parent):
     from maya_scenesetup import bowrig, catalog
     namespace = bowrig.free_namespace()
     bow_root, arrow = bowrig.import_bow(entry.path, catalog.ARROW_ASSET, namespace)
-    weapon = cmds.createNode("transform", name=namespace + ":Bow_CTRL")
+    weapon = cmds.createNode("transform", name=":" + namespace + ":Bow_CTRL")
     weapon = _home(cmds.ls(weapon, long=True)[0], parent)
     cmds.addAttr(weapon, longName=NAMESPACE_ATTR, dataType="string")
     cmds.setAttr(weapon + "." + NAMESPACE_ATTR, namespace, type="string")
