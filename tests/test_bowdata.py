@@ -65,9 +65,8 @@ class Pair(unittest.TestCase):
     def test_an_overlay_pairs_with_its_action(self):
         self.assertEqual(bowdata.pair_name("AS_Bow_Ready_Overlay"), "AS_BowRig_Ready")
 
-    def test_a_first_person_clip_does_not(self):
-        self.assertEqual(bowdata.pair_name("AS_Bow_Draw_1P"), "")
-        self.assertEqual(bowdata.pair_refusal("AS_Bow_Draw_1P"), "a 1P clip shares its 3P clip's bow")
+    def test_a_first_person_clip_pairs_with_its_action(self):
+        self.assertEqual(bowdata.pair_name("AS_Bow_Draw_1P"), "AS_BowRig_Draw")
 
     def test_other_clips_do_not(self):
         for clip in ("AS_Sword_Idle", "AS_BowRig_Draw", "AS_Bow_", "Draw"):

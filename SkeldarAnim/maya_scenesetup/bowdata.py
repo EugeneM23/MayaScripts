@@ -108,22 +108,18 @@ def extreme(index):
 
 def pair_name(clip):
     """The bow's clip for a character clip: `AS_Bow_Draw` -> `AS_BowRig_Draw`, an `_Overlay`'s
-    action likewise; "" for anything else, a first-person `_1P` clip included - the game plays one
-    bow clip under both views and the third-person clip owns it."""
-    if not clip.startswith(_CHARACTER_PREFIX) or clip.endswith("_1P"):
+    action likewise, and a first-person `_1P` too (2026-12-15: the animator exports the bow from a
+    1P take - the game plays one bow clip under both views, so a 1P export writes the same
+    `AS_BowRig_<Action>` its 3P clip does); "" for anything else. The import's rule exactly."""
+    if not clip.startswith(_CHARACTER_PREFIX):
         return ""
-    action = clip[len(_CHARACTER_PREFIX):]
-    if action.endswith("_Overlay"):
-        action = action[:-len("_Overlay")]
-    return _BOW_PREFIX + action if action else ""
+    return import_pair(clip)
 
 
 def pair_refusal(clip):
     """Why `clip` gets no bow clip, for the status line ("" when it does)."""
     if pair_name(clip):
         return ""
-    if clip.startswith(_CHARACTER_PREFIX) and clip.endswith("_1P"):
-        return "a 1P clip shares its 3P clip's bow"
     return "the clip is not AS_Bow_<Action>"
 
 
