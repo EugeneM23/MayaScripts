@@ -95,9 +95,10 @@ class Author(Patched):
 
         self.patch(capture.getpass, "getuser", broken)
         self.patch(capture, "cmds", AuthorCmds(None))
-        with mock.patch.dict(os.environ, {"USERNAME": "fromenv"}, clear=True):
+        # Clearing the process environment loses empty values on Windows, including Git config.
+        with mock.patch.object(os, "environ", {"USERNAME": "fromenv"}):
             self.assertEqual(capture.author(), "fromenv")
-        with mock.patch.dict(os.environ, {}, clear=True):
+        with mock.patch.object(os, "environ", {}):
             self.assertEqual(capture.author(), "")
 
 

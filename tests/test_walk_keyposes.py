@@ -233,6 +233,16 @@ class CombineTests(unittest.TestCase):
                 return steps, key, ref[key]
         self.fail("no key with the %s foot flat" % side)
 
+    def test_a_small_but_rejected_lift_is_not_reported_as_zero(self):
+        w = T.walk()
+        _, key, f = self.planted(w)
+        base = worlds_at(w, f)
+        now = dict((n, np.array(m)) for n, m in base.items())
+        for name in ("foot_l", "ball_l"):
+            now[name][3, :3] += 0.03 * np.asarray(w.up)
+        _, _, ignored = kp.combine({}, key, kp.measure(base, w), kp.measure(now, w), w, f)
+        self.assertTrue(any("lifted 0.03 cm" in text for text in ignored), ignored)
+
     def test_a_planted_foot_s_move_is_its_print_for_the_whole_stance(self):
         """2026-10-27 («реагирует на изменения всех контроллеров»): a planted foot moved along the ground is where
         it stands for its whole stance - held still there (no slide), the other foot's stances mirrored; a lift

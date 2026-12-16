@@ -770,13 +770,15 @@ class Files(Base):
                                                                       "text": "в библиотеку · Fights"}):
             self.win.start_drag(box.item, QtCore.QPoint(5, 5))
             self.assertEqual(self.win.drag_end(QtCore.QPoint(6, 6)), "library")
-        with mock.patch.object(self.win, "card_aim", lambda gp, drag: {"kind": "apply", "root": "|root",
+        with mock.patch("maya_chat.files.character_id", return_value="uid"), \
+                mock.patch.object(self.win, "card_aim", lambda gp, drag: {"kind": "apply", "root": "|root",
                                                                       "text": "на Manny"}):
             self.win.start_drag(box.item, QtCore.QPoint(5, 5))
             self.win.drag_end(QtCore.QPoint(6, 6))
         self.assertEqual(done[0], ("library", {"kind": "library", "folder": "Fights", "text": "в библиотеку · Fights"}))
         self.assertEqual(done[1][1]["kind"], "character")
         self.assertEqual(done[1][1]["root"], "|root")
+        self.assertEqual(done[1][1]["uuid"], "uid")
 
 
 class EmojiPictures(Base):

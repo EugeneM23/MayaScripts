@@ -416,6 +416,7 @@ class Library(Swaps, unittest.TestCase):
 
 class ApplyCard(Swaps, unittest.TestCase):
     def setUp(self):
+        self.original_pose, self.original_anim = poseapply.apply_onto, poseanim.apply_onto
         self.calls = []
         calls = self.calls
 
@@ -453,6 +454,47 @@ class ApplyCard(Swaps, unittest.TestCase):
                                                             "root": "|root"}),
                          "Fist onto Manny")
         self.assertEqual(self.calls, [("pose", {"read": "C:/c/Fist.pose"}, "|root", False)])
+
+    def test_selected_targets_are_captured_before_the_download_and_resolved_after_a_rename(self):
+        def ls(node=None, **kwargs):
+            if kwargs.get("selection"):
+                return ["|old|ctrl"]
+            if kwargs.get("uuid"):
+                return ["uid"]
+            return ["|renamed|ctrl"] if node == "uid" else []
+        self.swap(maya.cmds, "ls", ls)
+        aim = {"kind": "character", "root": "|old", "uuid": files.character_id("|old")}
+        files.apply_card("Hands.pose", aim)
+        self.assertEqual(self.calls[-1][2], "|renamed|ctrl")
+        target = files.selection_target()
+        self.swap(poseapply, "apply", lambda data, selection: (True, selection[0]))
+        self.swap(poseanim, "apply", lambda header, frames, selection, progress: (True, selection[0]))
+        for path in ("Hands.pose", "Walk.anim"):
+            self.assertEqual(files.apply_card(path, target), "|renamed|ctrl")
+
+    def test_an_empty_or_deleted_selection_cannot_fall_back_to_another_character(self):
+        self.swap(maya.cmds, "ls", lambda *a, **kw: [])
+        with self.assertRaises(ValueError):
+            files.character_id("|deleted")
+        with self.assertRaises(ValueError):
+            files.apply_card("Hands.pose", {"kind": "character", "root": "|old", "uuid": "gone"})
+        with self.assertRaises(ValueError):
+            files.selection_target()
+        with self.assertRaises(ValueError):
+            files.apply_card("Hands.pose", {"kind": "selection", "ids": ["gone"]})
+        self.assertIn("персонаж", files.apply_card("Hands.pose", {}))
+        self.assertEqual(self.calls, [])
+
+    def test_both_drop_paths_repair_imported_node_references_before_resolving(self):
+        calls = []
+        self.swap(poseapply, "_heal_markers", lambda: calls.append("pose"))
+        self.swap(poseanim, "_heal_markers", lambda: calls.append("anim"))
+        self.swap(poseapply.scene, "character_of", lambda root: calls.append(root))
+        self.swap(poseanim, "_character_of", lambda root: calls.append(root))
+        header = {"bones": {"root": {}}}
+        self.assertFalse(self.original_pose(header, "|first")[0])
+        self.assertFalse(self.original_anim(header, {}, "|second")[0])
+        self.assertEqual(calls, ["pose", "|first", "anim", "|second"])
 
     def test_an_empty_answer_is_an_empty_line(self):
         self.swap(poseapply, "apply_onto", lambda data, root, mirror=False: None)

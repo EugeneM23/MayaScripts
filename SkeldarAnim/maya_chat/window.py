@@ -38,7 +38,7 @@ FILE_ACTIONS = {"ready": (("open", "Open"), ("import", "Import"), ("more", u"\u2
                 "failed": (("cancel", u"Отмена"),),
                 "download": (), "expired": (), "card": (),
                 "image": (("view", u"Открыть"), ("save", u"Сохранить как…"))}
-CARD_HINT = u"перетащите во вьюпорт или в библиотеку поз"
+CARD_HINT = u"Перетащите в сцену или нажмите ПКМ"
 FILE_FILTER = "Maya scenes, FBX and pictures (*.ma *.mb *.fbx *.png *.jpg *.jpeg)"
 PLAY_MS = 33          # an animation preview's frame while it plays under the mouse
 BIG_EMOJI = 64        # an emoji sent alone (1-3 of them), logical px (2026-10-22)
@@ -3077,7 +3077,10 @@ class ChatWindow(object):
         if m.get("file") and not m["file"].get("expired") and _files.is_image(m["file"]):
             for action, label in FILE_ACTIONS["image"]:
                 rows.append((label, lambda a=action: self.file_action(item, a)))
-        elif m.get("file") and not m["file"].get("expired") and not _files.is_card(m["file"]):
+        elif _files.is_card(m.get("file")) and not m["file"].get("expired"):
+            rows.append(("Применить к выделению", lambda: self.file_action(item, "selection")))
+            rows.append(("В библиотеку поз", lambda: self.file_action(item, "library")))
+        elif m.get("file") and not m["file"].get("expired"):
             for action, label in FILE_MENU:
                 rows.append((label, lambda a=action: self.file_action(item, a)))
         rows.append(("Реакция…", lambda: self.pick_emoji(m)))
@@ -3252,6 +3255,13 @@ class ChatWindow(object):
             self._menu = menu
             return None
         f = m.get("file") or {}
+        if action == "selection":
+            try:
+                target = files.selection_target()
+            except (ValueError, RuntimeError) as exc:
+                self.say(str(exc))
+                return None
+            action = "apply"
         sender = self._sender(m)
         verb = {"open": lambda path: files.open_file(path, f, sender),
                 "import": lambda path: files.import_file(path, f, sender),
@@ -3380,6 +3390,12 @@ class ChatWindow(object):
             if target.get("floor"):
                 target["kind"] = "floor"
             elif aim["kind"] == "apply":
+                from . import files
+                try:
+                    target["uuid"] = files.character_id(aim.get("root"))
+                except (ValueError, RuntimeError) as exc:
+                    self.say(str(exc))
+                    return None
                 target["kind"] = "character"
             self._later(lambda: self.file_action(item, aim["kind"], target=target))
             return aim["kind"]

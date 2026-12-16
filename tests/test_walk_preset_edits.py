@@ -34,6 +34,14 @@ class Record(unittest.TestCase):
         self.assertIsNone(presets.edits_of(presets.get(self.folder, "Old")))
         self.assertEqual(len(presets.fields(presets.get(self.folder, "Old"))), 3)
 
+    def test_failed_replacement_preserves_the_previous_file(self):
+        presets.save(self.folder, "First", {})
+        with mock.patch.object(presets.os, "replace", side_effect=OSError("busy")):
+            with self.assertRaises(OSError):
+                presets.save(self.folder, "Second", {})
+        self.assertEqual(presets.names(self.folder), ["First"])
+        self.assertFalse(any(name.endswith(".part") for name in presets.os.listdir(self.folder)))
+
 
 class JsonForm(unittest.TestCase):
     def test_parse_names_the_walk_given(self):

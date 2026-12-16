@@ -24,6 +24,7 @@ stdlib only: the panel hands the folder in, so a verify can point it at a tempor
 
 import json
 import os
+import tempfile
 
 FILE = "presets.json"
 VERSION = 1
@@ -75,15 +76,18 @@ def get(folder, name):
 
 def write(folder, presets):
     """`presets` ({name: record}) into the file, through a temporary one (a half-written file loses every preset)."""
-    if not os.path.isdir(folder):
-        os.makedirs(folder)
+    os.makedirs(folder, exist_ok=True)
     whole = path(folder)
-    temp = whole + ".part"
-    with open(temp, "w", encoding="utf-8") as handle:
-        json.dump({"version": VERSION, "presets": presets}, handle, indent=1, sort_keys=True)
-    if os.path.exists(whole):
-        os.remove(whole)
-    os.replace(temp, whole)
+    temp = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder, suffix=".part", delete=False)
+    try:
+        with temp:
+            json.dump({"version": VERSION, "presets": presets}, temp, indent=1, sort_keys=True, allow_nan=False)
+        os.replace(temp.name, whole)
+    finally:
+        try:
+            os.remove(temp.name)
+        except FileNotFoundError:
+            pass
     return whole
 
 

@@ -375,6 +375,9 @@ class FakeScene(object):
     def memo_of(self, root):
         return dict(self.memos.get(root) or {})
 
+    def keys_changed(self, root):
+        return self.memo_of(root).get("imported", False)
+
     def _set_memo(self, root, memo):
         self.memos[root] = dict(memo)
 
@@ -882,6 +885,16 @@ class UpdateTests(FakedTest):
         self.assertEqual(meanrig.update(self.rekey), meanrig.NOTHING_MOVED)
         self.assertEqual(self.scene.edit_calls, [])
         self.assertEqual(self.rekeyed, [])
+
+    def test_a_new_import_preserves_the_rig_delta_and_prevents_an_accidental_reset(self):
+        self.w.turn(self.rig.namespace, "spine_02", T.rot_x(10))
+        self.scene.memos["|walkerA"]["imported"] = True
+        self.assertIn("Pick", meanrig.update(self.rekey))
+        with self.assertRaises(meanrig.Refusal):
+            meanrig.reset("|walkerA")
+        self.assertEqual((self.scene.edit_calls, self.rekeyed), ([], []))
+        self.scene.memos["|walkerA"]["imported"] = False
+        self.assertIn("spine_02", meanrig.update(self.rekey))
 
     def test_a_turned_control_goes_into_its_walker_s_correction_and_keys_it_again(self):
         """The correction is the key poses' whole-cycle entry since 2026-11-02 (`edits["keys"]["cycle"]`), laid on

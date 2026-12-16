@@ -235,6 +235,9 @@ def press(root):
     key poses. Returns the status line."""
     if not root:
         raise Refusal(meanrig.NO_WALKER)
+    warning = meanrig.new_keys_warning(root)
+    if warning:
+        raise Refusal(warning)
     anim = _animation(root)
     frames = kp.frames_of(anim.steps, anim.rw.P)
     added, notes = [], []
@@ -310,6 +313,10 @@ def update(rekey=None, shift=None):
                          % ", ".join(r.namespace for r in own))
             continue
         try:
+            warning = meanrig.new_keys_warning(root)
+            if warning:
+                lines.append(warning)
+                continue
             anim = _animation(root)
         except Refusal as error:
             lines.append(str(error))
@@ -407,6 +414,9 @@ def reset(root, rekey=None):
     the walker keyed again. Returns the status line."""
     if not root:
         raise Refusal(meanrig.NO_WALKER)
+    warning = meanrig.new_keys_warning(root)
+    if warning:
+        raise Refusal(warning)
     memo = scene.memo_of(root)
     edits = scene.walker_edits(root, memo.get("walk"))[0]
     keys = dict(edits.get("keys") or {})

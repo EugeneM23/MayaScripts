@@ -22,6 +22,7 @@ import numpy as np
 from . import model as wm
 from . import files as wf
 from . import target as wt
+from skeldar_features import WALK_RUN_PASS
 from . import pose as wp
 from . import clean as wc
 from . import meanpose as mp
@@ -498,11 +499,8 @@ def own_name(root):
     _state().setdefault("own_labels", {})[digest] = walker_label(root)
     cache = _own_cache(digest)
     if not os.path.exists(cache):
-        if not os.path.isdir(os.path.dirname(cache)):
-            os.makedirs(os.path.dirname(cache))
-        with open(cache + ".part", "wb") as handle:
+        with wf.atomic_file(cache) as handle:
             handle.write(base64.b64decode(raw))
-        os.replace(cache + ".part", cache)
         _forget(cache)
     return OWN + digest
 
@@ -571,6 +569,7 @@ def capture_source(root):
     """`root`'s own keys read as its cycle (read_clip, the Save rule) and kept on it - once: a second call answers
     the cycle already kept. Returns the walk name."""
     import base64
+    import io
     if has_source(root):
         return own_name(root)
     clip, start = read_clip(root)
@@ -582,11 +581,9 @@ def capture_source(root):
         raise Refusal("%d bones of %s read twice or unnamed: %s"
                       % (len(missing), _short(root), ", ".join(missing[:4])))
     clip.name = wf.safe_name(walker_label(root))
-    temporary = os.path.join(folder(), OWN_CACHE, "capture.part" + wf.SUFFIX)
-    wf.save(temporary, clip, statics, start)
-    with open(temporary, "rb") as handle:
-        raw = base64.b64encode(handle.read()).decode("ascii")
-    os.remove(temporary)
+    with io.BytesIO() as handle:
+        wf.write_walk(handle, clip, statics, start)
+        raw = base64.b64encode(handle.getbuffer()).decode("ascii")
     cmds = _cmds()
     cmds.addAttr(root, longName=SOURCE_ATTR, dataType="string")
     cmds.setAttr(root + "." + SOURCE_ATTR, raw, type="string")
@@ -623,7 +620,7 @@ def restore_source(root):
     cmds = _cmds()
     with _Chunk("skeldarWalkRestore"):
         write_curves(values, static, int(data.get("start", 0)))
-        for attr in (MARKER, SOURCE_ATTR, POSE_COPY):
+        for attr in (MARKER, SOURCE_ATTR, POSE_COPY, EDITS_ATTR):
             if cmds.attributeQuery(attr, node=root, exists=True):
                 cmds.deleteAttr(root + "." + attr)
     return "%s: its original keys back (%d frames), out of the list" % (walker_label(root), worlds.shape[1])
@@ -635,7 +632,21 @@ def card_walk(rel):
 
 
 def _card_cache(rel):
-    return os.path.join(folder(), CARD_CACHE, wf.safe_name(rel.replace("/", "__")) + wf.SUFFIX)
+    # Names with spaces, punctuation or non-Latin letters can all collapse to
+    # the same filename. Keep a readable prefix and identify the full path.
+    import hashlib
+    stem = wf.safe_name(rel.replace("/", "__"))[:64]
+    digest = hashlib.sha256(rel.encode("utf-8")).hexdigest()[:20]
+    return os.path.join(folder(), CARD_CACHE, stem + "-" + digest + wf.SUFFIX)
+
+
+def _cache_source(cache):
+    try:
+        with open(cache + CARD_SOURCE, encoding="utf-8") as handle:
+            data = json.load(handle)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
 
 
 def walk_path(name):
@@ -653,16 +664,19 @@ def walk_path(name):
     cache = _card_cache(rel)
     source = cache + CARD_SOURCE
     stamp = wcards.walk_stamp(card) if os.path.isdir(card) else None
+    if not os.path.exists(cache):
+        old = os.path.join(folder(), CARD_CACHE, wf.safe_name(rel.replace("/", "__")) + wf.SUFFIX)
+        if os.path.isfile(old) and _cache_source(old).get("card") == rel:
+            if stamp is None:
+                return old  # a deleted card can still walk from its verified legacy copy
+            if os.path.isfile(mp.path_for(old)) and not os.path.exists(mp.path_for(cache)):
+                shutil.copy2(mp.path_for(old), mp.path_for(cache))
     if stamp is None:
         if os.path.exists(cache):
             return cache
         raise Refusal("the walk card %s is gone from the library" % walk_label(name))
-    try:
-        with open(source, encoding="utf-8") as handle:
-            known = json.load(handle).get("stamp")
-    except (OSError, ValueError, AttributeError):
-        known = None
-    if known == stamp and os.path.exists(cache):
+    known = _cache_source(cache)
+    if known.get("card") == rel and known.get("stamp") == stamp and os.path.exists(cache):
         return cache
     template = wf.read_template(TEMPLATE) if os.path.exists(TEMPLATE) else None
     data = wcards.walk_data(card, template)
@@ -1238,14 +1252,46 @@ class Unrecorded(object):
 
 # ---- apply, pick ----
 
+def _number(value, default=None):
+    try:
+        number = float(value)
+        return number if math.isfinite(number) else default
+    except (TypeError, ValueError, OverflowError):
+        return default
+
+
+def _numbers(raw, keys):
+    if not isinstance(raw, dict):
+        return {}
+    out = {}
+    for key, value in raw.items():
+        if key in keys:
+            number = _number(value)
+            if number is not None:
+                out[key] = number
+    return out
+
+
+def _changes(raw, keys):
+    out = {}
+    for key, pair in raw.items():
+        if key not in keys or not isinstance(pair, (list, tuple)) or len(pair) != 2:
+            continue
+        kind, value = pair
+        number = _number(value)
+        if kind in ("ratio", "offset") and number is not None:
+            out[key] = (kind, number)
+    return out
+
+
 def normal_params(params):
     """`params` (a memo's, the card's) with every field in its kind: changes {key: (kind, x)} of known keys only,
     pins a sorted list, the rest filled from DEFAULT_PARAMS."""
     out = dict(DEFAULT_PARAMS)
-    out.update(params or {})
+    if isinstance(params, dict):
+        out.update(params)
     keys = set(gait.keys())
-    changes = {}
-    raw = dict(out.get("changes") or {})
+    raw = dict(out["changes"]) if isinstance(out["changes"], dict) else {}
     #  a card or a walker from before the Weapon tab was rebuilt (2026-11-05): its `weapon_chest_lag` was
     #  the overlap this build's `weapon_overlap` is - carry it where the animator has not set the new one.
     #  The old Chest chip and its two strengths are what Hold does now and are dropped by `keys` below.
@@ -1253,24 +1299,18 @@ def normal_params(params):
         old = raw.pop("weapon_chest_lag" + side, None)
         if old is not None and ("weapon_overlap" + side) not in raw:
             raw["weapon_overlap" + side] = old
-    for key, change in raw.items():
-        try:
-            kind, x = change
-            if key in keys and kind in ("ratio", "offset"):
-                changes[key] = (str(kind), float(x))
-        except (TypeError, ValueError):
-            continue
-    out["changes"] = changes
-    out["pins"] = sorted(k for k in (out.get("pins") or ()) if k in keys)
-    out["macros"] = dict((k, float(v)) for k, v in (out.get("macros") or {}).items()
-                         if k in ("weight", "speed") and v not in (None, ""))
-    out["character"] = out.get("character") if out.get("character") in gait.CHARACTER else ""
-    out["strength"] = float(out.get("strength", 1.0) or 0.0)
+    out["changes"] = _changes(raw, keys)
+    pins = out["pins"] if isinstance(out["pins"], (list, tuple, set)) else ()
+    out["pins"] = sorted({k for k in pins if isinstance(k, str) and k in keys})
+    out["macros"] = _numbers(out["macros"], ("weight", "speed"))
+    if not isinstance(out["character"], str) or out["character"] not in gait.CHARACTER:
+        out["character"] = ""
+    out["strength"] = _number(out["strength"], 0.0)
     out["physics"] = bool(out.get("physics", True))
     out["knee_pops"] = bool(out.get("knee_pops", True))
-    out["pose"] = float(out.get("pose", 0.0) or 0.0)
-    out["in_place"] = 1.0 if float(out.get("in_place", 0.0) or 0.0) >= 0.5 else 0.0
-    out["clean"] = wc.knobs(out.get("clean") or {})
+    out["pose"] = _number(out["pose"], 0.0)
+    out["in_place"] = float(_number(out["in_place"], 0.0) >= 0.5)
+    out["clean"] = wc.knobs(_numbers(out["clean"], wc.RANGES))
     out["directions"] = _normal_directions(out.get("directions"), keys)
     return out
 
@@ -1282,14 +1322,7 @@ def _normal_directions(raw, keys):
     for direction, changes in (raw if isinstance(raw, dict) else {}).items():
         if direction not in DIRECTIONS or not isinstance(changes, dict):
             continue
-        kept = {}
-        for key, change in changes.items():
-            try:
-                kind, x = change
-                if key in keys and kind in ("ratio", "offset"):
-                    kept[key] = (str(kind), float(x))
-            except (TypeError, ValueError):
-                continue
+        kept = _changes(changes, keys)
         if kept:
             out[direction] = kept
     return out
@@ -1800,6 +1833,8 @@ def apply(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, record=T
     carries "values" (the parameters asked), "measured" (the result's, gait.measure) and "diagnosis"."""
     started = time.time()
     root = _long(root)
+    if not record and keys_changed(root):
+        raise Refusal("%s: new keys on it since the walk - Pick it to take them" % walker_label(root))
     parts = wp.parts_read(parts)        # the memo below is written with this build's names for them
     whole = bool(whole) and is_own(walk_name)
     anim = animate(root, walk_name, given, pose_name, parts, pose_card, params, whole=whole)
@@ -1839,10 +1874,11 @@ def apply(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, record=T
         written, translated = retarget.written(), set(retarget.translated())
         place = wt.pm.flat(retarget.place)
     #  the Run block (2026-12-10, Run Builder in Walk Builder): the run model laid on the result before it is keyed
-    from maya_runbuilder import walkpass
-    run = walkpass.knobs(_cmds()) if run is None else dict(run)
-    walked = len(frames)
-    frames, run_line = walkpass.process(frames, written, bones, run, parts=parts)
+    walked, run_line = len(frames), ""
+    if WALK_RUN_PASS:
+        from maya_runbuilder import walkpass
+        run = walkpass.knobs(_cmds()) if run is None else dict(run)
+        frames, run_line = walkpass.process(frames, written, bones, run, parts=parts)
     values, static = channel_values(bones, frames, written, translated)
     with (_Chunk("skeldarWalkApply") if record else Unrecorded()):
         if len(frames) != walked:        # the run block made the loop longer or shorter: the range follows it
@@ -1856,8 +1892,11 @@ def apply(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, record=T
                   "parts": list(parts),
                   "knobs": dict(result.info["knobs"], **wc.knobs(given)),
                   "place": place, "start": start, "version": VERSION, "whole": bool(whole),
-                  "listed": True, "keys": keys_print(root), "working": bool(memo.get("working")),
-                  "run": dict(run)}
+                  "listed": True, "keys": keys_print(root), "working": bool(memo.get("working"))}
+        if WALK_RUN_PASS:
+            stored["run"] = dict(run)
+        elif isinstance(memo.get("run"), dict):
+            stored["run"] = memo["run"]  # preserve the old scene's settings without evaluating them
         if params is not None:
             stored["params"] = plain_params(params)
         _set_memo(root, stored)

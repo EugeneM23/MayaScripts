@@ -60,7 +60,7 @@ def digest(path):
         return hashlib.sha1(handle.read()).hexdigest()
 
 
-REAL = sw.folder()
+REAL = os.environ.get("WALKS_HOME") or sw.folder()
 ORIGINAL = os.path.join(REAL, "asd.walk.gz")
 if not os.path.exists(ORIGINAL):
     print("SKIP: no asd walk in %s" % REAL)

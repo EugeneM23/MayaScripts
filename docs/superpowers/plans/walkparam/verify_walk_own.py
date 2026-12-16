@@ -53,6 +53,9 @@ TEMP = tempfile.mkdtemp(prefix="walkown_")
 for path in WALKS:
     shutil.copy(path, TEMP)
 sw.WALKS = TEMP
+from maya_poselib import store
+os.makedirs(os.path.join(TEMP, "library"))
+cmds.optionVar(stringValue=(store.ROOT_VAR, os.path.join(TEMP, "library")))
 for key in [k for k in (cmds.optionVar(list=True) or []) if k.startswith(panel.OPTION)]:
     cmds.optionVar(remove=key)
 
@@ -124,6 +127,8 @@ shutil.rmtree(os.path.join(TEMP, sw.OWN_CACHE), ignore_errors=True)
 sw._state()["loaded"] = {}
 cmds.file(path, open=True, force=True)
 roots = dict((ns, cmds.ls(ns + ":root", long=True)[0]) for ns in "ABC")
+gate(sw.working() == [roots["B"]], "the last Pick's working set survives reopening")
+sw.set_working(list(roots.values()))
 cmds.optionVar(stringValue=(panel.OPTION + "params", json.dumps({"changes": {}, "pins": []})))
 cmds.select(list(roots.values()), replace=True)
 print(panel.slider_changed())
@@ -176,6 +181,7 @@ def load_clip(dst, walk):
 old_walk = sw.memo_of(roots["B"]).get("walk")
 load_clip("B", "asd")
 loaded = pelvis_track("B")
+sw.set_working(list(roots.values()))
 gate(sw.keys_changed(roots["B"]), "B carries a clip loaded by hand: its keys are not the walk's any more")
 cmds.select(list(roots.values()), replace=True)
 line = panel.slider_changed()

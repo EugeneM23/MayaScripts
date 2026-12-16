@@ -3,10 +3,14 @@ bone's parent, canonical name and rest, in one gzip JSON file (format `skeldar.w
 
 The design: docs/superpowers/specs/2026-10-12-walk-onto-any-skeleton-design.md.
 """
+from contextlib import contextmanager
 import gzip
+import io
 import json
 import os
 import re
+import tempfile
+import zlib
 
 import numpy as np
 
@@ -40,12 +44,38 @@ def names_in(folder):
     return sorted(f[:-len(SUFFIX)] for f in os.listdir(folder) if f.endswith(SUFFIX))
 
 
+@contextmanager
+def atomic_file(path):
+    """Commit only closed, complete files, even if two Maya sessions share the folder."""
+    folder = os.path.dirname(path) or "."
+    os.makedirs(folder, exist_ok=True)
+    temp = tempfile.NamedTemporaryFile(dir=folder, suffix=".part", delete=False)
+    try:
+        with temp:
+            yield temp
+        os.replace(temp.name, path)
+    finally:
+        try:
+            os.remove(temp.name)
+        except FileNotFoundError:
+            pass
+
+
+def _compressed(handle, data):
+    with gzip.GzipFile(filename="", mode="wb", fileobj=handle, mtime=0) as stream:
+        with io.TextIOWrapper(stream, encoding="utf-8") as text:
+            json.dump(data, text, allow_nan=False)
+
+
 def save(path, clip, statics, start=0):
     """`clip` (walkmodel.Clip), `statics` {leaf: {"parent", "canonical", "rest" (16 floats)}} and the
     cycle's first frame `start` to `path`."""
-    folder = os.path.dirname(path)
-    if folder and not os.path.isdir(folder):
-        os.makedirs(folder)
+    with atomic_file(path) as handle:
+        write_walk(handle, clip, statics, start)
+
+
+def write_walk(handle, clip, statics, start):
+    """Use the same stream format for a file and the original animation held on a skeleton."""
     data = {
         "format": FORMAT, "version": VERSION, "name": clip.name, "fps": clip.fps, "start": int(start),
         "up": [float(v) for v in clip.up], "names": list(clip.names), "parents": list(clip.parents),
@@ -53,12 +83,7 @@ def save(path, clip, statics, start=0):
         "statics": dict((leaf, {"parent": b.get("parent"), "canonical": b.get("canonical"),
                                 "rest": [float(v) for v in b["rest"]]}) for leaf, b in statics.items()),
     }
-    temporary = path + ".part"
-    with gzip.open(temporary, "wt", encoding="utf-8") as handle:
-        json.dump(data, handle)
-    if os.path.exists(path):
-        os.remove(path)
-    os.rename(temporary, path)
+    _compressed(handle, data)
 
 
 def load(path):
@@ -66,14 +91,25 @@ def load(path):
     try:
         with gzip.open(path, "rt", encoding="utf-8") as handle:
             data = json.load(handle)
-    except (OSError, ValueError, EOFError) as error:     # EOFError: a file cut short (2026-10-27)
+        if not isinstance(data, dict):
+            raise ValueError("missing header")
+        if data.get("format") != FORMAT or int(data.get("version", 0)) > VERSION:
+            raise Refusal("%s is not a walk this tool reads (format %s, version %s)"
+                          % (os.path.basename(path), data.get("format"), data.get("version")))
+        count = len(data["names"])
+        if not count or len(data["parents"]) != count or not isinstance(data["statics"], dict):
+            raise ValueError("invalid skeleton")
+        worlds = np.asarray(data["worlds"], float)
+        if (worlds.ndim < 3 or worlds.shape[0] != count or not worlds.shape[1]
+                or worlds.shape[2:] not in ((16,), (4, 4)) or not np.isfinite(worlds).all()):
+            raise ValueError("invalid frame matrices")
+        data["worlds"] = worlds.reshape(count, -1, 4, 4)
+        data["start"] = int(data.get("start", 0))
+        data["fps"] = float(data["fps"])
+        if not np.isfinite(data["fps"]) or data["fps"] <= 0:
+            raise ValueError("invalid frame rate")
+    except (OSError, ValueError, EOFError, zlib.error, TypeError, KeyError, OverflowError) as error:
         raise Refusal("%s is not a saved walk (%s)" % (os.path.basename(path), error))
-    if data.get("format") != FORMAT or int(data.get("version", 0)) > VERSION:
-        raise Refusal("%s is not a walk this tool reads (format %s, version %s)"
-                      % (os.path.basename(path), data.get("format"), data.get("version")))
-    count = len(data["names"])
-    data["worlds"] = np.array(data["worlds"], float).reshape(count, -1, 4, 4)
-    data.setdefault("start", 0)
     return data
 
 
@@ -135,19 +171,12 @@ def pose_names_in(folder):
 
 def save_pose(path, name, bones):
     """A pose: `bones` {leaf: {"parent", "canonical", "rest", "world"}} (16 floats each) under `name`."""
-    folder = os.path.dirname(path)
-    if folder and not os.path.isdir(folder):
-        os.makedirs(folder)
     data = {"format": POSE_FORMAT, "version": VERSION, "name": name,
             "bones": dict((leaf, {"parent": b.get("parent"), "canonical": b.get("canonical"),
                                   "rest": [float(v) for v in b["rest"]], "world": [float(v) for v in b["world"]]})
                           for leaf, b in bones.items())}
-    temporary = path + ".part"
-    with gzip.open(temporary, "wt", encoding="utf-8") as handle:
-        json.dump(data, handle)
-    if os.path.exists(path):
-        os.remove(path)
-    os.rename(temporary, path)
+    with atomic_file(path) as handle:
+        _compressed(handle, data)
 
 
 def load_pose(path):
@@ -155,8 +184,12 @@ def load_pose(path):
     try:
         with gzip.open(path, "rt", encoding="utf-8") as handle:
             data = json.load(handle)
-    except (OSError, ValueError, EOFError) as error:     # EOFError: a file cut short (2026-10-27)
+        if not isinstance(data, dict):
+            raise ValueError("missing header")
+        if data.get("format") != POSE_FORMAT or int(data.get("version", 0)) > VERSION:
+            raise Refusal("%s is not a pose this tool reads" % os.path.basename(path))
+        if not isinstance(data["name"], str) or not isinstance(data["bones"], dict):
+            raise ValueError("invalid pose")
+    except (OSError, ValueError, EOFError, zlib.error, TypeError, KeyError, OverflowError) as error:
         raise Refusal("%s is not a saved pose (%s)" % (os.path.basename(path), error))
-    if data.get("format") != POSE_FORMAT or int(data.get("version", 0)) > VERSION:
-        raise Refusal("%s is not a pose this tool reads" % os.path.basename(path))
     return data["name"], data["bones"]

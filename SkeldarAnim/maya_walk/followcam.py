@@ -32,7 +32,7 @@ def _state():
     if st is None:
         st = {}
         sys._skeldar_followcam = st
-    for key in ("callback", "camera", "target", "last", "tumble"):     # a state an older module left on sys
+    for key in ("callback", "camera", "target", "last", "tumble", "pivot"):
         st.setdefault(key, None)
     return st
 
@@ -105,10 +105,10 @@ def _on_time(time=None, *_):
     st = _state()
     cmds = _cmds()
     target, camera = st["target"], st["camera"]
-    if not (target and camera and cmds.objExists(target) and cmds.objExists(camera)):
-        stop()
-        return
     try:
+        if not (target and camera and cmds.objExists(target) and cmds.objExists(camera)):
+            stop()
+            return
         frame = time.asUnits(_om().MTime.uiUnit()) if time is not None else None
         x, y, z = _where(target, frame)
         last = st["last"]
@@ -157,13 +157,23 @@ def start(root, camera=None):
     stop()
     st = _state()
     om = _om()
-    st["target"] = target_of(root)
-    st["camera"] = camera or viewport_camera()
-    x, y, z = _where(st["target"])
-    st["last"] = (x, z)
-    _set_pivot(st["camera"], (x, y, z))
-    _tumble_about_pivot()
-    st["callback"] = om.MDGMessage.addTimeChangeCallback(_on_time)
+    cmds = _cmds()
+    try:
+        st["target"] = target_of(root)
+        st["camera"] = camera or viewport_camera()
+        shapes = cmds.listRelatives(st["camera"], shapes=True, type="camera", fullPath=True)
+        if not shapes:
+            raise RuntimeError("Follow cam needs a viewport camera")
+        pivot = cmds.getAttr(shapes[0] + ".tumblePivot")[0]
+        st["pivot"] = tuple(pivot)
+        x, y, z = _where(st["target"])
+        st["last"] = (x, z)
+        _set_pivot(st["camera"], (x, y, z))
+        _tumble_about_pivot()
+        st["callback"] = om.MDGMessage.addTimeChangeCallback(_on_time)
+    except Exception:
+        stop()
+        raise
     short = lambda p: p.rsplit("|", 1)[-1]
     return "the camera %s follows %s in playback and tumbles about it" % (short(st["camera"]), short(st["target"]))
 
@@ -176,5 +186,11 @@ def stop():
         except Exception:                                   # noqa: BLE001
             pass
     _tumble_back()
-    st.update(callback=None, target=None, last=None)
+    if st["pivot"] is not None:
+        try:
+            if _cmds().objExists(st["camera"]):
+                _set_pivot(st["camera"], st["pivot"])
+        except (RuntimeError, ValueError):
+            pass  # a deleted or locked camera
+    st.update(callback=None, camera=None, target=None, last=None, pivot=None)
     return "the camera follows nothing; the tumble tool as it was"

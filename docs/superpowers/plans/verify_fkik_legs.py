@@ -235,4 +235,5 @@ except Exception as exc:  # noqa: BLE001 - report, do not hide
     FAILS.append("exception: %s" % exc)
 print("RESULT: %d gates, %d failed %s" % (COUNT[0], len(FAILS), FAILS))
 sys.stdout.flush()
-os._exit(0 if not FAILS else 1)
+maya.standalone.uninitialize()
+sys.exit(0 if not FAILS else 1)

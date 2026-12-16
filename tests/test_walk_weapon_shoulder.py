@@ -129,18 +129,18 @@ class ShoulderTests(unittest.TestCase):
         self.assertGreater(float(np.ptp(reach(base, self.walk, "r"))), 0.05)
         self.assertLess(float(np.ptp(reach(got, self.walk, "r"))), 1e-6)
 
-    @unittest.skip("the old rule (no pose: nothing; the pose's share blends it in) reversed 2026-11-11 - to be rewritten")
-    def test_the_pose_s_share_blends_it_in(self):
+    def test_half_pose_does_not_halve_the_independent_shoulder(self):
         base = run(self.walk, share=0.5)
         got = run(self.walk, share=0.5, weapon_shoulder=1.0)
         was, now = reach(base, self.walk, "r"), reach(got, self.walk, "r")
         mean = float(was[:-1].mean())
-        self.assertLess(float(np.abs((now - mean) - 0.5 * (was - mean)).max()), 1e-6)
+        self.assertLess(float(np.abs(now - mean).max()), 1e-6)
 
-    @unittest.skip("the old rule (no pose: nothing; the pose's share blends it in) reversed 2026-11-11 - to be rewritten")
-    def test_no_pose_nothing(self):
+    def test_without_a_pose_the_shoulder_uses_the_cycles_reach(self):
         base = run(self.walk, pose=None)
-        self.assertTrue(np.array_equal(run(self.walk, pose=None, weapon_shoulder=1.0).worlds, base.worlds))
+        got = run(self.walk, pose=None, weapon_shoulder=1.0)
+        expected = reach(base, self.walk, "r")[:-1].mean()
+        self.assertLess(float(np.abs(reach(got, self.walk, "r") - expected).max()), 1e-6)
 
     def test_an_arm_out_of_the_pose_takes_the_shoulder_too(self):
         """2026-12-08: the chip takes an arm out of the POSE only - the Weapon tab still turns its clavicle."""

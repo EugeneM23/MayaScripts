@@ -321,6 +321,11 @@ class WalkCards(Base):
                         for leaf, parent, at in tree)
         path = self.anim_card(data, name="manny_walk")
         plain = cards.walk_data(path)
+        self.assertEqual(cards.walk_data(path, template)["statics"], plain["statics"])
+        # A regular Pose Library capture still needs the template rule.
+        header, frames = cards.card_of_walk(data)
+        header["scene"] = "capture.ma"
+        path = store.write(self.library, cards.WALK_FOLDER, "capture", header, frames=frames)
         manny = cards.walk_data(path, template)
         for leaf in names:
             self.assertEqual(manny["statics"][leaf]["rest"], template[leaf]["world_matrix"], leaf)

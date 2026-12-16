@@ -33,7 +33,7 @@ for plugin in ("matrixNodes", "quatNodes", "fbxmaya"):
 
 sys.path.insert(0, os.path.join(REPO, "SkeldarAnim"))     # the repository's plugin, never the installed copy
 from maya_walk import scene as sw                        # noqa: E402
-from maya_walk import panel, meanrig, meanpose as mp      # noqa: E402
+from maya_walk import panel, meanrig, keyposes as kp      # noqa: E402
 wm = sw.wm
 FAILED = []
 COUNT = [0]
@@ -59,6 +59,9 @@ TEMP = tempfile.mkdtemp(prefix="walkmany_")
 for path in WALKS:
     shutil.copy(path, TEMP)
 sw.WALKS = TEMP
+from maya_poselib import store
+os.makedirs(os.path.join(TEMP, "library"))
+cmds.optionVar(stringValue=(store.ROOT_VAR, os.path.join(TEMP, "library")))
 for key in [k for k in (cmds.optionVar(list=True) or []) if k.startswith(panel.OPTION)]:
     cmds.optionVar(remove=key)                           # the card's memory starts empty
 
@@ -111,17 +114,19 @@ gate(sorted(listed) == sorted(roots.values()), "the list is the three walked ske
 gate([memo(n)["walk"] for n in "ABC"] == ["asd", "asd", "dw"], "A and B walk asd, C walks dw")
 gate([sw.walker_label(roots[n]) for n in "ABC"] == ["A", "B", "C"], "labels: their namespaces")
 
-# ---- a parameter: the SELECTED walkers keyed again, each on its own cycle, the same change from its own ----
+# ---- Pick and list clicks choose the working set, independent of scene selection ----
 cmds.select(clear=True)
+gate(sw.working() == [roots["C"]], "the last Pick keeps C working after clearing selection")
+sw.set_working([])
 set_params({"step": ("ratio", 1.3), "tempo": ("ratio", 0.5)})   # a step x1.3, twice as fast
 line = panel.slider_changed()
 print(line)
-gate("select the walkers" in line and all(abs(memo(n)["knobs"].get("stride", 1.0) - 1.0) < 1e-9 for n in "ABC"),
-     "nothing selected: a parameter keys nobody (2026-10-26) and says so")
-cmds.select([roots[n] for n in "ABC"], replace=True)
+gate(panel.NO_WORKING in line and all(abs(memo(n)["knobs"].get("stride", 1.0) - 1.0) < 1e-9 for n in "ABC"),
+     "no working walkers: a parameter keys nobody and says so")
+sw.set_working(list(roots.values()))
 line = panel.slider_changed()
 print(line)
-gate("3 walkers keyed" in line, "a parameter re-keys the three selected")
+gate("3 walkers keyed" in line, "a parameter re-keys the three working walkers")
 gate([memo(n)["walk"] for n in "ABC"] == ["asd", "asd", "dw"], "each keeps its own cycle")
 gate(all(abs(memo(n)["knobs"]["stride"] - 1.3) < 1e-9 and memo(n)["params"]["changes"]["step"] == ["ratio", 1.3]
          for n in "ABC"), "Step x1.3 on every walker, a stride of 1.3 on each cycle")
@@ -143,11 +148,11 @@ cmds.select(roots["A"], replace=True)
 panel.press_apply()
 gate(memo("A").get("listed") and roots["A"] in sw.walkers(), "Pick puts A back in the list")
 
-# ---- each cycle its own mean pose rig ----
+# ---- each walker owns its mean pose rig, even on a shared cycle ----
 
-print(meanrig.press("asd"))
-print(meanrig.press("dw"))
-rig_asd, rig_dw = meanrig.find("asd"), meanrig.find("dw")
+print(meanrig.press(roots["A"]))
+print(meanrig.press(roots["C"]))
+rig_asd, rig_dw = meanrig.find(roots["A"]), meanrig.find(roots["C"])
 gate(rig_asd is not None and rig_dw is not None and rig_asd.main != rig_dw.main and len(meanrig.rigs()) == 2,
      "two rig poses, one a cycle (%s, %s)" % (rig_asd and rig_asd.namespace, rig_dw and rig_dw.namespace))
 x, _, _ = cmds.xform(rig_dw.main, query=True, worldSpace=True, translation=True)
@@ -155,16 +160,16 @@ gate(abs(x - (400.0 + meanrig.OFFSET)) < 1e-3, "dw's rig stands beside C, its wa
 before = dict((n, upper_mean(n)) for n in "ABC")
 ns = rig_asd.namespace + ":"
 cmds.setAttr(ns + "FKShoulder_L.rotateZ", cmds.getAttr(ns + "FKShoulder_L.rotateZ") + 20.0)
-line = meanrig.update(rekey=panel.rekey_walkers)
+line = meanrig.update(rekey=panel._rekey_root)
 print(line)
-fix_asd = mp.load(mp.path_for(os.path.join(TEMP, "asd.walk.gz")))
-fix_dw = mp.load(mp.path_for(os.path.join(TEMP, "dw.walk.gz")))
-gate("upperarm_l" in fix_asd["rot"] and mp.is_empty(fix_dw), "the turn goes into asd's correction, dw's stays empty")
+fix_asd = sw.edits_of(roots["A"])["keys"][kp.CYCLE]
+gate("upperarm_l" in fix_asd["rot"] and all(sw.edits_empty(sw.edits_of(roots[n])) for n in "BC"),
+     "the turn goes into A's whole-cycle correction, B and C stay empty")
 turned = dict((n, deg(upper_mean(n) @ before[n].T)) for n in "ABC")
-gate(abs(turned["A"] - 20.0) < 1.0 and abs(turned["B"] - 20.0) < 1.0 and turned["C"] < 0.01,
-     "asd's walkers turn (A %.2f, B %.2f deg), dw's does not (C %.4f)" % (turned["A"], turned["B"], turned["C"]))
-print(meanrig.delete("asd"))
-gate(meanrig.find("asd") is None and meanrig.find("dw") is not None, "Delete takes asd's rig only")
+gate(abs(turned["A"] - 20.0) < 1.0 and turned["B"] < 0.01 and turned["C"] < 0.01,
+     "only A turns (A %.2f, B %.2f, C %.4f deg)" % (turned["A"], turned["B"], turned["C"]))
+print(meanrig.delete(roots["A"]))
+gate(meanrig.find(roots["A"]) is None and meanrig.find(roots["C"]) is not None, "Delete takes A's rig only")
 
 shutil.rmtree(TEMP, ignore_errors=True)
 print("FAILED gates: %s" % FAILED if FAILED else "all %d gates passed" % COUNT[0])

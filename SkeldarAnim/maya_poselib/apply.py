@@ -983,6 +983,7 @@ def apply_onto(data, root, mirror=False):
     refusal = _card_refusal(data)
     if refusal:
         return False, refusal
+    _heal_markers()
     ref = scene.character_of(root) if root else None
     if ref is None:
         return False, NOT_FOUND % (root or "nothing")

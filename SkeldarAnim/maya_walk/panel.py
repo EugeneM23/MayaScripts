@@ -136,12 +136,13 @@ MAIN_PARAMS = _names(gait.MAIN)
 GROUPS = tuple((g, gait.GROUP_LABELS[g], _names(g)) for g in gait.GROUPS if g != gait.MAIN) + (
     ("clean", "Clean", ("seam", "smooth")),
     ("rigpose", "Rig pose", ()),           # buttons, not knobs: the walk's mean pose on a Manny rig
-    ("run", "Run", ()),                    # Run Builder's knobs (2026-12-10): flights, landing, fingers, strides
 )
 #  The tabs on two rows (nine in a 360 px dock would not read)
 GROUP_ROWS = (("timing", "pelvis", "legs", "trunk", "head"),
-              ("arms", "weapon", "physics", "clean", "rigpose"),
-              ("run",))
+              ("arms", "weapon", "physics", "clean", "rigpose"))
+if scene.WALK_RUN_PASS:
+    GROUPS += (("run", "Run", ()),)
+    GROUP_ROWS += (("run",),)
 OLD_GROUPS = {"step": "timing", "chest": "trunk", "weight": "physics"}      # a tab remembered from before
 PART_LABELS = (("torso", "Torso"), ("pelvis", "Pelvis"), ("knees", "Knees"), ("arm_l", "Arm L"),
                ("arm_r", "Arm R"), ("feet", "Feet"))
@@ -368,7 +369,7 @@ def _remember_hand(changes, pins, directions=None):
 
 
 def _macros():
-    return dict((k, float(v)) for k, v in _json("macros", {}).items() if k in ("speed", "weight"))
+    return scene.normal_params({"macros": _json("macros", {})})["macros"]
 
 
 def card_params():
@@ -415,10 +416,7 @@ def chosen_walk():
 
 def walk_list():
     """The walk cycles' cards in the walk well, top down (paths relative to the library)."""
-    try:
-        rels = [rel for rel in json.loads(_stored("walkCards") or "[]") if isinstance(rel, str) and rel]
-    except ValueError:
-        rels = []
+    rels = [rel for rel in _json("walkCards", []) if isinstance(rel, str) and rel]
     stored = _stored("walk") or ""
     if scene.is_card(stored) and stored[len(scene.CARD):] not in rels:
         rels.insert(0, stored[len(scene.CARD):])
@@ -525,10 +523,22 @@ def _selected_walkers(listed):
     return found
 
 
+def _unchanged_walkers(roots):
+    """Only Pick can adopt a newly imported clip. Other card actions must leave its keys intact."""
+    ready, changed = [], []
+    for root in roots:
+        if scene.keys_changed(root):
+            changed.append(scene.walker_label(root))
+        else:
+            ready.append(root)
+    note = "new keys on %s - Pick to take them" % ", ".join(changed) if changed else ""
+    return ready, note
+
+
 def take_walk_card(path):
     """An animation card dropped into the walk well (or clicked there, or Use in Walk Builder): the active cycle,
     at its own tempo, and - as always - put on at once: the walkers that walk a card (card_walkers) take it. A
-    walker on its own cycle keeps it. Refused: a pose card, a card of objects, one that is no cycle."""
+    walker with newer keys keeps them. Refused: a pose card, a card of objects, one that is no cycle."""
     def run():
         from maya_poselib import store
         if not store.is_anim(path):
@@ -539,10 +549,14 @@ def take_walk_card(path):
         line = _walk_taken(name, say=not roots)
         if not roots:
             return line
+        roots, note = _unchanged_walkers(roots)
+        if not roots:
+            return line + " | " + note
         lines = [_apply_to(root, name) for root in roots]
         _SELECTED[0] = scene.selected_top()          # keyed with the card: nothing to take back from it
-        return lines[0] if len(lines) == 1 else "%s | %d walkers take it: %s" % (
+        result = lines[0] if len(lines) == 1 else "%s | %d walkers take it: %s" % (
             line, len(roots), ", ".join(scene.walker_label(r) for r in roots))
+        return result + (" | " + note if note else "")
     return _press(run)
 
 
@@ -551,9 +565,8 @@ def _back_to_own(walks):
     (2026-10-16: «если я удаляю карточку цикла то анимация не возвращается на ту что была выбрана на скелете»).
     One that kept nothing stays as it is, named. A tail for the line."""
     back, kept = [], []
-    for root in scene.walkers():
-        if scene.memo_of(root).get("walk") not in walks:
-            continue
+    roots, note = _unchanged_walkers(r for r in scene.walkers() if scene.memo_of(r).get("walk") in walks)
+    for root in roots:
         if not scene.has_source(root):
             kept.append(scene.walker_label(root))
             continue
@@ -564,7 +577,7 @@ def _back_to_own(walks):
         tail += " | back on their own animation: %s" % ", ".join(back)
     if kept:
         tail += " | no animation of their own to go back to (keep the card's keys): %s" % ", ".join(kept)
-    return tail
+    return tail + (" | " + note if note else "")
 
 
 def remove_walk_card(path):
@@ -621,10 +634,7 @@ def card_list():
     """The cards dropped into the well, top down (paths relative to the library; 2026-10-15: «массив в
     столбик ... работала та поза которая активна»). The active card is always among them - a card picked
     before the list (one optionVar) heads it."""
-    try:
-        rels = [rel for rel in json.loads(_stored("poseCards") or "[]") if isinstance(rel, str) and rel]
-    except ValueError:
-        rels = []
+    rels = [rel for rel in _json("poseCards", []) if isinstance(rel, str) and rel]
     active = chosen_card()
     if active and active not in rels:
         rels.insert(0, active)
@@ -762,11 +772,15 @@ def _later(job):
     return None
 
 
+def _walker_ids(roots):
+    """A path can be reused between a slider release and Maya's next idle."""
+    cmds = _cmds()
+    return [(root, (cmds.ls(root, uuid=True) or [None])[0], scene.memo_of(root).get("walk"))
+            for root in roots]
+
+
 def _rekey(line):
-    """`line`, and the SELECTED walkers keyed again - on Maya's next idle, once for a burst of presses (above). Only
-    the selected: a knob moved while testing one skeleton re-keyed every walker in the scene and overwrote a walk
-    the animator had finished (2026-10-26). None selected: nothing keyed, said. The line the card shows now: in
-    batch the re-key's own, else that it is coming."""
+    """Queue one re-key of the working walkers for the latest slider release."""
     listed = scene.walkers()
     if not listed:
         return (line + " - " if line else "") + "select skeletons and press Pick"
@@ -777,6 +791,7 @@ def _rekey(line):
     state["wanted"] += 1
     state["line"] = line
     state["roots"] = list(walkers)
+    state["identities"] = _walker_ids(walkers)
     if _batch():
         text = _serve()
         return line if text is None else text
@@ -793,6 +808,9 @@ def _serve():
     target, line = state["wanted"], state["line"]
     state["running"] = True
     try:
+        identities = state.get("identities")
+        if identities and identities != _walker_ids(scene.working()):
+            return "Working walkers changed - skipped the pending re-key"
         text = rekey_all(stop=lambda: _rekey_state()["wanted"] != target, roots=state.get("roots"))
     finally:
         state["running"] = False
@@ -1485,47 +1503,57 @@ def take_settings(root):
     return _press(lambda: _take(root))
 
 
+def _load_settings(params):
+    """Apply normalised settings to the controls and their optionVars while callbacks are quiet."""
+    _remember_hand(params["changes"], set(params["pins"]), params.get("directions") or {})
+    _remember("macros", json.dumps(params["macros"]))
+    _remember("character", params["character"])
+    _remember("strength", params["strength"])
+    _remember("physics", 1.0 if params["physics"] else 0.0)
+    _remember("knee_pops", 1.0 if params.get("knee_pops", True) else 0.0)
+    cmds = _cmds()
+    for box, flag in ((PHYSICS_BOX, "physics"), (KNEE_POPS_BOX, "knee_pops")):
+        if cmds.checkBox(box, exists=True):
+            cmds.checkBox(box, edit=True, value=bool(params.get(flag, True)))
+    _set_knobs(dict(params["clean"], pose=params["pose"], in_place=params["in_place"]))
+
+
 def _take(root):
     """take_settings's body: the card set from `root`'s memo, nobody keyed. The line."""
-    if True:
-        memo = scene.memo_of(root)
-        if not memo.get("walk"):
-            raise scene.Refusal("%s carries no walk of this tool - Pick one first" % scene.walker_label(root))
-        params = scene.memo_params(root, memo)
-        name, pose = memo["walk"], memo.get("pose")
-        card = memo.get("pose_card") or (scene.wcards.legacy_card(pose) if pose else "")
-        quiet, _QUIET[0] = _QUIET[0], True
-        try:
-            _set_walk(name)
-            _set_card(card)
-            _set_parts(tuple(memo.get("parts", scene.ALL_PARTS)))
-            _remember_hand(params["changes"], set(params["pins"]), params.get("directions") or {})
-            _remember("macros", json.dumps(params["macros"]))
-            _remember("character", params["character"])
-            _remember("strength", params["strength"])
-            _remember("physics", 1.0 if params["physics"] else 0.0)
-            _remember("knee_pops", 1.0 if params.get("knee_pops", True) else 0.0)
-            cmds = _cmds()
-            # `flag`, not `name`: the walk's name below is asked after the loop (2026-10-27: the
-            # loop overwrote it, and the Clean tab kept the previous cycle's report)
-            for box, flag in ((PHYSICS_BOX, "physics"), (KNEE_POPS_BOX, "knee_pops")):
-                if cmds.checkBox(box, exists=True):
-                    cmds.checkBox(box, edit=True, value=bool(params.get(flag, True)))
-            _set_knobs(dict(params["clean"], pose=params["pose"], in_place=params["in_place"]))
-            if isinstance(memo.get("run"), dict):     # its Run block (2026-12-10)
-                from maya_runbuilder import walkpass
-                for rname, rvalue in memo["run"].items():
-                    if cmds.floatSliderGrp(walkpass.control(rname), exists=True):
-                        cmds.floatSliderGrp(walkpass.control(rname), edit=True, value=float(rvalue))
-                    cmds.optionVar(floatValue=(walkpass.OPTION + rname, float(rvalue)))
-            _set_preset("")                           # the walker's own settings, not a preset's
-            if scene.walk_exists(name):
-                show_report(scene.load_walk(name, values())[3])
-            show_values()
-        finally:
-            _QUIET[0] = quiet
-        return "%s's settings are in the card - a parameter moved keys the working walkers" \
-            % scene.walker_label(root)
+    memo = scene.memo_of(root)
+    if not memo.get("walk"):
+        raise scene.Refusal("%s carries no walk of this tool - Pick one first" % scene.walker_label(root))
+    params = scene.memo_params(root, memo)
+    name, pose = memo["walk"], memo.get("pose")
+    card = memo.get("pose_card") or (scene.wcards.legacy_card(pose) if pose else "")
+    quiet, _QUIET[0] = _QUIET[0], True
+    try:
+        _set_walk(name)
+        _set_card(card)
+        _set_parts(tuple(memo.get("parts", scene.ALL_PARTS)))
+        _load_settings(params)
+        cmds = _cmds()
+        # A saved card always reports whole=False. Only an own clip can
+        # tell us how its start and stop should be keyed on the next edit.
+        if scene.is_own(name) and "whole" in memo:
+            whole = bool(memo["whole"])
+            _remember("whole", float(whole))
+            if cmds.checkBox(WHOLE_BOX, exists=True):
+                cmds.checkBox(WHOLE_BOX, edit=True, value=whole)
+        if scene.WALK_RUN_PASS and isinstance(memo.get("run"), dict):
+            from maya_runbuilder import walkpass
+            for rname, rvalue in memo["run"].items():
+                if cmds.floatSliderGrp(walkpass.control(rname), exists=True):
+                    cmds.floatSliderGrp(walkpass.control(rname), edit=True, value=float(rvalue))
+                cmds.optionVar(floatValue=(walkpass.OPTION + rname, float(rvalue)))
+        _set_preset("")                           # the walker's own settings, not a preset's
+        if scene.walk_exists(name):
+            show_report(scene.load_walk(name, values())[3])
+        show_values()
+    finally:
+        _QUIET[0] = quiet
+    return "%s's settings are in the card - a parameter moved keys the working walkers" \
+        % scene.walker_label(root)
 
 
 _SELECTED = [None]       # the walker the selection named last: only a NEW one activates its cycle (a press that
@@ -1675,10 +1703,10 @@ def rekey_all(walk=None, stop=None, roots=None):
                 break
             if _gone(root):
                 continue
-            if scene.keys_changed(root):                     # new animation on it: a knob must not wipe it
-                failed.append("%s: new keys on it since the walk - Pick it to take them" % label)
-                continue
             try:
+                if scene.keys_changed(root):
+                    failed.append("%s: new keys on it since the walk - Pick it to take them" % label)
+                    continue
                 lines.append(_apply_to(root, name))
                 done.append(label)
             except scene.REFUSALS as refusal:
@@ -1826,7 +1854,9 @@ def _each_picked(action, verb):
         roots = _picked_walkers()
         if not roots:
             return "pick walkers in the list first"
-        return " | ".join(action(root) for root in roots)
+        roots, note = _unchanged_walkers(roots)
+        lines = [action(root) for root in roots]
+        return " | ".join(lines + ([note] if note else []))
     return _press(run)
 
 
@@ -1894,7 +1924,8 @@ def follow_changed(*_):
     stops following."""
     from . import followcam
     cmds = _cmds()
-    on = bool(cmds.checkBox(FOLLOW_BOX, query=True, value=True)) if cmds.checkBox(FOLLOW_BOX, exists=True) else         not followcam.active()
+    on = (bool(cmds.checkBox(FOLLOW_BOX, query=True, value=True))
+          if cmds.checkBox(FOLLOW_BOX, exists=True) else not followcam.active())
 
     def run():
         if not on:
@@ -1905,7 +1936,11 @@ def follow_changed(*_):
             if cmds.checkBox(FOLLOW_BOX, exists=True):
                 cmds.checkBox(FOLLOW_BOX, edit=True, value=False)
             return "no walker to follow - Pick a skeleton first"
-        return followcam.start(roots[0])
+        try:
+            return followcam.start(roots[0])
+        finally:
+            if cmds.checkBox(FOLLOW_BOX, exists=True):
+                cmds.checkBox(FOLLOW_BOX, edit=True, value=followcam.active())
     return _press(run)
 
 
@@ -1983,24 +2018,16 @@ def apply_preset(name):
         quiet, _QUIET[0] = _QUIET[0], True
         note = ""
         try:
-            _remember_hand(params["changes"], set(params["pins"]), params["directions"])
-            _remember("macros", json.dumps(params["macros"]))
-            _remember("character", params["character"])
-            _remember("strength", params["strength"])
-            _remember("physics", 1.0 if params["physics"] else 0.0)
-            _remember("knee_pops", 1.0 if params["knee_pops"] else 0.0)
-            cmds = _cmds()
-            for box, flag in ((PHYSICS_BOX, "physics"), (KNEE_POPS_BOX, "knee_pops")):
-                if cmds.checkBox(box, exists=True):
-                    cmds.checkBox(box, edit=True, value=bool(params[flag]))
-            if parts:
+            _load_settings(params)
+            if isinstance(stored.get("parts"), (list, tuple)):
                 _set_parts(scene.wp.parts_read(parts))
+            if "pose_card" in stored:
+                _set_card("")
             if card:                      # the pose card only while the library still holds it
                 if os.path.isdir(scene.wcards.absolute(card, _library())):
                     _set_card(card)
                 else:
                     note = " | its pose card %s is gone from the library" % card
-            _set_knobs(dict(params["clean"], pose=params["pose"], in_place=params["in_place"]))
             show_values()
         finally:
             _QUIET[0] = quiet
@@ -2043,14 +2070,14 @@ def _put_preset_edits(edits):
     The note for the line."""
     if edits is None:
         return ""
-    roots = scene.working()
+    roots, note = _unchanged_walkers(scene.working())
     for root in roots:
         memo = scene.memo_of(root)
         walk = memo.get("walk") or ""
         scene.set_edits(root, scene.edits_onto(edits, walk, memo.get("knobs"), whole_on())
                         if edits.get("directions") else scene.parse_edits(edits, walk=walk))
     if not roots:
-        return " | its rig pose edits wait for a working walker"
+        return " | " + (note or "its rig pose edits wait for a working walker")
     if scene.edits_empty(scene.parse_edits(edits)):
         return " | the rig pose edits cleared"
     return " | its rig pose edits on %d walker%s (a rig pose standing shows the old pose - Create it again)" % (
@@ -2161,7 +2188,10 @@ def press_fix_posture(*_):
         roots = scene.working()
         if not roots:
             raise scene.Refusal(NO_WORKING)
-        lines = []
+        roots, note = _unchanged_walkers(roots)
+        if not roots:
+            return note
+        lines = [note] if note else []
         for walk in sorted(set(scene.memo_of(r).get("walk") for r in roots)):
             report, line, fixed = scene.fix_posture(walk, values())
             show_report(report)
@@ -2323,6 +2353,8 @@ def press_reset_group(key):
 
     def run():
         if key == "run":
+            if not scene.WALK_RUN_PASS:
+                return "Run is disabled in Walk Builder"
             from maya_runbuilder import walkpass
             walkpass.reset(_cmds())
             return _rekey("Run back to its defaults")
@@ -2337,7 +2369,7 @@ def press_reset_group(key):
                 _set_knobs(dict((k, scene.ALL_DEFAULTS[k]) for k in ("seam", "smooth")))
             finally:
                 _QUIET[0] = quiet
-            for root in scene.working():
+            for root in _unchanged_walkers(scene.working())[0]:
                 walk = scene.memo_of(root).get("walk")
                 edits = scene.walker_edits(root, walk)[0]
                 if edits.get("posture"):

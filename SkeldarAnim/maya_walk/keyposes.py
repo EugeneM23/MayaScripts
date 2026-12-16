@@ -406,8 +406,9 @@ def increment(key, base, now, walk, frame, knees=None, planted=None):
                 entry["print"][side]["t"] = along
                 moved.append((name + " print", float(np.linalg.norm(along)), "cm"))
             if abs(float(t[2])) >= MIN_CM:
-                ignored.append("%s stands on the ground at %s: lifted %.1f cm, not taken (a planted foot stays "
-                               "on the ground)" % (name, label, float(t[2])))
+                height = ("%.2f" if abs(t[2]) < 0.1 else "%.1f") % t[2]
+                ignored.append("%s stands on the ground at %s: lifted %s cm, not taken (a planted foot stays "
+                               "on the ground)" % (name, label, height))
         elif shifted:
             entry["foot"][side]["t"] = t
             moved.append((name, _signed(t), "cm"))

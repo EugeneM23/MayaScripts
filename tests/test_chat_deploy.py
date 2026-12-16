@@ -251,10 +251,14 @@ class Keys(unittest.TestCase):
         self.assertEqual(opener.calls, [])
 
     def test_saved_variables_fill_the_process_environment(self):
+        from unittest.mock import patch
         original = deploy.saved
         deploy.saved = lambda names=deploy.NAMES_ENV: {"CLOUDFLARE_API_TOKEN": "t",
                                                        "CLOUDFLARE_ACCOUNT_ID": "a"}
         try:
-            self.assertEqual(deploy._credentials(os.environ), ("t", "a"))
+            with patch.object(deploy.os, "environ", {}):
+                self.assertEqual(deploy._credentials(os.environ), ("t", "a"))
+                os.environ["CLOUDFLARE_API_TOKEN"] = "local"
+                self.assertEqual(deploy._credentials(os.environ), ("local", "a"))
         finally:
             deploy.saved = original

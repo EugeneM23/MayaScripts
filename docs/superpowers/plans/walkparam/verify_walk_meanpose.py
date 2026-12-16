@@ -63,6 +63,7 @@ FIX = mp.path_for(os.path.join(TEMP, "asd.walk.gz"))
 
 cmds.file(new=True, force=True)
 cmds.currentUnit(time="ntsc")
+cmds.undoInfo(state=True)
 cmds.file(os.path.join(ASSETS, "Manny_Skeleton.ma"), i=True, namespace="M", ignoreVersion=True)
 target = cmds.ls("M:root", long=True)[0]
 _, info, line = sw.apply(target, "asd", {})
@@ -88,7 +89,7 @@ before_pelvis = target_frames("pelvis")[:, 3, 1].mean()
 
 # ---- the press: a Manny rig in the mean pose ----
 started = time.time()
-text = meanrig.press("asd")
+text = meanrig.press(target)
 print(text)
 rig = meanrig.find()
 gate(rig is not None and rig.namespace.startswith("Manny_Rig"), "the press added a Manny rig, marked (%s)" %
@@ -97,7 +98,8 @@ x, _, z = cmds.xform(rig.main, query=True, worldSpace=True, translation=True)
 tx, _, tz = cmds.xform(target, query=True, worldSpace=True, translation=True)
 gate(abs(x - tx - meanrig.OFFSET) < 1e-3 and abs(z - tz) < 1e-3, "it stands 150 cm beside the target (%.1f, %.1f)" % (x, z))
 walk, statics = sw.load_walk("asd", {})[:2]
-shown = mp.measure(meanrig._read(rig, walk, statics), walk)
+walk = meanrig.result_of(sw.walker_animation(target))
+shown = mp.measure(meanrig._read(rig, walk, statics, meanrig.memo_of(rig)), walk)
 want = mp.measure(mp.mean_pose(walk), walk)
 worst = max(deg(shown["local"][n] @ want["local"][n].T) for n in want["local"])
 gate(worst < 0.05, "the rig's game skeleton stands in the walk's mean pose: every upper bone's local to %.4f deg" % worst)
@@ -115,8 +117,8 @@ cmds.setAttr(ns + "FKShoulder_L.rotateZ", cmds.getAttr(ns + "FKShoulder_L.rotate
 started = time.time()
 text = meanrig.update()
 print(text, "(%.1f s)" % (time.time() - started))
-fix = mp.load(FIX)
-gate(os.path.exists(FIX) and "upperarm_l" in fix["rot"], "the turn is written beside the walk: %s" % mp.summary(fix))
+fix = sw.edits_of(target)["keys"][sw.kp.CYCLE]
+gate(not os.path.exists(FIX) and "upperarm_l" in fix["rot"], "the turn is kept on the walker: %s" % meanrig.correction_summary(sw.edits_of(target)["keys"]))
 turned = deg(fix["rot"].get("upperarm_l", np.eye(3)))
 gate(abs(turned - 20.0) < 0.5, "upperarm_l's correction %.2f deg (20 asked)" % turned)
 gate(text is not None and "keyed again" in text, "the target is keyed again")
@@ -129,10 +131,10 @@ gate(meanrig.update() == meanrig.NOTHING_MOVED, "read again with nothing moved: 
 cmds.setAttr(ns + "RootX_M.translateY", cmds.getAttr(ns + "RootX_M.translateY") - 5.0)
 text = meanrig.update()
 print(text)
-fix = mp.load(FIX)
-gate(abs(fix["height"] + 5.0) < 0.3, "the pelvis's correction %.2f cm (-5 asked)" % fix["height"])
+fix = sw.edits_of(target)["keys"][sw.kp.CYCLE]
+gate(abs(fix["pelvis"][2] + 5.0) < 0.3, "the pelvis's correction %.2f cm (-5 asked)" % fix["pelvis"][2])
 drop = target_frames("pelvis")[:, 3, 1].mean() - before_pelvis
-gate(abs(drop - fix["height"]) < 1.0, "the target's pelvis %.2f cm lower on average" % -drop)
+gate(abs(drop - fix["pelvis"][2]) < 1.0, "the target's pelvis %.2f cm lower on average" % -drop)
 gate(abs(deg(fix["rot"]["upperarm_l"]) - turned) < 0.01, "the arm's correction is kept (%.2f deg)" % deg(fix["rot"]["upperarm_l"]))
 
 # ---- undo on the rig: the walk follows back ----
@@ -141,8 +143,8 @@ if undo_on:
     cmds.undo()                      # the pelvis's setAttr (the update itself left no undo step)
     text = meanrig.update()
     print(text)
-    fix = mp.load(FIX)
-    gate(abs(fix["height"]) < 0.3, "Ctrl+Z on the rig puts the pelvis's correction back (%.2f cm)" % fix["height"])
+    fix = sw.edits_of(target)["keys"][sw.kp.CYCLE]
+    gate(abs(fix["pelvis"][2]) < 0.3, "Ctrl+Z on the rig puts the pelvis's correction back (%.2f cm)" % fix["pelvis"][2])
 else:
     print("(undo is off in this mayapy - the undo gate skipped)")
 
@@ -150,14 +152,14 @@ else:
 cmds.setAttr(ns + "FKIKLeg_L.FKIKBlend", 10.0)       # the rig stands its legs in FK; its IK was solved to match
 text = meanrig.update()
 print(text)
-fix = mp.load(FIX)
-gate(abs(math.degrees(fix["knee"]["l"])) < 0.5 and abs(fix["height"]) < 0.3,
+fix = sw.edits_of(target)["keys"][sw.kp.CYCLE]
+gate(abs(math.degrees(fix["knee"]["l"])) < 0.5 and abs(fix["pelvis"][2]) < 0.3,
      "the leg switched to IK reads (almost) no change: knee %.2f deg" % math.degrees(fix["knee"]["l"]))
 pole = ns + "PoleLeg_L"
 cmds.setAttr(pole + ".translateX", cmds.getAttr(pole + ".translateX") + 25.0)
 text = meanrig.update()
 print(text)
-fix = mp.load(FIX)
+fix = sw.edits_of(target)["keys"][sw.kp.CYCLE]
 gate(abs(fix["knee"]["l"]) > math.radians(2.0), "the knee's correction %.1f deg" % math.degrees(fix["knee"]["l"]))
 
 # ---- the foot turned (its IK control about up) ----
@@ -166,30 +168,31 @@ ik = ns + "IKLeg_L"
 cmds.rotate(0.0, 15.0, 0.0, ik, relative=True, worldSpace=True)
 text = meanrig.update()
 print(text)
-fix = mp.load(FIX)
-gate(abs(abs(math.degrees(fix["toe"]["l"])) - 15.0) < 1.0, "the foot's correction %.1f deg (15 asked about the "
-     "world's up)" % math.degrees(fix["toe"]["l"]))
+fix = sw.edits_of(target)["keys"][sw.kp.CYCLE]
+gate(abs(abs(math.degrees(fix["print"]["l"]["yaw"])) - 15.0) < 1.0, "the foot's correction %.1f deg (15 asked about the "
+     "world's up)" % math.degrees(fix["print"]["l"]["yaw"]))
 
 # ---- the pelvis turned: the legs solved again, the feet where the walk plants them ----
 cmds.setAttr(ns + "RootX_M.rotateX", cmds.getAttr(ns + "RootX_M.rotateX") + 8.0)
 text = meanrig.update()
 print(text)
-fix = mp.load(FIX)
+fix = sw.edits_of(target)["keys"][sw.kp.CYCLE]
 gate("pelvis" in fix["rot"] and abs(deg(fix["rot"]["pelvis"]) - 8.0) < 1.0,
      "the pelvis's turn %.2f deg (8 asked)" % deg(fix["rot"].get("pelvis", np.eye(3))))
-w3 = sw.load_walk("asd", {})[0]
+w3 = meanrig.result_of(sw.walker_animation(target))
 hip = w3.clip.worlds[w3.index["thigh_l"], :, 3, :3]
 knee = w3.clip.worlds[w3.index["calf_l"], :, 3, :3]
 ankle = w3.clip.worlds[w3.index["foot_l"], :, 3, :3]
-walk_path = os.path.join(TEMP, "asd.walk.gz")
-#  the plain cycle read the same way - the analysis turns a walk onto its root's facing (asd: 2.7 deg)
-plain = wm.analyse(sw._cleaned(walk_path, os.path.getmtime(walk_path), sw.wf.load(walk_path), {})[0]).clip
+plain = walk.clip
 p_hip, p_knee, p_ankle = (plain.worlds[plain.names.index(n), :, 3, :3] for n in ("thigh_l", "calf_l", "foot_l"))
 thigh = float(np.abs(np.linalg.norm(knee - hip, axis=1) - np.linalg.norm(p_knee - p_hip, axis=1)).max())
 shin = np.linalg.norm(ankle - knee, axis=1) - np.linalg.norm(p_ankle - p_knee, axis=1)
-planted = float(np.abs(ankle - p_ankle).max())
+# Toe out turns the ankle and ball around their midpoint. That pivot must stay planted.
+ball = w3.clip.worlds[w3.index["ball_l"], :, 3, :3]
+p_ball = plain.worlds[plain.names.index("ball_l"), :, 3, :3]
+planted = float(np.abs((ankle + ball - p_ankle - p_ball) / 2).max())
 gate(thigh < 1e-4 and planted < 1e-4 and float(shin.min()) > -1e-4,
-     "the corrected cycle's ankles where the walk plants them (%.6f cm), the thighs their length (%.6f cm), a shin "
+     "the left foot's centre where the walk plants it (%.6f cm), the thighs their length (%.6f cm), a shin "
      "stretched where a raised hip falls short (%d frames, %.2f cm at most)"
      % (planted, thigh, int((shin > 1e-4).sum()), float(shin.max())))
 feet_after = target_frames("foot_l")[:, 3, :3]
@@ -198,13 +201,13 @@ gate(float(np.median(shift)) < 3.0, "the target's left foot stays about where it
      "turn and the pelvis in it)" % float(np.median(shift)))
 
 # ---- the walk read again, and Reset ----
-walk2 = sw.load_walk("asd", {})[0]
-gate(abs(walk2.fix["knee"]["l"] - fix["knee"]["l"]) < 1e-9, "the walk read again carries the legs' correction")
+walk2 = meanrig.result_of(sw.walker_animation(target))
+gate(abs(sw.walker_animation(target).edits["keys"][sw.kp.CYCLE]["knee"]["l"] - fix["knee"]["l"]) < 1e-9, "the walk read again carries the legs' correction")
 r = walk2.evaluate(walk2.own_knobs())
 gate(np.isfinite(r.worlds).all(), "the corrected walk evaluates")
-text = meanrig.reset("asd")
+text = meanrig.reset(target)
 print(text)
-gate(not os.path.exists(FIX) and meanrig.update() == meanrig.NOTHING_MOVED, "Reset drops the file; the rig back in the mean pose reads none")
+gate(sw.kp.CYCLE not in sw.edits_of(target)["keys"] and meanrig.update() == meanrig.NOTHING_MOVED, "Reset clears the correction; the rig back in the mean pose reads none")
 back_arm = mean_local("upperarm_l")
 gate(deg(back_arm @ before_arm.T) < 0.05, "the target walks the plain walk again (%.4f deg)" % deg(back_arm @ before_arm.T))
 
@@ -219,3 +222,5 @@ except meanrig.Refusal as refusal:
     gate(str(refusal) == meanrig.NO_RIG, "Update with no rig pose refuses: %s" % refusal)
 shutil.rmtree(TEMP, ignore_errors=True)
 print("FAILED gates: %s" % FAILED if FAILED else "every gate passed (%d)" % COUNT[0])
+maya.standalone.uninitialize()
+sys.exit(bool(FAILED))

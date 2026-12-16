@@ -164,7 +164,7 @@ class SceneSetup(unittest.TestCase):
 
     def test_compact_top_row_is_kind_import_delete_camera(self):
         """2026-10-19, variant A: «Type [Rig | Skeleton]» over the portraits,
-        then [Add Manny rig] [Camera] [Delete] in words under them."""
+        then [Add Manny rig] [Camera] [Wall] [Delete] in words under them."""
         portraits = [i for i, c in enumerate(self.fake.calls)
                      if c[0] == "columnLayout" and c[1] == (scenesetup._PORTRAITS,)][0]
         label = [i for i, c in enumerate(self.fake.calls) if c[0] == "text"
@@ -175,13 +175,13 @@ class SceneSetup(unittest.TestCase):
                 if c[0] == "iconTextRadioButton"]
         self.assertEqual(kind, [scenesetup.kind_segment("rig"),
                                 scenesetup.kind_segment("skeleton")])
-        threes = [i for i, c in enumerate(self.fake.calls) if c[0] == "rowLayout"
-                  and c[2].get("numberOfColumns") == 3 and i > portraits]
-        inside = self.fake.calls[threes[0]:]
+        row = next(i for i, c in enumerate(self.fake.calls) if c[0] == "rowLayout"
+                   and c[2].get("numberOfColumns") == 4 and i > portraits)
+        inside = self.fake.calls[row:]
         self.assertEqual([c[2]["label"] for c in inside
-                          if c[0] == "button" and "label" in c[2]][:3],
-                         ["Add Manny rig", "Camera", "Delete"])
-        self.assertEqual(self.fake.calls[threes[0]][2]["adjustableColumn"], 1)
+                          if c[0] == "button" and "label" in c[2]][:4],
+                         ["Add Manny rig", "Camera", "Wall", "Delete"])
+        self.assertEqual(self.fake.calls[row][2]["adjustableColumn"], 1)
 
     def test_the_skin_arrangement_is_icons_and_the_compact_heights(self):
         """2026-10-19, variant A: words on every button in the skin too - no
@@ -189,14 +189,14 @@ class SceneSetup(unittest.TestCase):
         fake, marks = self._skin_build()
         buttons = [c[2] for c in fake.calls if c[0] == "button"
                    and not c[2].get("edit") and "label" in c[2]]
-        self.assertEqual([b["label"] for b in buttons[:3]],
-                         ["Add Manny rig", "Camera", "Delete"])
+        self.assertEqual([b["label"] for b in buttons[:4]],
+                         ["Add Manny rig", "Camera", "Wall", "Delete"])
         #  the one blank is the bridge's Refresh, a tool icon beside its field
         self.assertEqual(len([b for b in buttons if not b["label"]]), 1)
         roles = [(m.role, m.icon) for m in marks if m.role in (
             "primary", "danger", "secondary") and m.icon]
-        self.assertEqual(roles[:3], [("primary", "plus"), ("secondary", "camera"),
-                                     ("danger", "trash")])
+        self.assertEqual(roles[:4], [("primary", "plus"), ("secondary", "camera"),
+                                     ("secondary", "wall"), ("danger", "trash")])
 
     def test_the_skin_captions_its_two_sections(self):
         """2026-10-19, variant A: two numbered steps, «1 · Character» and

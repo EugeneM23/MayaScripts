@@ -1309,11 +1309,8 @@ class OwnCycle(Base):
         self.assertEqual(f.undo_calls[0], {"openChunk": True, "chunkName": "skeldarWalkRestore"})
         self.assertEqual(f.undo_calls[-1], {"closeChunk": True})
 
-    @unittest.expectedFailure
     def test_restore_takes_the_walker_s_own_edits_off_too(self):
-        """OPEN QUESTION, left pinned until the animator decides (scene.py restore_source): "the walk taken off: the marker and the kept cycle go" - but the
-        walker's own edits (EDITS_ATTR: Fix posture, the mean pose's correction, the key poses') stay on the top
-        joint, so a later Pick of the same walk brings them back on a skeleton whose walk was taken off."""
+        """A later Pick must not resurrect corrections removed by Restore."""
         paths = self.small()
         root = paths["root"]
         scene.capture_source(root)
@@ -1612,6 +1609,20 @@ class Evaluated(unittest.TestCase):
 
 
 class Params(unittest.TestCase):
+    def test_invalid_preset_values_do_not_poison_the_walk(self):
+        p = scene.normal_params({"macros": {"speed": "nan", "weight": "0.4"},
+                                 "changes": {"height": ["offset", "inf"], "step": ["ratio", "1.2"]},
+                                 "directions": {"fwd": {"step": ["ratio", "bad"]}},
+                                 "clean": {"smooth": [], "seam": "bad"}, "character": {},
+                                 "pose": "bad", "pins": ["step", [], "step"], "in_place": "NaN"})
+        self.assertEqual(p["changes"], {"step": ("ratio", 1.2)})
+        self.assertEqual(p["macros"], {"weight": 0.4})
+        self.assertEqual(p["directions"], {})
+        self.assertEqual(p["pins"], ["step"])
+        self.assertEqual(p["clean"], wc.knobs())
+        self.assertEqual((p["pose"], p["in_place"], p["character"]), (0.0, 0.0, ""))
+        self.assertEqual(scene.normal_params({"changes": 7, "pins": 5, "macros": []}),
+                         scene.normal_params(None))
 
     def test_broken_changes_are_passed_over(self):
         p = scene.normal_params({"changes": {"step": 1.2, "bounce": ["ratio", "much"], "lean": None,
@@ -1679,6 +1690,25 @@ class Apply(Base):
         self.assertTrue(FakeRetarget.knee_pops)
         self.assertEqual(self.fake.undo_calls[0], {"openChunk": True, "chunkName": "skeldarWalkApply"})
         self.assertIsNotNone(scene.edits_of("|root"))                     # no edits kept before: kept now
+
+    def test_disabled_run_neither_reads_preferences_nor_reprocesses_old_walkers(self):
+        from maya_runbuilder import walkpass
+        self.swap(walkpass, "knobs", lambda *a: self.fail("read global Run sliders"))
+        self.swap(walkpass, "process", lambda *a, **kw: self.fail("retimed the walk"))
+        scene.apply("|root", "asd")
+        memo = scene.memo_of("|root")
+        self.assertNotIn("run", memo)
+        memo["run"] = {"strides": 3, "variation": 0.75}
+        scene._set_memo("|root", memo)
+        scene.apply("|root", "asd", record=False, run=memo["run"])
+        self.assertEqual(scene.memo_of("|root")["run"], memo["run"])
+        self.assertEqual(self.writes, [False, True])
+
+    def test_an_update_does_not_erase_a_newly_imported_clip(self):
+        self.swap(scene, "keys_changed", lambda root: True)
+        with self.assertRaisesRegex(scene.Refusal, "new keys"):
+            scene.apply("|root", "asd", record=False)
+        self.assertEqual(self.writes, [])
 
     def test_unrecorded_re_key_writes_in_place_and_opens_no_chunk(self):
         scene.apply("|root", "asd", record=False)
@@ -1789,6 +1819,42 @@ class Files(unittest.TestCase):
 
     def tearDown(self):
         shutil.rmtree(self.folder, ignore_errors=True)
+
+    def test_malformed_walk_and_pose_payloads_are_refused_by_name(self):
+        for read, fmt in ((wf.load, wf.FORMAT), (wf.load_pose, wf.POSE_FORMAT)):
+            path = os.path.join(self.folder, "damaged.gz")
+            for data in ([], {"format": fmt, "version": None}, {"format": fmt},
+                         {"format": fmt, "names": [], "parents": [], "name": 12, "bones": []}):
+                with gzip.open(path, "wt") as handle:
+                    json.dump(data, handle)
+                with self.assertRaisesRegex(wf.Refusal, "damaged.gz"):
+                    read(path)
+
+    def test_failed_writes_preserve_the_pose_and_leave_no_temporary_files(self):
+        from unittest import mock
+        path = wf.pose_path_for(self.folder, "p")
+        bones = {"root": {"rest": [0.0] * 16, "world": [1.0] * 16}}
+        wf.save_pose(path, "before", bones)
+        with mock.patch.object(wf.os, "replace", side_effect=OSError("busy")):
+            with self.assertRaises(OSError):
+                wf.save_pose(path, "after", bones)
+        bones["root"]["world"][1] = float("nan")
+        with self.assertRaises(ValueError):
+            wf.save_pose(path, "bad", bones)
+        self.assertEqual(wf.load_pose(path)[0], "before")
+        self.assertEqual(os.listdir(self.folder), [os.path.basename(path)])
+
+    def test_overlapping_writes_have_independent_staging_files(self):
+        path = os.path.join(self.folder, "cycle")
+        with wf.atomic_file(path) as first:
+            first.write(b"first")
+            with wf.atomic_file(path) as second:
+                self.assertNotEqual(first.name, second.name)
+                second.write(b"second")
+            with open(path, "rb") as saved:
+                self.assertEqual(saved.read(), b"second")
+        with open(path, "rb") as saved:
+            self.assertEqual(saved.read(), b"first")
 
     def test_a_file_that_is_not_gzip_json_is_refused_by_name(self):
         for opener, text in ((lambda p: open(p, "w"), "plain"), (lambda p: gzip.open(p, "wt"), "{nope")):

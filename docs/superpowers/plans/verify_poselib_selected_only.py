@@ -224,4 +224,5 @@ except Exception:                                            # noqa: BLE001
 say("SUMMARY %d/%d" % (sum(RESULTS), len(RESULTS)))
 if OUT is not None:
     OUT.close()
-os._exit(0)
+maya.standalone.uninitialize()
+sys.exit(0 if RESULTS and all(RESULTS) else 1)

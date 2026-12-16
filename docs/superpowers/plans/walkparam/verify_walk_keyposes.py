@@ -62,6 +62,7 @@ KEYS = kp.path_for(os.path.join(TEMP, "asd.walk.gz"))
 
 cmds.file(new=True, force=True)
 cmds.currentUnit(time="ntsc")
+cmds.undoInfo(state=True)
 cmds.file(os.path.join(ASSETS, "Manny_Skeleton.ma"), i=True, namespace="M", ignoreVersion=True)
 target = cmds.ls("M:root", long=True)[0]
 _, info, line = sw.apply(target, "asd", {})
@@ -84,8 +85,9 @@ def up_of(name, f):
     return float(world(name, f)[3, 1])
 
 
-walk = sw.load_walk("asd", {})[0]
-steps = walk.key_steps
+anim = sw.walker_animation(target)
+walk = anim.rw
+steps = anim.steps
 FR = kp.frames_of(steps, walk.P)
 OTHER = dict((k, [s for s in steps if s["side"] != kp.REF_SIDE][0][k] % walk.P) for k in kp.KEYS)
 print("key frames %s, the right foot's %s" % (FR, OTHER))
@@ -96,9 +98,9 @@ before = {"arm_contact": local("upperarm_l", FR["contact"]), "arm_down": local("
 
 # ---- the press: four Manny rigs in the key poses ----
 started = time.time()
-text = keyrig.press("asd")
+text = keyrig.press(target)
 print(text, "(%.1f s)" % (time.time() - started))
-rigs = keyrig.rigs("asd")
+rigs = keyrig.rigs(target)
 gate(len(rigs) == 4 and [keyrig.memo_of(r)["key"] for r in rigs] == list(kp.KEYS),
      "Create key poses added four rigs, Contact Down Passing Up (%s)" % ", ".join(r.namespace for r in rigs))
 tx, _, tz = cmds.xform(target, query=True, worldSpace=True, translation=True)
@@ -111,7 +113,7 @@ statics = sw.load_walk("asd", {})[1]
 worst_turn, worst_pelvis = 0.0, 0.0
 for rig in rigs:
     key = keyrig.memo_of(rig)["key"]
-    shown = kp.measure(meanrig._read(rig, walk, statics), walk)
+    shown = kp.measure(meanrig._read(rig, walk, statics, keyrig.memo_of(rig)), walk)
     want = kp.measure(dict((n, walk.clip.worlds[j, FR[key]]) for j, n in enumerate(walk.names)), walk)
     worst_turn = max([worst_turn] + [deg(shown["local"][n] @ want["local"][n].T) for n in want["local"]])
     worst_pelvis = max(worst_pelvis, float(np.linalg.norm(shown["pelvis"] - want["pelvis"])))
@@ -130,13 +132,16 @@ cmds.setAttr(ns + "FKShoulder_L.rotateZ", cmds.getAttr(ns + "FKShoulder_L.rotate
 started = time.time()
 text = keyrig.update()
 print(text, "(%.1f s)" % (time.time() - started))
-keys = kp.load(KEYS)
+keys = sw.edits_of(target)["keys"]
 turned = deg(keys.get("contact", kp.empty_key())["rot"].get("upperarm_l", np.eye(3)))
 gate(abs(turned - 20.0) < 0.5, "the turn goes into the Contact key: upperarm_l %.2f deg (20 asked)" % turned)
 gate("keyed again" in text, "the walker is keyed again")
-walk_path = os.path.join(TEMP, "asd.walk.gz")
-plain = wm.analyse(sw._cleaned(walk_path, os.path.getmtime(walk_path), sw.wf.load(walk_path), {})[0]).clip
-corrected = sw.load_walk("asd", {})[0].clip
+def displayed():
+    return meanrig.result_of(sw.walker_animation(target))
+
+
+plain = walk.clip
+corrected = displayed().clip
 
 
 def cycle_turn(name, f):
@@ -164,19 +169,19 @@ ns = by_key["down"]
 cmds.setAttr(ns + "RootX_M.translateY", cmds.getAttr(ns + "RootX_M.translateY") - 4.0)
 text = keyrig.update()
 print(text)
-keys = kp.load(KEYS)
+keys = sw.edits_of(target)["keys"]
 pelvis = keys["down"]["pelvis"]
 gate(abs(pelvis[2] + 4.0) < 0.3, "the Down key's pelvis %.2f cm (-4 asked)" % pelvis[2])
 drop_key = up_of("pelvis", FR["down"]) - before["pelvis_down"]
 drop_passing = up_of("pelvis", FR["passing"]) - before["pelvis_passing"]
 gate(drop_key < -2.5 and abs(drop_passing) < 1.0, "the walker's pelvis %.2f cm at the Down, %.2f at the Passing"
      % (drop_key, drop_passing))
-corrected = sw.load_walk("asd", {})[0].clip
+corrected = displayed().clip
 feet = [corrected.names.index(n) for n in ("foot_l", "ball_l", "foot_r", "ball_r")]
 planted = float(np.abs(corrected.worlds[feet, :, 3, :3] - plain.worlds[feet, :, 3, :3]).max())
 gate(planted < 1e-4, "the corrected cycle's feet where the walk plants them (%.6f cm)" % planted)
 
-# ---- the swinging foot lifted on the Passing rig; the standing foot moved (not taken) ----
+# ---- the swinging foot lifted on the Passing rig, the standing foot's print moved ----
 ns = by_key["passing"]
 cmds.setAttr(ns + "FKIKLeg_R.FKIKBlend", 10.0)
 cmds.setAttr(ns + "FKIKLeg_L.FKIKBlend", 10.0)
@@ -186,31 +191,33 @@ cmds.move(0.0, 6.0, 0.0, ns + "IKLeg_R", relative=True, worldSpace=True)
 cmds.move(5.0, 0.0, 0.0, ns + "IKLeg_L", relative=True, worldSpace=True)
 text = keyrig.update()
 print(text)
-keys = kp.load(KEYS)
+keys = sw.edits_of(target)["keys"]
 lift = keys["passing"]["foot"]["r"]["t"]
 gate(abs(lift[2] - 6.0) < 0.6, "the Passing key's right foot up %.2f cm (6 asked)" % lift[2])
-gate("not taken" in text and "foot_l" in text and float(np.abs(keys["passing"]["foot"]["l"]["t"]).max()) < 1e-6,
-     "the standing left foot's move is not taken, and said")
+stamp = keys["passing"]["print"]["l"]["t"]
+gate("foot_l print" in text and abs(np.linalg.norm(stamp) - 5.0) < 0.01 and abs(stamp[2]) < 1e-6
+     and float(np.abs(keys["passing"]["foot"]["l"]["t"]).max()) < 1e-6,
+     "the 5 cm move is a ground print for the stance, never a swinging-foot edit")
 raised = up_of("foot_r", FR["passing"]) - before["foot_r_passing"]
 gate(raised > 3.0, "the walker's right foot %.2f cm higher at the Passing" % raised)
 raised_other = up_of("foot_l", OTHER["passing"]) - before["foot_l_other"]
 gate(raised_other > 3.0, "the left foot %.2f cm higher at the right foot's Passing, the mirror" % raised_other)
-rig_shown = kp.measure(meanrig._read(keyrig.find("asd", "passing"), sw.load_walk("asd", {})[0], statics),
-                       sw.load_walk("asd", {})[0])
-cycle = sw.load_walk("asd", {})[0]
+passing = keyrig.find(target, "passing")
+cycle = displayed()
+rig_shown = kp.measure(meanrig._read(passing, cycle, statics, keyrig.memo_of(passing)), cycle)
 want = kp.measure(dict((n, cycle.clip.worlds[j, FR["passing"]]) for j, n in enumerate(cycle.names)), cycle)
 off = float(np.linalg.norm(rig_shown["foot"]["l"][0] - want["foot"]["l"][0]))
 gate(off < 0.5, "the Passing rig stood again in what the cycle does: its left foot back where it stands (%.2f cm)"
      % off)
 
 # ---- Reset and Delete ----
-text = keyrig.reset("asd")
+text = keyrig.reset(target)
 print(text)
-gate(not os.path.exists(KEYS) and keyrig.update() == keyrig.NOTHING_MOVED, "Reset drops the edits; the rigs read none")
+gate(not sw.edits_of(target)["keys"] and not os.path.exists(KEYS) and keyrig.update() == keyrig.NOTHING_MOVED, "Reset drops the edits; the rigs read none")
 back = deg(local("upperarm_l", FR["contact"]) @ before["arm_contact"].T)
 gate(back < 0.1, "the walker walks the plain walk again (%.4f deg)" % back)
 spaces = [r.namespace for r in rigs]
-text = keyrig.delete("asd")
+text = keyrig.delete(target)
 print(text)
 gate(not keyrig.rigs() and not any(cmds.namespace(exists=":" + n) for n in spaces), "Delete takes the four rigs out")
 try:
@@ -220,3 +227,5 @@ except keyrig.Refusal as refusal:
     gate(str(refusal) == keyrig.NO_RIG, "Update with no key rig refuses: %s" % refusal)
 shutil.rmtree(TEMP, ignore_errors=True)
 print("FAILED gates: %s" % FAILED if FAILED else "every gate passed (%d)" % COUNT[0])
+maya.standalone.uninitialize()
+sys.exit(bool(FAILED))

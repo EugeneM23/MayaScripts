@@ -114,14 +114,27 @@ def _root(session, *parts):
     return os.path.join(session.store.root, *parts)
 
 
+def _complete_card(path, kind):
+    """An animation of objects lives in its header. Character clips also need frames."""
+    import json
+    filename = "pose.json" if kind == "pose" else "anim.json"
+    try:
+        with open(os.path.join(path, filename), encoding="utf-8-sig") as handle:
+            header = json.load(handle)
+    except (OSError, ValueError):
+        return False
+    if not isinstance(header, dict) or header.get("format", "skeldar." + kind) != "skeldar." + kind:
+        return False
+    return kind == "pose" or header.get("kind") == "objects" or os.path.isfile(os.path.join(path, "frames.json.gz"))
+
+
 def local_path(session, f):
     """The downloaded (or sent) file on disk, or None."""
     if not f or not f.get("id") or not f.get("name"):
         return None
     path = _root(session, "files", f["id"], os.path.basename(f["name"]))
     if is_card(f):
-        return path if os.path.isfile(os.path.join(path, "pose.json")) or \
-            os.path.isfile(os.path.join(path, "anim.json")) else None
+        return path if _complete_card(path, f["kind"]) else None
     return path if os.path.isfile(path) else None
 
 
@@ -467,8 +480,7 @@ def _unzip_card(zf, folder, name):
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with zf.open(member) as src, open(target, "wb") as out:
             shutil.copyfileobj(src, out, 1024 * 1024)
-    if not (os.path.isfile(os.path.join(part, "pose.json")) or
-            os.path.isfile(os.path.join(part, "anim.json"))):
+    if not _complete_card(part, card_kind(name)):
         _remove(part)
         raise _api.ChatError("bad_file", u"В архиве нет карточки")
     final = os.path.join(folder, name)
@@ -534,14 +546,54 @@ def to_library(path, folder=None):
     return u"%s - в библиотеке поз (%s)" % (name, folder or "Library")
 
 
+def character_id(root):
+    """Remember the actual drop target even if another skeleton later gets the same name."""
+    import maya.cmds as cmds
+    ids = cmds.ls(root, uuid=True) if root else None
+    if not ids or len(ids) != 1:
+        raise ValueError("Не найден персонаж. Перетащите карточку ещё раз")
+    return ids[0]
+
+
+def selection_target():
+    """Capture a menu press before an asynchronous download can change the target."""
+    import maya.cmds as cmds
+    nodes = cmds.ls(selection=True, long=True, objectsOnly=True) or []
+    ids = cmds.ls(nodes, uuid=True) if nodes else []
+    if not ids:
+        raise ValueError("Сначала выделите персонажа или объекты в Maya")
+    return {"kind": "selection", "ids": ids}
+
+
+def _selected_nodes(ids):
+    import maya.cmds as cmds
+    paths = [cmds.ls(uid, long=True) or [] for uid in ids]
+    if not paths or any(len(found) != 1 for found in paths):
+        raise ValueError("Выделение изменилось или удалено. Выберите объекты и повторите")
+    return [found[0] for found in paths]
+
+
 def apply_card(path, aim):
     """The whole card onto who it was dropped on: a character (`aim` kind character with root),
     or a new character on the floor (kind floor with point). Never cut to 1P upper body or the
     selection: «просто загружаем всю анимацию». The line."""
     from maya_poselib import store, window as libwindow
+    if aim.get("kind") == "character" and aim.get("uuid"):
+        aim = dict(aim, root=_selected_nodes([aim["uuid"]])[0])
     scene = libwindow.Scene()
     if aim.get("kind") == "floor":
         result = scene.drop_floor(path, aim.get("point"), False)
+    elif aim.get("kind") == "selection":
+        selection = _selected_nodes(aim["ids"])
+        if store.is_anim(path):
+            from maya_poselib import animapply
+            result = scene._paste(lambda header, frames, progress: animapply.apply(
+                header, frames, selection=selection, progress=progress), path, None)
+        else:
+            from maya_poselib import apply
+            result = apply.apply(store.read(path), selection=selection)
+    elif not aim.get("root"):
+        return "Не найден персонаж. Выделите его и выберите «Применить к выделению»"
     elif store.is_anim(path):
         from maya_poselib import animapply
         root = aim["root"]

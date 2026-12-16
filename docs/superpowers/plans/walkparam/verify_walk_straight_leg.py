@@ -169,7 +169,7 @@ def lengths_of(walk, res, side):
 
 
 def slide_of(walk, res, base):
-    """The most a PLANTED foot moved against the plain result, cm."""
+    """Displacement at contact, excluding a roll around an exactly stationary ball joint."""
     out = 0.0
     planted = planted_of(res)
     for s in ("l", "r"):
@@ -178,7 +178,14 @@ def slide_of(walk, res, base):
             continue
         now = res.worlds[walk.index["foot_" + s], :res.frames, 3, :3][on]
         was = base.worlds[walk.index["foot_" + s], :base.frames, 3, :3][on]
-        out = max(out, float(np.abs(now - was).max()))
+        delta = np.abs(now - was).max(axis=1)
+        # _roll_turn can raise the heel around the ball. Only discount ankle travel
+        # if that pivot stayed fixed to numerical precision, never a sliding toe.
+        ball = walk.index.get("ball_" + s)
+        if ball is not None:
+            pivot = res.worlds[ball, :res.frames, 3, :3][on] - base.worlds[ball, :base.frames, 3, :3][on]
+            delta[np.linalg.norm(pivot, axis=1) < 1e-6] = 0.0
+        out = max(out, float(delta.max()))
     return out
 
 
@@ -437,4 +444,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        maya.standalone.uninitialize()
+    sys.exit(bool(FAILED))

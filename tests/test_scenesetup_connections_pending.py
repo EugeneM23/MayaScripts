@@ -108,6 +108,41 @@ class LimbPicks(unittest.TestCase):
         self.assertEqual(self.baked, [("world", cx.fkik.ARM, "L")])
         self.assertEqual(cx.picks(Rig()), {})
 
+    def test_world_already_reached_before_apply_is_not_toggled_back(self):
+        kind = cx.fkik.ARM
+        self.fake.press_check(cx.W_BOX.format(kind, "L"), True)
+        self.worlds[kind].append("L")
+        self.fake.press_button(cx.LIMB_APPLY.format(kind, "L"))
+        self.assertEqual(self.baked, [])
+        self.assertEqual(cx.picks(Rig()), {})
+        self.fake.press_check(cx.W_BOX.format(kind, "L"), False)
+        self.worlds[kind].clear()
+        self.fake.press_button(cx.APPLY_ALL["body"])
+        self.assertEqual(self.baked, [])
+        self.assertEqual(cx.picks(Rig()), {})
+
+    def test_a_stale_mode_pick_does_not_rebake_or_hide_an_outstanding_world_pick(self):
+        kind = cx.fkik.ARM
+        self.fake.press_box(cx.fkik_box("R", "FK"))
+        self.modes[kind]["R"] = "FK"
+        self.fake.press_button(cx.LIMB_APPLY.format(kind, "R"))
+        self.assertEqual(self.baked, [])
+        self.assertFalse(cx.picks(Rig()))
+        self.fake.press_check(cx.W_BOX.format(kind, "R"), True)
+        self.modes[kind]["R"] = "IK"
+        self.fake.press_button(cx.APPLY_ALL["body"])
+        self.assertEqual(self.baked, [("world", kind, "R")])
+        self.assertFalse(cx.picks(Rig()))
+
+    def test_a_replaced_rig_with_the_same_namespace_does_not_inherit_picks(self):
+        rig = Rig()
+        rig.main = "|Manny_Rig:Main"
+        self.fake.ls = lambda node, uuid: ["first"]
+        cx.remember(rig, {pending.limb_key(cx.fkik.ARM, "R"): "FK"})
+        self.assertTrue(cx.picks(rig))
+        self.fake.ls = lambda node, uuid: ["replacement"]
+        self.assertEqual(cx.picks(rig), {})
+
     def test_a_limb_asked_to_ik_and_into_world_is_one_switch(self):
         self.modes[cx.fkik.ARM]["R"] = "FK"
         self.fake.press_check(cx.W_BOX.format(cx.fkik.ARM, "R"), True)

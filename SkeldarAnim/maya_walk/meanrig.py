@@ -284,12 +284,22 @@ def _add(root):
     return rig
 
 
+def new_keys_warning(root):
+    """Before consuming rig changes, check that the next re-key can still use the walker's memo."""
+    if scene.keys_changed(root):
+        return "%s: new keys on it since the walk - Pick it to take them" % scene.walker_label(root)
+    return ""
+
+
 def _walker(root):
     if not root:
         raise Refusal(NO_WALKER)
     memo = scene.memo_of(root)
     if not memo.get("walk"):
         raise Refusal("%s walks nothing of this tool - Pick puts a walk on it" % scene.walker_label(root))
+    warning = new_keys_warning(root)
+    if warning:
+        raise Refusal(warning)
     return memo
 
 
@@ -392,6 +402,10 @@ def update(rekey=None):
         memo = memo_of(rig)
         if root is None or not scene.memo_of(root).get("walk"):
             lines.append("%s stands for no walker in the scene - Delete it and Create again" % rig.namespace)
+            continue
+        warning = new_keys_warning(root)
+        if warning:
+            lines.append(warning)
             continue
         if not memo.get("main0"):
             # stood by a build before 2026-10-27 (the cycle's mean pose, read without its Main frame)

@@ -13,6 +13,7 @@ The design: docs/superpowers/specs/2026-10-15-walk-pose-card-well-design.md.
 import base64
 import gzip
 import json
+import math
 import os
 
 from maya_poselib import store
@@ -229,7 +230,9 @@ def fps_of(unit):
         return float(UNIT_FPS[unit])
     if unit.endswith("fps"):
         try:
-            return float(unit[:-3])
+            fps = float(unit[:-3])
+            if math.isfinite(fps) and fps > 0:
+                return fps
         except ValueError:
             pass
     return 30.0
@@ -259,20 +262,31 @@ def walk_data(path, template=None):
     `template` (files.read_template's) gives a skeleton of Manny's bones Manny's bind as its rest - the walk
     tool's own rest rule. Refused: a pose card, a card of objects, one with no bones or one frame, one that
     cannot be read."""
-    import numpy as np
-    from maya_poselib import animdata
     name = card_name(path)
     if not store.is_anim(path):
         raise Refusal("%s is a pose card - drop it into the pose well; the walk takes an animation card" % name)
     try:
         header = store.read(path)
         frames = store.read_frames(path)
-    except ValueError as error:
+        return _walk_data(header, frames, name, template)
+    except Refusal:
+        raise
+    except (ValueError, TypeError, IndexError, KeyError, OverflowError) as error:
         raise Refusal("%s cannot be read (%s)" % (name, error))
+
+
+def _walk_data(header, frames, name, template):
+    import numpy as np
+    from maya_poselib import animdata
+
     if (header.get("kind") or "character") != "character":
         raise Refusal("%s is a card of objects - the walk takes an animation card of a character" % name)
     statics = header.get("bones") or {}
+    if not isinstance(statics, dict) or any(not isinstance(b, dict) for b in statics.values()):
+        raise ValueError("invalid bone data")
     slot = dict((leaf, i) for i, leaf in enumerate(frames.get("bones") or []))
+    if len(slot) != len(frames["bones"]) or not all(isinstance(key, str) for key in slot):
+        raise ValueError("invalid or duplicate bone names")
     leaves = [leaf for leaf in statics if leaf in slot]
     rows = frames.get("world") or []
     if not leaves or len(rows) < 2:
@@ -286,13 +300,23 @@ def walk_data(path, template=None):
             break
         seen.add(leaf)
     index = dict((leaf, i) for i, leaf in enumerate(leaves))
+    if any(parent and (parent not in index or index[parent] >= index[child])
+           for child, parent in parents.items()):
+        raise ValueError("missing parent or cyclic bone hierarchy")
     worlds = np.empty((len(leaves), len(rows), 4, 4))
     for f, row in enumerate(rows):
+        if not isinstance(row, list) or len(row) != 7 * len(slot):
+            raise ValueError("invalid frame %d" % f)
         for j, leaf in enumerate(leaves):
             i = slot[leaf]
             worlds[j, f] = np.array(animdata.decode(row[7 * i:7 * i + 7])).reshape(4, 4)
     rests = dict((leaf, [float(v) for v in statics[leaf]["rest"]]) for leaf in leaves)
-    if template:
+    if (not np.isfinite(worlds).all() or
+            any(len(rest) != 16 or not all(map(math.isfinite, rest)) for rest in rests.values())):
+        raise ValueError("invalid bone matrix")
+    # Walk Builder has already resolved the bind when saving a cycle. Replacing
+    # a skinned character's bind a second time changes the reconstructed keys.
+    if template and not str(header.get("scene") or "").endswith(wf.SUFFIX):
         positions = dict((leaf, tuple(rests[leaf][12:15])) for leaf in leaves)
         manny = wf.template_rests(positions, parents, template)
         if manny:
@@ -318,7 +342,11 @@ def card_of_walk(data, author=""):
     for f in range(count):
         row = []
         for j in range(len(names)):
-            row.extend(animdata.encode([float(v) for v in worlds[j][f].reshape(16)]))
+            matrix = [float(v) for v in worlds[j][f].reshape(16)]
+            # A nearly straight leg amplifies tiny changes in an ankle position.
+            # Keep the .walk precision through the card and its cached copy.
+            row.extend(animdata.encode(matrix)[:4])
+            row.extend(round(v, 9) for v in matrix[12:15])
         world.append(row)
     label = data.get("name") or "Walk"
     header = {"format": store.ANIM_FORMAT, "version": store.VERSION, "kind": "character", "name": label,

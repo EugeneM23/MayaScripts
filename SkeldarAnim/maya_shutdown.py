@@ -67,6 +67,7 @@ PLAN = (
     Step("maya_mainbar", "unwatch", "the main bar's re-skin watch", GIVE_BACK),
 
     # 2. Nothing of ours may tick while Maya tears itself down.
+    Step("maya_walk.followcam", "stop", "the walk camera's time callback and tumble settings", STOP),
     Step("maya_camview", "unwatch", "the camera watch, views put back", STOP),
     Step("maya_com.engine", "stop", "the centre-of-mass engine", STOP),
     Step("maya_chat.session", "close", "the chat's socket, its timers and its calls", STOP),

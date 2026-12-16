@@ -703,12 +703,12 @@ class EdgeKeepsMayaForms(unittest.TestCase):
         self.edge_module, self.holder = edge, holder
 
         def make(parent, on_tab, on_pin, on_width):
-            return panel.make(parent, 1.0, maya_hubstyle.TOKENS, motion=False,
+            return panel.make(parent, 1.0, maya_hubstyle.TOKENS,
                               on_tab=on_tab, on_pin=on_pin, on_width=on_width)
         self.edge = edge.SideEdge(make, width=340, scale=1.0,
                                   window_rect=lambda: tuple(WINDOW), cursor=lambda: (900, 500),
                                   buttons=lambda: False, app_active=lambda: True,
-                                  over_maya=lambda: True, motion=False)
+                                  over_maya=lambda: True)
         self.addCleanup(self.edge.destroy)
         self.form = QT.QtWidgets.QWidget()
         self.form.setObjectName("MainChannelsLayersLayout")

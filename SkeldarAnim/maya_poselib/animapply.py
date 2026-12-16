@@ -1481,6 +1481,7 @@ def apply_onto(header, frames, root, mirror=False, alpha=1.0, options=None, prog
     refusal = _card_refusal(header)
     if refusal:
         return False, refusal
+    _heal_markers()
     ref = _character_of(root) if root else None
     if ref is None:
         return False, ap.NOT_FOUND % (root or "nothing")

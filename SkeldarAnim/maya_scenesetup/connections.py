@@ -1394,9 +1394,15 @@ def _run(action):
 #  ------------------------------------------------- pick, then press
 
 def rig_key(rig):
-    """The key a rig's picks are kept under: its namespace ('' for a rig in the
-    root namespace), None with no rig."""
-    return None if rig is None else getattr(rig, "namespace", "")
+    """Do not inherit pending changes when a new rig reuses a namespace."""
+    if rig is None:
+        return None
+    main = getattr(rig, "main", None)
+    if main:
+        ids = cmds.ls(main, uuid=True) or []
+        if len(ids) == 1:
+            return ids[0]
+    return getattr(rig, "namespace", "")
 
 
 def picks(rig=None):
@@ -2048,13 +2054,13 @@ def _press_limb(side, mode, kind=fkik.ARM):
         if rig is None:
             return _status(refusal)
         worlds = []
-        shown = _limb_modes(rig, kind, worlds).get(side)
+        modes = _limb_modes(rig, kind, worlds)
         chosen = pending.record(picks(rig), pending.limb_key(kind, side),
-                                mode, shown)
+                                mode, modes.get(side))
         if mode == fkik.FK:
             chosen = pending.without(chosen, pending.world_key(kind, side))
         chosen = remember(rig, chosen)
-        _set_fkik(_limb_modes(rig, kind), kind, worlds, chosen)
+        _set_fkik(modes, kind, worlds, chosen)
         return _status(_picked_text(chosen) or NOTHING_PICKED)
     return go
 
@@ -2089,8 +2095,15 @@ def apply_limb(rig, kind, side, chosen):
     world = chosen.get(pending.world_key(kind, side))
     if mode is None and world is None:
         return NOTHING_PICKED
-    if mode is None:
-        return toggle_world(side, rig=rig, kind=kind)
+    # Undo or another panel can satisfy part or all of a pick before Apply.
+    worlds = []
+    shown = _limb_modes(rig, kind, worlds).get(side)
+    if mode is None or shown == mode:
+        if world is not None and (side in worlds) != world:
+            return toggle_world(side, rig=rig, kind=kind)
+        if mode != fkik.FK or side not in worlds:
+            return NOTHING_PICKED
+        # Even when FK already shows, switch_limb removes a leftover IK world control.
     return switch_limb(side, mode, rig=rig, kind=kind, world=bool(world))
 
 

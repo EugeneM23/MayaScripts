@@ -7,7 +7,7 @@ walks/Walking_broken.walk.gz, git-ignored like every walk here - and the walk it
 What is kept of the clean after the animator's try (the same day: «полезным оказались функции inPlace,
 FixPosture, Seam ... Можно еще сглаживание оставить ... Fix pos давай сделаем кнопкой»): the loop and its seam
 (the short-keyed helpers and twists rebuilt), Smooth, the Fix posture button (the clavicles, the turned foot, a
-bone off its joint - written into the walk's file) and In place. Then every saved walk the animator has is read
+bone off its joint - kept on the walker) and In place. Then every saved walk the animator has is read
 with nothing but its loop touched, and Apply onto the plugin's Manny skeleton loops and stays in place.
 """
 import os
@@ -79,24 +79,23 @@ pos = cleaned.worlds[..., 3, :3]
 travel = pos[:, -1] - pos[:, 0] - (pos[cleaned.names.index("root"), -1] - pos[cleaned.names.index("root"), 0])
 gate(float(np.abs(travel).max()) < 0.1, "every joint, helpers and twists too, loops (%.4f cm)" % float(np.abs(travel).max()))
 
-# ---- Fix posture: written into the walk's file once ----
+# ---- Fix posture belongs to the walker. The original file must remain unchanged. ----
 raw = wf.load(path)["worlds"]
-report, line = sw.fix_posture("Walking_broken", {})
+report, line, changed = sw.fix_posture("Walking_broken", {})
 print(line)
 text = report.text()
 gate("clavicle_l" in text and "clavicle_r" in text, "both clavicles set right")
 gate("foot_l" in text and "mirrored" in text, "foot_l takes the right foot mirrored")
-gate(os.path.exists(path + sw.BACKUP) and np.array_equal(wf.load(path + sw.BACKUP)["worlds"], raw),
-     "the original kept beside it")
-fixed = wf.load(path)
+gate(changed and np.array_equal(wf.load(path)["worlds"], raw), "the original was left untouched")
+fixed = sw._cleaned(path, os.path.getmtime(path), wf.load(path), {}, posture=True)[0]
 original = wf.load(ORIGINAL)
 a, b = rig(fixed), rig(original)
 P = a.frames - 1
 fl = float(deg(wm.mean_rot(a.rot[a.index["foot_l"], :P]) @ wm.mean_rot(b.rot[b.index["foot_l"], :P]).T))
 gate(fl < 15.0, "foot_l's mean against the original: %.1f deg (was 72 out)" % fl)
-again, line2 = sw.fix_posture("Walking_broken", {})
-gate("nothing out of place" in line2, "a second press: %s" % line2)
-walk2 = sw.load_walk("Walking_broken", {})[0]
+again, line2, changed2 = sw.fix_posture("Walking_broken", {})
+gate(changed2 and line2 == line, "a second press gives the same correction")
+walk2 = sw.load_walk("Walking_broken", {}, edits={"posture": True})[0]
 gate(walk2.P > 10, "the fixed walk reads: %d frames" % walk2.P)
 smooth = sw.load_walk("Walking_broken", {"smooth": 2.0})[3]
 gate("smooth" in set(s for s, _, _ in smooth.lines), "Smooth still runs at read")
@@ -119,7 +118,10 @@ cmds.file(os.path.join(ASSETS, "Manny_Skeleton.ma"), i=True, namespace="M", igno
           preserveReferences=False)
 joints = set(cmds.ls(type="joint", long=True) or []) - before
 root = min([j for j in joints if not cmds.listRelatives(j, parent=True, type="joint")], key=lambda p: p.count("|"))
+sw.set_edits(root, {"walk": "Walking_broken", "posture": True})
 result, info, line = sw.apply(root, "Walking_broken", {})
+gate(sw.edits_of(root)["posture"] and np.array_equal(wf.load(path)["worlds"], raw),
+     "the correction stays on its walker only")
 print(line)
 n = result.frames
 path_of = dict((p.rsplit("|", 1)[-1].split(":")[-1], p) for p in joints)
@@ -136,3 +138,5 @@ gate("in place" in line, "the status line says in place")
 
 shutil.rmtree(TEMP, ignore_errors=True)
 print("\n%d of %d gates failed%s" % (len(FAILED), COUNT[0], (": %s" % FAILED) if FAILED else ""))
+maya.standalone.uninitialize()
+sys.exit(bool(FAILED))

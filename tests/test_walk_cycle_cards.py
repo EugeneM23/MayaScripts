@@ -8,6 +8,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -81,6 +82,13 @@ class RoundTrip(Base):
                          [(cards.WALK_FOLDER, "stroll", "anim", 5)])
         self.assertEqual(broken, [])
 
+    def test_walk_positions_keep_the_precision_of_the_walk_file(self):
+        data = walk()
+        data["worlds"][2, 3, 3, :3] = [10.123456789, 89.999999877, -0.000000321]
+        back = cards.walk_data(self.card(data))
+        np.testing.assert_allclose(back["worlds"][:, :, 3], data["worlds"][:, :, 3],
+                                   rtol=0, atol=1e-9)
+
     def test_a_pose_card_an_objects_card_or_one_frame_is_refused(self):
         pose = store.write(self.library, "", "Fist", {"format": store.FORMAT, "kind": "character",
                                                        "bones": {}, "members": [], "objects": []})
@@ -96,6 +104,30 @@ class RoundTrip(Base):
         with self.assertRaises(cards.Refusal) as raised:
             cards.walk_data(self.card(short, name="still"))
         self.assertIn("one frame", str(raised.exception))
+
+    def test_damaged_frames_and_hierarchies_are_refused_before_keying(self):
+        for damage in ("cycle", "missing", "short", "duplicate", "nan", "start", "rest"):
+            with self.subTest(damage=damage):
+                header, frames = cards.card_of_walk(walk())
+                if damage == "cycle":
+                    header["bones"]["root"]["parent"] = "pelvis"
+                elif damage == "missing":
+                    del header["bones"]["pelvis"]
+                elif damage == "short":
+                    frames["world"][0].pop()
+                elif damage == "duplicate":
+                    frames["bones"][1] = "root"
+                elif damage == "nan":
+                    frames["world"][0][4] = "nan"
+                elif damage == "start":
+                    header["start"] = "inf"
+                else:
+                    del header["bones"]["pelvis"]["rest"]
+                path = store.write(self.library, "", damage, header, frames=frames)
+                with self.assertRaises(cards.Refusal):
+                    cards.walk_data(path)
+        for rate in ("0fps", "-30fps", "nanfps", "inffps"):
+            self.assertEqual(cards.fps_of(rate), 30.0)
 
     def test_the_time_unit_both_ways(self):
         self.assertEqual(cards.unit_of(24), "film")
@@ -177,6 +209,27 @@ class CardCache(Base):
             scene.walk_path(never)
         self.assertEqual(scene.walk_label("asd"), "asd")
 
+    def test_different_cyrillic_names_keep_their_own_cycles_after_deletion(self):
+        paths = [self.card(walk(start=i), name=title) for i, title in enumerate(("Шаг", "Бег"))]
+        names = [scene.card_walk(cards.relative(path, self.library)) for path in paths]
+        caches = [scene.walk_path(name) for name in names]
+        self.assertNotEqual(*caches)
+        for path in paths:
+            shutil.rmtree(path)
+        self.assertEqual([wf.load(scene.walk_path(n))["start"] for n in names], [0, 1])
+
+    def test_a_deleted_legacy_cache_is_used_only_by_its_original_card(self):
+        path = self.card(name="Шаг")
+        rel = cards.relative(path, self.library)
+        name = scene.card_walk(rel)
+        cache = scene.walk_path(name)
+        old = os.path.join(self.walks, scene.CARD_CACHE, wf.safe_name(rel.replace("/", "__")) + wf.SUFFIX)
+        for suffix in ("", scene.CARD_SOURCE):
+            os.replace(cache + suffix, old + suffix)
+        shutil.rmtree(path)
+        self.assertEqual(scene.walk_path(name), old)
+        self.assertFalse(scene.walk_exists(scene.card_walk(rel.replace("Шаг", "Бег"))))
+
 
 class Panel(unittest.TestCase):
     """The walk well's presses on the card's fake cmds (test_walk_panel's)."""
@@ -216,6 +269,24 @@ class Panel(unittest.TestCase):
         panel.press_apply()                                       # and Pick keeps putting the chosen card on
         self.assertEqual(self.case.applied[-1][1], scene.card_walk(cards.WALK_FOLDER + "/stroll.anim"))
         self.assertEqual(len(panel.walk_list()), 2)
+
+    def test_card_click_remove_and_context_actions_protect_new_imports(self):
+        panel = self.panel
+        panel.build_panel()
+        first, second = self.write("first"), self.write("second")
+        panel.take_walk_card(first)
+        self.fake.selection = ["|a", "|b"]
+        self.case.keyed = set(self.fake.selection)
+        panel.press_apply()
+        self.case.applied.clear()
+        with mock.patch.object(scene, "keys_changed", side_effect=lambda r: r == "|a"):
+            self.assertIn("Pick", panel.take_walk_card(second))
+            self.assertEqual([r[0] for r in self.case.applied], ["|b"])
+            self.assertIn("Pick", panel.remove_walk_card(first))
+            with mock.patch.object(panel, "_picked_walkers", return_value=["|a"]):
+                for press in (panel.use_own_picked, panel.use_card_picked, panel.restore_picked):
+                    self.assertIn("Pick", press())
+            self.assertEqual(len(self.case.applied), 1)
 
     def test_taking_a_card_out_puts_its_walkers_back_on_their_own_animation(self):
         panel = self.panel

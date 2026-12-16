@@ -973,7 +973,9 @@ class InstallOrder(unittest.TestCase):
         self.fake.deferred = []
         self.saved = (install._cmds, install.copy_payload,
                       install.write_version, install._build_shelf,
-                      install.purge_modules, install.register_startup)
+                      install.purge_modules, install.register_startup, install._take_qt_down)
+        # A simulated update must leave other tests' real Qt widgets alive.
+        install._take_qt_down = lambda: {}
         install._cmds = lambda: self.fake
         install.copy_payload = lambda src, dest: self.order.append("copy")
         install.write_version = lambda src, dest: self.order.append("version")
@@ -995,7 +997,7 @@ class InstallOrder(unittest.TestCase):
     def tearDown(self):
         (install._cmds, install.copy_payload, install.write_version,
          install._build_shelf, install.purge_modules,
-         install.register_startup) = self.saved
+         install.register_startup, install._take_qt_down) = self.saved
         if self.saved_edge is None:
             install.__dict__.pop("_edge_standing", None)
         else:

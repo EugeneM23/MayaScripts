@@ -9,7 +9,6 @@ import sys
 import tempfile
 import unittest
 
-from maya_runbuilder import model as runmodel, walkpass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.join(os.path.dirname(HERE), "SkeldarAnim")
@@ -416,6 +415,8 @@ class CardTests(unittest.TestCase):
         self.assertTrue(all(marks[c][0] == "chip" for c in chips))
         tabs = [(c[1], c[2]["collection"]) for c in self.made("iconTextRadioButton")]
         rows = [key for row in panel.GROUP_ROWS for key in row]
+        self.assertNotIn("run", rows)
+        self.assertEqual(len(panel.GROUP_ROWS), 2)
         self.assertEqual(sorted(rows), sorted(k for k, _, _ in panel.GROUPS))
         self.assertEqual(tabs, [(panel._side_tab(m), panel.SIDE_TABS) for m, _ in panel.SIDE_MODES]
                          + [(panel._dir_tab(m), panel.DIR_TABS) for m, _ in panel.DIR_MODES]
@@ -423,8 +424,7 @@ class CardTests(unittest.TestCase):
         sliders = [c[1] for c in self.made("floatSliderGrp")]
         self.assertEqual(sorted(sliders), sorted([panel._control(p.name) for p in gait.PARAMS if p.kind != "toggle"]
                                                  + [panel._control(k) for k in ("pose", "seam", "smooth")]
-                                                 + [panel.SPEED, panel.WEIGHT, panel.STRENGTH]
-                                             + [walkpass.control(n) for n, _ in runmodel.DEFAULTS]))
+                                                 + [panel.SPEED, panel.WEIGHT, panel.STRENGTH]))
         self.assertEqual(self.made("intSliderGrp"), [])
         #  every parameter at the active cycle's own value, in its unit
         self.assertAlmostEqual(self.fake.values[panel._control("step")], self.own["step"], places=6)
@@ -631,6 +631,32 @@ class CardTests(unittest.TestCase):
         self.assertAlmostEqual(self.own["arm_lag"] + x, 3.0, places=6)
         self.assertIn("arm_lag", self.params()["pins"])
         self.assertEqual(self.fake.values[panel.DIAG_CAPTION], "Diagnosis - root - asd: nothing to say")
+
+    def test_a_preset_with_empty_parts_and_no_pose_clears_the_previous_pose(self):
+        panel.build_panel()
+        panel._set_card("old.pose")
+        panel.store.save(scene.folder(), "Plain", {"pose": 1.0}, parts=(), pose_card="")
+        self.assertIn("preset Plain", panel.apply_preset("Plain"))
+        self.assertFalse(panel.chosen_card())
+        self.assertEqual(panel.chosen_parts(), ())
+        panel._set_card("old.pose")
+        panel.store.save(scene.folder(), "Gone", {}, pose_card="gone.pose")
+        self.assertIn("gone from the library", panel.apply_preset("Gone"))
+        self.assertFalse(panel.chosen_card())
+
+    def test_whole_clip_is_recalled_for_own_cycles_only(self):
+        panel.build_panel()
+        self.memos["|a"] = {"walk": scene.OWN + "a", "params": scene.plain_params({}), "whole": False}
+        panel.take_settings("|a")
+        self.assertFalse(panel.whole_on())
+        self.assertFalse(self.fake.values[panel.WHOLE_BOX])
+        self.memos["|a"]["whole"] = True
+        panel.take_settings("|a")
+        self.assertTrue(panel.whole_on())
+        self.assertTrue(self.fake.values[panel.WHOLE_BOX])
+        self.memos["|a"].update(walk="asd", whole=False)
+        panel.take_settings("|a")
+        self.assertTrue(panel.whole_on())
 
     def test_take_settings_puts_a_walker_s_parameters_in_the_card(self):
         params = scene.plain_params({"changes": {"step": ("ratio", 1.25)}, "pins": ["step"],
@@ -1210,6 +1236,20 @@ class RekeyLaterTests(unittest.TestCase):
         self.run_jobs()
         self.assertEqual([(a[0], a[3]) for a in self.applied], [("|a", "goblin.pose"), ("|b", "goblin.pose")])
         self.assertIn("pose card goblin | 2 walkers keyed", self.fake.values[panel.STATUS])
+
+    def test_a_pending_slider_never_keys_another_working_set_or_a_replacement(self):
+        panel.build_panel()
+        for change in ("work", "cycle", "replace"):
+            panel._rekey("slider")
+            if change == "work":
+                scene.set_working(["|a"])
+            elif change == "cycle":
+                self.memos["|a"]["walk"] = "dw"
+            else:
+                self.fake.ls = lambda *args, **kw: ["new"]
+            self.run_jobs()
+            self.assertEqual(self.applied, [])
+            self.assertIn("skipped", self.fake.values[panel.STATUS])
 
     def test_parameters_released_in_a_row_key_every_walker_once_with_the_last_value(self):
         panel.build_panel()

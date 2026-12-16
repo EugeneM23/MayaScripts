@@ -175,17 +175,15 @@ class AimTests(unittest.TestCase):
         self.assertGreater(miss(hand(base, self.walk), target), 1.0)
         self.assertLess(miss(hand(run(self.walk, weapon_hold=0.0, weapon_aim=0.0), self.walk), target), 1e-6)
 
-    @unittest.skip("the old rule (no pose: nothing; the pose's share blends it in) reversed 2026-11-11 - to be rewritten")
-    def test_the_pose_s_share_blends_it_in(self):
-        """At half the pose's share a static target keeps half of its motion."""
+    def test_half_pose_does_not_halve_the_independent_aim(self):
         base = run(self.walk, share=0.5)
-        target = target_of(hand(base, self.walk), 0.5)
+        target = target_of(hand(base, self.walk), 0.0)
         self.assertLess(miss(hand(run(self.walk, share=0.5, weapon_aim=0.0), self.walk), target), 1e-6)
 
-    @unittest.skip("the old rule (no pose: nothing; the pose's share blends it in) reversed 2026-11-11 - to be rewritten")
-    def test_no_pose_no_aim(self):
+    def test_the_cycle_without_a_pose_still_aims(self):
         base = run(self.walk, pose=None)
-        self.assertTrue(np.array_equal(run(self.walk, pose=None, weapon_aim=0.0).worlds, base.worlds))
+        target = target_of(hand(base, self.walk), 0.0)
+        self.assertLess(miss(hand(run(self.walk, pose=None, weapon_aim=0.0), self.walk), target), 1e-6)
 
     def test_an_arm_out_of_the_pose_is_still_aimed(self):
         """2026-12-08: the chip takes an arm out of the POSE only - the Weapon tab still aims its blade."""

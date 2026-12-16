@@ -470,4 +470,5 @@ say("   fill keys per move:", FILLS)
 say("%d/%d" % (RESULTS.count(True), len(RESULTS)))
 if OUT is not None:
     OUT.close()
-os._exit(0)
+maya.standalone.uninitialize()
+sys.exit(0 if RESULTS and all(RESULTS) else 1)

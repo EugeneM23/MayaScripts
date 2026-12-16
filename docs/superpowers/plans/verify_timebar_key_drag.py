@@ -111,7 +111,7 @@ def grip_x(tl, part, selection):
 def drag(name, part, selection, frames):
     nodes = setup()
     initial = curves_of(nodes)
-    strip = bar.make(motion=False)
+    strip = bar.make()
     strip.resize(1600, 110)
     strip.show()
     APP.processEvents()

@@ -221,6 +221,14 @@ class UpdateTests(KeyFaked):
         self.assertEqual(keyrig.update(self.rekey, self.shift), keyrig.NOTHING_MOVED)
         self.assertEqual((self.scene.edit_calls, self.rekeyed, self.shifted), ([], [], []))
 
+    def test_a_new_import_blocks_update_and_reset_before_they_write_any_edits(self):
+        self.w.turn(self.rigs["contact"].namespace, "spine_02", T.rot_x(10))
+        self.scene.memos["|walkerA"]["imported"] = True
+        self.assertIn("Pick", keyrig.update(self.rekey, self.shift))
+        with self.assertRaises(keyrig.Refusal):
+            keyrig.reset("|walkerA")
+        self.assertEqual((self.scene.edit_calls, self.rekeyed, self.shifted), ([], [], []))
+
     def test_a_bone_turned_on_one_rig_is_that_key_s_edit_and_the_walker_shows_it(self):
         anim0 = self.scene.walker_animation("|walkerA")
         self.w.turn(self.rigs["contact"].namespace, "spine_02", T.rot_x(10))

@@ -299,9 +299,12 @@ class Widget(unittest.TestCase):
     def test_the_compact_at_bar_s_room_is_left_free(self):
         #  2026-10-26: the compact AT bar stands at the row's right, after the tools
         tabs = self.strip.tabs
-        self.strip.resize(1200, 160)
+        self.strip.resize(2200, 160)
         self.app.processEvents()
         wide = tabs.rects()[-1]
+        # Cross the label-fit threshold regardless of the machine's font metrics.
+        self.strip.resize(int(wide[0] + wide[1] + self.tools.room() + 100), 160)
+        self.app.processEvents()
         tabs.extra_room = 200
         self.tools.place()
         rects = tabs.rects()

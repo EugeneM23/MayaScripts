@@ -265,6 +265,24 @@ if __name__ == "__main__":
 class Cards(Inline):
     """A Pose Library card (its folder) sent and received (2026-10-22)."""
 
+    def test_incomplete_animation_cache_and_wrong_header_are_not_used(self):
+        session = self.ready()
+        f = {"id": "example", "kind": "anim", "name": "Walk.anim"}
+        path = os.path.join(self.dir, "files", "example", "Walk.anim")
+        os.makedirs(path)
+        def put(name, data):
+            with open(os.path.join(path, name), "w") as handle:
+                handle.write(data)
+        put("pose.json", "{}")
+        self.assertIsNone(files.local_path(session, f))
+        put("anim.json", '{"kind":"character"}')
+        self.assertIsNone(files.local_path(session, f))
+        put("anim.json", '{"kind":"objects"}')
+        self.assertEqual(files.local_path(session, f), path)
+        put("anim.json", '{"kind":"character"}')
+        put("frames.json.gz", "frames")
+        self.assertEqual(files.local_path(session, f), path)
+
     def make_card(self):
         card = os.path.join(self.src, "Fist.pose")
         os.makedirs(card)

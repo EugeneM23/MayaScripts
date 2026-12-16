@@ -59,3 +59,7 @@ OVERSHOOT = False
 # files taken out). The modules, tests and specs stay.
 MAYA_THEME = False
 MAYA_ICONS = False
+
+# Keep standalone Run Builder available. Its extra pass can change the
+# duration of an existing walk even when its controls are not visible.
+WALK_RUN_PASS = False

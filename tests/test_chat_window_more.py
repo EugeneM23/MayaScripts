@@ -809,6 +809,24 @@ class Sending(Base):
 # ---------------------------------------------------------------------------- a file's verbs
 
 class FileVerbs(Base):
+    def test_pose_menu_uses_the_selection_at_the_press_and_exposes_save_to_library(self):
+        self.item.message["file"].update(name="Fist.pose", kind="pose")
+        self.verb("apply_card")
+        self.verb("to_library")
+        rows = dict(self.win.menu_rows(self.item))
+        target = {"kind": "selection", "ids": ["a"]}
+        self.swap(files, "selection_target", lambda: target)
+        rows["Применить к выделению"]()
+        rows["В библиотеку поз"]()
+        self.assertEqual(self.calls, [("apply_card", "C:/dl/Fist.pose", target),
+                                      ("to_library", "C:/dl/Fist.pose", None)])
+
+    def test_no_selection_explains_the_problem_without_downloading(self):
+        self.swap(files, "selection_target", mock.Mock(side_effect=ValueError("pick a control")))
+        self.swap(files, "fetch", lambda *a: self.fail("unexpected download"))
+        self.win.file_action(self.item, "selection")
+        self.assertEqual(self.win.line.text(), "pick a control")
+
     def setUp(self):
         Base.setUp(self)
         self.ses.state.messages["dm"].append(dict(T.msg("mf", 3, text=""), file=dict(FILE)))
