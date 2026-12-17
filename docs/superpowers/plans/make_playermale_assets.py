@@ -9,7 +9,9 @@
     mayapy make_playermale_assets.py after-rig     rig, skeleton and every armor row, a process each
 
 2026-12-09 (spec: docs/superpowers/specs/2026-12-09-playermale-native-design.md).  The Lugal hero,
-`PlayerMale_v6.fbx` from the Unity project, on HIS OWN skeleton (Unity's Humanoid avatar maps it by
+since 2026-12-17 the short-legged `SK_LugalShort.fbx` from the Unity project (CodeCraft_Character3D,
+`Assets/Game/Models/Characters/Lugal/`; it replaced `PlayerMale_v6.fbx` = `SK_Lugal.fbx`: the same 57 joints,
+names and orients, the thighs and shins shorter, the body 12.3 cm lower), on HIS OWN skeleton (Unity's Humanoid avatar maps it by
 bone name): 57 joints `Root > Hip > Spine1..4 ...`, 17.5 units tall (Unity imports it at
 `globalScale 10`).  In Maya he stands at x10 (175 cm), so every tool that thinks in centimetres
 reads a human; the Unity export divides by 10 again (`maya_uebridge.fbxlayout`, layout "unity").
@@ -21,9 +23,9 @@ reads a human; the Unity export divides by 10 again (`maya_uebridge.fbxlayout`, 
   **weapon_r / weapon_l** added under the hands where Manny's stand against his own hand, index and
   pinky knuckles and thumb, in UE's axes (the grip line along +Z / -Z) - the Manny relation carried
   across exactly (`socket`), so a catalog weapon at zero grip stands in his fist as in Manny's.
-- **rig**: the built AS rig with Body and the three heads in `Group|Geometry`, a head switch on Main
-  (`Main.head`, enum Head 1..3, not keyable, Head 1 by default), Body + heads in their Unity textures.
-- **clothing** (PIECES): every hair set, outfit set and detail of the FBX as a skinned armor row.
+- **rig**: the built AS rig with Body, the head (HEAD3_*) and the hair with beard and moustache (HAIR3_*)
+  in `Group|Geometry` - what the FBX shows - in their Unity textures (colour + normal each).
+- **clothing** (PIECES): the FBX's hidden pants (Trusy_DETALES_v2) as a skinned armor row.
 """
 import json
 import os
@@ -35,62 +37,30 @@ REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 PLUGIN = os.path.join(REPO, "SkeldarAnim")
 ASSETS = os.path.join(PLUGIN, "assets").replace("\\", "/")
 SRC_DIR = os.path.join(REPO, "sources", "playermale").replace("\\", "/")
-FBX = SRC_DIR + "/PlayerMale_v6.fbx"
+FBX = SRC_DIR + "/SK_LugalShort.fbx"
 SOURCE = SRC_DIR + "/PlayerMale_Source.mb"
 BUILT = SRC_DIR + "/PlayerMale_RigBuilt.mb"
 RIG = ASSETS + "/PlayerMale_Rig.ma"
 SKELETON = ASSETS + "/PlayerMale_Skeleton.ma"
-UNITY = "C:/!!!Work/Lugal/work/Assets/Game/3d/Characters/Male Character/All_Textures/"
+UNITY = "C:/!!!Work/CodeCraft_Character3D/Assets/Game/Models/Characters/Lugal/Textures/"
 MAPS = "PlayerMale/"
 SCALE = 10.0
 GROUP = "PlayerMale_Character_Meshes"
-HEADS = ("HEAD1", "HEAD2", "HEAD3")
 
-# the FBX's material -> (key, colour, normal or None) - read off the Unity .mat files the FBX's .meta
-# maps them to (the custom shader's _Base_Map / _Normal_Map)
+# the FBX's material -> (key, colour, normal) - read off the Unity .mat files the FBX's .meta maps them
+# to (MT_Lugal*: URP Lit, opaque, _BaseMap / _BumpMap; the normals are Unity's OpenGL convention)
 MATERIALS = {
-    "Body_1": ("Body", "Textures_Body_VS_Trusy/Body__Base_color.png", "Textures_Body_VS_Trusy/Body__Normal_OpenGL.png"),
-    "Head_2": ("Head1", "Head1_Hair2_Cloth2/Head_1/Head_1_Base_color.png", "Head1_Hair2_Cloth2/Head_1/Head_1_Normal_OpenGL.png"),
-    "Head4": ("Head2", "Head2_Hair3_Cloth3/Head2/Head2_Base_color.png", "Head2_Hair3_Cloth3/Head2/Head2_Normal_OpenGL.png"),
-    "Head5": ("Head3", "Head3_Hair4_Cloth4/Head3/Head3_Base_Color.tga", "Head3_Hair4_Cloth4/Head3/Head3_Normal_OpenGL.tga"),
-    "Hair_5": ("Hair1", "Head1_Hair1_Cloth1/Hair1/Hair1_Base_Color.tga", None),
-    "Hair_6": ("Hair2", "Head1_Hair2_Cloth2/Hair2/Hair2_BaseColor.tga", None),
-    "Hair_7": ("Hair3", "Head2_Hair3_Cloth3/Hair3/hair3_Albedo.tga", None),
-    "Hair_8": ("Hair4", "Head3_Hair4_Cloth4/Hair4/hair4_Base_Color.tga", None),
-    "Cloth_4": ("Outfit1", "Head1_Hair1_Cloth1/Cloth1/Cloth1_BaseColor.tga", None),
-    "Cloth5": ("Outfit2", "Head1_Hair2_Cloth2/Cloth2/Cloth2_BaseColor.tga", None),
-    "Cloth_3_verh1": ("Outfit3_Top", "Head2_Hair3_Cloth3/Coth3_verh/cloth3_verh_Albedo.tga", None),
-    "Cloth_3_niz1": ("Outfit3_Bottom", "Head2_Hair3_Cloth3/Cloth3_niz/cloth3_niz_Albedo.tga", None),
-    "Cloth4_Verh1": ("Outfit4_Top", "Head3_Hair4_Cloth4/Cloth4_verh/cloth4_verh_Base_Color.tga", None),
-    "Cloth4_Niz1": ("Outfit4_Bottom", "Head3_Hair4_Cloth4/Cloth4_niz/cloth4_niz_Base_Color.tga", None),
-    "Detales1": ("Details", "Detales_textures/Detales_Base_Color.tga", None),
-    "Shypy_Varvar_Cloth5": ("Spikes", "Textures_cloth_varvar/Cloth2/Cloth2_Base_Color.tga", None),
-    "Shypy_Varvar_Cloth6": ("Spikes", "Textures_cloth_varvar/Cloth2/Cloth2_Base_Color.tga", None),
-    "Shypy_Varvar_Cloth7": ("Spikes", "Textures_cloth_varvar/Cloth2/Cloth2_Base_Color.tga", None),
+    "Body_1": ("Body", "T_LugalBody_Color.png", "T_LugalBody_Normal.png"),
+    "Head5": ("Head", "T_LugalHead_Color.png", "T_LugalHead_Normal.png"),
+    "Hair_7": ("Hair", "T_LugalHair_Color.png", "T_LugalHair_Normal.png"),
+    "Detales1": ("Details", "T_LugalDetales_Color.png", "T_LugalDetales_Normal.png"),
 }
-BODY_SIZE = 2048          # the body and the heads
-CLOTH_SIZE = 1024         # every clothing map (colour only, as every clothing row)
+SIZES = {"Head": 2048}    # the face; everything else at 1024
+SIZE = 1024
 
 # armor key -> the source pieces (FBX group, or "<group>|<mesh>") it is made of
 PIECES = {
-    "PlayerMale_Hair1": ["HAIR1"],
-    "PlayerMale_Hair2": ["HAIR2"],
-    "PlayerMale_Hair3": ["HAIR3"],
-    "PlayerMale_Hair4": ["HAIR4"],
-    "PlayerMale_Outfit1": ["CLOTH1"],
-    "PlayerMale_Outfit2": ["CLOTH2"],
-    "PlayerMale_Outfit3": ["CLOTH3"],
-    "PlayerMale_Outfit4": ["CLOTH4"],
-    "PlayerMale_Skirt": ["Jubka_dla_pereodevanija"],
-    "PlayerMale_Pants": ["DETALES|Trusy_DETALES"],
-    "PlayerMale_Pants2": ["DETALES|Trusy_DETALES_v2"],
-    "PlayerMale_PantsSmall": ["DETALES|Trusy_small_DETALES"],
-    "PlayerMale_Turban": ["DETALES|Turban_DETALES"],
-    "PlayerMale_Helmet": ["DETALES|Shlem_DETALES"],
-    "PlayerMale_Headband": ["DETALES|Powjazka_green_DETALES"],
-    "PlayerMale_Crown": ["DETALES|Korona_DETALES"],
-    "PlayerMale_FaceScarf": ["DETALES|Sharfik_face_DETALES"],
-    "PlayerMale_ChestScarf": ["DETALES|Sharf_grud_DETALES"],
+    "PlayerMale_Pants": ["DETALES|Trusy_DETALES_v2"],
 }
 
 
@@ -151,7 +121,7 @@ def build_textures():
         if key in done:
             continue
         done.add(key)
-        size = BODY_SIZE if normal_map else CLOTH_SIZE
+        size = SIZES.get(key, SIZE)
         c = load(UNITY + colour_map)
         size = min(size, c.shape[0])
         assert c.shape[0] == c.shape[1] and c.shape[0] % size == 0, (colour_map, c.shape)
@@ -178,7 +148,7 @@ import maya.api.OpenMaya as om  # noqa: E402
 import asset_dress  # noqa: E402
 from maya_scenesetup import colour  # noqa: E402
 
-BANNED = pc.BANNED + ("srcPM:", "Lugal", "photo_2024", "PMhold_", "asHeldName")
+BANNED = pc.BANNED + ("srcPM:", "Lugal", "CodeCraft", "photo_2024", "PMhold_", "asHeldName")
 TEMPLATE = os.path.join(ASSETS, "manny_skeleton_template.json")
 SIDES = (("r", "Right_"), ("l", "Left_"))
 
@@ -475,24 +445,6 @@ def build_rig():
         keys.append(key)
         _m, engine = _material(key)
         cmds.sets(cmds.listRelatives(t, shapes=True, noIntermediate=True, fullPath=True), edit=True, forceElement=engine)
-    # the head switch: every head mesh shown by its number
-    cmds.addAttr(main, longName="head", attributeType="enum", enumName="Head 1:Head 2:Head 3", defaultValue=0,
-                 keyable=False)
-    cmds.setAttr(main + ".head", channelBox=True)
-    for i, head in enumerate(HEADS):
-        for leaf, t in meshes.items():
-            if leaf.startswith(head + "_"):
-                cond = cmds.createNode("condition", name=leaf + "_headCondition", skipSelect=True)
-                cmds.connectAttr(main + ".head", cond + ".firstTerm")
-                cmds.setAttr(cond + ".secondTerm", i)
-                cmds.setAttr(cond + ".colorIfTrueR", 1.0)
-                cmds.setAttr(cond + ".colorIfFalseR", 0.0)
-                cmds.connectAttr(cond + ".outColorR", t + ".visibility", force=True)
-    for i, head in enumerate(HEADS):
-        cmds.setAttr(main + ".head", i)
-        shown = sorted(l for l, t in meshes.items() if l.startswith("HEAD") and cmds.getAttr(t + ".visibility"))
-        assert shown and all(l.startswith(head + "_") for l in shown), (head, shown)
-    cmds.setAttr(main + ".head", 0)
     size_controls()
     for t in meshes.values():
         for a in ("tx", "ty", "tz", "rx", "ry", "rz", "sx", "sy", "sz"):
@@ -536,7 +488,7 @@ def build_skeleton():
         leaf = pc.leaf(t)
         for plug in cmds.listConnections(t + ".visibility", s=True, d=False, plugs=True) or []:
             cmds.disconnectAttr(plug, t + ".visibility")
-        cmds.setAttr(t + ".visibility", not leaf.startswith(("HEAD2", "HEAD3")))
+        cmds.setAttr(t + ".visibility", 1)
         cmds.parent(t, "|" + GROUP)
     cmds.delete("|Group")
     kinds = pc.drop_unused(["|Root", "|" + GROUP])

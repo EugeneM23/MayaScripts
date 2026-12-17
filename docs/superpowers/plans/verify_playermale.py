@@ -2,13 +2,13 @@
 
     mayapy verify_playermale.py <a UE clip .fbx>
 
-mayapy STANDALONE, an empty scene, 2026-12-09 (spec docs/superpowers/specs/2026-12-09-playermale-native-design.md):
+mayapy STANDALONE, an empty scene, 2026-12-09 (the short-legged SK_LugalShort.fbx since 2026-12-17) (spec docs/superpowers/specs/2026-12-09-playermale-native-design.md):
 
-1. both rows in the catalog and the grid, textured, the portrait; 18 clothing rows with their icons;
+1. both rows in the catalog and the grid, textured, the portrait; his clothing row (the pants) with its icon;
 2. «PlayerMale [rig]» added twice and «Manny [rig]» once, each in its own namespace;
-3. his own 57 joints + weapon_r / weapon_l, names and parents as v6's, skin at its bind, textured,
-   the head switch on Main (Head 1 shown);
-4. every vertex of the body and the first head x10 of where the FBX puts it, at the bind;
+3. his own 57 joints + weapon_r / weapon_l, names and parents as the FBX's, skin at its bind, textured,
+   the body, the head and the hair shown;
+4. every vertex of the body, the head and the hair x10 of where the FBX puts it, at the bind;
 5. the weapon sockets in UE's convention; a Long Sword at zero grip in the right fist, its blade along
    the fist's grip line, driving weapon_r;
 6-7. a UE clip through the Retarget button: his limb bones pointing as the clip's, his lengths kept,
@@ -16,7 +16,7 @@ mayapy STANDALONE, an empty scene, 2026-12-09 (spec docs/superpowers/specs/2026-
 8. the Unity export of the take: his bones by name, parent and orient as v6's, translations at 1/10,
    the scene exactly as it was (names back, nothing of the copy left);
 9. the Unity export of the bare skeleton row: every joint's rest local as v6's to 1e-4;
-10. a clothing row (an outfit in three materials) worn: rewired, its own textures relinked;
+10. the pants worn: rewired, its own textures relinked;
 11. a Pose Library pose saved off him at a frame and put back onto his second rig at rest;
 12. the FK/IK switch on his right arm keeps the hand;
 13. Delete character through the body leaves nothing.
@@ -40,7 +40,7 @@ for p in ("matrixNodes", "quatNodes", "fbxmaya"):
     except Exception:                                                   # noqa: BLE001
         pass
 CLIP = sys.argv[1].replace("\\", "/")
-V6 = os.path.join(REPO, "sources", "playermale", "PlayerMale_v6.fbx").replace("\\", "/")
+V6 = os.path.join(REPO, "sources", "playermale", "SK_LugalShort.fbx").replace("\\", "/")
 FAILS = []
 # his bone for a UE one, for the gates that compare with the clip
 HIS = {"upperarm_r": "Right_Arm", "lowerarm_l": "Left_ForeArm", "lowerarm_r": "Right_ForeArm",
@@ -156,7 +156,7 @@ nodes = import_fbx(V6, "v6")
 V = locals_of(bones_of([n for n in nodes if n.split("|")[-1] == "v6:Root"][0]))
 v6_points = {}
 for n in nodes:
-    if cmds.nodeType(n) == "transform" and n.split(":")[-1] in ("Body", "Head1"):
+    if cmds.nodeType(n) == "transform" and n.split(":")[-1] in ("Body", "Head_3", "Hair3"):
         v6_points[n.split(":")[-1]] = points(n)
 drop(nodes, "v6")
 
@@ -164,7 +164,7 @@ rig_row, skel_row = catalog.character_by_key("PlayerMale_Rig"), catalog.characte
 clothes = [e for e in catalog.ARMOR if e.key.startswith("PlayerMale_")]
 gate(1, rig_row and skel_row and rig_row.textured and skel_row.textured
      and catalog.character_for("PlayerMale", "rig") == rig_row and os.path.isfile(catalog.portrait_path("PlayerMale"))
-     and len(clothes) == 18 and all(os.path.isfile(catalog.armor_icon_path(e.key)) for e in clothes)
+     and len(clothes) == 1 and all(os.path.isfile(catalog.armor_icon_path(e.key)) for e in clothes)
      and all(os.path.isfile(e.path) and e.texture == catalog.OWN for e in clothes),
      "rows %s / %s textured, the portrait, %d clothing rows with icons" % (
          rig_row and rig_row.label, skel_row and skel_row.label, len(clothes)))
@@ -181,19 +181,20 @@ n_sk, err = bind_error("PlayerMale_Rig:")
 files = set(cmds.getAttr(f + ".fileTextureName") for f in cmds.ls("PlayerMale_Rig:*", type="file"))
 main = cmds.ls("PlayerMale_Rig:Main")[0]
 heads = dict((h, cmds.getAttr(cmds.ls("PlayerMale_Rig:%s_*" % h, type="transform")[0] + ".visibility"))
-             for h in ("HEAD1", "HEAD2", "HEAD3"))
-gate(3, len(H) == 59 and same and "weapon_r" in H and "weapon_l" in H and n_sk == 13 and err < 1e-4
-     and len(files) == 8 and all(os.path.isfile(f) for f in files) and cmds.getAttr(main + ".head") == 0
-     and heads == {"HEAD1": True, "HEAD2": False, "HEAD3": False},
+             for h in ("HEAD3", "HAIR3"))
+gate(3, len(H) == 59 and same and "weapon_r" in H and "weapon_l" in H and n_sk == 8 and err < 1e-4
+     and len(files) == 6 and all(os.path.isfile(f) for f in files) and not cmds.attributeQuery("head", node=main, exists=True)
+     and heads == {"HEAD3": True, "HAIR3": True},
      "%d joints, v6's names and parents: %s; %d skins at their bind (%.1e); %d images on disk; heads %s"
      % (len(H), same, n_sk, err, len(files), heads))
 
 worst = 0.0
 for leaf, want in v6_points.items():
-    mesh = cmds.ls("PlayerMale_Rig:" + ("Body" if leaf == "Body" else "HEAD1_Head1"), type="transform", long=True)[0]
+    mesh = cmds.ls("PlayerMale_Rig:" + {"Body": "Body", "Head_3": "HEAD3_Head_3", "Hair3": "HAIR3_Hair3"}[leaf],
+                   type="transform", long=True)[0]
     got = points(mesh)
     worst = max(worst, max((got[i] - want[i] * 10.0).length() for i in range(len(want))))
-gate(4, worst < 1e-3, "the body and the first head x10 of v6's, every vertex to %.2e cm" % worst)
+gate(4, worst < 1e-3 and len(v6_points) == 3, "the body, the head and the hair x10 of the FBX's, every vertex to %.2e cm" % worst)
 
 
 def grip(B, side):
@@ -297,20 +298,20 @@ worst = max(max((loc[k][1] - V[k][1]).length(), max(abs(a - b) for a, b in zip(l
 gate(9, info.get("layout") == "unity" and worst < 1e-3,
      "the skeleton row to Unity: every joint's rest translate / orient / rotate as v6's to %.2e" % worst)
 
-# 10: an outfit in three materials, worn
+# 10: the pants, worn
 cmds.file(new=True, force=True)
 character.add_character(rig_row)
 rig = maya_rigs.rigs()[0]
-outfit = catalog.armor_by_key("PlayerMale_Outfit3")
+outfit = catalog.armor_by_key("PlayerMale_Pants")
 line = armor.equip(rig.skeleton_root, outfit)
 print("   ", line)
 worn = armor.worn(rig.skeleton_root)
 images = set()
 for n in cmds.ls(type="file"):
-    if "Outfit3" in cmds.getAttr(n + ".fileTextureName") or "Spikes" in cmds.getAttr(n + ".fileTextureName"):
+    if "Details" in cmds.getAttr(n + ".fileTextureName"):
         images.add(cmds.getAttr(n + ".fileTextureName"))
-gate(10, "PlayerMale_Outfit3" in worn and len(images) == 3 and all(os.path.isfile(i) for i in images),
-     "Outfit 3 worn (%s), its three images on disk: %s" % (sorted(worn), sorted(os.path.basename(i) for i in images)))
+gate(10, "PlayerMale_Pants" in worn and len(images) == 2 and all(os.path.isfile(i) for i in images),
+     "the pants worn (%s), its images on disk: %s" % (sorted(worn), sorted(os.path.basename(i) for i in images)))
 
 # 11: a pose card off him onto his second rig
 cmds.file(new=True, force=True)

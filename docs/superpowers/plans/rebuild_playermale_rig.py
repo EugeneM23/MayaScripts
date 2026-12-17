@@ -10,7 +10,7 @@ the eight game joints whose names AdvancedSkeleton's fit joints carry held for t
 the fit's ends from the bare head and foot, every AS deformation joint driving its game twin by
 point + orient + scale -mo, Root <- Main, FK controls on the bones' axes, IK ends on AS's own frames,
 the hands on the animator's 2026-09-05 frame, the finger SDK axes calibrated.  Then the house rules:
-Main's ring at Manny's size, the meshes in Group|Geometry, the clothing pieces left to the armor rows.
+Main's ring at Manny's size, the meshes in Group|Geometry, the pants left to their armor row.
 weapon_r / weapon_l are no AS joint: they ride their hands as Manny's do.
 """
 import os
@@ -21,7 +21,7 @@ PLANS = "C:/!!!Work/MayaScripts/docs/superpowers/plans"
 SRC = "C:/!!!Work/MayaScripts/sources/playermale"
 IN = globals().get("IN", SRC + "/PlayerMale_Source.mb")
 OUT = globals().get("OUT", SRC + "/PlayerMale_RigBuilt.mb")
-KEEP = ("Body", "HEAD1_", "HEAD2_", "HEAD3_")
+KEEP = ("Body", "HEAD3_", "HAIR3_")    # SK_LugalShort (2026-12-17): the body, the head, the hair
 
 for p in ("matrixNodes", "quatNodes"):
     try:
@@ -38,7 +38,7 @@ P = PLANS + "/as_playermale_rig_procedure.py"
 g = {"__name__": "playermale_rig", "__file__": P}
 exec(compile(open(P, encoding="utf-8").read(), P, "exec"), g)
 g["UNIT"] = 10.0
-g["HEAD_MESH"] = "|MESH|HEAD1_Head1"
+g["HEAD_MESH"] = "|MESH|HEAD3_Head_3"
 g["FOOT_MESH"] = "|MESH|Body"
 C = PLANS + "/as_creep_rig_procedure.py"
 c = {"__name__": "creep_rig_helpers", "__file__": C}

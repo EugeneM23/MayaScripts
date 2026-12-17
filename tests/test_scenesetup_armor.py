@@ -224,15 +224,11 @@ class ClothingRows(unittest.TestCase):
                           "Playerchar_Shield", "Playerchar_Pants",
                           "MainHero_Helmet", "MainHero_Chainmail", "MainHero_Shoulders",
                           "MainHero_Chains", "MainHero_Cape", "MainHero_Skirt",
-                          "PlayerMale_Hair1", "PlayerMale_Hair2", "PlayerMale_Hair3", "PlayerMale_Hair4",
-                          "PlayerMale_Outfit1", "PlayerMale_Outfit2", "PlayerMale_Outfit3", "PlayerMale_Outfit4",
-                          "PlayerMale_Skirt", "PlayerMale_Pants", "PlayerMale_Pants2", "PlayerMale_PantsSmall",
-                          "PlayerMale_Turban", "PlayerMale_Helmet", "PlayerMale_Headband", "PlayerMale_Crown",
-                          "PlayerMale_FaceScarf", "PlayerMale_ChestScarf"])
+                          "PlayerMale_Pants"])
 
     def test_an_own_textures_row_needs_no_image_of_its_own(self):
         """2026-12-09: catalog.OWN - the asset's own materials, relinked on Equip; nothing to miss."""
-        row = catalog.armor_by_key("PlayerMale_Outfit3")
+        row = catalog.armor_by_key("PlayerMale_Pants")
         self.assertEqual(row.texture, catalog.OWN)
         self.assertEqual(catalog.missing(row), "")
 

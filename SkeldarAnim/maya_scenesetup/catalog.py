@@ -159,10 +159,12 @@ CHARACTERS = [
     # SK_Brute_proto11's (make_fighter_reskin.py: the same skeleton, the jaw onto its turn).
     Character("Fighter_Rig", "Fighter [rig]", "Fighter_Rig.ma", "rig", model="Fighter"),
     # PlayerMale (2026-12-09, «нужно интегрировать персонажа в наш пайплайн»): the Lugal hero out of
-    # the Unity project (PlayerMale_v6.fbx), on HIS OWN skeleton - Unity's Humanoid avatar maps it by
-    # bone name - 57 joints `Root > Hip > Spine1..4 ...` plus weapon_r / weapon_l in UE's axes, at x10
-    # (175 cm; the Unity export divides again). His own AdvancedSkeleton rig by the 2026-09-05
-    # procedure, a head switch on Main (Head 1..3), his Unity textures. Built by
+    # the Unity project, on HIS OWN skeleton - Unity's Humanoid avatar maps it by bone name - 57 joints
+    # `Root > Hip > Spine1..4 ...` plus weapon_r / weapon_l in UE's axes, at x10 (the Unity export
+    # divides again). Since 2026-12-17 (« модель Лугаля с короткими ногами нужно заменить») the
+    # short-legged SK_LugalShort.fbx in place of PlayerMale_v6.fbx: the same joints, shorter thighs and
+    # shins; the body, head 3 and hair 3 with its beard, in its Unity textures. His own
+    # AdvancedSkeleton rig by the 2026-09-05 procedure. Built by
     # docs/superpowers/plans/make_playermale_assets.py + rebuild_playermale_rig.py from
     # sources/playermale/. Spec 2026-12-09-playermale-native-design.md.
     Character("PlayerMale_Rig", "PlayerMale [rig]", "PlayerMale_Rig.ma", "rig",
@@ -201,7 +203,7 @@ CHARACTERS = [
               textured=True, model="Swordman"),
     # The Fighter without his rig (2026-11-11): |root with his 82 joints, |Fighter_Body beside it.
     Character("Fighter", "Fighter [skeleton]", "Fighter_Skeleton.ma", "skeleton", model="Fighter"),
-    # PlayerMale without his rig (2026-12-09): |Root with his 59 joints, the body and heads beside it.
+    # PlayerMale without his rig (2026-12-09): |Root with his 59 joints, the body, head and hair beside it.
     Character("PlayerMale", "PlayerMale [skeleton]", "PlayerMale_Skeleton.ma", "skeleton",
               textured=True, model="PlayerMale"),
     # 68 joints, exported once from /Game/SwordAnimsetPro/UE4_Mannequin/
@@ -508,44 +510,12 @@ ARMOR = [
           "spine_03", "back", _asset_path("MainHero/MainHero_Outfit_Color.jpg"), SKINNED),
     Armor("MainHero_Skirt", "Hero Skirt", _asset_path("Armor/MainHero_Skirt.ma"),
           "pelvis", "waist", _asset_path("MainHero/MainHero_Outfit_Color.jpg"), SKINNED),
-    # PlayerMale's hair, outfits and details (2026-12-09), each in the materials its asset carries
-    # (catalog.OWN: an outfit wears two or three maps). Built by make_playermale_assets.py armor <key>.
-    Armor("PlayerMale_Hair1", "PlayerMale Hair 1", _asset_path("Armor/PlayerMale_Hair1.ma"),
-          "Head", "pm_hair", OWN, SKINNED),
-    Armor("PlayerMale_Hair2", "PlayerMale Hair 2", _asset_path("Armor/PlayerMale_Hair2.ma"),
-          "Head", "pm_hair", OWN, SKINNED),
-    Armor("PlayerMale_Hair3", "PlayerMale Hair 3", _asset_path("Armor/PlayerMale_Hair3.ma"),
-          "Head", "pm_hair", OWN, SKINNED),
-    Armor("PlayerMale_Hair4", "PlayerMale Hair 4", _asset_path("Armor/PlayerMale_Hair4.ma"),
-          "Head", "pm_hair", OWN, SKINNED),
-    Armor("PlayerMale_Outfit1", "PlayerMale Outfit 1", _asset_path("Armor/PlayerMale_Outfit1.ma"),
-          "Spine3", "pm_outfit", OWN, SKINNED),
-    Armor("PlayerMale_Outfit2", "PlayerMale Outfit 2", _asset_path("Armor/PlayerMale_Outfit2.ma"),
-          "Spine3", "pm_outfit", OWN, SKINNED),
-    Armor("PlayerMale_Outfit3", "PlayerMale Outfit 3", _asset_path("Armor/PlayerMale_Outfit3.ma"),
-          "Spine3", "pm_outfit", OWN, SKINNED),
-    Armor("PlayerMale_Outfit4", "PlayerMale Outfit 4", _asset_path("Armor/PlayerMale_Outfit4.ma"),
-          "Spine3", "pm_outfit", OWN, SKINNED),
-    Armor("PlayerMale_Skirt", "PlayerMale Skirt", _asset_path("Armor/PlayerMale_Skirt.ma"),
-          "Hip", "pm_skirt", OWN, SKINNED),
+    # PlayerMale's pants (2026-12-17): the short-legged Lugal's hidden Trusy_DETALES_v2, in its own
+    # materials (catalog.OWN). Built by make_playermale_assets.py armor <key>. The 2026-12-09 rows of the
+    # long-legged model (four hairs, four outfits, the skirt, three pants, the headwear, the scarves) left
+    # with it.
     Armor("PlayerMale_Pants", "PlayerMale Pants", _asset_path("Armor/PlayerMale_Pants.ma"),
           "Hip", "pm_pants", OWN, SKINNED),
-    Armor("PlayerMale_Pants2", "PlayerMale Pants 2", _asset_path("Armor/PlayerMale_Pants2.ma"),
-          "Hip", "pm_pants", OWN, SKINNED),
-    Armor("PlayerMale_PantsSmall", "PlayerMale Small Pants", _asset_path("Armor/PlayerMale_PantsSmall.ma"),
-          "Hip", "pm_pants", OWN, SKINNED),
-    Armor("PlayerMale_Turban", "PlayerMale Turban", _asset_path("Armor/PlayerMale_Turban.ma"),
-          "Head", "pm_headwear", OWN, SKINNED),
-    Armor("PlayerMale_Helmet", "PlayerMale Helmet", _asset_path("Armor/PlayerMale_Helmet.ma"),
-          "Head", "pm_headwear", OWN, SKINNED),
-    Armor("PlayerMale_Headband", "PlayerMale Headband", _asset_path("Armor/PlayerMale_Headband.ma"),
-          "Head", "pm_headwear", OWN, SKINNED),
-    Armor("PlayerMale_Crown", "PlayerMale Crown", _asset_path("Armor/PlayerMale_Crown.ma"),
-          "Head", "pm_headwear", OWN, SKINNED),
-    Armor("PlayerMale_FaceScarf", "PlayerMale Face Scarf", _asset_path("Armor/PlayerMale_FaceScarf.ma"),
-          "Head", "pm_face", OWN, SKINNED),
-    Armor("PlayerMale_ChestScarf", "PlayerMale Chest Scarf", _asset_path("Armor/PlayerMale_ChestScarf.ma"),
-          "Spine3", "pm_scarf", OWN, SKINNED),
 ]
 
 

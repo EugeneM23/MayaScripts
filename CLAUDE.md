@@ -19198,3 +19198,23 @@ else clothing; **weapon bones as in UE5's skeleton**. Then «Делай все �
   - After: the weapon bones 0.000 deg off the clip's on both roads, his palms 0.88, every finger 0.000, the sword
     on his own socket (10.71 cm from the hand) through the take. `verify_playermale.py` **15/15** (gates 14, 15),
     `verify_skeleton_conventions.py` 122/122, `tests/test_playermale.WeaponOffset`.
+- **…replaced by the short-legged Lugal, SK_LugalShort** (2026-12-17, «модель Лугаля с короткими ногами нужно
+  заменить ... та что есть сейчас ее нужно удалить. меняем и риг и скелет»; asked: the 18 clothing rows of the
+  long-legged model removed, the hair in the rig). Source
+  `CodeCraft_Character3D/Assets/Game/Models/Characters/Lugal/SK_LugalShort.fbx`, copied to
+  `sources/playermale/` in place of `PlayerMale_v6.fbx` (which was that folder's `SK_Lugal.fbx`). **Measured
+  first**: the same 57 joints, names, parents, orients and rotates; only the legs differ - every joint above the
+  hips 12.3 cm lower (x10), the knees 7 and the ankles 1.5 cm in. Meshes: Body, HEAD3 (head, eyes, lashes),
+  HAIR3 (hair, beard `Boroda2`, moustache `Usy2`) shown, `DETALES|Trusy_DETALES_v2` hidden; four Unity
+  materials (`MT_Lugal*`, URP Lit opaque, colour + OpenGL normal each, no alpha used).
+  - `make_playermale_assets.py`: `MATERIALS` the four (`Body`, `Head`, `Hair`, `Details`, each with its normal
+    map; head 2048, the rest 1024, read from the CodeCraft project's `Textures/`), no head switch on Main any
+    more, `PIECES` the pants alone (`PlayerMale_Pants`, slot `pm_pants`); `rebuild_playermale_rig.py` keeps
+    Body + HEAD3_ + HAIR3_ and fits the head end from `HEAD3_Head_3`. The rig rebuilt in a disposable GUI Maya
+    (port 7067, killed after): 44 fit joints on their bones, 169 constraints, bind drift 7e-7. Portrait,
+    the pants' icon and `character_skeletons.json` made again. Gone: the 17 other PlayerMale armor rows, their
+    `.ma` and icons, the old maps (all in git before this).
+  - Proof: `verify_playermale.py <AS_2HS_Walk_Loop_F>` **15/15 mayapy standalone** (gate 3: 8 skins, 6 images,
+    head and hair shown, no `Main.head`; gate 4: body, head and hair x10 of the FBX's to 1.9e-5 cm; the
+    retarget 0.127 deg / lengths 0.0034 cm; both Unity exports; the pants worn). **Not seen in a GUI Maya
+    hub.** A PlayerMale added before this is the long-legged one: re-add it.

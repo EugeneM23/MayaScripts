@@ -1,6 +1,6 @@
 //Maya ASCII 2027 scene
 //Name: PlayerMale_Pants.ma
-//Last modified: Wed, Dec 09, 2026 02:55:59 PM
+//Last modified: Thu, Dec 17, 2026 05:06:59 PM
 //Codeset: 1252
 requires maya "2027";
 currentUnit -l centimeter -a degree -t film;
@@ -9,14 +9,14 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Pro v2009 (Build: 26300)";
-fileInfo "UUID" "564A3198-4D87-7E51-3D19-36A76820616D";
+fileInfo "UUID" "80C7275B-40A1-72FA-9100-75A5B57CCAE8";
 createNode transform -s -n "persp";
-	rename -uid "06BBBD0C-4FF3-30CE-E48B-A2A1A747B6F3";
+	rename -uid "4F28A580-4CC8-A02D-F774-1491B6CD421F";
 	setAttr ".v" no;
 	setAttr ".t" -type "double3" 28 21 28 ;
 	setAttr ".r" -type "double3" -27.938352729602379 44.999999999999972 -5.172681101354183e-14 ;
 createNode camera -s -n "perspShape" -p "persp";
-	rename -uid "F181BF91-4F37-988A-4852-A881FFE3AC30";
+	rename -uid "8CE87B2C-42ED-C6E0-712C-32BF799B5D04";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999993;
 	setAttr ".coi" 44.82186966202994;
@@ -25,12 +25,12 @@ createNode camera -s -n "perspShape" -p "persp";
 	setAttr ".man" -type "string" "persp_mask";
 	setAttr ".hc" -type "string" "viewSet -p %camera";
 createNode transform -s -n "top";
-	rename -uid "8F5B72FA-4DDE-1B18-EBA0-20A29DD3AC95";
+	rename -uid "B4ACBDC7-40E7-A4AF-838D-FEA836D4BBEB";
 	setAttr ".v" no;
 	setAttr ".t" -type "double3" 0 1000.1 0 ;
 	setAttr ".r" -type "double3" -90 0 0 ;
 createNode camera -s -n "topShape" -p "top";
-	rename -uid "59B785EF-4A6F-C68B-EA64-90947E1C54A1";
+	rename -uid "19481169-4C53-8883-EE30-9E96C4F92FCD";
 	setAttr -k off ".v" no;
 	setAttr ".rnd" no;
 	setAttr ".coi" 1000.1;
@@ -41,11 +41,11 @@ createNode camera -s -n "topShape" -p "top";
 	setAttr ".hc" -type "string" "viewSet -t %camera";
 	setAttr ".o" yes;
 createNode transform -s -n "front";
-	rename -uid "805D97AC-433E-E1BB-CEBF-7BBCC198097A";
+	rename -uid "9EC2A93D-4D8E-D098-AD09-95B6E5913073";
 	setAttr ".v" no;
 	setAttr ".t" -type "double3" 0 0 1000.1 ;
 createNode camera -s -n "frontShape" -p "front";
-	rename -uid "F4C9FA49-4364-A320-41E8-00AEEBC0655B";
+	rename -uid "30953EF8-4805-DE15-8580-20845BD53B1A";
 	setAttr -k off ".v" no;
 	setAttr ".rnd" no;
 	setAttr ".coi" 1000.1;
@@ -56,12 +56,12 @@ createNode camera -s -n "frontShape" -p "front";
 	setAttr ".hc" -type "string" "viewSet -f %camera";
 	setAttr ".o" yes;
 createNode transform -s -n "side";
-	rename -uid "AB0FB708-4D26-31F1-CB11-CB985D95CC42";
+	rename -uid "EBA69ACA-406F-C066-9E4F-9DB0CFE10B42";
 	setAttr ".v" no;
 	setAttr ".t" -type "double3" 1000.1 0 0 ;
 	setAttr ".r" -type "double3" 0 90 0 ;
 createNode camera -s -n "sideShape" -p "side";
-	rename -uid "04CADE33-4F94-539B-C000-44A61D7012BF";
+	rename -uid "509BED3C-4F80-A7C6-03BF-71A62757FEE2";
 	setAttr -k off ".v" no;
 	setAttr ".rnd" no;
 	setAttr ".coi" 1000.1;
@@ -72,7 +72,7 @@ createNode camera -s -n "sideShape" -p "side";
 	setAttr ".hc" -type "string" "viewSet -s %camera";
 	setAttr ".o" yes;
 createNode joint -n "Root";
-	rename -uid "3FEEB999-4512-8E45-CD71-0FA6E89CE5DF";
+	rename -uid "854C3415-4FE3-250B-74E5-E28B696A8F7E";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -83,21 +83,21 @@ createNode joint -n "Root";
 	setAttr ".bps" -type "matrix" 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1;
 	setAttr -k on ".liw";
 createNode joint -n "Hip" -p "Root";
-	rename -uid "3040C5A5-4D36-D859-D6BD-DAA0C4DF005C";
+	rename -uid "4347B328-4847-A874-EB7A-8EA71E0FFB4C";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 0 112.07405090332031 -8.3266726846886741e-15 ;
+	setAttr ".t" -type "double3" 0 99.765443801879883 -8.3266726846886741e-15 ;
 	setAttr ".r" -type "double3" 2.8249000307521015e-30 -1.6949400184512609e-29 -3.1805546814635168e-15 ;
 	setAttr ".jo" -type "double3" 90.000000000000014 -15.862197751214637 89.999999999999758 ;
 	setAttr ".pa" -type "double3" 2.8249000307521015e-30 -1.6949400184512609e-29 -3.1805546814635168e-15 ;
 	setAttr ".bps" -type "matrix" 4.1078251911130792e-15 0.9619218513014629 0.27332462748308345 0
 		 -9.9920072216264108e-16 -0.27332462748308362 0.9619218513014629 0 1 -4.2188474935755956e-15 -2.2204460492503131e-16 0
-		 0 112.07405090332031 -8.3266726846886741e-15 1;
+		 0 99.765443801879883 -8.3266726846886741e-15 1;
 	setAttr -k on ".liw";
 createNode joint -n "Spine1" -p "Hip";
-	rename -uid "59BD292F-477D-7F13-558D-D9A3238FBFDD";
+	rename -uid "B0373ADB-49BE-B069-349E-6AA383D72612";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -110,10 +110,10 @@ createNode joint -n "Spine1" -p "Hip";
 	setAttr -av ".is";
 	setAttr ".pa" -type "double3" -10.459012485196006 1.0560357589036341e-16 13.35133904263359 ;
 	setAttr ".bps" -type "matrix" 4.2245129778242103e-15 1 1.27675647831893e-15 0 1.616167816421566e-16 -1.4432899320127035e-15 0.99999999999999989 0
-		 1 -4.2188474935755956e-15 -2.2204460492503131e-16 0 4.4397677284375945e-14 122.0448006844704 2.8331318869330886 1;
+		 1 -4.2188474935755956e-15 -2.2204460492503131e-16 0 4.4397677284375945e-14 109.73619358302997 2.8331318869330886 1;
 	setAttr -k on ".liw";
 createNode joint -n "Spine2" -p "Spine1";
-	rename -uid "4EA8724A-4612-D10D-AD65-C1B5B907E8D3";
+	rename -uid "3D107F86-4DF6-1DF4-D4F8-7EB89D0EB01A";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -126,10 +126,10 @@ createNode joint -n "Spine2" -p "Spine1";
 	setAttr ".pa" -type "double3" -10.459012485196006 1.9196763509519207e-16 13.35133904263359 ;
 	setAttr ".bps" -type "matrix" 4.2245129778242135e-15 1.0000000000000007 1.2767564783189308e-15 0
 		 1.616167816421567e-16 -1.4432899320127045e-15 1.0000000000000004 0 1 -4.2188474935755956e-15 -2.2204460492503131e-16 0
-		 8.4469551433487427e-14 131.32256762744831 2.8331318869330926 1;
+		 8.4469551433487427e-14 119.01396052600788 2.8331318869330926 1;
 	setAttr -k on ".liw";
 createNode joint -n "Spine3" -p "Spine2";
-	rename -uid "1D87558B-4635-E734-ECED-8B8E4F7ED3B0";
+	rename -uid "978AC508-4777-46E6-B41C-34A3B1B791BB";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -140,10 +140,10 @@ createNode joint -n "Spine3" -p "Spine2";
 	setAttr ".pa" -type "double3" -10.459012485196006 8.4260058351195493e-15 13.35133904263359 ;
 	setAttr ".bps" -type "matrix" 4.1961933589929152e-15 0.99649612555898992 -0.083638936781395321 0
 		 5.1438427061615096e-16 0.083638936781395168 0.9964961255589897 0 1 -4.2188474935755956e-15 -2.2204460492503131e-16 0
-		 1.2396278523876531e-13 140.67115621330188 2.833131886933105 1;
+		 1.2396278523876531e-13 128.36254911186145 2.833131886933105 1;
 	setAttr -k on ".liw";
 createNode joint -n "Spine4" -p "Spine3";
-	rename -uid "9FE195EC-40B9-150C-14F1-8FA87F284945";
+	rename -uid "E1A2724D-46E2-2CFA-84B6-0895010797E1";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -157,10 +157,10 @@ createNode joint -n "Spine4" -p "Spine3";
 	setAttr ".pa" -type "double3" -10.459012485196006 1.7148459129174054e-16 13.35133904263359 ;
 	setAttr ".bps" -type "matrix" 4.1540225971883876e-15 0.98897830023828648 -0.14806053376166733 0
 		 7.8531913637819115e-16 0.14806053376166722 0.98897830023828626 0 1 -4.2188474935755956e-15 -2.2204460492503131e-16 0
-		 1.6502872640277556e-13 150.25676423117648 2.0285827848796303 1;
+		 1.6502872640277556e-13 137.94815712973605 2.0285827848796303 1;
 	setAttr -k on ".liw";
 createNode joint -n "Neck" -p "Spine4";
-	rename -uid "A3C4F43E-4C18-ED81-E99F-41BA594CF64B";
+	rename -uid "25E3D285-43EF-333B-5EE6-829FABD04DF7";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -173,10 +173,10 @@ createNode joint -n "Neck" -p "Spine4";
 	setAttr -av ".is";
 	setAttr ".bps" -type "matrix" 4.2245129778242111e-15 1.0000000000000002 2.2204460492503131e-16 0
 		 1.6161678164216123e-16 -3.6082248300317588e-16 0.99999999999999989 0 1 -4.2188474935755956e-15 -2.2204460492503131e-16 0
-		 2.4576149471976669e-13 171.52942360996394 -1.1561597937942447 1;
+		 2.4576149471976669e-13 159.22081650852351 -1.1561597937942447 1;
 	setAttr -k on ".liw";
 createNode joint -n "Head" -p "Neck";
-	rename -uid "38E5EC41-425A-4512-483B-728C7FA961D6";
+	rename -uid "0D753AE1-413E-9B73-49E4-4BA19C1D7B29";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -186,10 +186,10 @@ createNode joint -n "Head" -p "Neck";
 	setAttr ".jo" -type "double3" 0 0 85.229983168946731 ;
 	setAttr ".bps" -type "matrix" 5.1235215507006045e-16 0.083156362184657606 0.99653651183898639 0
 		 -4.1964419635101151e-15 -0.99653651183898673 0.083156362184657717 0 1 -4.2188474935755956e-15 -2.2204460492503131e-16 0
-		 2.855873311430688e-13 180.90920330642848 -1.1561597937942441 1;
+		 2.855873311430688e-13 168.60059620498805 -1.1561597937942441 1;
 	setAttr -k on ".liw";
 createNode joint -n "Jaw" -p "Head";
-	rename -uid "A8B70E3C-48FD-3DB6-20ED-96B78D6C5F17";
+	rename -uid "452B8A0D-4D8D-F2B6-42F3-DD8C912A8506";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -200,10 +200,10 @@ createNode joint -n "Jaw" -p "Head";
 	setAttr -av ".is";
 	setAttr ".bps" -type "matrix" 5.1235215507006045e-16 0.083156362184657606 0.99653651183898639 0
 		 -4.1964419635101151e-15 -0.99653651183898673 0.083156362184657717 0 1 -4.2188474935755956e-15 -2.2204460492503131e-16 0
-		 2.8613375526064045e-13 181.45547092187707 5.3902500024989148 1;
+		 2.8613375526064045e-13 169.14686382043664 5.3902500024989148 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Eye" -p "Head";
-	rename -uid "4CD629D1-4F2C-50EE-1950-1A9640D60F34";
+	rename -uid "C39C251A-43A1-451D-3EF8-5A852C16208B";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -213,10 +213,10 @@ createNode joint -n "Right_Eye" -p "Head";
 	setAttr ".s" -type "double3" 1.0000000000000002 1 0.99999999999999978 ;
 	setAttr ".bps" -type "matrix" 5.1235215507006055e-16 0.08315636218465762 0.99653651183898662 0
 		 -4.1964419635101151e-15 -0.99653651183898673 0.083156362184657717 0 0.99999999999999978 -4.2188474935755949e-15 -2.2204460492503126e-16 0
-		 -3.3178648352619788 188.67504531147563 6.2317230449025782 1;
+		 -3.3178648352619788 176.3664382100352 6.2317230449025782 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Eye" -p "Head";
-	rename -uid "6C0EC71B-4AA8-1394-1F57-ECBFEECE318C";
+	rename -uid "8BBA9178-4CE8-AA6F-08F4-05A96CC4A723";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -227,10 +227,10 @@ createNode joint -n "Left_Eye" -p "Head";
 	setAttr ".jo" -type "double3" 7.016709298534876e-15 -1.2443917373832185e-13 180 ;
 	setAttr ".bps" -type "matrix" -5.1235215507006104e-16 -0.083156362184657745 -0.99653651183898662 0
 		 4.1964419635101159e-15 0.99653651183898695 -0.083156362184657856 0 1 -4.2188474935755956e-15 -2.2204460492503131e-16 0
-		 3.3178600668910363 188.67500437548074 6.2317198815237402 1;
+		 3.3178600668910363 176.36639727404031 6.2317198815237402 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Shoulder" -p "Spine4";
-	rename -uid "57F8EB30-4FD8-FFDA-5069-ED89F7D6B664";
+	rename -uid "DB455E92-4938-3F89-A2FA-AE82E222A8CC";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -244,15 +244,15 @@ createNode joint -n "Right_Shoulder" -p "Spine4";
 	setAttr ".pa" -type "double3" -3.2051114607586943e-13 6.3611093629268955e-15 2.4887143023784827e-14 ;
 	setAttr ".bps" -type "matrix" -0.93630430340633897 -0.35118976554388409 -2.2623449106515063e-15 0
 		 1.6161678164213254e-16 -7.1331829332166308e-15 0.99999999999999967 0 -0.35118976554388431 0.93630430340634019 6.6282956380323309e-15 0
-		 -9.111562967300193 163.97385680064829 -0.87542821497643208 1;
+		 -9.111562967300193 151.66524969920786 -0.87542821497643208 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Arm" -p "Right_Shoulder";
-	rename -uid "A3C48262-4358-9B53-48A5-468D2C7F332D";
+	rename -uid "3E01AD64-44A1-BBFA-1811-15B1E38159EE";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 9.5387363433837979 5.9674487573602164e-15 -4.4408920985006262e-13 ;
+	setAttr ".t" -type "double3" 9.5387363433837891 6.8001160258290838e-15 -4.2632564145606011e-13 ;
 	setAttr ".r" -type "double3" 6.695491944547296 -0.17120175681422445 0.0035043718944095725 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 1 0.99999999999999933 0.99999999999999944 ;
@@ -260,15 +260,15 @@ createNode joint -n "Right_Arm" -p "Right_Shoulder";
 	setAttr ".pa" -type "double3" 7.0162376037035967 0.08333356203740136 -1.2179918768009927 ;
 	setAttr ".bps" -type "matrix" -0.7433172214437751 -0.66544811593613784 0.068251837353661346 0
 		 -0.02739938307466654 0.13223133413993596 0.99084012236016117 0 -0.66837772412927787 0.73463846841056235 -0.11652269572554998 0
-		 -18.042722854668732 160.62395022063001 -0.87542821497644774 1;
+		 -18.042722854668732 148.31534311918958 -0.87542821497644685 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_ForeArm" -p "Right_Arm";
-	rename -uid "F0D00E95-4C9D-775A-A24A-888BD2648BB0";
+	rename -uid "690636BE-4336-D8A4-7118-3A8CBFFED0F3";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 24.421575069427508 -4.4408920985006262e-15 0 ;
+	setAttr ".t" -type "double3" 24.421575069427508 0 1.7763568394002505e-14 ;
 	setAttr ".r" -type "double3" -2.3472807179913411 1.8335064707377644 0.15546047352643921 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999978 1 ;
@@ -276,15 +276,15 @@ createNode joint -n "Right_ForeArm" -p "Right_Arm";
 	setAttr ".pa" -type "double3" -2.025582216694461 2.0879732373890683 74.590150950369164 ;
 	setAttr ".bps" -type "matrix" -0.72545015303253058 -0.62485018194639153 0.28859023820399565 0
 		 0.17155437193987014 0.24190369275809578 0.95501397942559629 0 -0.66655170312091649 0.74232395458556921 -0.068293290410168128 0
-		 -36.195700178556152 144.37265910248652 0.79138915458234493 1;
+		 -36.195700178556166 132.06405200104609 0.79138915458234826 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Hand" -p "Right_ForeArm";
-	rename -uid "3B1E87C2-4391-9ED2-BC25-B8846820B111";
+	rename -uid "A3387D80-4BF1-1946-96D2-029C8DA1F3EB";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 23.316671848297091 0 3.5527136788005009e-14 ;
+	setAttr ".t" -type "double3" 23.316671848297112 -8.8817841970012523e-15 1.7763568394002505e-14 ;
 	setAttr ".r" -type "double3" -3.7089833274738639 1.6910856343987049 -0.82485365072062977 ;
 	setAttr ".ro" 1;
 	setAttr ".s" -type "double3" 1.0000000000000004 0.99999999999999944 1 ;
@@ -292,242 +292,242 @@ createNode joint -n "Right_Hand" -p "Right_ForeArm";
 	setAttr ".pa" -type "double3" -3.708983327473891 1.6910856343986789 -0.82485365072058869 ;
 	setAttr ".bps" -type "matrix" -0.42986037576204689 -0.5778825986236773 0.69373752929884014 0
 		 0.41404987425569506 0.55662775818899035 0.7202279086805381 0 -0.80236074117478795 0.59683937623237049 -1.7319479184152442e-14 0
-		 -53.110783339112601 129.8032324556938 7.5203530374067995 1;
+		 -53.110783339112615 117.49462535425334 7.5203530374068022 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Middle1" -p "Right_Hand";
-	rename -uid "D00F7B86-4748-EE67-0E3E-B89833B86F6D";
+	rename -uid "3C4D7DA9-443F-C46E-D5E0-54A7B6F84ACD";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 12.008503675460833 -6.4407342672348022 4.2931666970252991 ;
+	setAttr ".t" -type "double3" 12.008503675460819 -6.4407342672347934 4.2931666970253168 ;
 	setAttr ".r" -type "double3" -8.3489560388417256e-15 -1.7493050748049347e-14 1.7393658414253609e-14 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999967 0.99999999999999989 ;
 	setAttr ".jo" -type "double3" -1.2597778971058546 -6.381878160596222 -32.735821689918183 ;
 	setAttr ".bps" -type "matrix" -0.67104899388183514 -0.715885668942291 0.19287549562664805 0
 		 0.13190566860394781 0.14071905131633966 0.98122323820156998 0 -0.72958491102840251 0.68389023797659076 -1.874148774275222e-14 0
-		 -64.38421686786117 121.84096660338876 11.212306136139365 1;
+		 -64.384216867861184 109.53235950194833 11.212306136139365 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Middle2" -p "Right_Middle1";
-	rename -uid "4C8E439E-4590-E646-97F4-6BB9C752AD96";
+	rename -uid "65CD5231-49E9-EE17-A1F6-7C84E3BC6286";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 4.7029232978820756 -1.1102230246251565e-14 -1.7763568394002505e-14 ;
+	setAttr ".t" -type "double3" 4.7029232978820712 -6.6613381477509392e-15 -3.5527136788005009e-14 ;
 	setAttr ".r" -type "double3" 7.7526020360673188e-15 9.5416640443905535e-15 1.8729242899633795e-14 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999956 0.99999999999999989 ;
 	setAttr ".jo" -type "double3" 0.70201473083455068 3.4853750000046362 0.27474716025974738 ;
 	setAttr ".bps" -type "matrix" -0.62481452968480944 -0.75545604192955085 0.19721301226563834 0
 		 0.1256900243656538 0.15197035889227933 0.98036066209998107 0 -0.77058991770572216 0.63733129432838032 -5.587439457941712e-15 0
-		 -67.54010881520837 118.47421121230016 12.119384798112469 1;
+		 -67.54010881520837 106.16560411085972 12.119384798112472 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Middle3" -p "Right_Middle2";
-	rename -uid "6169EC0B-44E8-B6CB-DB18-97A5EB4CE502";
+	rename -uid "8E7B5EA3-49FB-B5AF-A55E-9F9A93A27BDE";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 3.1936374306678861 4.4408920985006262e-15 0 ;
+	setAttr ".t" -type "double3" 3.1936374306678861 4.4408920985006262e-15 3.5527136788005009e-14 ;
 	setAttr ".r" -type "double3" -1.6527413288305057e-15 -6.2724676940698996e-16 1.7493050748049341e-14 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999956 0.99999999999999978 1 ;
 	setAttr ".pa" -type "double3" -4.8332959696693708e-15 -2.6071684019166918e-14 4.770832022195272e-15 ;
 	setAttr ".bps" -type "matrix" -0.62481452968480944 -0.75545604192955085 0.19721301226563834 0
 		 0.12569002436565382 0.15197035889227936 0.98036066209998129 0 -0.77058991770572238 0.63733129432838043 -5.5874394579417136e-15 0
-		 -69.535539884434925 116.06155851956974 12.749211655898781 1;
+		 -69.535539884434954 103.75295141812931 12.749211655898785 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Thumb1" -p "Right_Hand";
-	rename -uid "96B71327-41EE-C067-BE9D-5CB76D2778B4";
+	rename -uid "67ADECB3-41DB-E337-85F0-A781C20BB253";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 9.0063190460205256 0 -3.5527136788005009e-14 ;
+	setAttr ".t" -type "double3" 9.0063190460205078 0 -3.5527136788005009e-14 ;
 	setAttr ".r" -type "double3" -9.541664044390555e-15 -1.5902773407317587e-14 -6.7586786981099775e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 1 0.99999999999999978 0.99999999999999978 ;
 	setAttr ".jo" -type "double3" 9.8539899374147417 14.489147164570461 -9.1561430910875323 ;
 	setAttr ".bps" -type "matrix" -0.27392822993485205 -0.78745788493303437 0.55215342460366157 0
 		 0.1814114141578754 0.5215010096968089 0.83374252362371992 0 -0.94448569266982452 0.32855254730712607 -1.3828956723732194e-14 0
-		 -56.982243028467835 124.59863740134553 13.768374560470166 1;
+		 -56.982243028467842 112.29003029990507 13.768374560470157 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Thumb2" -p "Right_Thumb1";
-	rename -uid "CD23CAF0-4C66-406C-2304-FC9D6675A016";
+	rename -uid "221D4563-4A02-A422-1E3E-25ADFE271BF2";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 4.1621896624565125 -1.7763568394002505e-14 -1.7763568394002505e-14 ;
+	setAttr ".t" -type "double3" 4.1621896624565125 8.8817841970012523e-15 -1.7763568394002505e-14 ;
 	setAttr ".r" -type "double3" -3.0215269473903427e-14 -2.7829853462805765e-14 -1.4747337526942181e-14 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999989 0.99999999999999989 0.99999999999999989 ;
 	setAttr ".jo" -type "double3" -1.01355541225684 -1.9483930458333067 -6.0244215907389096 ;
 	setAttr ".bps" -type "matrix" -0.3233983168733327 -0.82618675598704738 0.46133390605405844 0
 		 0.16815840500123946 0.4295948366804867 0.88722659288645411 0 -0.93120152462876393 0.36450476063978282 -1.3693899052030857e-14 0
-		 -58.122384275357675 121.32108833305736 16.066541836445474 1;
+		 -58.122384275357675 109.01248123161692 16.066541836445488 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Thumb3" -p "Right_Thumb2";
-	rename -uid "CEC9B039-415E-A478-B52C-6A987845A624";
+	rename -uid "BEC6AB36-4A30-7770-7A87-B7A8631F615F";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 3.3067071437835782 -1.7763568394002505e-14 1.7763568394002505e-14 ;
+	setAttr ".t" -type "double3" 3.3067071437835605 -1.7763568394002505e-14 1.7763568394002505e-14 ;
 	setAttr ".r" -type "double3" -8.8407156534963473e-15 -1.4053508571944897e-14 -1.9083328088781107e-14 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 1.0000000000000004 0.99999999999999989 1 ;
 	setAttr ".pa" -type "double3" 9.1829820097769539e-15 1.4435475602937128e-14 -2.3136208965283084e-30 ;
 	setAttr ".bps" -type "matrix" -0.32339831687333292 -0.82618675598704794 0.46133390605405877 0
 		 0.16815840500123946 0.4295948366804867 0.88722659288645411 0 -0.93120152462876415 0.36450476063978288 -1.3693899052030861e-14 0
-		 -59.191767800050329 118.58913068493561 17.592037959263994 1;
+		 -59.191767800050322 106.28052358349518 17.592037959264001 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Ring1" -p "Right_Hand";
-	rename -uid "F26E18E6-4650-9007-C8C4-A583D8FF6F47";
+	rename -uid "2A3F0C09-4F75-3EB5-D5C5-A09DA49CFEBE";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 9.9627298116684102 -8.5646259784698486 4.2931666970252813 ;
+	setAttr ".t" -type "double3" 9.9627298116683995 -8.5646259784698486 4.2931666970252991 ;
 	setAttr ".r" -type "double3" 7.8395703281385908e-15 -1.1131941385122306e-14 2.8202574714539786e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 1 0.99999999999999989 1.0000000000000002 ;
 	setAttr ".jo" -type "double3" -0.071981755165121022 -8.1594852040425572 -43.419545459111795 ;
 	setAttr ".bps" -type "matrix" -0.70465259724215268 -0.70949837785503655 0.0087617932502719719 0
 		 0.0061742573706830527 0.0062167167283929091 0.99996161475280632 0 -0.70952561317108875 0.70467964654457782 -2.1682174386848621e-14 0
-		 -64.384216842016755 121.84096663813258 8.263389944921121 1;
+		 -64.38421684201677 109.53235953669214 8.2633899449211157 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Ring2" -p "Right_Ring1";
-	rename -uid "C039576B-44AA-8565-3179-37A837CFC396";
+	rename -uid "8F269F5D-468F-F85C-07D4-C8B556ADFE52";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 5.3308868408203214 1.5543122344752192e-14 -1.7763568394002505e-14 ;
+	setAttr ".t" -type "double3" 5.3308868408203036 1.8873791418627661e-14 -3.5527136788005009e-14 ;
 	setAttr ".r" -type "double3" -1.7287878133223551e-14 -2.5313985013601237e-14 2.2672652334444436e-14 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999989 0.99999999999999956 1.0000000000000002 ;
 	setAttr ".jo" -type "double3" 4.9305707106940387e-05 -0.047969577146761172 -0.11778330897602181 ;
 	setAttr ".bps" -type "matrix" -0.70525758779736236 -0.70891943298051929 0.0067061461976852905 0
 		 0.0047250763162947828 0.0047587910814396155 0.99997751352780351 0 -0.70893540503211649 0.70527341609479544 -6.4750959903356166e-06 0
-		 -68.140640100004802 118.05871107204179 8.310098073260999 1;
+		 -68.140640100004788 105.75010397060134 8.3100980732609973 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Ring3" -p "Right_Ring2";
-	rename -uid "C1917453-4504-F1BC-8D39-E880EDBFECE3";
+	rename -uid "6D296479-4340-F818-7648-BCADD1BF8209";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 2.6310154795646534 -4.7739590058881731e-14 1.7763568394002505e-14 ;
+	setAttr ".t" -type "double3" 2.6310154795646712 -4.7739590058881731e-14 0 ;
 	setAttr ".r" -type "double3" -1.3423788831981578e-16 -2.4552224580819933e-14 2.2810540606121154e-14 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 1 0.99999999999999944 1.0000000000000002 ;
 	setAttr ".bps" -type "matrix" -0.70525758779736247 -0.7089194329805194 0.0067061461976852922 0
 		 0.004725076316294782 0.0047587910814396147 0.9999775135278034 0 -0.70893540503211649 0.70527341609479544 -6.4750959903356166e-06 0
-		 -69.9961837305801 116.19353307010586 8.3277420477152848 1;
+		 -69.996183730580086 103.88492596866539 8.327742047715283 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Pinky1" -p "Right_Hand";
-	rename -uid "823A9869-4549-E3E5-6D60-04A7E2C29373";
+	rename -uid "D1548D31-47D8-7C59-43BC-F2913E22F9A5";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 8.1208348274231223 -10.422719717025757 4.3086183071136297 ;
+	setAttr ".t" -type "double3" 8.1208348274231099 -10.422719717025757 4.3086183071136475 ;
 	setAttr ".r" -type "double3" 1.6523975493540945e-15 -2.6537753123461219e-14 4.9142908789824793e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 1 0.99999999999999967 1.0000000000000002 ;
 	setAttr ".jo" -type "double3" -0.087473350590879767 0.62999409614431623 -51.831721179700196 ;
 	setAttr ".bps" -type "matrix" -0.58230996609166186 -0.80125059558455425 -0.13752303976325356 0
 		 -0.080849219973971626 -0.11124742736497635 0.99049856816366733 0 -0.80893665204385967 0.58789581813453307 -7.4565090849414258e-15 0
-		 -64.374200416102042 121.8803212751497 5.6473473018703437 1;
+		 -64.37420041610207 109.57171417370927 5.6473473018703375 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Pinky2" -p "Right_Pinky1";
-	rename -uid "68F19DF9-4E8C-6E6E-B580-018C7E95CA3A";
+	rename -uid "D361225D-4955-525C-77C8-5BA17C321603";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 3.1625097990035922 -8.8817841970012523e-15 0 ;
+	setAttr ".t" -type "double3" 3.16250979900361 1.1102230246251565e-15 0 ;
 	setAttr ".r" -type "double3" 1.8288189418415233e-14 -1.9083328088781091e-14 2.6463208873114423e-14 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999967 0.99999999999999989 ;
 	setAttr ".jo" -type "double3" 1.3345258683520917 -6.6660516113494941 -3.4431804162916499 ;
 	setAttr ".bps" -type "matrix" -0.66640958678826845 -0.71951674942342858 -0.19543262249643045 0
 		 -0.13279891739615182 -0.14338185894401789 0.98071713050408604 0 -0.73366389455601466 0.67951253838682102 -1.2806020178880819e-14 0
-		 -66.215761389924367 119.34635841515608 5.2124293410302851 1;
+		 -66.21576138992441 107.03775131371563 5.212429341030286 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Pinky3" -p "Right_Pinky2";
-	rename -uid "A2BCFA64-467E-BB70-6B3A-5AA7709D6516";
+	rename -uid "E2B764B5-429F-DE39-8377-2C84C5F63F6E";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 1.9695955514907926 -5.5511151231257827e-16 1.7763568394002505e-14 ;
+	setAttr ".t" -type "double3" 1.9695955514907659 -3.8857805861880479e-15 0 ;
 	setAttr ".r" -type "double3" 5.4801848125661872e-15 -2.8829291358322008e-14 2.8624992133171654e-14 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999956 1 ;
 	setAttr ".pa" -type "double3" -7.6662993164501483e-17 3.9575359489275152e-15 3.1805546814635176e-15 ;
 	setAttr ".bps" -type "matrix" -0.66640958678826845 -0.71951674942342858 -0.19543262249643045 0
 		 -0.13279891739615182 -0.14338185894401789 0.98071713050408604 0 -0.73366389455601477 0.67951253838682113 -1.2806020178880822e-14 0
-		 -67.528318747533376 117.92920142626859 4.8275061171451359 1;
+		 -67.528318747533376 105.62059432482815 4.8275061171451386 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Finger1" -p "Right_Hand";
-	rename -uid "10572D81-4123-0B83-D7F5-81BF5FD27011";
+	rename -uid "5CEF3508-47F5-1DDE-CE82-84881576FCBB";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 13.401539325714129 -3.6557117104530334 3.4102791547775269 ;
+	setAttr ".t" -type "double3" 13.401539325714111 -3.6557117104530334 3.4102791547775446 ;
 	setAttr ".r" -type "double3" -5.7647553601526243e-15 -1.1927080055488187e-14 3.1308585145656481e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999956 1.0000000000000002 ;
 	setAttr ".jo" -type "double3" -1.6739327525117822 -5.2326342510202979 -26.159225104275048 ;
 	setAttr ".bps" -type "matrix" -0.63917830612495807 -0.70647447166802302 0.3038830595156905 0
 		 0.20387693405248267 0.22534220559401741 0.95270933979854699 0 -0.74154250636129349 0.67090588852640987 -2.2097167755310554e-14 0
-		 -63.1214951537223 122.05923435413368 14.184558218070364 1;
+		 -63.121495153722321 109.75062725269325 14.184558218070354 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Finger2" -p "Right_Finger1";
-	rename -uid "59EBCB52-42DA-C173-E549-12B0F11843FD";
+	rename -uid "6AF48E16-46CE-35E5-83D8-6A9171FEB0B0";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 3.9365431666374295 -8.8817841970012523e-15 -1.7763568394002505e-14 ;
+	setAttr ".t" -type "double3" 3.9365431666374207 1.3322676295501878e-14 -1.7763568394002505e-14 ;
 	setAttr ".r" -type "double3" 3.8763010180336602e-15 -1.9878466759146968e-15 6.5164098844828683e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 1.0000000000000002 0.99999999999999956 1.0000000000000002 ;
 	setAttr ".jo" -type "double3" 0.53620045753726175 1.7739068790155521 -0.86943985020631309 ;
 	setAttr ".bps" -type "matrix" -0.61893570920874208 -0.7302405823867204 0.28925296835430392 0
 		 0.18702375268175225 0.22065673711584405 0.95725269406684044 0 -0.76285038100475944 0.64657505071019694 -9.2694737282225887e-15 0
-		 -65.637648146961382 119.27816710028512 15.380806999463722 1;
+		 -65.637648146961396 106.9695599988447 15.380806999463731 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Finger3" -p "Right_Finger2";
-	rename -uid "9E05A679-4DA5-77A0-8F9C-CFA58C897AAA";
+	rename -uid "11B13368-4A90-6493-4CCA-E2A01ACD8991";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 3.2554435729980469 8.8817841970012523e-15 7.1054273576010019e-14 ;
+	setAttr ".t" -type "double3" 3.2554435729980513 0 7.1054273576010019e-14 ;
 	setAttr ".r" -type "double3" -7.7223475602545642e-16 -1.0915140183981344e-15 9.5416640443905487e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 1 0.99999999999999956 1.0000000000000007 ;
 	setAttr ".pa" -type "double3" 3.0445946443978609e-15 -9.1998452871956277e-16 3.1805546814635168e-15 ;
 	setAttr ".bps" -type "matrix" -0.61893570920874197 -0.73024058238672029 0.28925296835430386 0
 		 0.18702375268175225 0.22065673711584405 0.95725269406684044 0 -0.76285038100475977 0.64657505071019727 -9.2694737282225935e-15 0
-		 -67.65255842360402 116.90091008961197 16.322453716263357 1;
+		 -67.652558423604034 104.59230298817154 16.322453716263357 1;
 	setAttr -k on ".liw";
 createNode joint -n "weapon_r" -p "Right_Hand";
-	rename -uid "D9D3CAC1-477C-51D0-65EE-B5AD6E4A1D0D";
-	setAttr ".t" -type "double3" 9.994679862900675 -3.852754600389062 -0.15662266085003296 ;
-	setAttr ".s" -type "double3" 1.0000000232459021 1.0000000650859069 0.99999968520379745 ;
-	setAttr ".jo" -type "double3" 104.93917901448675 13.821617352041562 154.20112050490025 ;
-	setAttr ".bps" -type "matrix" 0.74247482898129791 0.59787074888622271 -0.30212868524392839 0
-		 -0.57399374803692937 0.80033753580510858 0.17317949118686851 0 0.34534374031401083 0.044838545254913709 0.93740416912506097 0
-		 -58.876664864185187 121.78945215683655 11.679176163130851 1;
+	rename -uid "DD6BF12B-4525-7776-C699-8480EAD34C2C";
+	setAttr ".t" -type "double3" 9.994679862900707 -3.8527546003890834 -0.15662266085001875 ;
+	setAttr ".s" -type "double3" 1.0000000232459019 1.0000000650859069 0.99999968520379734 ;
+	setAttr ".jo" -type "double3" 104.93917901448681 13.821617352041658 154.20112050490027 ;
+	setAttr ".bps" -type "matrix" 0.7424748289812988 0.59787074888622138 -0.30212868524392855 0
+		 -0.57399374803692771 0.8003375358051098 0.17317949118686896 0 0.34534374031401133 0.044838545254912932 0.93740416912506086 0
+		 -58.876664864185237 109.48084505539607 11.67917616313086 1;
 createNode joint -n "Left_Shoulder" -p "Spine4";
-	rename -uid "BE8CC5BB-4381-807D-628F-638FCAF5E1B1";
+	rename -uid "E86F4386-4635-F2CD-BE4D-04A8CE5F3D72";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -541,10 +541,10 @@ createNode joint -n "Left_Shoulder" -p "Spine4";
 	setAttr ".pa" -type "double3" -2.9429541201420739 -8.2765929868528634 -30.082222198257025 ;
 	setAttr ".bps" -type "matrix" -0.93630430340633963 0.35118976554388492 2.1993638695608423e-15 0
 		 -6.7509493053127838e-16 4.5241588253475153e-15 -0.99999999999999956 0 -0.35118976554388465 -0.93630430340634019 -3.8355563690597711e-15 0
-		 9.1115599870683983 163.97400388729085 -0.87542801124502878 1;
+		 9.1115599870683983 151.66539678585042 -0.87542801124502878 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Arm" -p "Left_Shoulder";
-	rename -uid "A1FDD9E2-4EF7-BA31-D8C5-ADBCECC3D08A";
+	rename -uid "92CC065C-421E-F463-B994-26ADF410FA2C";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -559,15 +559,15 @@ createNode joint -n "Left_Arm" -p "Left_Shoulder";
 	setAttr ".pa" -type "double3" 25.393469915258041 -17.732709668712708 45.141837155523184 ;
 	setAttr ".bps" -type "matrix" -0.74351725597660023 0.66522705006635885 -0.068228014224624031 0
 		 -0.027388724462907885 -0.13223608400649264 -0.99083978314302734 0 -0.66815563144923029 -0.73483779839270436 0.1165395307011393 0
-		 18.04270009717974 160.62400384599039 -0.87542801124502689 1;
+		 18.04270009717974 148.31539674454996 -0.87542801124502689 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_ForeArm" -p "Left_Arm";
-	rename -uid "4716AE28-4E2E-8DE4-73CB-439F235A3B7C";
+	rename -uid "9D553D5A-41F3-76F9-0963-079ABE2C6513";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -24.421572685241593 -3.49637057084351e-07 -3.0027522317510602e-05 ;
+	setAttr ".t" -type "double3" -24.42157268524161 -3.4963705930479705e-07 -3.0027522317510602e-05 ;
 	setAttr ".r" -type "double3" -2.498623148142622 1.8676797617117313 0.1607807465707817 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999867 0.99999999999999911 0.99999999999999878 ;
@@ -575,15 +575,15 @@ createNode joint -n "Left_ForeArm" -p "Left_Arm";
 	setAttr ".pa" -type "double3" -2.4986231481426868 1.8676797617116836 49.822088993352466 ;
 	setAttr ".bps" -type "matrix" -0.72524091246846289 0.62508172642029902 -0.28861471580175441 0
 		 0.17336220170386688 -0.23989465146608022 -0.95519427511807986 0 -0.66631161321283949 -0.74278085024681728 0.06561587158848689 0
-		 36.20058087937791 144.37813520219899 0.79080424435227303 1;
+		 36.200580879377924 132.06952810075853 0.79080424435227636 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Hand" -p "Left_ForeArm";
-	rename -uid "87924BD2-4042-5DD5-85A1-509E09276C56";
+	rename -uid "7A42F5CC-46B8-DE83-C261-AC925929BED0";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -23.316864967346199 5.421487458523444e-05 0.00021865778764507127 ;
+	setAttr ".t" -type "double3" -23.316864967346184 5.4214874580793548e-05 0.0002186577876273077 ;
 	setAttr ".r" -type "double3" -3.5806037019552925 1.6048882439981091 -0.79640330709603802 ;
 	setAttr ".ro" 1;
 	setAttr ".s" -type "double3" 1 0.99999999999999944 0.999999999999999 ;
@@ -591,239 +591,239 @@ createNode joint -n "Left_Hand" -p "Left_ForeArm";
 	setAttr ".pa" -type "double3" -2.0233012153448522 2.2366651166428726 43.168596262574454 ;
 	setAttr ".bps" -type "matrix" -0.42986037576206826 0.57788259862366931 -0.69373752929883281 0
 		 0.41404987425572737 -0.55662775818895793 -0.72022790868054443 0 -0.80236074117475886 -0.59683937623240824 4.163336342344337e-17 0
-		 53.110789008786796 129.80301357302537 7.5203571619742648 1;
+		 53.11078900878681 117.49440647158494 7.5203571619742684 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Middle1" -p "Left_Hand";
-	rename -uid "2116EAA1-4E86-F55C-ED6A-F2A4FAD62ABA";
+	rename -uid "6BB1CE1E-431B-9C51-6CFB-9887739EB720";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -12.008326053619388 6.4405816793441684 -4.2932984232902882 ;
+	setAttr ".t" -type "double3" -12.008326053619388 6.4405816793441595 -4.2932984232902882 ;
 	setAttr ".r" -type "double3" -2.6637145457256964e-14 -6.2815954958904455e-14 -8.9950062085140362e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999889 0.99999999999999967 0.99999999999999911 ;
 	setAttr ".jo" -type "double3" -1.2597778971058518 -6.3818781605962327 -32.735821689918176 ;
 	setAttr ".bps" -type "matrix" -0.67104899388186701 0.71588566894226202 -0.19287549562664064 0
 		 0.13190566860396274 -0.14071905131631593 -0.98122323820157109 0 -0.72958491102836953 -0.6838902379766254 6.0341577205780454e-16 0
-		 64.384188697930881 121.84101391936943 11.212296935826704 1;
+		 64.384188697930881 109.532406817929 11.212296935826712 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Middle2" -p "Left_Middle1";
-	rename -uid "A97066EE-4C28-C003-7CC3-CBA89759FBBA";
+	rename -uid "5DCF2DAB-4BB4-7D06-05B5-98AB9FC188CD";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -4.7031080722808838 1.4545956905642754e-05 0.00016141055308338537 ;
+	setAttr ".t" -type "double3" -4.7031080722808793 1.454595691896543e-05 0.0001614105531189125 ;
 	setAttr ".r" -type "double3" -2.9420130803537521e-14 -7.1164910997746183e-14 1.4846729860737531e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.999999999999999 0.99999999999999989 0.99999999999999911 ;
 	setAttr ".jo" -type "double3" 0.70201473083560084 3.485375000004638 0.27474716025972729 ;
 	setAttr ".bps" -type "matrix" -0.62481452968484319 0.75545604192952454 -0.19721301226562954 0
 		 0.12569002436565496 -0.1519703588922674 -0.98036066209998296 0 -0.77058991770569363 -0.63733129432841407 5.9209166317584757e-15 0
-		 67.540088793942815 118.47401381694206 12.119396963422595 1;
+		 67.540088793942786 106.1654067155016 12.119396963422592 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Middle3" -p "Left_Middle2";
-	rename -uid "E2275D33-4C9B-AEED-600A-888D47A6F2CB";
+	rename -uid "D93308C4-41F7-8C4F-A3E0-E99EC8E9812E";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -3.1931820511817932 -6.419571946025826e-05 -0.00046909884984458472 ;
+	setAttr ".t" -type "double3" -3.193182051181811 -6.419571946025826e-05 -0.00046909884982682115 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999944 0.99999999999999978 0.99999999999999889 ;
 	setAttr ".jo" -type "double3" 8.5377364625159387e-07 3.5915805296501599e-31 -4.8205377861868109e-23 ;
 	setAttr ".bps" -type "matrix" -0.62481452968484341 0.75545604192952487 -0.19721301226562962 0
 		 0.12569002436565496 -0.1519703588922674 -0.98036066209998296 0 -0.77058991770569341 -0.63733129432841396 5.9209166317584741e-15 0
-		 69.535588749532607 116.06201387061952 12.749196949406732 1;
+		 69.535588749532579 103.75340676917905 12.749196949406732 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Thumb1" -p "Left_Hand";
-	rename -uid "AF952BE4-43EC-8068-B126-12AC01EB5544";
+	rename -uid "BF67170A-4FAE-CADF-95E6-EEB9CC8E3F43";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -9.0060055255889928 -0.00032784075301606208 -0.00038749552913941443 ;
+	setAttr ".t" -type "double3" -9.0060055255890035 -0.00032784075302494387 -0.00038749552913941443 ;
 	setAttr ".r" -type "double3" -3.9756933518293974e-14 -4.9298597562684496e-14 -1.311978806103704e-14 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999967 1 0.99999999999999845 ;
 	setAttr ".jo" -type "double3" 9.8539899374147097 14.489147164570468 -9.1561430910875323 ;
 	setAttr ".bps" -type "matrix" -0.27392822993488458 0.78745788493303115 -0.55215342460364936 0
 		 0.18141141415790757 -0.52150100969678548 -0.83374252362372769 0 -0.94448569266980786 -0.32855254730717098 -3.4886352121868895e-16 0
-		 56.982289096909142 124.59901345453217 13.768397304207934 1;
+		 56.982289096909156 112.29040635309174 13.768397304207951 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Thumb2" -p "Left_Thumb1";
-	rename -uid "C8CE82D6-4087-B5CE-AB6E-1B9CE82E17BF";
+	rename -uid "CC5E48D4-4FF4-4C1B-8A00-B4B5E3850389";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -4.1624963283538907 0.00028376953196129762 0.00018711185475694947 ;
+	setAttr ".t" -type "double3" -4.1624963283538818 0.00028376953198794297 0.0001871118547391859 ;
 	setAttr ".r" -type "double3" -2.5842006786891074e-14 -5.2876721579330968e-14 -3.5097917871619126e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999989 0.99999999999999889 ;
 	setAttr ".jo" -type "double3" -1.0135554122578212 -1.9483930458332801 -6.0244215907388572 ;
 	setAttr ".bps" -type "matrix" -0.3233983168733674 0.82618675598704017 -0.461333906054047 0
 		 0.1681584050012839 -0.42959483668045745 -0.88722659288645966 0 -0.93120152462874317 -0.36450476063983411 -1.6394799428381591e-14 0
-		 58.122389102807922 121.32101343759116 16.066497316082945 1;
+		 58.122389102807951 109.01240633615072 16.066497316082938 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Thumb3" -p "Left_Thumb2";
-	rename -uid "24946AE4-4246-26FB-F28D-BB9CA06BF9F7";
+	rename -uid "DFB3ABB6-424F-75EC-EB22-6AB00C49C696";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -3.3067491650581537 1.7524671438451378e-05 9.562997504986015e-08 ;
+	setAttr ".t" -type "double3" -3.306749165058136 1.752467142068781e-05 9.562997504986015e-08 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 1 0.99999999999999967 0.99999999999999911 ;
 	setAttr ".jo" -type "double3" 8.5377364625159366e-07 -1.0426670785699069e-21 3.6165564432246487e-22 ;
 	setAttr ".bps" -type "matrix" -0.32339831687336745 0.82618675598704039 -0.46133390605404712 0
 		 0.16815840500128387 -0.42959483668045739 -0.88722659288645955 0 -0.93120152462874339 -0.36450476063983417 -1.6394799428381594e-14 0
-		 59.191789074980164 118.58901350868297 17.591997276385648 1;
+		 59.191789074980178 106.28040640724255 17.591997276385651 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Ring1" -p "Left_Hand";
-	rename -uid "766E605F-4FA2-A088-397D-839A36298FBD";
+	rename -uid "4435E3AD-4C4E-23C1-1D35-DAA944E8929D";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -9.9625569581985509 8.5644692182540894 -4.2932984232902882 ;
+	setAttr ".t" -type "double3" -9.9625569581985651 8.5644692182540805 -4.2932984232902882 ;
 	setAttr ".r" -type "double3" -1.5703988739726114e-14 -5.2479152244148016e-14 -1.4023637096492114e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999944 0.99999999999999922 0.99999999999999933 ;
 	setAttr ".jo" -type "double3" -0.071981755164789649 -8.1594852040425607 -43.419545459111809 ;
 	setAttr ".bps" -type "matrix" -0.70465259724218587 0.70949837785500325 -0.0087617932502648769 0
 		 0.0061742573706874719 -0.0062167167283785699 -0.99996161475280543 0 -0.70952561317105478 -0.70467964654461124 8.9785072178808109e-15 0
-		 64.384188994269806 121.84101352098632 8.2633870576317818 1;
+		 64.38418899426982 109.53240641954588 8.2633870576318014 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Ring2" -p "Left_Ring1";
-	rename -uid "93162D7A-4F50-0A38-BEE7-598C09B75327";
+	rename -uid "B7A60E91-4542-639A-B8F0-0D8F139033BB";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -5.3307598829269232 -2.9865452721988817e-06 -0.00023454264010069892 ;
+	setAttr ".t" -type "double3" -5.3307598829269365 -2.9865452533250902e-06 -0.00023454264010069892 ;
 	setAttr ".r" -type "double3" -2.2709613466389719e-14 -5.0422973338748759e-14 1.1438543770376752e-14 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999878 0.99999999999999878 0.99999999999999933 ;
 	setAttr ".jo" -type "double3" 4.9305707104715096e-05 -0.047969577145676526 -0.11778330897336921 ;
 	setAttr ".bps" -type "matrix" -0.70525758779738146 0.70891943298049875 -0.0067061461977245022 0
 		 0.0047250763163317836 -0.0047587910814581649 -0.99997751352780206 0 -0.70893540503209596 -0.70527341609481542 6.4750959774989831e-06 0
-		 68.140689186619539 118.05901332730637 8.310097060023427 1;
+		 68.140689186619568 105.75040622586592 8.310097060023427 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Ring3" -p "Left_Ring2";
-	rename -uid "CE84F7DC-4AB5-7C2C-B01C-5683E0341338";
+	rename -uid "21C28428-4BD8-A55E-34CE-A0B3320B9E8E";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -2.6308584213256836 2.9211332719381033e-06 -9.4608803919982165e-05 ;
+	setAttr ".t" -type "double3" -2.6308584213256747 2.9211332719381033e-06 -9.4608803937745733e-05 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.999999999999999 0.99999999999999944 0.99999999999999933 ;
 	setAttr ".jo" -type "double3" 8.5377364625159355e-07 -3.9666521370090528e-20 1.6188457454708912e-20 ;
 	setAttr ".bps" -type "matrix" -0.70525758779738157 0.70891943298049886 -0.0067061461977245039 0
 		 0.0047250763163317871 -0.0047587910814581684 -0.99997751352780273 0 -0.70893540503209596 -0.70527341609481542 6.4750959774989831e-06 0
-		 69.996189136013427 116.19401337818147 8.327737059542164 1;
+		 69.996189136013456 103.88540627674104 8.327737059542164 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Pinky1" -p "Left_Hand";
-	rename -uid "717F3BBC-47F4-8536-E653-80B88005D7FB";
+	rename -uid "1F0E39F1-419B-064D-9368-FFAD3B484EA8";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -8.1208759546279996 10.422765016555795 -4.3085515499115168 ;
+	setAttr ".t" -type "double3" -8.1208759546280085 10.422765016555786 -4.3085515499115346 ;
 	setAttr ".r" -type "double3" -6.3611093629270304e-15 -5.1286444238599196e-14 3.2492751622519678e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999911 0.99999999999999944 0.99999999999999878 ;
 	setAttr ".jo" -type "double3" -0.087473350587548931 0.62999409614432156 -51.831721179700217 ;
 	setAttr ".bps" -type "matrix" -0.58230996609170027 0.80125059558452383 0.1375230397632633 0
 		 -0.080849219974015923 0.11124742736495648 -0.99049856816366533 0 -0.80893665204382603 -0.58789581813457736 4.7885304265627527e-14 0
-		 64.374188957638921 121.88001356748309 5.647347331937473 1;
+		 64.37418895763895 109.57140646604266 5.6473473319374898 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Pinky2" -p "Left_Pinky1";
-	rename -uid "5EF9EAA3-4082-2FE8-3F72-5B9A2C12A72D";
+	rename -uid "253BB485-4C19-B189-C2F5-B5912646381B";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -3.1625625491142273 -5.2671811168192306e-06 -9.7352505967762681e-06 ;
+	setAttr ".t" -type "double3" -3.1625625491142273 -5.2671811001658853e-06 -9.7352505967762681e-06 ;
 	setAttr ".r" -type "double3" 1.4113711398994362e-14 -6.4406232299636215e-14 4.0253895187272792e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.999999999999999 0.99999999999999967 0.99999999999999944 ;
 	setAttr ".jo" -type "double3" 1.3345258683495007 -6.6660516113496548 -3.4431804162912356 ;
 	setAttr ".bps" -type "matrix" -0.6664095867883032 0.71951674942339383 0.19543262249643759 0
 		 -0.13279891739616018 0.14338185894402028 -0.98071713050408404 0 -0.73366389455598102 -0.67951253838685721 7.7298372119954315e-15 0
-		 66.215788949425018 119.34601357878478 5.2124273338771845 1;
+		 66.215788949425047 107.03740647734435 5.2124273338771845 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Pinky3" -p "Left_Pinky2";
-	rename -uid "3C08086F-4298-D9A5-371D-A497AC9193F8";
+	rename -uid "F35A41D9-4BC8-F1CC-CD3E-B99DB62872C8";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -1.9694437086582361 2.696466708418388e-05 -6.4594710238452535e-05 ;
+	setAttr ".t" -type "double3" -1.9694437086582228 2.6964667085294103e-05 -6.4594710238452535e-05 ;
 	setAttr ".r" -type "double3" 1.4349370628285933e-14 -7.4600225183596681e-14 3.1805546814635353e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999989 0.99999999999999967 0.99999999999999933 ;
 	setAttr ".pa" -type "double3" -7.3380827583427849e-16 2.5589696674923188e-15 6.3611093629270351e-15 ;
 	setAttr ".bps" -type "matrix" -0.66640958678830375 0.7195167494233945 0.19543262249643775 0
 		 -0.13279891739616018 0.14338185894402028 -0.98071713050408404 0 -0.73366389455598102 -0.67951253838685721 7.7298372119954315e-15 0
-		 67.528288927442858 117.92901360251827 4.8275073403240674 1;
+		 67.528288927442887 105.62040650107784 4.8275073403240691 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Finger1" -p "Left_Hand";
-	rename -uid "D8709CCF-409F-295E-7486-3DB927285E2A";
+	rename -uid "970F7D8E-4E61-000E-3B7F-53B856786AE7";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -13.401559591293344 3.6556828022003085 -3.410268425941485 ;
+	setAttr ".t" -type "double3" -13.401559591293344 3.6556828022002996 -3.410268425941485 ;
 	setAttr ".r" -type "double3" -4.134721085902574e-14 -5.2479152244148047e-14 -9.5168159609416576e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999933 0.99999999999999956 0.999999999999999 ;
 	setAttr ".jo" -type "double3" -1.6739327525119088 -5.232634251020297 -26.159225104275066 ;
 	setAttr ".bps" -type "matrix" -0.63917830612498883 0.70647447166799826 -0.30388305951568267 0
 		 0.20387693405250265 -0.2253422055939889 -0.95270933979854899 0 -0.74154250636126051 -0.67090588852644517 1.8455545833393781e-15 0
-		 63.121488956911051 122.05901344808412 14.184597222161024 1;
+		 63.121488956911065 109.7504063466437 14.184597222161035 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Finger2" -p "Left_Finger1";
-	rename -uid "6B6A8F73-400E-5977-9D29-BE84CE40CD5E";
+	rename -uid "915F82DD-4BCB-BCCC-0EC1-C98715E48109";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -3.9365109801292286 4.0902950799726057e-05 -7.9978517515399972e-05 ;
+	setAttr ".t" -type "double3" -3.9365109801292331 4.0902950808607841e-05 -7.9978517515399972e-05 ;
 	setAttr ".r" -type "double3" -2.2065098102653135e-14 -4.9497382230275966e-14 6.056720340677575e-15 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999989 0.99999999999999933 0.999999999999999 ;
 	setAttr ".jo" -type "double3" 0.53620045753792478 1.7739068790155592 -0.86943985020629944 ;
 	setAttr ".bps" -type "matrix" -0.61893570920877383 0.73024058238669609 -0.2892529683542957 0
 		 0.18702375268176333 -0.22065673711582387 -0.95725269406684221 0 -0.7628503810047299 -0.64657505071023069 3.180326854151046e-16 0
-		 65.637689023871005 119.27801337407925 15.380797253996521 1;
+		 65.637689023871019 106.96940627263884 15.380797253996525 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Finger3" -p "Left_Finger2";
-	rename -uid "9E66DC32-470B-4CD2-58D0-8CA3F8DF0EDA";
+	rename -uid "CF5967EE-426A-B53B-FBA8-169F27FDBFE8";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -3.2552650570869712 -0.00010963860405333037 -0.00015833715224289335 ;
+	setAttr ".t" -type "double3" -3.255265057086949 -0.00010963860405333037 -0.00015833715226065692 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999989 0.99999999999999978 0.999999999999999 ;
 	setAttr ".jo" -type "double3" 1.2074182697257327e-06 -6.7025178876353842e-23 6.7025177463903833e-23 ;
 	setAttr ".bps" -type "matrix" -0.61893570920877383 0.73024058238669609 -0.2892529683542957 0
 		 0.18702375268176341 -0.22065673711582398 -0.95725269406684266 0 -0.7628503810047299 -0.64657505071023069 3.180326854151046e-16 0
-		 67.652589093175422 116.90101329231787 16.322497286388046 1;
+		 67.652589093175436 104.59240619087748 16.322497286388042 1;
 	setAttr -k on ".liw";
 createNode joint -n "weapon_l" -p "Left_Hand";
-	rename -uid "78D93B90-44A6-E7BD-F39E-4D9FA2F2A159";
-	setAttr ".t" -type "double3" -9.9945480758799761 3.8526333873206653 0.15649657217916513 ;
-	setAttr ".s" -type "double3" 1.0000000232459023 1.0000000650859073 0.99999968520379778 ;
-	setAttr ".jo" -type "double3" 104.93917901448488 13.821617352039297 154.20112050490036 ;
-	setAttr ".bps" -type "matrix" 0.74247482898129791 -0.59787074888622294 0.30212868524392816 0
-		 -0.57399374803692904 -0.8003375358051088 -0.17317949118686796 0 0.34534374031401049 -0.044838545254914403 -0.93740416912506119 0
-		 58.876664864185173 121.78945215683649 11.679176163130837 1;
+	rename -uid "52F8316B-4FCA-7975-A486-26BF137D1283";
+	setAttr ".t" -type "double3" -9.9945480758799761 3.8526333873206795 0.15649657217913671 ;
+	setAttr ".s" -type "double3" 1.0000000232459021 1.0000000650859073 0.99999968520379778 ;
+	setAttr ".jo" -type "double3" 104.93917901448495 13.821617352039398 154.20112050490042 ;
+	setAttr ".bps" -type "matrix" 0.74247482898129846 -0.59787074888622116 0.30212868524392877 0
+		 -0.57399374803692715 -0.80033753580510991 -0.17317949118686835 0 0.34534374031401149 -0.044838545254913736 -0.93740416912506075 0
+		 58.876664864185216 109.48084505539607 11.67917616313083 1;
 createNode joint -n "Right_Thigh" -p "Hip";
-	rename -uid "8D2D68B8-4021-B6DA-376C-A3A2547FBA09";
+	rename -uid "F12DC089-4240-325B-63DD-C7973D48028B";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -838,15 +838,15 @@ createNode joint -n "Right_Thigh" -p "Hip";
 	setAttr ".pa" -type "double3" -5.7029769625698599 -0.03875746326749014 108.19330076355565 ;
 	setAttr ".bps" -type "matrix" -0.11925037999825423 -0.99110228618215246 0.059123643280687282 0
 		 0.10564863889609426 0.046543816051894948 0.99331366560957446 0 -0.98722728485879807 0.12469936452058347 0.09915823979119448 0
-		 -10.341914892196671 108.1105299842943 -5.0811206166586655e-08 1;
+		 -10.341914892196671 95.801922882853873 -5.0811206166586655e-08 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Knee" -p "Right_Thigh";
-	rename -uid "A39EFA86-449C-F15A-2353-3289EB92303A";
+	rename -uid "BD1AA909-4D3D-E789-4B91-A79327BB6603";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 48.065319061279297 1.1102230246251565e-15 0 ;
+	setAttr ".t" -type "double3" 42.778134346008301 9.8809847603452156e-16 0 ;
 	setAttr ".r" -type "double3" 1.0651278402138382 0.69304053860972192 -0.030284355671828623 ;
 	setAttr ".ro" 2;
 	setAttr ".s" -type "double3" 0.99999999999999989 0.99999999999999956 0.99999999999999978 ;
@@ -854,15 +854,15 @@ createNode joint -n "Right_Knee" -p "Right_Thigh";
 	setAttr ".pa" -type "double3" 1.0651278402138393 0.69304053860972248 -70.186964718418835 ;
 	setAttr ".bps" -type "matrix" -0.12863576738264346 -0.9904754973523201 -0.04910324321827015 0
 		 0.073200301758902284 -0.058862958470581352 0.99557865984687299 0 -0.98898663043151591 0.12447265267826813 0.080074987124264627 0
-		 -16.073722454991561 60.472882376585801 2.8417967275402907 1;
+		 -15.443223668574532 53.404416133917792 2.5291991044755062 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Ankle" -p "Right_Knee";
-	rename -uid "44A6ECA2-4985-ABBC-688F-858DC37CBF90";
+	rename -uid "147F4F2F-4E67-7694-51B8-799656E48421";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 49.216384887695312 -3.3029134982598407e-14 1.3322676295501878e-14 ;
+	setAttr ".t" -type "double3" 42.080011367797852 -2.8239911172451291e-14 1.139088848676399e-14 ;
 	setAttr ".r" -type "double3" 2.6519982585260911 -5.3735892624629695 0.053993923292886742 ;
 	setAttr ".s" -type "double3" 1 0.99999999999999967 0.99999999999999967 ;
 	setAttr ".jo" -type "double3" 1.5498830670343386 0.75632628760043807 66.805245299369645 ;
@@ -871,25 +871,25 @@ createNode joint -n "Right_Ankle" -p "Right_Knee";
 	setAttr ".pa" -type "double3" 2.6519982585260911 -5.3735892624629695 0.053993923292886742 ;
 	setAttr ".bps" -type "matrix" -0.063272999948381148 -0.43416610189563137 0.89860799208680797 0
 		 0.07427664353378699 0.89586628990920136 0.43807142206457306 0 -0.99522836962321692 0.094463678570522833 -0.024435746930225613 0
-		 -22.404709892819799 11.725259077062574 0.42511261007576051 1;
+		 -20.856218222341582 11.725195945806931 0.46293407165492839 1;
 	setAttr -k on ".liw";
 createNode joint -n "Right_Toes" -p "Right_Ankle";
-	rename -uid "9442E1A9-4E93-6100-85EC-BAB0B2408D13";
+	rename -uid "37F80448-43D0-9A9F-9F05-EEA57DCDA630";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" 17.941758632659916 -0.0099648034665644758 -0.35415332764387575 ;
+	setAttr ".t" -type "double3" 17.941758632659912 -0.0099648034665633656 -0.35415332764387575 ;
 	setAttr ".r" -type "double3" -0.87498150441645361 1.1311721508472192 -0.014520333469925652 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999933 0.99999999999999956 ;
 	setAttr ".pa" -type "double3" -0.87498150441646427 1.1311721508472137 -0.014520333469925529 ;
 	setAttr ".bps" -type "matrix" -0.043660826474486464 -0.43644282262560391 0.89867201737350233 0
 		 0.089454768951186259 0.89420872234733317 0.43862125483136277 0 -0.99503345498704421 0.099541064172256707 -2.1684043449710089e-15 0
-		 -23.188215499145276 3.8931739127498277 16.552009014940054 1;
+		 -21.639723828667059 3.8931107814941868 16.589830476519218 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Thigh" -p "Hip";
-	rename -uid "20F0FE86-4C1B-50DB-0B6B-C5A598AED421";
+	rename -uid "B0AD4CF6-4B49-F1CD-66EB-B6B242DF0D55";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
@@ -904,15 +904,15 @@ createNode joint -n "Left_Thigh" -p "Hip";
 	setAttr ".pa" -type "double3" -5.677176276183924 -0.03875681784958767 -20.604919664066955 ;
 	setAttr ".bps" -type "matrix" -0.11925039696748319 0.99110228371194664 -0.059123650462917871 0
 		 0.10564128718856605 -0.04654475015459264 -0.99331440373840929 0 -0.9872280695281318 -0.12469903549751357 -0.099150841054169839 0
-		 10.341900587081893 108.11100368318745 8.43327122759239e-09 1;
+		 10.341900587081893 95.802396581747018 8.43327122759239e-09 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Knee" -p "Left_Thigh";
-	rename -uid "7EB78F64-4AB6-290C-FBE5-E7AF2C866722";
+	rename -uid "1429E182-466D-E4A3-DE0F-74A2CBBB6841";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -48.065757751464844 3.0689136565342778e-05 4.3630339519040717e-06 ;
+	setAttr ".t" -type "double3" -42.778525352478027 2.7313330974720884e-05 3.8831001347716665e-06 ;
 	setAttr ".r" -type "double3" 1.0652523702079177 0.69299894718017696 -0.030279834904861698 ;
 	setAttr ".ro" 2;
 	setAttr ".s" -type "double3" 0.99999999999999978 1.0000000000000004 0.99999999999999967 ;
@@ -920,15 +920,15 @@ createNode joint -n "Left_Knee" -p "Left_Thigh";
 	setAttr ".pa" -type "double3" 1.4692424896645166 -2.5164723151508741 -31.240556179256629 ;
 	setAttr ".bps" -type "matrix" -0.12863569564539121 0.99047551099965248 0.049103155863988064 0
 		 0.073190839932058271 0.058861673972328478 -0.99557943143036898 0 -0.9889873400382162 -0.12447315151128839 -0.08006544696048179 0
-		 16.073760214217263 60.472919434881121 2.8417921524062897 1;
+		 15.443255768958434 53.404500655565627 2.5291950729545367 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Ankle" -p "Left_Knee";
-	rename -uid "C652F588-4B53-D575-600C-D38DB904BD4C";
+	rename -uid "A49F4071-4C3E-61FF-F553-0B8F92E1994D";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -49.216461181640625 -9.0105072558799293e-06 5.4423512665380258e-05 ;
+	setAttr ".t" -type "double3" -42.080073356628418 -7.7039834422976128e-06 4.6532104533980601e-05 ;
 	setAttr ".r" -type "double3" 2.6517903318861622 -5.3731692206134163 0.05399301113005113 ;
 	setAttr ".s" -type "double3" 1.0000000000000002 0.99999999999999856 0.99999999999999989 ;
 	setAttr ".jo" -type "double3" 1.5498830671748711 0.75632628727454931 66.805245299371464 ;
@@ -937,27 +937,27 @@ createNode joint -n "Left_Ankle" -p "Left_Knee";
 	setAttr ".pa" -type "double3" 2.6517903318861626 -5.3731692206134225 0.053993011130038182 ;
 	setAttr ".bps" -type "matrix" -0.063274430451929362 0.43416590085979434 -0.8986079884919721 0
 		 0.074276437339111878 -0.89586634129333031 -0.43807135194384517 0 -0.99522829406483104 -0.094464115241202948 0.024437136176397714 0
-		 22.404699451870378 11.725212591761384 0.42511320116309603 1;
+		 20.856208694474113 11.725212249289171 0.46293461646966794 1;
 	setAttr -k on ".liw";
 createNode joint -n "Left_Toes" -p "Left_Ankle";
-	rename -uid "8FE80D41-49B3-E579-3CE4-BFB2AF0E8D34";
+	rename -uid "BDB3BBCF-4059-2005-4901-A68A59676296";
 	addAttr -is true -ci true -k true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 
 		1 -at "bool";
 	addAttr -is true -ci true -h true -k true -sn "filmboxTypeID" -ln "filmboxTypeID" 
 		-smn 5 -smx 5 -at "short";
-	setAttr ".t" -type "double3" -17.941728830337528 0.009928101208086515 0.3541791066527411 ;
+	setAttr ".t" -type "double3" -17.941728830337524 0.0099281012080709719 0.35417910665274555 ;
 	setAttr ".r" -type "double3" -0.87499358158249008 1.131254868281437 -0.014523212174987952 ;
 	setAttr ".ro" 5;
 	setAttr ".s" -type "double3" 0.99999999999999956 0.99999999999999944 0.99999999999999989 ;
 	setAttr ".pa" -type "double3" -0.87499358158248386 1.1312548682814356 -0.014523212174966252 ;
 	setAttr ".bps" -type "matrix" -0.043660826474487394 0.43644282262560424 -0.898672017373502 0
 		 0.089454768951170133 -0.89420872234733428 -0.43862125483136344 0 -0.99503345498704654 -0.099541064172242733 1.0106498971040878e-14 0
-		 23.18820048081281 3.8931742635035977 16.551999961802771 1;
+		 21.639709723416541 3.8931739210314005 16.589821377109345 1;
 	setAttr -k on ".liw";
 createNode transform -n "PlayerMale_Pants";
-	rename -uid "F3D01ED6-4962-BF61-ADED-11A1013A2CA7";
-createNode transform -n "DETALES_Trusy_DETALES" -p "PlayerMale_Pants";
-	rename -uid "4441F25F-44D4-2824-B2F6-B3A703864DC5";
+	rename -uid "A4D359BD-4660-F3DE-5915-598DF7157356";
+createNode transform -n "DETALES_Trusy_DETALES_v2" -p "PlayerMale_Pants";
+	rename -uid "FB974D37-4FB0-6C00-B8E8-1C900F9B56D4";
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
 	setAttr -l on ".tz";
@@ -968,8 +968,8 @@ createNode transform -n "DETALES_Trusy_DETALES" -p "PlayerMale_Pants";
 	setAttr -l on ".sy";
 	setAttr -l on ".sz";
 	setAttr ".it" no;
-createNode mesh -n "DETALES_Trusy_DETALESShape" -p "DETALES_Trusy_DETALES";
-	rename -uid "DA3F4EBF-4E06-349B-AB04-47A602C1D3AD";
+createNode mesh -n "DETALES_Trusy_DETALES_v2Shape" -p "DETALES_Trusy_DETALES_v2";
+	rename -uid "DDC463C8-48DB-1249-6AA4-B3A39DCEDEF1";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
 	setAttr ".vif" yes;
@@ -980,8 +980,8 @@ createNode mesh -n "DETALES_Trusy_DETALESShape" -p "DETALES_Trusy_DETALES";
 	setAttr ".cdvm[0]"  0 1 1;
 	setAttr ".ndt" 0;
 	setAttr ".vcs" 2;
-createNode mesh -n "DETALES_Trusy_DETALESShapeOrig" -p "DETALES_Trusy_DETALES";
-	rename -uid "4B39D401-4FCB-A643-8C07-DA98CCA8D2CF";
+createNode mesh -n "DETALES_Trusy_DETALES_v2ShapeOrig" -p "DETALES_Trusy_DETALES_v2";
+	rename -uid "6AFD426C-43DC-7203-B07D-84840ECA1DBE";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
 	setAttr ".vir" yes;
@@ -1540,566 +1540,567 @@ createNode mesh -n "DETALES_Trusy_DETALESShapeOrig" -p "DETALES_Trusy_DETALES";
 	setAttr ".covm[0]"  0 1 1;
 	setAttr ".cdvm[0]"  0 1 1;
 	setAttr -s 1660 ".vt";
-	setAttr ".vt[0:165]"  -6.63026047 100.59320068 -12.46628857 -6.72111416 103.70785522 -12.86322308
-		 -3.62470865 103.36837006 -13.96721268 -3.62572193 99.94628906 -13.53157902 -6.67226839 108.25925446 -12.87906456
-		 -3.54719472 108.52495575 -13.82791901 0.091720648 103.29894257 -14.033812523 0.17944451 99.89028168 -13.64719296
-		 3.028993607 103.32840729 -14.39727688 3.18698597 99.93550873 -14.080391884 5.5906601 103.70519257 -13.47614479
-		 5.70435333 100.11071014 -12.94792366 7.41997623 100.65964508 -12.40819263 7.42789888 104.079154968 -12.90741825
-		 -0.04597288 108.36435699 -13.74915981 2.84800339 108.48281097 -14.19417191 5.53058815 108.53598785 -13.46911144
-		 7.32851028 108.70030975 -12.89901352 -3.43856764 112.86765289 -13.082734108 -0.13149807 112.94629669 -12.68893242
-		 2.70732832 113.028533936 -13.3482666 -3.48487186 117.2924118 -11.85591793 -0.22163312 117.3062439 -11.51656818
-		 2.6963625 117.50030518 -12.16247272 -3.38475609 121.18672943 -10.23339844 -0.16278997 121.29080963 -10.023908615
-		 2.76278543 121.43071747 -10.54504776 2.84237909 123.38353729 -8.48515224 -0.11564642 123.36257172 -8.47039318
-		 -3.19053841 123.25682831 -8.34232426 -0.067201689 123.12645721 -7.30066156 -3.093467474 123.17288971 -7.1960721
-		 2.90972996 123.16820526 -7.27285004 -0.056449063 122.32674408 -6.83298635 -3.068406582 122.31752777 -6.73312712
-		 2.98927212 122.35738373 -6.79917526 3.070840359 121.41022491 -6.76944876 -0.050332259 121.44828033 -6.78931999
-		 -3.10840821 121.3784256 -6.72633648 -6.51591206 112.68212128 -12.44799519 -6.18807602 117.24797821 -11.40123653
-		 -6.041563988 121.089271545 -10.0047912598 -5.80307436 123.26683807 -8.37503338 -5.88458681 123.052192688 -7.36904335
-		 -6.011191845 122.23984528 -6.89634705 -6.22154999 120.99893951 -6.85503483 5.30086708 113.10931396 -12.78867817
-		 7.20819283 113.23895264 -12.35232925 5.14881516 117.28942871 -11.62427902 7.021447659 117.33676147 -11.32513237
-		 4.90549612 121.10727692 -10.066830635 6.83276033 121.14571381 -9.91022778 4.82919836 123.14409637 -8.48679733
-		 6.60069847 123.1765976 -8.44442272 4.88164949 123.19008636 -7.26408863 6.66793823 123.03263092 -7.3834939
-		 4.92368841 122.43523407 -6.76763058 6.75951052 122.35305023 -6.9378047 4.99120617 121.36312103 -6.69277763
-		 6.92869806 121.073738098 -6.82294226 -1.74710763 99.8469696 -13.45503616 -1.7803396 103.33264923 -14.20269394
-		 -1.87825286 108.51386261 -14.013381958 -1.76885951 112.96782684 -13.12267494 -1.67196465 123.4537735 -8.47401142
-		 -1.59218049 123.16213226 -7.23574114 -1.57491541 122.3312149 -6.78880358 -1.59157515 121.42285919 -6.77081585
-		 -4.96463728 100.24084473 -13.017642021 -4.99574184 103.52272034 -13.41194916 -4.96697092 108.35477448 -13.37342453
-		 -4.80717993 112.77498627 -12.73348999 -4.68935633 117.23906708 -11.56054211 -4.57738686 121.078285217 -10.032274246
-		 -4.36949825 123.21492767 -8.35018539 -4.35320234 123.16284943 -7.23777676 -4.39730787 122.28726959 -6.73158455
-		 -4.51206827 121.19908905 -6.73329735 1.72788715 99.83686066 -13.73620605 1.56714678 103.31398773 -14.34994125
-		 1.42089331 108.4397049 -14.046973228 1.29937649 112.99669647 -13.060688019 1.2485683 117.43447876 -11.91415501
-		 1.30323207 121.47504425 -10.43258858 1.38469005 123.44002533 -8.48197842 1.44893205 123.13050079 -7.30059052
-		 1.49422693 122.34697723 -6.84564209 1.53761256 121.43997955 -6.79742908 4.35785389 100.019309998 -13.52258873
-		 4.21297264 103.50647736 -13.91338634 4.083767414 108.46802521 -13.75019741 3.89861012 113.0496521 -12.96683598
-		 3.81988931 117.35533142 -11.76265526 3.74327755 121.19478607 -10.18212509 3.76992393 123.19872284 -8.46635342
-		 3.83682227 123.1863327 -7.26566648 3.89799166 122.39308929 -6.76959944 3.97375846 121.38303375 -6.73080111
-		 6.76823616 100.43526459 -12.72817707 6.73523283 103.92583466 -13.26957417 6.56835556 108.61760712 -13.28321266
-		 6.48457384 113.20547485 -12.68793106 6.29868984 117.35343933 -11.59017944 6.07587719 121.1871109 -10.086041451
-		 5.90121698 123.23601532 -8.50165462 5.9653182 123.15323639 -7.29932833 6.03749752 122.40247345 -6.81390667
-		 6.16463566 121.19283295 -6.72439146 -1.91841733 117.21909332 -12.11359692 -1.80770516 121.45423126 -10.45028305
-		 -6.71455193 105.95110321 -12.99472904 -4.99905968 105.83699799 -13.52475071 -3.62308192 105.74494171 -14.035260201
-		 -1.80970705 105.72937775 -14.28552723 0.012464514 105.69686127 -14.11314774 1.48190832 105.74295807 -14.37689686
-		 2.95295072 105.77988434 -14.44827938 4.15740442 105.9136734 -13.95898056 5.57121658 106.070930481 -13.61871624
-		 6.70269823 106.22861481 -13.38895702 7.38938332 106.33330536 -13.0086126328 7.2785182 111.41419983 -12.61264706
-		 6.56304359 111.36947632 -12.95933151 5.39804506 111.26980591 -13.10981941 3.98874712 111.1856308 -13.33097267
-		 2.77770519 111.13703156 -13.74766254 1.33373964 111.095817566 -13.51722622 -0.10153118 111.037574768 -13.18521309
-		 -1.78962731 111.062995911 -13.546772 -3.5139761 110.99816132 -13.43756676 -4.88561773 110.95339203 -13.034963608
-		 -6.58880091 110.9148941 -12.65990353 7.13224268 115.37927246 -11.86862183 6.40169048 115.37454224 -12.18270302
-		 5.22534561 115.29678345 -12.24037266 3.87013984 115.30693054 -12.39481068 2.70545912 115.36779785 -12.76607227
-		 1.26428711 115.30990601 -12.46864605 -0.17791361 115.21698761 -12.077362061 -1.8433367 115.18622589 -12.61166382
-		 -3.4737711 115.18869781 -12.50374603 -4.76047039 115.11612701 -12.19942284 -6.35732841 115.074317932 -11.99360275
-		 6.94318581 119.51820374 -10.58264542 6.18755245 119.55526733 -10.81412888 5.015363693 119.49200439 -10.83771706
-		 3.80411386 119.57289124 -10.97003555 2.74812269 119.77278137 -11.36624908 1.26438892 119.75271606 -11.18366241
-		 -0.18838997 119.57034302 -10.74206352 -1.84779882 119.66570282 -11.31718063 -3.44992065 119.54668427 -11.057451248
-		 -4.64081621 119.45223236 -10.79000092 -6.11392164 119.43634796 -10.66469002 -5.9370842 122.26309967 -9.23109436
-		 -4.47809172 122.23744965 -9.35167503 -3.30790305 122.31154633 -9.44463539 -1.74241877 122.59577179 -9.68020821
-		 -0.14076073 122.46634674 -9.46162319 1.40014911 122.29308319 -9.27445698 2.82829022 122.53961945 -9.71548176
-		 3.77596116 122.268013 -9.45609951 4.8677001 122.18645477 -9.39898396 5.99639368 122.29233551 -9.4461031
-		 6.73919725 122.23748016 -9.31997585 -5.85347605 123.27474213 -7.79558039;
-	setAttr ".vt[166:331]" -4.36241341 123.34822845 -7.71672583 -3.13701701 123.37361908 -7.68413973
-		 -1.62364876 123.44927216 -7.75011969 -0.087099098 123.38303375 -7.77913427 1.41477382 123.40924835 -7.78708029
-		 2.8801415 123.41553497 -7.78376102 3.81107378 123.36008453 -7.79312134 4.85588837 123.36698151 -7.81009531
-		 5.94588852 123.37326813 -7.8247509 6.58319044 123.17934418 -7.88264084 -5.9532547 122.67736053 -7.074993134
-		 -4.37850904 122.76639557 -6.90482044 -3.078068972 122.78368378 -6.88855219 -1.57997596 122.77924347 -6.95037699
-		 -0.060722578 122.75962067 -7.006043911 1.46920228 122.7694931 -7.017837524 2.94473457 122.79921722 -6.96937656
-		 3.86358356 122.83037567 -6.94432211 4.90308142 122.85089874 -6.94933701 6.008538723 122.81372833 -6.9960928
-		 6.72248363 122.72077179 -7.11501169 -6.12504387 121.60268402 -6.80519485 -4.45870733 121.72655487 -6.66859818
-		 -3.087690353 121.83350372 -6.68324566 -1.58166516 121.86431122 -6.7291851 -0.052776605 121.87607574 -6.7640667
-		 1.51550329 121.88181305 -6.76978588 3.029107094 121.87056732 -6.7319479 3.93529344 121.87395477 -6.69594431
-		 4.95902443 121.88500214 -6.67350388 6.10945892 121.7834549 -6.69865513 6.85743189 121.69945526 -6.80472422
-		 -6.68313408 102.47729492 -12.71928596 -4.98425817 102.21981812 -13.27345657 -3.63270736 102.0023193359 -13.84504986
-		 -1.77056217 101.92482758 -14.085162163 0.13030401 101.94348907 -13.88253021 1.61779368 101.91472626 -14.2757616
-		 3.10005498 101.97730255 -14.30906487 4.27933645 102.11469269 -13.7829752 5.6391058 102.26689911 -13.27213001
-		 6.75487137 102.53087616 -13.078800201 7.42738247 102.71567535 -12.72267914 -4.86940432 100.2306366 -12.19622898
-		 -4.89132309 101.92176819 -12.42817688 -3.5654192 101.71005249 -12.96436977 -3.56359053 99.95085144 -12.67805958
-		 -4.90547562 103.21861267 -12.56983566 -3.55277634 103.06174469 -13.093883514 -4.91150522 105.52202606 -12.69827557
-		 -3.5524013 105.42810822 -13.18241215 0.20070018 99.90128326 -12.77770138 -1.73917639 99.86305237 -12.59539795
-		 -1.76395082 101.63831329 -13.18634701 0.15078531 101.65494537 -12.99316406 1.76448357 99.84482574 -12.86289978
-		 1.65334976 101.62175751 -13.36991978 3.050008059 101.67482758 -13.40247154 3.14224434 99.92810822 -13.1996088
-		 4.24808216 100.00040435791 -12.67796707 4.17503643 101.80902863 -12.91635227 5.56867218 101.96997833 -12.41971588
-		 5.62828588 100.09941864 -12.12371635 6.66927719 102.23795319 -12.24231911 7.30436134 102.42246246 -11.92176437
-		 7.29479694 100.65373993 -11.63580036 6.6797576 100.42887115 -11.92361069 -1.80222988 105.40917206 -13.41742229
-		 0.02462901 105.37473297 -13.25227928 0.10857297 102.99286652 -13.15019512 -1.77279091 103.025840759 -13.31166935
-		 1.51240349 105.41979218 -13.50819302 2.90282726 105.45685577 -13.5763731 2.97578096 103.014457703 -13.50129414
-		 1.59890556 103.0036087036 -13.45468521 4.069765568 105.59389496 -13.1150074 5.51415491 105.75577545 -12.78135395
-		 5.52788687 103.40261078 -12.62422943 4.11685991 103.19651031 -13.050685883 6.6501317 103.62477875 -12.43462276
-		 6.61530066 105.91347504 -12.57008457 7.26510525 106.016853333 -12.22392941 7.30448151 103.77669525 -12.10750294
-		 -0.097420007 110.6782608 -12.3732338 -1.79965854 110.7072525 -12.71782875 -1.78846502 112.59690094 -12.30896187
-		 -0.13052841 112.57050323 -11.89605713 2.68099546 112.6583252 -12.52239132 2.74266219 110.78256989 -12.90898418
-		 1.38013029 110.73877716 -12.69401264 1.3536762 112.62415314 -12.25533676 2.68250632 114.98413086 -11.96653271
-		 1.32366753 114.92546082 -11.69125271 1.3105551 117.033660889 -11.16902161 2.6727531 117.095367432 -11.39238739
-		 2.71532822 119.34213257 -10.6519022 1.32377255 119.3334198 -10.48908901 1.34938872 121.011680603 -9.80764484
-		 2.7309103 120.96445465 -9.90844059 1.42520988 121.78755951 -8.75265884 2.80539346 122.038597107 -9.1649456
-		 -1.66636074 122.87451935 -8.12343311 -1.63157105 122.85155487 -7.63574743 -0.091579504 122.78733063 -7.67517614
-		 -0.1306906 122.78498077 -8.11101723 1.39776337 122.86554718 -8.11819935 1.42551446 122.81403351 -7.68264961
-		 2.8788085 122.81649017 -7.65735149 2.82744622 122.80884552 -8.12410927 -1.60897505 122.62862396 -7.29168844
-		 -1.59735584 122.3261795 -7.092882156 -0.066458009 122.30240631 -7.14213181 -0.073195666 122.59445953 -7.3537879
-		 1.46139002 122.59703827 -7.35292864 1.48102331 122.31026459 -7.15274286 2.96449375 122.34069061 -7.10751867
-		 2.92561913 122.62831879 -7.31811142 1.50413942 121.95038605 -7.020158291 1.52321768 121.5421524 -6.96019125
-		 3.04369688 121.53655243 -6.92497301 3.0068781376 121.96595001 -6.9782033 -1.58971179 121.94243622 -6.96912766
-		 -1.59376264 121.53107452 -6.9226408 -0.056368083 121.53725433 -6.95419407 -0.06112076 121.93178558 -7.0081825256
-		 -3.45202255 110.64897919 -12.61878777 -4.8063941 110.61144257 -12.242033 -4.73867798 112.41892242 -11.94977188
-		 -3.38473797 112.50359344 -12.27454758 -3.42422247 114.8105545 -11.72370148 -4.70483398 114.74533844 -11.44208527
-		 -4.64422083 116.83945465 -10.83115864 -3.43716359 116.88954926 -11.10805225 -3.40256667 119.110466 -10.36265564
-		 -3.33695102 120.72653961 -9.61114597 -4.60475445 119.016120911 -10.10682106 -4.54433298 120.61017609 -9.41796017
-		 -4.44599962 121.76058197 -8.82551956 -3.2656312 121.81391144 -8.90764523 -4.35588312 122.65077972 -7.9761548
-		 -4.3544054 122.74571991 -7.57538366 -3.13475633 122.77199554 -7.55438757 -3.16636562 122.68228912 -7.9867301
-		 -4.3400588 122.62220001 -7.28076506 -4.36422348 122.31417084 -7.047885895 -3.089260817 122.33345795 -7.036584854
-		 -3.1022315 122.6344223 -7.2477107 -4.38540363 121.90511322 -6.91437912 -3.07947135 121.9358139 -6.91908836
-		 -4.44955397 121.40319061 -6.86268711 -3.097898245 121.50763702 -6.87990952 5.2661972 112.74946594 -11.99849701
-		 5.35274601 110.92454529 -12.30677414 3.91240501 110.83529663 -12.52046776 3.82868528 112.68392944 -12.16871166
-		 7.090792179 112.88581848 -11.61040115 7.15659618 111.074066162 -11.85947323 6.48135662 111.027923584 -12.17213535
-		 6.41213274 112.85025024 -11.9107933 5.13174629 116.88604736 -10.88708878 5.2012248 114.92097473 -11.4758606
-		 3.80696082 114.92758179 -11.62474537 3.75869322 116.95187378 -11.023054123 6.92328358 116.93942261 -10.62526703
-		 7.022776127 115.010894775 -11.14881516 6.33870316 115.0020751953 -11.42648315;
-	setAttr ".vt[332:497]" 6.24594688 116.95211792 -10.85871124 5.0030713081 119.052886963 -10.14775562
-		 3.74076605 119.13644409 -10.28294659 3.6761744 120.73552704 -9.56541252 4.89817667 120.64321136 -9.44206047
-		 6.85981226 119.087081909 -9.92115402 6.14635992 119.11938477 -10.12596226 6.048387051 120.72736359 -9.45546818
-		 6.76589394 120.69043732 -9.2987175 3.71893215 121.7745285 -8.91665173 4.86746216 121.69527435 -8.84937191
-		 5.9817028 121.80269623 -8.89116573 6.68959808 121.75019073 -8.77891445 3.73615432 122.63343048 -8.085173607
-		 3.80545712 122.75618744 -7.62978888 4.85868406 122.76177216 -7.63311911 4.83383512 122.58478546 -8.08607769
-		 5.87839985 122.66562653 -8.12008762 5.89940166 122.77143097 -7.65803719 6.48650742 122.58951569 -7.71507835
-		 6.53537798 122.62464142 -8.10153198 3.84609175 122.63707733 -7.29671001 3.87625885 122.36946869 -7.080904007
-		 4.89846039 122.38640594 -7.081690788 4.87914467 122.63869476 -7.29105425 5.91743803 122.59740448 -7.3108182
-		 5.97182798 122.34712982 -7.1203618 6.66511202 122.25489044 -7.22338724 6.58641338 122.49002838 -7.36246538
-		 3.90973139 122.0033340454 -6.94908524 3.94635105 121.54190826 -6.88937664 4.9569993 121.54894257 -6.86586475
-		 4.91944218 122.041374207 -6.94402218 6.004427433 122.0028457642 -6.98197889 6.7073102 121.95005035 -7.09048605
-		 6.081878185 121.4424057 -6.8855319 6.81359768 121.35518646 -6.97904921 -6.54724932 100.58233643 -11.67107487
-		 -6.60393763 102.18019104 -11.89750481 -6.63807821 105.6372757 -12.18893719 -6.64449883 103.4055481 -12.042844772
-		 -6.52103472 110.57717133 -11.88645172 -6.46126175 112.33113861 -11.68134308 -6.31676674 114.70865631 -11.24982834
-		 -6.15899611 116.85118866 -10.68142986 -6.095177174 119.0038223267 -9.98713303 -6.015748501 120.63359833 -9.40383911
-		 -5.90459871 121.7951889 -8.72683811 -5.82837105 122.72371674 -7.6882019 -5.77423906 122.77391815 -8.054186821
-		 -5.91601276 122.24692535 -7.21953487 -5.84851646 122.54811859 -7.42462015 -6.10022497 121.28256989 -6.98851776
-		 -5.97828245 121.86972809 -7.075396538 -0.18036257 114.82835388 -11.31265545 -0.22655267 116.90182495 -10.78710747
-		 -0.18991227 119.14834595 -10.068915367 -0.17274244 120.8425827 -9.4097023 -0.16371188 121.97934723 -8.91387749
-		 -1.86730945 114.8033371 -11.82146454 -1.94258356 116.81830597 -11.35025311 -1.87055087 119.24033356 -10.60885429
-		 -1.81677198 121.012367249 -9.80696487 -1.73729634 122.10680389 -9.12186337 -4.88159513 108.026664734 -12.56804657
-		 -6.59682465 107.93349457 -12.093942642 -3.47972941 108.1916275 -12.9981823 -1.87646854 108.17481232 -13.17148209
-		 -0.037895873 108.022132874 -12.91860294 1.45742059 108.098457336 -13.2074852 2.80473661 108.14420319 -13.34564209
-		 4.0020570755 108.13399506 -12.92714024 5.47817755 108.20601654 -12.65157032 6.48277473 108.28934479 -12.4815712
-		 7.20453644 108.37244415 -12.13204575 -4.50537586 120.90399933 -6.92008972 -6.20190811 120.70185089 -7.028438568
-		 -3.11847639 121.07988739 -6.91870308 -1.60245848 121.11562347 -6.9619751 -0.053392839 121.13561249 -6.97879982
-		 1.54427254 121.12722015 -6.98707724 3.084164619 121.10341644 -6.95943308 3.98503685 121.077278137 -6.92076874
-		 4.9912405 121.054481506 -6.88262463 6.14143229 120.87976837 -6.90833426 6.89016676 120.75780487 -6.99801874
-		 3.64548755 119.26216888 14.96911621 3.7117331e-08 118.87419891 15.30320454 1.8103761e-07 115.45189667 14.67837334
-		 4.2490344 116.0031204224 14.58318424 -4.24903297 116.0031204224 14.58318424 -3.64548755 119.26216888 14.96911621
-		 8.16964054 120.095985413 14.44703865 9.11127472 116.93604279 14.019597054 -9.11127186 116.93603516 14.019597054
-		 -8.16963959 120.095985413 14.4470377 12.95059872 121.81732941 12.42120361 14.19695759 118.51651001 11.80025101
-		 -14.19695663 118.51651001 11.80024815 -12.95059872 121.81732941 12.42120361 15.91901016 123.78014374 6.46001434
-		 17.34634399 120.1072998 5.97722578 -17.34634209 120.1072998 5.97722435 -15.91900921 123.78014374 6.46001387
-		 1.8269189e-07 112.29933929 13.93291378 4.63640261 113.01889801 13.96182346 -4.6364007 113.01889801 13.96182346
-		 9.65947342 114.20166016 13.39961147 -9.6594696 114.20166016 13.39960957 14.72503948 115.63137817 11.044756889
-		 -14.72503567 115.63137817 11.044753075 17.95936203 116.947052 5.60658789 -17.95935822 116.947052 5.60658407
-		 -5.36725998 104.27166748 11.68557739 2.471449e-07 100.82522583 9.12383652 5.36726379 104.27166748 11.68557739
-		 6.15021706 102.26249695 10.95911789 2.97830272 99.67947388 7.74195576 -2.97830129 99.67947388 7.74195528
-		 -6.15021324 102.26249695 10.95911789 2.56024671 98.63716125 4.018883705 1.830652e-07 98.0040740967 4.34855366
-		 -2.56024647 98.63716125 4.018883228 -5.18435955 107.22808838 12.6669569 6.1234925e-07 105.65756989 12.034632683
-		 5.18436337 107.22808838 12.6669569 10.49315166 109.53036499 12.37844276 -10.49314404 109.53035736 12.37844086
-		 15.20073986 111.12390137 10.020957947 -15.20073223 111.12389374 10.020952225 11.11322784 106.90539551 11.99877548
-		 -11.11322212 106.90538788 11.99877548 11.64698887 105.34147644 12.052230835 -11.64698315 105.34146881 12.052229881
-		 15.8506031 108.79279327 9.87490559 -15.85059357 108.79278564 9.87489986 16.25245285 106.69776154 9.55056858
-		 -16.25244331 106.69775391 9.55056381 5.8645649 119.61229706 14.6996994 6.59704542 116.40303802 14.38942909
-		 7.085569859 113.58201599 13.83029079 7.85338974 108.33886719 12.79248428 8.15452385 105.7403717 12.23690987
-		 -5.8645649 119.61229706 14.6996994 -6.59704208 116.40303802 14.38942909 -7.085565567 113.58201599 13.83028984
-		 -7.85338497 108.33885956 12.79248524 -8.15451717 105.74036407 12.23690701 8.89505005 104.088104248 12.15641022
-		 -8.89504242 104.08808136 12.15640831 18.53778267 111.7076416 5.079422951 -18.53777504 111.70763397 5.079418182
-		 19.096559525 109.60418701 4.84648275 -19.096549988 109.60417938 4.84647799 16.33382988 119.4201355 9.31762505
-		 16.71776009 116.36962891 8.671175 17.11795807 111.53616333 7.96559811 17.81816101 109.38949585 7.90113592
-		 -16.33382797 119.4201355 9.31762409 -16.71775627 116.36962891 8.67117119 -17.11795044 111.5361557 7.96559429
-		 -17.81815147 109.38948822 7.90113115 10.61361027 120.89624786 13.46644688 11.74006653 117.69217682 13.24352646
-		 12.26851368 114.9133606 12.53344536 12.94091415 110.47644043 11.43273163;
-	setAttr ".vt[498:663]" 13.62177181 107.935112 11.12041378 14.10225201 106.1541214 11.0046167374
-		 -10.6136055 120.89624786 13.46644592 -11.74006271 117.69216919 13.24352551 -12.268507 114.9133606 12.53344345
-		 -12.94090652 110.4764328 11.43273067 -13.62176228 107.93510437 11.12041092 -14.10224247 106.15411377 11.004611969
-		 19.41031075 107.39361572 4.8138051 18.22029495 107.15539551 7.48809052 -18.22028732 107.15538788 7.48808527
-		 -19.41030312 107.39359283 4.81380033 1.92792892 119.08757782 15.16244507 2.12162161 115.67766571 14.67593765
-		 2.30723524 112.57601166 13.96321011 2.62652493 106.2151413 12.27842331 2.98806405 102.77575684 10.68445301
-		 -1.92792881 119.08757782 15.16244507 -2.12162089 115.67766571 14.67593384 -2.30723453 112.57601166 13.96321011
-		 -2.62652397 106.2151413 12.27842236 -2.98806357 102.77577972 10.68445206 3.9937253 100.7706604 9.4027071
-		 -3.99372339 100.7706604 9.4027071 2.79473543 99.39689636 6.32152653 2.2835974e-07 99.045089722 6.56983805
-		 -2.79473519 99.39689636 6.32152605 1.6395478e-07 97.2210083 1.25601101 2.55044436 97.67195129 1.094654083
-		 -2.55044389 97.67195129 1.094653964 2.5518023e-07 97.69302368 -2.40603709 2.79712176 97.71742249 -2.44366264
-		 -2.79712129 97.71742249 -2.44366336 1.3953855e-06 99.61895752 -5.32109356 3.74185824 98.64822388 -4.60292196
-		 -3.7418561 98.64822388 -4.60292196 -6.1795392 100.010444641 -7.41357851 -5.076978683 101.5800705 -8.21295071
-		 5.076983929 101.58007813 -8.2129488 6.1795435 100.010452271 -7.41357803 -4.091833591 103.88524628 -9.69663715
-		 2.0713155e-06 103.4661026 -9.034599304 4.091838837 103.88524628 -9.6966362 -19.46243095 109.45902252 1.72946894
-		 -19.75562859 107.22463226 1.88422418 19.75563431 107.22463989 1.88422883 19.46243668 109.45904541 1.72947371
-		 -19.068313599 111.62354279 1.74107075 19.068321228 111.62355042 1.74107563 -18.48674965 108.39157867 -3.89066911
-		 -18.6895752 106.26062775 -3.34030175 18.68958092 106.26065063 -3.34029722 18.48675346 108.3915863 -3.89066458
-		 -18.28717613 110.6627121 -4.3594532 18.28717995 110.66271973 -4.35944939 -17.38354301 107.50235748 -6.082810879
-		 -17.69861412 105.49285126 -5.18053627 17.69862175 105.49285889 -5.18053198 17.38354874 107.50236511 -6.08280611
-		 -17.13726044 109.56861115 -7.095146656 17.13726616 109.56861877 -7.095142365 -15.12928295 105.83403778 -8.58779335
-		 -15.33840942 103.89444733 -7.59970713 15.33841705 103.89447021 -7.59970236 15.12929058 105.83404541 -8.58778858
-		 -14.70097446 107.88077545 -9.5843668 14.70098114 107.88078308 -9.58436203 -11.82459927 103.98801422 -9.9479847
-		 -12.21921921 102.15216827 -8.82758331 12.21922684 102.1521759 -8.8275795 11.82460594 103.98802185 -9.94797993
-		 -11.34931946 106.034446716 -10.83778763 11.34932613 106.034454346 -10.83778381 -8.43224239 102.70207977 -9.7560463
-		 -9.22778702 100.96212006 -8.70582867 9.22779369 100.96212006 -8.70582485 8.43225002 102.70207977 -9.75604153
-		 -7.65080929 104.89388275 -10.63997555 7.65081549 104.89388275 -10.63997269 -18.10138512 117.15193176 2.21634459
-		 18.10139084 117.15193176 2.21634746 -17.21812248 120.42565918 2.36830544 17.21812439 120.42565918 2.36830783
-		 -15.89142609 124.19301605 2.49091434 15.89142609 124.19301605 2.49091482 -17.0096607208 116.78770447 -4.21860075
-		 17.0096626282 116.78770447 -4.21859789 -16.18135071 120.0036773682 -4.13497019 16.18135262 120.0036773682 -4.1349678
-		 -14.23692799 123.81729889 -3.52874947 14.23692894 123.81728363 -3.52874851 -19.54925156 106.94710541 -0.66085041
-		 -19.25687599 109.058586121 -0.9806971 -18.93317032 111.28870392 -1.20764303 -17.78142357 117.099914551 -1.059825301
-		 -16.92218971 120.29638672 -1.022494555 19.54925728 106.94711304 -0.66084582 19.25688171 109.05859375 -0.98069251
-		 18.93317795 111.28872681 -1.20763898 17.78142738 117.099914551 -1.059822559 16.92219162 120.29638672 -1.022491813
-		 -15.08498764 122.92241669 9.8696413 15.084988594 122.92241669 9.8696413 -15.6747942 116.2743988 -7.19899082
-		 15.67479801 116.2743988 -7.19898844 -14.49818897 119.72595215 -6.58871317 14.49819279 119.72595215 -6.58871222
-		 -12.51437283 123.34023285 -5.51515627 12.51437283 123.34023285 -5.51515579 -13.32691193 115.51913452 -9.57392406
-		 13.32691574 115.51913452 -9.57392025 -11.99464512 119.24674988 -8.17625618 11.99464703 119.24674988 -8.17625618
-		 -10.76155663 122.98299408 -6.73168564 10.76155663 122.98299408 -6.73168325 -10.10806084 114.61416626 -10.64396572
-		 10.1080637 114.61416626 -10.64396191 -9.19987965 118.73675537 -9.31928444 9.19988251 118.73675537 -9.31928349
-		 -8.52526855 122.57146454 -7.63641357 8.52526855 122.57146454 -7.63641262 -6.78158951 113.93570709 -11.20046425
-		 6.78159523 113.93571472 -11.20046234 -6.21767521 118.073425293 -9.73308945 6.21767855 118.073425293 -9.73308945
-		 -5.74038887 122.26538086 -8.36231422 5.74038935 122.26538086 -8.36231422 -3.39103985 113.52256012 -11.52775669
-		 3.39104462 113.52256775 -11.52775574 -3.13192368 117.68634033 -9.93655968 3.1319263 117.68634033 -9.93655968
-		 -2.89669609 121.96577454 -8.43098545 2.89669752 121.96577454 -8.43098545 2.2731845e-06 113.33682251 -11.63537693
-		 1.4019654e-06 117.53326416 -10.03033638 6.9356656e-07 121.75828552 -8.24574947 -15.42289448 124.13909149 -0.6501267
-		 15.42289543 124.13909149 -0.65012717 -4.96239948 110.056747437 13.39665222 -7.53382206 110.81802368 13.38161469
-		 -10.13168335 111.64168549 12.90980625 -12.62097931 112.38355255 11.90989304 -14.89614487 113.076759338 10.37105465
-		 -16.91214752 113.65633392 8.2200222 -18.21994972 114.088600159 5.2861557 -18.66128731 114.23682404 2.029009581
-		 -18.52919388 114.076133728 -1.14372408 -17.93817711 113.56934357 -4.30390263 -16.61833 112.65288544 -7.402071
-		 -14.19271278 111.44316864 -9.86840439 -10.8631115 110.16181183 -11.29061985 -7.25908613 109.35041046 -11.73127174
-		 7.25909185 109.35041809 -11.73126984 10.86311531 110.16181946 -11.29061699 14.1927166 111.44317627 -9.86840057
-		 16.61833382 112.65289307 -7.40206766 17.93818092 113.5693512 -4.30389929 18.52920151 114.076141357 -1.14371932
-		 18.66129303 114.23683167 2.029013395 18.21995544 114.088607788 5.28615999 16.91215324 113.65634155 8.22002506
-		 14.8961525 113.076766968 10.37105751 12.62098312 112.38356018 11.90989494 10.13168716 111.64169312 12.90981007
-		 7.53382587 110.81802368 13.38161373 4.96240234 110.056755066 13.39665222;
-	setAttr ".vt[664:829]" 2.48002362 109.47348785 13.22003174 3.1764068e-07 109.1762619 13.11962318
-		 -2.48002315 109.47348785 13.22003174 -3.5880301 108.58664703 -11.81165409 3.58803535 108.58664703 -11.81165314
-		 2.4337762e-06 108.19727325 -11.73512173 3.3866303 119.2829361 13.74592781 1.77605748 119.13187408 13.93165207
-		 1.97535634 115.74208832 13.4679594 3.9749248 116.043525696 13.3778162 -1.77605736 119.13187408 13.93165207
-		 -1.97535634 115.74208832 13.4679594 2.8037354e-08 115.52817535 13.47150135 3.620044e-08 118.92980194 14.068517685
-		 8.53372955 116.94548035 12.8551445 7.64987898 120.081993103 13.2602272 5.49518394 119.61946869 13.48989296
-		 6.19099712 116.42657471 13.19501019 -5.49518251 119.61946869 13.48989296 -6.19099474 116.42657471 13.19500828
-		 -3.97492242 116.043525696 13.37781525 -3.38663006 119.2829361 13.74592781 13.16961288 118.48402405 10.83823776
-		 12.016971588 121.75240326 11.4232235 9.90010643 120.86234283 12.34222317 10.9531498 117.68821716 12.14175034
-		 -9.90010548 120.86234283 12.34222221 -10.95314693 117.68820953 12.14174652 -8.53372574 116.94548035 12.85514164
-		 -7.6498785 120.081993103 13.26022434 2.17859221 112.6774826 12.79301453 4.3686142 113.096000671 12.7889061
-		 -2.17859197 112.6774826 12.79301453 -9.1769508e-09 112.41228485 12.76588058 6.65157366 113.63772583 12.66863251
-		 9.025985718 114.25109863 12.27787209 -6.65156937 113.63772583 12.66862869 -4.36861229 113.095993042 12.78890514
-		 11.41602707 114.9627533 11.4908886 13.64371586 115.65994263 10.14467621 -11.4160223 114.96274567 11.49088573
-		 -9.025979996 114.251091 12.27787018 15.070006371 119.32717896 8.63009357 15.95632839 119.9614563 5.63210583
-		 15.42817307 116.34313965 8.012109756 16.5351181 116.8548584 5.2658782 -15.070001602 119.32717133 8.63009071
-		 -13.16961002 118.48401642 10.83823299 -15.42816925 116.34313202 8.012105942 -13.64371109 115.659935 10.14467335
-		 4.6287376e-08 109.33283234 12.0018882751 -2.35946226 109.62110138 12.095275879 -2.51743269 106.43305206 11.22271252
-		 2.3634789e-07 105.89841461 10.99801064 4.69247913 110.18507385 12.26171589 2.35946226 109.62110138 12.095275879
-		 2.51743293 106.43305206 11.22270966 4.91878462 107.40805054 11.58327866 2.1925871e-07 98.5574646 4.023744583
-		 2.33175898 99.17893982 3.71207905 2.60067916 99.91519165 5.83442497 3.5286664e-07 99.56936646 6.070603848
-		 -2.33175802 99.17893982 3.71207809 -2.60067868 99.91519165 5.83442354 -3.038442373 103.080383301 10.15505219
-		 5.5928632e-07 101.24009705 8.68028355 5.1488533 104.48635864 10.66495991 2.89139843 103.080383301 9.74809551
-		 9.43788147 111.73794556 11.82700825 7.062662601 110.92658997 12.25376987 7.3705039 108.47909546 11.70142841
-		 9.77620888 109.63157654 11.32093716 -4.69247723 110.18507385 12.26171494 -7.06265831 110.92658234 12.25376797
-		 -7.37049866 108.47908783 11.7014246 -4.91878128 107.40805054 11.58327961 13.79355526 113.13581085 9.50397682
-		 11.71683884 112.46981049 10.91114902 12.024183273 110.54013824 10.44825554 14.095545769 111.1412735 9.15442276
-		 -9.43787479 111.73792267 11.82700348 -11.71683121 112.46981049 10.91114426 -12.02417469 110.54013062 10.44825363
-		 -9.77620125 109.63156891 11.32093525 7.7188921 105.85655212 11.16910172 10.4045372 106.93362427 10.94696331
-		 -7.7188859 105.85654449 11.16910076 -5.14884949 104.48635864 10.66495991 12.69122791 107.93688202 10.14177513
-		 14.72470474 108.77817535 9.0089378357 -12.69121838 107.93687439 10.14177227 -10.40452957 106.93361664 10.9469614
-		 13.15236855 106.1314621 10.033973694 15.10320282 106.69931793 8.7050457 -13.15235901 106.13145447 10.033969879
-		 -10.9388895 105.32028961 11.00076293945 8.4674511 104.16998291 11.10063267 10.93889523 105.32029724 11.0007648468
-		 -8.46744442 104.16997528 11.10063171 5.93131161 102.4866333 9.9874649 -5.93130875 102.4866333 9.9874649
-		 16.78081703 114.030059814 4.94077969 15.61380291 113.66249084 7.56782579 15.82072449 111.50167847 7.30963135
-		 17.08928299 111.63027954 4.73579502 -13.79355145 113.13581085 9.5039711 -15.61379528 113.66248322 7.56782103
-		 -15.82071686 111.50167084 7.30962658 -14.095538139 111.1412735 9.15441895 16.48966789 109.33786011 7.24893618
-		 17.61911011 109.52180481 4.52966118 -16.48966026 109.33785248 7.24893141 -14.72469521 108.77816772 9.0089330673
-		 -15.95632839 119.96144867 5.63210344 -16.53511238 116.85485077 5.26587439 -17.089277267 111.63027191 4.73579073
-		 -16.7808094 114.030052185 4.94077539 -17.61910248 109.52179718 4.52965689 -12.016971588 121.75240326 11.4232235
-		 -15.10319138 106.6993103 8.70504189 16.87188339 107.13743591 6.8626914 17.92265129 107.33914185 4.50289822
-		 -17.92264557 107.33911896 4.50289345 -16.87187386 107.13742828 6.86268663 3.86080551 101.11860657 8.56690788
-		 -4.057164669 101.11860657 8.91379356 2.8407619 100.13653564 7.087420464 -2.98522472 100.13653564 7.3590703
-		 2.34615755 98.24026489 1.06511569 2.1085921e-07 97.80671692 1.21350396 -2.34615731 98.24026489 1.065115571
-		 2.65865231 98.26159668 -2.065942287 3.1022353e-07 98.25488281 -2.2177341 -2.7938087 98.26158142 -2.2597816
-		 3.63616943 99.10992432 -3.94339037 1.3881831e-06 100.066146851 -4.91706181 -3.82099056 99.1098938 -4.23270082
-		 -5.98583603 100.37923431 -6.52775812 -4.92382813 101.93456268 -7.26901484 4.92383289 101.93457031 -7.26901388
-		 5.98584032 100.37924194 -6.52775717 -3.94616342 104.17082977 -8.6295805 2.2453492e-06 103.79224396 -8.021525383
-		 3.94616866 104.17082977 -8.62957954 -18.21982956 107.16143036 1.8777765 -17.93655396 109.37833405 1.72421443
-		 18.21983528 107.16143799 1.87778103 17.93655968 109.37834167 1.72421885 -17.56154633 111.5318222 1.72085774
-		 17.56155396 111.53182983 1.72086203 -18.029819489 106.90833282 -0.4162226 -17.74583244 109.011207581 -0.73316944
-		 -17.035768509 108.3976059 -3.40407419 -17.2361145 106.26650238 -2.8654995 18.029827118 106.90834045 -0.41621834
-		 17.74583817 109.01121521 -0.7331652 -17.43527603 111.21797943 -0.97047371 -16.84391975 110.63071442 -3.86399961
-		 17.43528366 111.21798706 -0.97046965 -16.035427094 107.57308197 -5.3961091 -16.34226418 105.5615921 -4.53238869
-		 17.23612022 106.26651001 -2.8654952 17.035774231 108.39761353 -3.40406966 16.3422699 105.56159973 -4.53238535
-		 16.035434723 107.5730896 -5.39610434 -15.81312466 109.58597565 -6.33727503;
-	setAttr ".vt[830:995]" 16.84392548 110.63072205 -3.86399531 15.81313133 109.58599854 -6.33727169
-		 -14.005282402 105.97794342 -7.66754532 -14.20717621 104.048240662 -6.74198484 14.20718384 104.048248291 -6.74198008
-		 14.0052900314 105.97795105 -7.66754055 -13.63418865 107.94985199 -8.56703949 13.63419533 107.94985962 -8.56703568
-		 -11.062396049 104.20156097 -8.8648777 -11.42650414 102.38790131 -7.82815838 11.42650986 102.38790894 -7.82815504
-		 11.062401772 104.2015686 -8.86487484 -10.64134789 106.16228485 -9.67347527 10.64135456 106.16229248 -9.6734724
-		 -8.038119316 102.97605133 -8.67712879 -8.78822327 101.25592804 -7.69826317 8.7882309 101.25592804 -7.69826031
-		 8.038125992 102.97605133 -8.67712688 -7.28390837 105.09287262 -9.48512077 7.28391552 105.09287262 -9.48511887
-		 -17.17787933 114.12999725 1.99038184 17.17788506 114.13000488 1.99038589 -15.83224487 120.25917816 2.33877563
-		 -16.65697479 117.017036438 2.18378568 16.65698051 117.017044067 2.18378925 15.83224869 120.25918579 2.3387785
-		 -14.60822868 123.60451508 6.094168186 -14.58416271 124.0049972534 2.4569242 14.60822964 123.60451508 6.09416914
-		 14.58416367 124.0049972534 2.45692492 -17.060020447 113.95165253 -0.91624379 -16.52308273 113.45198822 -3.8132484
-		 17.060026169 113.95166016 -0.91624016 -16.36622238 116.94203949 -0.82720184 -15.57555962 120.10523224 -0.76656002
-		 -14.92503929 119.77019501 -3.5997467 -15.66609478 116.61135101 -3.7177906 16.36622429 116.94204712 -0.82719874
-		 15.57556057 120.10525513 -0.76655668 16.52308846 113.45199585 -3.81324506 15.66609955 116.61135864 -3.7177875
-		 14.92504311 119.77020264 -3.59974289 -13.89842319 122.79337311 9.16200638 13.89842319 122.79337311 9.16200733
-		 -15.34035873 112.56363678 -6.60928822 15.34036541 112.56364441 -6.60928392 -13.43800545 119.45983124 -5.81116629
-		 -14.48608685 116.088020325 -6.4053936 14.48609161 116.088027954 -6.40539026 13.43800735 119.45983887 -5.81116199
-		 -11.59084415 123.040260315 -4.78351402 -13.11567974 123.54123688 -2.99802327 11.59084415 123.040260315 -4.78351212
-		 13.11568069 123.54123688 -2.99802279 -13.19017124 111.39099884 -8.80507183 13.19017601 111.39100647 -8.80506706
-		 -11.20373535 118.98390961 -7.22649097 -12.41701794 115.34844208 -8.5257473 12.4170208 115.34844971 -8.52574348
-		 11.20373821 118.98391724 -7.22648764 -10.041812897 122.69281769 -5.86386633 10.041812897 122.69281769 -5.86386633
-		 -10.19899464 110.14969635 -10.084447861 10.19900131 110.14970398 -10.084445 -8.66031837 118.50098419 -8.25956249
-		 -9.50863171 114.46807098 -9.48213291 9.50863743 114.46807861 -9.4821291 8.66032314 118.50099182 -8.25956059
-		 -8.014028549 122.30931854 -6.68110228 8.014027596 122.30931854 -6.68110228 -6.87573814 109.38832855 -10.49102402
-		 6.87574482 109.38832855 -10.4910202 -5.88923979 117.86074066 -8.62947845 -6.41538048 113.80384064 -10.00017261505
-		 6.4153862 113.80384827 -10.0001707077 5.88924503 117.86074829 -8.62947559 -5.44033241 122.037017822 -7.34211731
-		 5.44033241 122.037025452 -7.34211779 -2.98318601 117.47068024 -8.82238007 -3.21553707 113.40033722 -10.3085537
-		 3.21554351 113.40033722 -10.30855274 2.98319173 117.47068024 -8.82237816 -2.77239585 121.7444458 -7.39417648
-		 2.77239728 121.7444458 -7.39417648 3.0047659e-06 117.3110733 -8.91355228 3.0763726e-06 113.22121429 -10.40948868
-		 6.3846545e-07 121.52787781 -7.21653748 -14.17915058 123.91721344 -0.39691517 14.17915154 123.91721344 -0.39691454
-		 -3.41901612 108.68675995 -10.57435989 3.4190228 108.68675995 -10.57435799 2.8397981e-06 108.32975006 -10.50803947
-		 5.039819241 99.86801147 -5.48688555 5.19796038 99.46180725 -6.28154707 3.033333778 100.79031372 -7.048350334
-		 2.44421315 103.71648407 -9.43004894 2.14285946 108.4298172 -11.78082752 2.025211096 113.44775391 -11.57110405
-		 1.87045908 117.62467957 -9.97432995 1.72997475 121.88220215 -8.35637665 1.65573978 121.65722656 -7.32262707
-		 1.78163207 117.40639496 -8.8591013 1.92039752 113.32819366 -10.34920597 2.041998386 108.54296112 -10.54765606
-		 2.35749626 104.018455505 -8.38477516 2.94223022 101.18218994 -6.19205379 -5.03981638 99.8680191 -5.48688698
-		 -5.19795752 99.46179962 -6.28154755 -3.033330441 100.79032135 -7.048350811 -2.4442091 103.71648407 -9.43004894
-		 -2.14285421 108.4298172 -11.78082752 -2.025206089 113.44773102 -11.571105 -1.8704561 117.62467957 -9.9743309
-		 -1.72997355 121.88220215 -8.35637856 -1.65573812 121.65722656 -7.32262707 -1.78162587 117.4063797 -8.85910225
-		 -1.92039144 113.32819366 -10.34920883 -2.041992903 108.54296112 -10.54765701 -2.35749078 104.018455505 -8.38477707
-		 -2.94222593 101.18218231 -6.19205427 -5.57607698 104.62090302 -9.047225952 -5.10695887 109.02922821 -10.53385067
-		 -4.77762318 113.59731293 -10.15815926 -4.40130997 117.66100311 -8.72825432 -4.074284554 121.88722229 -7.36877251
-		 -4.28434944 122.11196899 -8.3974762 -4.63769817 117.87522888 -9.83727169 -5.046007156 113.72420502 -11.36811161
-		 -5.38039827 108.95944977 -11.77256775 -5.82951546 104.37754059 -10.15710068 -6.71504498 102.12767792 -8.96605206
-		 -7.66788054 100.47493744 -8.044288635 -7.35435152 100.80712128 -7.099079132 -6.44448853 102.44287872 -7.95627403
-		 5.57608271 104.62090302 -9.047224998 5.10696745 109.02922821 -10.53384876 4.77762985 113.59731293 -10.15815735
-		 4.40131617 117.66100311 -8.72825146 4.074285984 121.88722229 -7.36877298 4.28435087 122.11196899 -8.39747524
-		 4.63770056 117.87522888 -9.83727074 5.046013355 113.72421265 -11.36811066 5.38040495 108.95944977 -11.77256584
-		 5.82952118 104.37754059 -10.15709972 6.7150507 102.12767792 -8.96604919 7.66788578 100.47493744 -8.044285774
-		 7.35435677 100.80712891 -7.099076748 6.44449377 102.44290161 -7.95627165 -10.029353142 101.78781891 -7.75954056
-		 -10.6347723 101.52129364 -8.76327896 -10.027505875 103.30628204 -9.84645653 -9.38967609 105.4298172 -10.73311901
-		 -8.95353508 109.73169708 -11.52451515 -8.34490681 114.25447845 -10.93918228 -7.61872625 118.38504028 -9.53875732
-		 -7.048482895 122.40914154 -8.021348953 -6.64923143 122.16492462 -7.031630993 -7.19113493 118.16149139 -8.45576477
-		 -7.86922598 114.11592865 -9.75696945 -8.43849087 109.74614716 -10.30029964 -8.86278915 105.59539032 -9.57385063
-		 -9.46060944 103.55188751 -8.76558876 10.029360771 101.78781891 -7.7595377 10.63477707 101.52129364 -8.76327515
-		 10.02751255 103.30628204 -9.84645271 9.38968277 105.42982483 -10.73311615;
-	setAttr ".vt[996:1161]" 8.9535408 109.73173523 -11.52451324 8.34491158 114.25448608 -10.93918037
-		 7.61872911 118.38504028 -9.53875732 7.048483372 122.4091568 -8.021348953 6.64923096 122.16492462 -7.031630516
-		 7.19113922 118.16149902 -8.45576191 7.86923265 114.11593628 -9.75696754 8.43849754 109.74615479 -10.30029297
-		 8.86279488 105.59539032 -9.57384777 9.46061516 103.55188751 -8.76558399 -12.88477802 103.25757599 -7.25969124
-		 -13.85483646 103.064750671 -8.18492603 -13.55763531 104.95493317 -9.23607922 -13.10649014 107.0015029907 -10.18172836
-		 -12.60836792 110.83298492 -10.54612064 -11.79425049 115.088119507 -10.083731651 -10.6637392 119.0038757324 -8.72079659
-		 -9.69633389 122.78696442 -7.16266155 -9.075936317 122.51013947 -6.25317097 -9.99255085 118.75389862 -7.71864986
-		 -11.032263756 114.92913055 -8.98141861 -11.76697731 110.79987335 -9.41473866 -12.21047592 107.098548889 -9.094364166
-		 -12.60575008 105.13199615 -8.23822117 12.88478565 103.25758362 -7.25968695 13.85484409 103.064758301 -8.18492126
-		 13.55764198 104.95495605 -9.2360754 13.10649681 107.0015106201 -10.18172359 12.60837364 110.83299255 -10.54611588
-		 11.79425335 115.088119507 -10.083729744 10.66374111 119.0038757324 -8.72079468 9.69633484 122.78696442 -7.1626606
-		 9.075936317 122.51013947 -6.25317049 9.99255466 118.75390625 -7.71864843 11.032266617 114.92913818 -8.98141575
-		 11.76698399 110.79988098 -9.41473389 12.2104826 107.098556519 -9.094360352 12.6057539 105.13200378 -8.23821831
-		 -15.21948242 104.76770782 -5.69054794 -16.4571476 104.6543045 -6.44850111 -16.19826889 106.6272049 -7.39585733
-		 -15.8578186 108.6833725 -8.40010738 -15.34611607 112.018516541 -8.69526005 -14.44417191 115.87843323 -8.44436741
-		 -13.18563652 119.47470093 -7.42117786 -11.59532642 123.15291595 -6.15305758 -10.77864552 122.85810089 -5.35000849
-		 -12.2666378 119.21027374 -6.55332518 -13.40152454 115.70024872 -7.51726103 -14.2124567 111.94872284 -7.76059628
-		 -14.6687212 108.72786713 -7.5062027 -14.96810818 106.73635101 -6.58675623 15.21949005 104.76773071 -5.69054461
-		 16.45715523 104.65431213 -6.44849634 16.19827461 106.62721252 -7.39585304 15.85782337 108.68338013 -8.40010262
-		 15.34611988 112.01852417 -8.69525623 14.44417667 115.87843323 -8.4443655 13.18563843 119.47470093 -7.42117739
-		 11.59532642 123.15291595 -6.15305567 10.77864552 122.85810089 -5.35000706 12.26663971 119.21028137 -6.55332184
-		 13.4015274 115.70025635 -7.51725721 14.21246338 111.94873047 -7.76059246 14.66872787 108.72787476 -7.50619841
-		 14.96811295 106.73635864 -6.58675194 -16.74394798 105.87952423 -3.77990913 -18.14375496 105.83913422 -4.34977865
-		 -17.87865448 107.90335846 -5.09314537 -17.65256119 110.061973572 -5.86006165 -17.21063042 113.066123962 -6.0034503937
-		 -16.27612877 116.50595093 -5.85383749 -15.25765991 119.85125732 -5.48135948 -13.29172897 123.5555191 -4.6187191
-		 -12.27896404 123.26634979 -3.97774673 -14.10895538 119.59989166 -4.81316757 -15.017617226 116.32408905 -5.19238043
-		 -15.87127781 112.96424103 -5.34708357 -16.27527046 110.057136536 -5.22069836 -16.48458862 107.9449234 -4.49681664
-		 16.7439537 105.87953186 -3.77990484 18.14376259 105.83914185 -4.34977436 17.87866211 107.90336609 -5.093141079
-		 17.65256691 110.061981201 -5.86005735 17.21063423 113.066131592 -6.003446579 16.27613258 116.50595093 -5.85383415
-		 15.25766277 119.85125732 -5.4813571 13.29172897 123.5555191 -4.61871767 12.278965 123.26634979 -3.97774482
-		 14.1089592 119.59989929 -4.81316423 15.017621994 116.32409668 -5.19237614 15.87128448 112.96424866 -5.34707975
-		 16.27527618 110.057144165 -5.2206974 16.48459625 107.94493103 -4.49681187 6.64556503 103.1425705 13.30460453
-		 4.87961912 102.66118622 14.45721531 5.035704136 100.026847839 14.20491791 3.46747231 99.40995026 15.54756832
-		 3.45827746 102.42508698 15.43966007 1.12672102 99.42778778 16.30625916 1.14198756 102.43369293 15.75017738
-		 -1.3288089 99.44559479 16.32355881 -1.070047379 102.51810455 15.7352457 -3.78623676 99.54642487 15.28094196
-		 -3.74847245 102.68727875 15.23081112 -5.65058327 103.10190582 14.26613712 -5.66460085 100.25785065 13.94562912
-		 -6.50446892 100.62928009 13.10737705 -6.59664488 103.46373749 13.50208664 3.40586925 105.44106293 15.52831841
-		 1.15121806 105.42482758 15.64473248 -1.010150552 105.49382782 15.61907673 -3.64438558 105.68192291 15.40266705
-		 -5.36869192 106.024711609 14.66022301 4.83211327 105.58061981 14.7628479 6.34477568 105.9486618 13.905303
-		 1.15530741 108.99002838 15.70635796 -0.90319222 109.059440613 15.66416931 3.34791827 109.12438202 15.72145462
-		 -3.36777234 109.21743011 15.72124481 1.24142444 112.80924225 15.9038372 -0.82787418 112.87879181 15.86935234
-		 3.41469193 112.943367 15.90417004 -3.19126916 113.055137634 15.94582748 1.27299285 118.35462189 15.84731197
-		 -0.82590175 118.35497284 15.83421898 3.42069435 118.35123444 15.71090412 -3.20909786 118.42313385 15.74743462
-		 1.28954077 120.029426575 15.025375366 -0.85993958 120.0076065063 14.97445297 3.46243 120.12346649 14.92417908
-		 -3.22927094 120.10626984 14.96540833 1.34014225 119.90087128 13.78738213 -0.86818916 119.8719101 13.80222702
-		 3.50931692 120.0076065063 13.68520737 -3.20181894 120.070289612 13.77467918 1.30876064 118.76128387 13.069639206
-		 -0.86389464 118.77648163 13.098526001 3.56946516 118.66028595 12.92193508 -3.32897639 118.70681 12.93261528
-		 -3.25788116 119.47058868 13.24353504 -0.8641504 119.38529205 13.37049675 1.321491 119.39504242 13.34240913
-		 3.53259468 119.4094162 13.19775581 -3.19872403 120.30347443 14.39779091 -0.85813642 120.13646698 14.43032837
-		 1.30520678 120.18427277 14.44687843 3.466434 120.30417633 14.33290863 -3.13235521 115.70005035 15.96473598
-		 -0.77596325 115.56665802 15.94458008 1.26810229 115.55641937 15.97168159 3.42646027 115.64290619 15.91280746
-		 -3.24666309 111.37206268 15.86563969 -0.86080378 111.21373749 15.76425362 1.20398808 111.14403534 15.80544662
-		 3.38536286 111.29438019 15.83260441 -3.49826145 107.54811859 15.56673717 -0.95326495 107.37625885 15.62525463
-		 1.15333152 107.30683136 15.66319466 3.37489557 107.38564301 15.61341953 -5.49301672 104.68213654 14.46825314
-		 -3.69009018 104.30587006 15.31655979 -1.035707355 104.12577057 15.64456081 1.14573741 104.0495224 15.6634531
-		 3.42517424 104.055335999 15.47126484 4.86213875 104.22693634 14.61460114;
-	setAttr ".vt[1162:1327]" 6.51421452 104.5435257 13.61079025 6.69420576 102.044456482 13.16244793
-		 4.95872355 101.22899628 14.32753849 3.47079039 100.90677643 15.51175404 1.1246165 100.90700531 15.94716263
-		 -1.18771398 100.95671844 15.94301891 -3.76630473 101.1049118 15.25340748 -5.67810106 101.66718292 14.13045788
-		 -6.68284988 102.10909271 13.27895451 -6.43252277 105.0417099 13.78293228 -6.2618742 106.33130646 14.074818611
-		 -4.74369574 99.9457016 14.42564774 -4.71121359 101.42316437 14.4533577 -4.71855211 102.92284393 14.54790211
-		 -4.62932634 104.52109528 14.73337555 -4.54800892 105.87874603 14.89023209 -6.33824968 100.46427155 13.55954838
-		 -6.4174161 101.92995453 13.7055521 -6.32507896 103.3224411 13.87669373 -6.15406132 104.90110016 14.1245575
-		 -5.98516369 106.21068573 14.36257648 -2.44879341 102.60779572 15.80011368 -2.40441823 104.21445465 15.74778843
-		 -2.35305476 105.58095551 15.74923325 -2.23714089 107.45436859 15.7609024 -2.14029121 109.13230133 15.80622959
-		 -2.057815552 111.28975677 15.87724495 -2.014383078 112.96578217 15.95133686 -1.95996308 115.63443756 15.99045181
-		 -2.023697138 118.39585114 15.81571484 -2.050261736 120.066307068 14.9776001 -2.033518791 120.23230743 14.41342545
-		 -2.040617228 119.97466278 13.78623009 -2.066458225 119.43331146 13.2984848 -2.10228443 118.74399567 13.0091819763
-		 -0.12700407 99.48638153 16.24525642 -0.054041564 100.91550446 15.85562611 0.014989457 102.46788788 15.64777184
-		 0.034941543 104.084236145 15.53709126 0.051434111 105.45931244 15.4963007 0.082189307 107.34429169 15.50677204
-		 0.10874218 109.029533386 15.56645393 0.15356746 111.18416595 15.69773388 0.18798013 112.84734344 15.824893
-		 0.2269088 115.56134796 15.91871452 0.2039306 118.34381866 15.79850006 0.19591878 119.94631195 14.94182587
-		 0.20408122 120.088294983 14.4440279 0.21537305 119.85204315 13.81951046 0.20810829 119.37059784 13.38720989
-		 0.20199555 118.75325775 13.120327 2.31752205 99.42537689 15.92979145 2.37033749 100.93592072 15.99155045
-		 2.34738827 102.44097137 15.81401157 2.31897807 104.052833557 15.75028133 2.30412769 105.42977142 15.7483387
-		 2.28372526 107.34252167 15.75886154 2.26828194 109.053977966 15.80523777 2.31080556 111.21724701 15.88159561
-		 2.34471416 112.87561798 15.95577145 2.36508989 115.60150909 15.99509811 2.36462283 118.36199188 15.81404686
-		 2.39234233 120.076164246 14.97318077 2.40143323 120.25727081 14.38817215 2.43988323 119.96927643 13.72480011
-		 2.44265342 119.41152191 13.25363159 2.45554304 118.71408844 12.98439789 -2.6140666 99.36995697 16.159132
-		 -2.53410268 100.99581146 15.96451664 4.64484787 107.57796478 15.059997559 4.56259823 109.31833649 15.29484463
-		 4.48374367 111.39200592 15.54954433 4.50132704 113.0031356812 15.68945026 -3.15904307 114.51334381 15.97416973
-		 -1.98413014 114.43704987 15.98612213 -0.79886323 114.36063385 15.91989803 0.20928001 114.34348297 15.88800526
-		 1.25561976 114.32375336 15.95202637 2.35622025 114.3784256 15.99474049 3.42256856 114.43167877 15.93060303
-		 -3.17586994 117.18032074 15.89699173 -1.99530351 117.13574982 15.95762634 -0.80176497 117.081520081 15.94354534
-		 0.21390885 117.072914124 15.9153862 1.26948309 117.076728821 15.96213341 2.367522 117.102211 15.95580006
-		 3.42710781 117.11469269 15.84666824 -3.22326589 119.44564056 15.45529938 -2.038918018 119.41147614 15.48824024
-		 -0.8390736 119.38140106 15.5283289 0.1964135 119.34030914 15.49102879 1.27754426 119.38317108 15.54861259
-		 2.38686872 119.40145111 15.48901844 3.45384431 119.42491913 15.42354965 4.47931623 114.41803741 15.74425793
-		 4.47588158 118.3367691 15.50146198 4.50600433 119.43816376 15.30644512 4.50554085 120.15100861 14.85874176
-		 4.4811306 120.27725983 14.28310585 4.50641108 119.94919586 13.65611649 4.58112192 119.35338593 13.17856216
-		 4.62549353 118.62973785 12.88813782 4.48267603 115.63002777 15.72864246 4.48235321 117.10022736 15.63385201
-		 6.14044094 107.90453339 14.35723209 6.038475037 109.60305023 14.68767071 6.00011396408 111.58342743 14.97152424
-		 6.042295456 113.12479401 15.085090637 6.026335239 114.50162506 15.16518402 5.95241547 115.66414642 15.33968067
-		 5.88852119 117.013542175 15.4364748 5.80985928 118.28736115 15.50069809 5.80324554 119.46535492 15.3103466
-		 5.77413559 120.022346497 14.86377048 5.81030655 120.040962219 14.27849197 5.8235836 119.74045563 13.73543167
-		 5.85596561 119.21073151 13.28919983 5.86010361 118.55980682 12.95125103 -4.37570715 107.65416718 15.1541338
-		 -4.27076054 109.32213593 15.37539673 -4.1618166 111.45693207 15.61816216 -4.078360081 113.11936188 15.75639629
-		 -4.014225006 114.54291534 15.80181885 -3.9926672 115.71427155 15.78231716 -3.95986867 117.1684494 15.70016193
-		 -3.94808817 118.39078522 15.55822468 -3.95277119 119.4252243 15.3293581 -3.93677759 120.07624054 14.94749451
-		 -3.91582203 120.30550385 14.36462307 -3.88134408 120.055290222 13.74434662 -3.89917088 119.47379303 13.23393059
-		 -3.94905519 118.69817352 12.90594101 -5.18996143 107.71677399 14.93393612 -5.027002811 109.42841339 15.20554733
-		 -5.74332714 107.8003006 14.69665623 -6.12321663 107.9320755 14.38535595 -5.61309719 109.54924774 15.00018215179
-		 -6.037582397 109.688591 14.69886112 -4.84865808 111.48209381 15.50560856 -5.50810909 111.52097321 15.30486965
-		 -5.9764843 111.58171844 14.99692917 -4.80385017 113.10874176 15.66591167 -5.42498589 113.12494659 15.5146122
-		 -5.94334221 113.18224335 15.20792866 -4.75286436 114.53595734 15.72964573 -5.36478472 114.51935577 15.62340164
-		 -5.93603086 114.51212311 15.31475735 -4.68188143 115.69829559 15.71974182 -4.61254501 117.15065765 15.62667751
-		 -5.31927252 115.68109894 15.66142845 -5.89739037 115.68845367 15.40055847 -5.23131752 117.14478302 15.64144421
-		 -5.82830238 117.13555145 15.48817921 -4.58950329 118.35236359 15.50273514 -5.18609953 118.34093475 15.5642004
-		 -5.76880074 118.34734344 15.51816082 -4.53057623 119.41695404 15.31476688 -5.13584709 119.41834259 15.38456821
-		 -5.75372648 119.43070221 15.34947395 -4.50188112 120.071510315 14.95692444 -5.13592672 120.072090149 14.98638535
-		 -5.7688508 119.98934174 14.93236732 -4.5274725 120.28032684 14.34796143 -5.13145351 120.22779083 14.32088852
-		 -5.78032827 120.059364319 14.27345467 -4.5384531 120.022666931 13.74806404;
-	setAttr ".vt[1328:1493]" -5.17922735 119.95903778 13.76528645 -5.80733681 119.77256012 13.76165104
-		 -4.57412529 119.43796539 13.23131466 -5.26214743 119.39543915 13.26703739 -5.87101173 119.27840424 13.3463974
-		 -4.58829737 118.66110992 12.89150524 -5.31389809 118.59548187 12.897789 -5.93758726 118.52144623 12.96089458
-		 4.25713778 99.7000351 14.82083225 4.19737434 101.074211121 14.84810829 4.1571908 102.54824066 14.88179398
-		 4.140522 104.146492 14.98502636 4.11620712 105.51644135 15.08391571 4.015704632 107.48755646 15.29426861
-		 3.96636868 109.22663116 15.4765892 3.94684315 111.34641266 15.66533947 3.97115946 112.97530365 15.77074432
-		 3.96400452 114.42481232 15.81052399 3.96697903 115.63532257 15.7903862 3.96575046 117.10454559 15.70423031
-		 3.95871139 118.33742523 15.5638237 3.99299359 119.41640472 15.32697678 4.00066804886 120.12787628 14.88340569
-		 3.99065924 120.29976654 14.30623913 4.024477482 119.98564911 13.66363716 4.074147224 119.38445282 13.18097687
-		 4.11480665 118.64667511 12.89884758 5.95102739 101.57305145 14.020598412 5.86545753 102.86194611 14.16163349
-		 5.75227261 104.35202789 14.33577728 5.63219452 105.73174286 14.52694321 5.40605021 107.71298981 14.85866356
-		 5.30091333 109.43625641 15.12614059 5.24379587 111.46752167 15.41178989 5.28051329 113.049629211 15.56394482
-		 5.26321411 114.44831085 15.65202427 5.20396805 115.64253998 15.68575668 5.15213013 117.061820984 15.64627743
-		 5.099647522 118.31934357 15.55699158 5.11118078 119.4734726 15.36322594 5.10167217 120.13956451 14.890522
-		 5.10942125 120.22223663 14.27096176 5.12683535 119.88478851 13.66644669 5.17971373 119.30649567 13.19912243
-		 5.20334578 118.6076889 12.89463997 6.0091176033 100.30113983 13.74721622 6.62904263 100.9197464 13.046265602
-		 4.092450142 99.70000458 14.62093544 4.03744173 101.074317932 14.64394665 3.33620787 100.90009308 15.29016209
-		 3.33382511 99.4098587 15.33061028 2.2538774 99.41484833 15.68078613 2.31720257 100.91719818 15.73839569
-		 1.127563 100.86774445 15.6908226 1.11638927 99.38291168 16.052991867 -0.12893355 99.42176056 15.99459743
-		 -0.055181243 100.86617279 15.60101414 -1.19660366 100.91278839 15.68757725 -1.33046198 99.38957977 16.070999146
-		 -4.60616922 99.95259857 14.20937824 -4.57985067 101.43262482 14.22994328 -5.56384468 101.68862152 13.89862347
-		 -5.54408884 100.28099823 13.71790314 -6.15259552 100.49492645 13.39832115 -6.22767401 101.95282745 13.53023815
-		 -6.45671272 102.1281662 13.15598774 -6.26873636 100.66103363 13.0040206909 1.1695348 104.04058075 15.40535736
-		 2.29547548 104.049446106 15.49202347 2.28991508 105.43236542 15.48939514 1.17910707 105.42380524 15.38689327
-		 -1.058418512 104.11717987 15.38635445 0.036395255 104.073356628 15.27797699 0.053998899 105.45728302 15.23697567
-		 -1.0366081 105.4930191 15.36108303 -3.57688403 104.31330109 15.083343506 -2.37089086 104.21244049 15.49062729
-		 -2.33198237 105.58457184 15.49077034 -3.54632163 105.69281769 15.16282177 -5.39050627 104.7050705 14.23113251
-		 -4.51946592 104.53992462 14.49920273 -4.446486 105.90062714 14.65258789 -5.27214956 106.052009583 14.42106628
-		 3.31623602 104.059532166 15.23594284 4.0058884621 104.15962982 14.76375389 3.99469066 105.53269196 14.8553772
-		 3.31134367 105.44936371 15.28695297 4.76225519 104.24835968 14.37622261 5.61748981 104.37201691 14.11510849
-		 5.50559139 105.75571442 14.30187416 4.74010611 105.60549164 14.52164936 -0.98086905 107.38126373 15.36743069
-		 0.086151861 107.34911346 15.24749947 0.11358912 109.040367126 15.30737877 -0.92862701 109.069725037 15.4062767
-		 1.18257904 107.31131744 15.40554047 2.27714014 107.34903717 15.49968052 2.26766658 109.063957214 15.5460844
-		 1.18263507 108.99939728 15.44862556 -3.31080866 109.23331451 15.46873188 -3.42007589 107.56250763 15.31987762
-		 -2.22950125 107.46231842 15.50179195 -2.14370561 109.14344025 15.54714489 -0.88097864 111.22818756 15.50609589
-		 0.15863007 111.19988251 15.43891239 0.19256684 112.86103058 15.56594944 -0.84262919 112.89144135 15.61073589
-		 1.22615802 111.15731049 15.54738998 2.31174445 111.22888947 15.62251282 2.34403658 112.88512421 15.69660091
-		 1.25802612 112.82103729 15.64529324 -3.20702291 111.38613129 15.60972595 -2.065942764 111.30217743 15.61832428
-		 -2.022045612 112.97566986 15.69229031 -3.161134 113.064186096 15.68839836 -0.80745333 117.068611145 15.68458366
-		 0.21612941 117.060935974 15.6563282 0.2056843 118.29453278 15.54388046 -0.82987916 118.30477142 15.57980728
-		 1.27500689 117.063117981 15.7032032 2.35475945 117.085166931 15.69732952 2.3498795 118.31148529 15.56009293
-		 1.27602959 118.30480194 15.59281254 -3.13958669 117.1601181 15.64099312 -1.99152553 117.11899567 15.69885063
-		 -2.017337799 118.34372711 15.56174278 -3.17369628 118.3735733 15.49534035 -0.84540462 119.25621796 15.30127811
-		 0.19922973 119.21495819 15.26400375 0.20035104 119.72580719 14.80539131 -0.87224436 119.78820038 14.83673096
-		 1.28302824 119.26161957 15.31957531 2.37645793 119.28438568 15.25782299 2.39381886 119.86277008 14.82579041
-		 1.3023262 119.81375885 14.88189411 -3.2004981 119.33438873 15.22214127 -2.036767483 119.29055023 15.25881767
-		 -2.058297157 119.8514328 14.83260155 -3.22317696 119.89820099 14.81073189 -0.87397754 119.87815094 14.44713783
-		 0.20873351 119.8294754 14.45983219 0.21917911 119.63996124 13.96872807 -0.88224167 119.66086578 13.9522934
-		 1.3237524 119.9260025 14.46144295 2.41541934 119.9988327 14.40456009 2.45685649 119.76221466 13.88003349
-		 1.35817921 119.69100189 13.93871975 -3.20494437 120.044242859 14.40197754 -2.051156521 119.97388458 14.4260664
-		 -2.059406281 119.76331329 13.93534851 -3.21216154 119.85688019 13.92168427 -0.87591553 119.24559784 13.58868599
-		 0.21117271 119.23078156 13.60561371 0.20479888 118.64972687 13.35792923 -0.87514168 118.67316437 13.33608246
-		 1.33693004 119.25757599 13.56178284 2.45763445 119.27901459 13.47606468 2.46943665 118.61978912 13.22553825
-		 1.32316208 118.66110992 13.30839157 -3.26773381 119.33356476 13.46350765 -2.082342148 119.29529572 13.51748276
-		 -2.11698985 118.6437912 13.24791718 -3.33873057 118.60829926 13.17230225 -3.13096261 114.51468658 15.71635246
-		 -1.98943186 114.44107819 15.72686195 -1.96144903 115.63227081 15.7311182;
-	setAttr ".vt[1494:1659]" -3.10165787 115.69350433 15.70729351 -0.81003857 114.36746979 15.66088486
-		 0.21316352 114.35112762 15.6288023 0.23013009 115.56375885 15.65939999 -0.78426552 115.56821442 15.68537426
-		 1.26836872 114.32978058 15.69306469 2.3528049 114.38181305 15.73543739 2.35732341 115.59824371 15.73588943
-		 1.27731907 115.55695343 15.71250057 -4.60164881 102.93778229 14.31688023 -5.54304171 103.12189484 14.030986786
-		 -2.40172768 102.59267426 15.54552269 -3.61832166 102.68677521 15.0064878464 0.015541336 102.44307709 15.38961506
-		 -1.08804512 102.49565887 15.47749805 2.31185651 102.4234848 15.55770779 1.16072071 102.41010284 15.49258804
-		 4.0094513893 102.55442047 14.66873264 3.33298159 102.41875458 15.212677 5.72463608 102.87892914 13.94451237
-		 4.77211094 102.67790985 14.22179508 5.80155993 101.59600067 13.80990124 4.83758831 101.24514008 14.098790169
-		 -6.38512945 103.46910858 13.3523674 -6.1487422 103.33457184 13.68690681 -6.23117876 105.048316956 13.61981678
-		 -5.98703194 104.91510773 13.92665577 -6.074814796 106.34412384 13.89615822 -5.83019257 106.23029327 14.15555096
-		 -3.61892629 101.095726013 15.040204048 -3.63094163 99.5351944 15.074453354 3.2964859 107.39746857 15.36649323
-		 3.28726053 109.13886261 15.46971607 3.33844852 111.30834198 15.5779171 3.37581801 112.95287323 15.64792919
-		 3.38560653 114.43306732 15.67390728 3.38643169 115.63588715 15.65666485 3.38240886 117.094795227 15.59197426
-		 3.3784318 118.3042984 15.45936489 3.42562437 119.31635284 15.18972397 3.45398211 119.91361237 14.77203369
-		 3.47079349 120.045448303 14.35044479 3.51561546 119.80200958 13.84316158 3.53962517 119.27980804 13.42228699
-		 3.57766533 118.56935883 13.16466331 -2.46572447 100.96617889 15.71610737 -2.53633213 99.33634186 15.92347717
-		 3.90943289 107.50731659 15.058520317 3.87863374 109.24797821 15.23346996 3.87856436 111.3655777 15.41587925
-		 3.9182632 112.98741913 15.51713943 3.91799617 114.42635345 15.55529404 3.91399455 118.29605865 15.31173515
-		 3.96558976 119.31742096 15.088825226 3.99040389 119.91928864 14.72963142 3.98578882 120.041526794 14.32966995
-		 4.019349098 119.7829361 13.82530022 4.072910309 119.25505829 13.40573502 4.11697149 118.55393219 13.14099503
-		 3.92096329 115.62621307 15.53531647 3.91674328 117.083137512 15.45045853 5.29289389 107.74210358 14.62713051
-		 4.56233072 107.60610199 14.81574249 5.1998415 109.46678925 14.88925934 4.49328613 109.34694672 15.046570778
-		 5.15046072 111.49430084 15.17130852 4.42930794 111.41699982 15.29720974 5.18920326 113.06754303 15.32186508
-		 4.4597187 113.01927948 15.43397236 5.179842 114.45813751 15.40664005 4.44721651 114.4227066 15.48694706
-		 5.14174986 115.64339447 15.43398571 4.45905495 115.62250519 15.47048187 5.11920118 117.052146912 15.38921261
-		 4.46767759 117.080314636 15.37568855 5.092193127 118.29047394 15.299366 4.47176313 118.30010223 15.24475193
-		 5.1097436 119.37425995 15.12360573 4.51141739 119.34195709 15.065663338 5.081552982 119.91854095 14.75634766
-		 4.50491762 119.93546295 14.71452522 5.071105957 119.96996307 14.31737804 4.46854734 120.020576477 14.31801224
-		 5.088785172 119.68668365 13.82945347 4.49098015 119.74878693 13.82000732 5.14926767 119.17040253 13.41778469
-		 4.57049179 119.22171783 13.40174389 5.17894697 118.50199127 13.12977028 4.61912775 118.53218842 13.12828064
-		 -4.28448868 107.67865753 14.9125967 -4.1947279 109.34656525 15.12865257 -4.10349751 111.47757721 15.36629963
-		 -4.033200741 113.1314621 15.5012989 -3.97447014 114.54407501 15.54553986 -3.95217228 115.70479584 15.52632618
-		 -3.91572309 117.14670563 15.44552708 -3.90718412 118.3478775 15.30574036 -3.92735028 119.32723236 15.090591431
-		 -3.92505741 119.87548065 14.78374195 -3.90975761 120.046257019 14.3690567 -3.87832141 119.84381866 13.89446163
-		 -3.89897346 119.33541107 13.45326996 -3.95098948 118.59740448 13.1448555 -5.10274267 107.74736786 14.69161892
-		 -4.95208931 109.4590683 14.95915508 -5.60470915 107.82613373 14.4789896 -5.95338011 107.95317841 14.1908226
-		 -5.48881054 109.57801056 14.77438068 -5.88199139 109.71451569 14.49314022 -4.78836632 111.50899506 15.25480556
-		 -5.39676571 111.54790497 15.072193146 -5.83248091 111.60669708 14.78279305 -4.75676489 113.12624359 15.41147518
-		 -5.32681036 113.14463043 15.27537346 -5.81013632 113.20136261 14.98636627 -4.71803999 114.54077911 15.47269154
-		 -5.28139734 114.52895355 15.37801552 -5.81456709 114.52355194 15.086036682 -4.65868902 115.69081879 15.46154308
-		 -4.60090113 117.13143158 15.36830807 -5.25709629 115.68123627 15.40964413 -5.7967453 115.69304657 15.16212368
-		 -5.20071983 117.13524628 15.3840847 -5.76359892 117.13262177 15.23806477 -4.58973694 118.31659698 15.24586582
-		 -5.18182564 118.31284332 15.30641365 -5.73889351 118.32306671 15.26262951 -4.53708029 119.32746124 15.071438789
-		 -5.13762999 119.32813263 15.14142609 -5.73373365 119.33791351 15.11452007 -4.50127649 119.87017059 14.79345608
-		 -5.11785889 119.86235809 14.83491611 -5.73093605 119.7922287 14.80366135 -4.51475 120.021568298 14.35955143
-		 -5.095008373 119.97240448 14.34746552 -5.72498798 119.82129669 14.30871201 -4.52284431 119.81290436 13.89977646
-		 -5.14019442 119.75255585 13.91726685 -5.75158978 119.57460785 13.91257858 -4.5619216 119.29817963 13.44942474
-		 -5.22804165 119.25241852 13.48069 -5.82231522 119.13626862 13.55491543 -4.57941103 118.55646515 13.12854576
-		 -5.28424692 118.4850235 13.13005257 -5.8934598 118.40723419 13.18952942 4.90729809 100.044914246 13.98276234
-		 6.4539299 103.15406036 13.13035583 6.49476576 102.06224823 12.99797916 6.33205891 104.55774689 13.42688465
-		 6.17520952 105.96710968 13.71019745 5.98745728 107.93001556 14.14970493 5.89933252 109.63140106 14.47072124
-		 5.8648634 111.60849762 14.75168324 5.90470886 113.14163971 14.8659687 5.89393044 114.51387787 14.9426651
-		 5.84421253 115.6712265 15.10494041 5.81947899 117.011665344 15.18754292 5.77574205 118.26390839 15.24568176
-		 5.77956629 119.3666153 15.079892159 5.73339653 119.81839752 14.74923897 5.75358248 119.80400848 14.32767963
-		 5.76885271 119.54764557 13.8933382 5.81166172 119.073249817 13.50201893 5.8226862 118.44889069 13.18267632
-		 5.85654402 100.33048248 13.54955673 6.42593241 100.94620514 12.8871851;
+	setAttr ".vt[0:165]"  -6.63025236 88.2845993 -12.46631432 -6.72110558 91.39924622 -12.86324787
+		 -3.62470222 91.059753418 -13.96723938 -3.62571454 87.63768768 -13.53160191 -6.67226267 95.95065308 -12.87909317
+		 -3.54718995 96.21636963 -13.82794952 0.091724925 90.99034882 -14.033836365 0.17944932 87.58166504 -13.64721489
+		 3.028995991 91.019813538 -14.39729881 3.18698859 87.62689209 -14.080411911 5.59066248 91.39659119 -13.47616482
+		 5.70435476 87.80210114 -12.94794178 7.41997719 88.3510437 -12.40821075 7.42790079 91.77056885 -12.90743828
+		 -0.045969639 96.055770874 -13.74918747 2.84800553 96.17421722 -14.19419861 5.53058958 96.2273941 -13.46913528
+		 7.32851124 96.39170837 -12.89903641 -3.43856406 100.55905914 -13.082761765 -0.13149591 100.63769531 -12.68896103
+		 2.70732927 100.71992493 -13.3482933 -3.48486996 104.98381805 -11.85594559 -0.22163169 104.99765015 -11.51659393
+		 2.69636369 105.1917038 -12.16249847 -3.3847549 108.87812805 -10.23342133 -0.16278896 108.98221588 -10.023933411
+		 2.76278687 109.12211609 -10.54507256 2.84238052 111.074935913 -8.48517323 -0.11564553 111.053977966 -8.47041416
+		 -3.19053745 110.94823456 -8.34234524 -0.067200802 110.81786346 -7.30068064 -3.093467236 110.86428833 -7.19609118
+		 2.90973163 110.85961914 -7.27286959 -0.05644821 110.01815033 -6.83300543 -3.068406343 110.0089416504 -6.73314619
+		 2.98927331 110.048782349 -6.79919577 3.070841312 109.10163116 -6.76946974 -0.050331455 109.13968658 -6.78933954
+		 -3.10840797 109.069839478 -6.72635603 -6.51590776 100.37352753 -12.44802284 -6.18807316 104.93937683 -11.40126419
+		 -6.041563034 108.78068542 -10.0048160553 -5.80307388 110.95824432 -8.37505531 -5.88458681 110.74359131 -7.36906385
+		 -6.011191845 109.93125153 -6.8963666 -6.22154856 108.69035339 -6.85505438 5.30086899 100.80072021 -12.78870583
+		 7.20819378 100.93034363 -12.35235405 5.14881563 104.98082733 -11.62430573 7.021449566 105.028167725 -11.32515907
+		 4.90549707 108.7986908 -10.066854477 6.83276129 108.83712006 -9.91025162 4.82920027 110.83551025 -8.48682022
+		 6.6006999 110.86801147 -8.44444561 4.88165092 110.88149261 -7.26410913 6.66793966 110.7240448 -7.38351488
+		 4.92369032 110.12664032 -6.7676506 6.75951195 110.044456482 -6.93782663 4.9912076 109.054519653 -6.69279909
+		 6.92870045 108.76513672 -6.82296324 -1.74710166 87.53836823 -13.45505905 -1.78033435 91.024032593 -14.20272064
+		 -1.87824869 96.20526886 -14.013408661 -1.76885688 100.65923309 -13.12270355 -1.67196381 111.14518738 -8.4740324
+		 -1.59217978 110.85353088 -7.23576021 -1.57491469 110.022613525 -6.78882265 -1.59157467 109.11425781 -6.7708354
+		 -4.96462917 87.93223572 -13.017665863 -4.99573517 91.21411896 -13.41197586 -4.9669652 96.046173096 -13.37345314
+		 -4.80717659 100.46640015 -12.7335186 -4.68935442 104.93047333 -11.56056976 -4.57738543 108.7696991 -10.032299042
+		 -4.36949778 110.90632629 -8.35020733 -4.35320187 110.85425568 -7.23779631 -4.3973074 109.97866821 -6.7316041
+		 -4.51206779 108.89048767 -6.7333169 1.72789085 87.52824402 -13.73622704 1.56715024 91.0053939819 -14.34996605
+		 1.42089581 96.13111115 -14.047000885 1.29937804 100.68811035 -13.060718536 1.24856961 105.12587738 -11.91418076
+		 1.30323315 109.16644287 -10.43261337 1.38469112 111.13143158 -8.48200035 1.44893324 110.82190704 -7.30061007
+		 1.49422836 110.038391113 -6.84566164 1.53761363 109.1313858 -6.79744864 4.3578558 87.71070099 -13.52260876
+		 4.21297503 91.19788361 -13.91340923 4.083768845 96.15943146 -13.75022125 3.89861083 100.74105835 -12.96686363
+		 3.81989026 105.046722412 -11.76268005 3.74327898 108.88619995 -10.18214989 3.76992512 110.89013672 -8.46637535
+		 3.83682346 110.87773895 -7.26568651 3.89799333 110.084487915 -6.76961946 3.97376013 109.074432373 -6.73082209
+		 6.76823759 88.12666321 -12.72819519 6.73523426 91.61723328 -13.26959419 6.56835651 96.30900574 -13.28323555
+		 6.48457479 100.89686584 -12.68795776 6.2986908 105.044837952 -11.59020615 6.075878143 108.87850952 -10.0860672
+		 5.90121841 110.92742157 -8.50167656 5.96531963 110.84464264 -7.29934883 6.037498951 110.09387207 -6.81392717
+		 6.16463709 108.88423157 -6.72441292 -1.91841578 104.91049957 -12.11362457 -1.80770409 109.14563751 -10.45030594
+		 -6.7145443 93.64251709 -12.9947567 -4.99905252 93.52839661 -13.52477837 -3.6230762 93.43634796 -14.03528595
+		 -1.8097024 93.420784 -14.28555489 0.012468296 93.38826752 -14.11317444 1.48191118 93.43436432 -14.37692261
+		 2.9529531 93.47129059 -14.44830322 4.15740585 93.60507202 -13.95900536 5.57121801 93.76233673 -13.61873817
+		 6.70269918 93.92001343 -13.38897896 7.38938427 94.024711609 -13.0086336136 7.27851915 99.10559845 -12.6126709
+		 6.56304455 99.060874939 -12.95935726 5.39804554 98.9611969 -13.10984612 3.98874831 98.87704468 -13.33099747
+		 2.7777071 98.82844543 -13.7476902 1.3337419 98.78722382 -13.51725388 -0.10152844 98.72897339 -13.1852417
+		 -1.78962421 98.75440216 -13.54680061 -3.51397228 98.68956757 -13.43759537 -4.88561296 98.64480591 -13.034992218
+		 -6.58879614 98.60629272 -12.65993214 7.13224363 103.070671082 -11.86864853 6.40169144 103.065940857 -12.18272972
+		 5.22534752 102.98818207 -12.24040031 3.87014103 102.99832916 -12.39483833 2.70546031 103.059188843 -12.76609802
+		 1.26428843 103.0013046265 -12.46867371 -0.17791182 102.90839386 -12.077388763 -1.84333456 102.87763214 -12.61169243
+		 -3.47376847 102.88011169 -12.50377464 -4.76046753 102.80753326 -12.19945145 -6.35732603 102.76572418 -11.99363327
+		 6.94318676 107.20960236 -10.58266926 6.18755341 107.24665833 -10.81415272 5.015364647 107.18339539 -10.83774185
+		 3.80411458 107.26428223 -10.97005939 2.74812412 107.46417236 -11.36627388 1.26438999 107.44410706 -11.18368912
+		 -0.18838878 107.26174927 -10.74209023 -1.84779739 107.3571167 -11.31720734 -3.44991899 107.23809814 -11.057476044
+		 -4.6408143 107.14364624 -10.79002571 -6.11392021 107.12775421 -10.66471481 -5.93708372 109.95450592 -9.23111725
+		 -4.47809124 109.92884827 -9.35169792 -3.30790234 110.0029525757 -9.44465828 -1.74241781 110.28718567 -9.68023109
+		 -0.14075978 110.15775299 -9.46164513 1.40015018 109.98448944 -9.27447987 2.82829118 110.23103333 -9.71550369
+		 3.77596211 109.95942688 -9.4561224 4.86770105 109.87786865 -9.39900684 5.99639463 109.98374176 -9.44612694
+		 6.73919868 109.92888641 -9.31999969 -5.85347557 110.96614075 -7.79560041;
+	setAttr ".vt[166:331]" -4.36241293 111.039634705 -7.71674585 -3.1370163 111.0650177 -7.68415976
+		 -1.62364817 111.14068604 -7.75013971 -0.087098181 111.074440002 -7.7791543 1.41477501 111.10064697 -7.78710032
+		 2.88014317 111.10694122 -7.78378153 3.81107545 111.051498413 -7.79314184 4.8558898 111.058380127 -7.81011629
+		 5.9458909 111.064674377 -7.82477236 6.58319283 110.87075806 -7.8826623 -5.9532547 110.36875916 -7.075012684
+		 -4.37850904 110.45779419 -6.90483999 -3.078068733 110.47509766 -6.88857126 -1.57997525 110.47064972 -6.95039606
+		 -0.060721684 110.45102692 -7.0060629845 1.46920347 110.46090698 -7.017857075 2.94473624 110.49062347 -6.96939611
+		 3.86358523 110.52178955 -6.94434214 4.90308285 110.54231262 -6.94935751 6.0085401535 110.50513458 -6.9961133
+		 6.72248507 110.41217041 -7.11503363 -6.12504339 109.29408264 -6.80521441 -4.45870686 109.41796875 -6.66861868
+		 -3.087690115 109.52490997 -6.68326521 -1.58166444 109.55571747 -6.72920561 -0.052775767 109.56748199 -6.76408625
+		 1.51550436 109.57322693 -6.76980543 3.029108047 109.56197357 -6.73196745 3.93529463 109.56536865 -6.69596529
+		 4.95902586 109.57640839 -6.67352533 6.10946131 109.47486115 -6.69867563 6.85743332 109.39086151 -6.80474615
+		 -6.68312502 90.16870117 -12.71931076 -4.98425007 89.91120911 -13.27348328 -3.63270044 89.69371033 -13.8450737
+		 -1.77055645 89.61621857 -14.085187912 0.13030863 89.63487244 -13.8825531 1.61779726 89.60610962 -14.27578354
+		 3.1000576 89.66868591 -14.30908585 4.27933788 89.80608368 -13.78299522 5.63910818 89.9582901 -13.27214909
+		 6.75487328 90.22226715 -13.078819275 7.42738342 90.40707397 -12.72269821 -4.86939573 87.92203522 -12.19625473
+		 -4.89131498 89.61316681 -12.42819977 -3.56541204 89.40145111 -12.96439362 -3.56358337 87.64224243 -12.67808151
+		 -4.90546846 90.91001129 -12.56986237 -3.55277038 90.75312805 -13.093910217 -4.91149902 93.21343994 -12.69830322
+		 -3.55239582 93.11952209 -13.1824398 0.20070498 87.59267426 -12.77772522 -1.73917055 87.55445099 -12.59542274
+		 -1.7639451 89.32969666 -13.18637085 0.15078992 89.34632874 -12.99318695 1.76448727 87.53621674 -12.86292076
+		 1.65335333 89.31314087 -13.36994171 3.05001092 89.3662262 -13.40249252 3.1422472 87.61949158 -13.19963074
+		 4.24808407 87.69179535 -12.6779871 4.17503881 89.50042725 -12.9163723 5.56867456 89.66137695 -12.41973591
+		 5.62828827 87.79081726 -12.12373543 6.66927862 89.92935181 -12.24233818 7.3043623 90.11385345 -11.92178345
+		 7.2947979 88.34513092 -11.63581848 6.67975903 88.12026978 -11.92362881 -1.80222523 93.10057831 -13.41744995
+		 0.024632767 93.066131592 -13.25230598 0.10857718 90.68427277 -13.15021896 -1.77278554 90.71723938 -13.31169319
+		 1.51240635 93.11120605 -13.50821686 2.90282965 93.14826202 -13.57639599 2.97578335 90.70586395 -13.50131798
+		 1.59890902 90.69501495 -13.4547081 4.069767475 93.28530884 -13.1150322 5.51415634 93.4471817 -12.78137589
+		 5.5278883 91.094009399 -12.62425137 4.1168623 90.88792419 -13.050706863 6.65013266 91.31617737 -12.43464279
+		 6.61530161 93.60488129 -12.57010651 7.2651062 93.70825958 -12.22395039 7.30448246 91.4681015 -12.10752296
+		 -0.097417332 98.36966705 -12.3732605 -1.7996552 98.39865875 -12.71785736 -1.7884624 100.28830719 -12.30899048
+		 -0.13052621 100.26190948 -11.89608574 2.68099689 100.34972382 -12.52241898 2.74266338 98.47398376 -12.90901184
+		 1.38013244 98.43019104 -12.69403839 1.35367787 100.31556702 -12.25536346 2.68250728 102.67552948 -11.96656036
+		 1.32366896 102.61685944 -11.69128036 1.31055629 104.72505188 -11.16904831 2.67275405 104.78677368 -11.39241409
+		 2.71532965 107.033531189 -10.65192795 1.32377362 107.02481842 -10.48911285 1.34938979 108.70309448 -9.80766869
+		 2.73091125 108.65586853 -9.90846539 1.42521095 109.47896576 -8.75268173 2.80539489 109.73001099 -9.16496944
+		 -1.66636002 110.5659256 -8.12345409 -1.63157034 110.54296112 -7.63576841 -0.091578677 110.47873688 -7.67519617
+		 -0.13068976 110.47639465 -8.11103916 1.39776444 110.55696106 -8.11822128 1.42551553 110.50543976 -7.68267107
+		 2.87880945 110.50790405 -7.657372 2.82744718 110.50025177 -8.1241312 -1.60897458 110.32003021 -7.29170847
+		 -1.59735537 110.017578125 -7.092901707 -0.066457175 109.99381256 -7.14215136 -0.073194817 110.28586578 -7.35380793
+		 1.46139109 110.28844452 -7.35294867 1.48102438 110.0016708374 -7.15276289 2.96449494 110.032096863 -7.1075387
+		 2.92562032 110.31972504 -7.31813288 1.50414026 109.6417923 -7.020178318 1.52321851 109.23356628 -6.96021128
+		 3.043698311 109.22795868 -6.92499304 3.0068795681 109.65735626 -6.97822428 -1.58971107 109.63384247 -6.96914721
+		 -1.59376192 109.22248077 -6.92266035 -0.056367256 109.22866058 -6.95421362 -0.061119914 109.62319946 -7.0082030296
+		 -3.45201874 98.34039307 -12.61881638 -4.80638933 98.30285645 -12.24206161 -4.73867464 100.1103363 -11.9498024
+		 -3.38473487 100.19499969 -12.27457428 -3.42422009 102.50196075 -11.72373009 -4.7048316 102.43674469 -11.44211197
+		 -4.64421844 104.5308609 -10.83118629 -3.43716168 104.58094788 -11.108078 -3.402565 106.80186462 -10.36268234
+		 -3.33694983 108.41794586 -9.61116886 -4.60475302 106.70752716 -10.10684776 -4.54433155 108.30157471 -9.41798306
+		 -4.44599915 109.45199585 -8.82554245 -3.26563072 109.50532532 -8.90766811 -4.35588264 110.3421936 -7.97617579
+		 -4.35440493 110.43711853 -7.57540369 -3.13475585 110.46340179 -7.5544076 -3.16636515 110.373703 -7.98675108
+		 -4.34005833 110.31359863 -7.28078508 -4.364223 110.0055847168 -7.047905445 -3.089260578 110.024864197 -7.036604404
+		 -3.10223103 110.32582855 -7.24773073 -4.38540363 109.59651184 -6.91439962 -3.079470873 109.62722015 -6.91910791
+		 -4.44955397 109.094596863 -6.86270666 -3.097897291 109.19904327 -6.87992907 5.26619816 100.44085693 -11.9985218
+		 5.35274696 98.61594391 -12.30680084 3.91240621 98.52670288 -12.52049446 3.828686 100.37532043 -12.16873932
+		 7.090793133 100.5772171 -11.61042786 7.15659714 98.76546478 -11.85949707 6.48135757 98.7193222 -12.1721611
+		 6.41213369 100.54164124 -11.91082001 5.13174677 104.57743835 -10.88711548 5.20122576 102.61237335 -11.4758873
+		 3.80696225 102.61897278 -11.62477303 3.75869441 104.64326477 -11.023080826 6.92328453 104.63082886 -10.62529373
+		 7.022777081 102.70228577 -11.14884186 6.33870506 102.69347382 -11.42650795;
+	setAttr ".vt[332:497]" 6.24594784 104.64350891 -10.85873795 5.0030722618 106.74428558 -10.14778137
+		 3.74076748 106.82784271 -10.28297234 3.67617583 108.42692566 -9.56543732 4.89817762 108.33460999 -9.44208431
+		 6.85981321 106.77848053 -9.92118073 6.14636087 106.81077576 -10.12598801 6.048388004 108.41876221 -9.45549202
+		 6.76589489 108.38183594 -9.29874229 3.71893358 109.46593475 -8.91667461 4.86746359 109.38668823 -8.8493948
+		 5.98170424 109.49411011 -8.89118958 6.68960047 109.44159698 -8.77893734 3.73615551 110.32483673 -8.085195541
+		 3.80545878 110.44759369 -7.62980986 4.85868549 110.45317841 -7.63314104 4.83383656 110.27619934 -8.086100578
+		 5.87840128 110.35703278 -8.12011051 5.89940405 110.46282959 -7.65805864 6.4865098 110.28092957 -7.71510077
+		 6.53537941 110.31604004 -8.10155487 3.84609294 110.32847595 -7.29673052 3.87626004 110.060874939 -7.080925465
+		 4.89846182 110.077812195 -7.081712246 4.87914658 110.33010101 -7.29107475 5.91743946 110.2888031 -7.31083918
+		 5.97183037 110.038543701 -7.12038231 6.6651144 109.94630432 -7.22340918 6.58641481 110.18144226 -7.36248636
+		 3.90973306 109.6947403 -6.94910574 3.94635224 109.23331451 -6.88939714 4.95700073 109.24035645 -6.86588621
+		 4.91944361 109.73277283 -6.94404268 6.0044288635 109.69424438 -6.98200083 6.70731163 109.64144897 -7.09050703
+		 6.081880569 109.13381195 -6.88555288 6.81359911 109.046585083 -6.97907019 -6.54724026 88.27372742 -11.67110062
+		 -6.60392952 89.87158966 -11.8975296 -6.63807058 93.32868195 -12.18896484 -6.64449167 91.096946716 -12.042869568
+		 -6.52102995 98.26857758 -11.88648033 -6.46125746 100.022537231 -11.68136978 -6.31676483 102.40007019 -11.24985695
+		 -6.1589942 104.54259491 -10.68145752 -6.095175743 106.69522858 -9.98715782 -6.015747547 108.32499695 -9.40386391
+		 -5.90459824 109.48659515 -8.726861 -5.82837009 110.41513062 -7.68822193 -5.77423859 110.46533203 -8.054207802
+		 -5.91601229 109.9383316 -7.21955442 -5.84851599 110.23951721 -7.42464018 -6.10022449 108.97397614 -6.98853827
+		 -5.97828102 109.56113434 -7.075416088 -0.18036078 102.5197525 -11.31268311 -0.22655123 104.59321594 -10.78713417
+		 -0.18991108 106.83974457 -10.068941116 -0.1727414 108.53398895 -9.40972614 -0.16371097 109.67074585 -8.91390038
+		 -1.86730731 102.49475098 -11.82149506 -1.94258201 104.50971222 -11.35028076 -1.8705492 106.93173981 -10.60887909
+		 -1.81677091 108.70378113 -9.80698872 -1.73729551 109.79821777 -9.12188625 -4.88158989 95.71807098 -12.56807518
+		 -6.59681892 95.62490082 -12.093971252 -3.47972465 95.88304138 -12.99821091 -1.87646437 95.86621857 -13.17150879
+		 -0.037892636 95.71353149 -12.91862869 1.45742309 95.78986359 -13.2075119 2.80473876 95.83560181 -13.34566879
+		 4.0020589828 95.82540131 -12.92716599 5.47817802 95.89742279 -12.65159512 6.48277664 95.98075104 -12.48159409
+		 7.20453739 96.063858032 -12.13207054 -4.50537539 108.59540558 -6.92010927 -6.20190763 108.39326477 -7.028459072
+		 -3.11847591 108.77130127 -6.91872263 -1.60245776 108.80702209 -6.96199465 -0.053392012 108.82701111 -6.97882032
+		 1.54427338 108.81861877 -6.98709631 3.08416605 108.79481506 -6.95945311 3.98503804 108.76868439 -6.92078972
+		 4.99124193 108.74589539 -6.88264513 6.14143372 108.57118225 -6.90835476 6.89016819 108.44920349 -6.99803972
+		 3.64548755 106.95359802 14.96908188 3.7117363e-08 106.56562042 15.30317307 4.5182247e-07 103.14332581 14.67834282
+		 4.2490344 103.69454956 14.58315277 -4.24903202 103.69454956 14.58315277 -3.64548755 106.95359802 14.96908188
+		 8.16964054 107.78741455 14.44700623 9.11127472 104.62744904 14.019569397 -9.111269 104.62744904 14.019569397
+		 -8.16963863 107.78741455 14.44700432 12.95059872 109.50875854 12.42117119 14.19695759 106.20791626 11.8002243
+		 -14.19695187 106.20791626 11.80022049 -12.95059586 109.50875854 12.42117119 15.91901016 111.47157288 6.45998096
+		 17.34634399 107.79872131 5.97719765 -17.34634018 107.79872131 5.97719383 -15.91900826 111.47157288 6.45998001
+		 5.1201147e-07 99.9907608 13.93288422 4.63640261 100.71032715 13.96179581 -4.63639832 100.71032715 13.96179581
+		 9.65947437 101.89307404 13.39958954 -9.65946388 101.89307404 13.39958382 14.72503948 103.32277679 11.044734001
+		 -14.72502899 103.32278442 11.044730186 17.95936203 104.63847351 5.60656452 -17.95935249 104.63847351 5.60655689
+		 -5.36725569 92.19267273 11.6855526 1.138903e-06 91.62550354 9.12380886 5.36726427 92.19267273 11.6855526
+		 6.15021753 91.25805664 10.959095 2.62943196 90.76901245 7.74192858 -2.6297121 90.76901245 7.7419281
+		 -6.150208 91.25805664 10.95909405 2.13541174 88.62692261 4.018855572 1.1491793e-06 89.27238464 4.34852505
+		 -2.13540983 88.62692261 4.018854618 -5.18435574 94.91950226 12.66693115 1.4360572e-06 93.50476074 12.034605026
+		 5.18436384 94.91950226 12.66693211 10.49315262 97.22177124 12.37842369 -10.49313545 97.22177124 12.37841797
+		 15.20074081 98.81529999 10.020940781 -15.20072269 98.81529999 10.020931244 11.11323071 94.59680176 11.99875832
+		 -11.11321163 94.59680176 11.99875641 11.64699173 93.032867432 12.052214622 -11.6469698 93.032859802 12.052209854
+		 15.8506031 96.48419189 9.87489128 -15.85058212 96.48417664 9.87488079 16.25245285 94.38916016 9.55055428
+		 -16.25242996 94.3891449 9.55054474 5.8645649 107.3037262 14.69966698 6.5970459 104.094459534 14.38940048
+		 7.085570335 101.2734375 13.83026505 7.85339165 96.030273438 12.7924633 8.1545248 93.43177032 12.23689079
+		 -5.8645649 107.3037262 14.69966698 -6.59704065 104.094459534 14.38940048 -7.085561752 101.2734375 13.83026314
+		 -7.8533783 96.030265808 12.7924633 -8.15450859 93.43177032 12.23688507 8.895051 91.77949524 12.1563921
+		 -8.89503384 91.77949524 12.15638924 18.53778267 99.39904785 5.079403877 -18.53776741 99.39904785 5.079394341
+		 19.096559525 97.29558563 4.84646511 -19.096542358 97.29558563 4.8464551 16.33382988 107.11154175 9.31759834
+		 16.71776009 104.061042786 8.67115211 17.11795998 99.22755432 7.96557999 17.81816101 97.08089447 7.90112066
+		 -16.33382416 107.11154175 9.31759548 -16.71775055 104.061042786 8.67114544 -17.1179409 99.22755432 7.96557283
+		 -17.81814194 97.08089447 7.90111065 10.61361027 108.587677 13.46641731 11.74006653 105.38358307 13.24350166
+		 12.26851368 102.60477448 12.53342438 12.94091511 98.16783142 11.43271446;
+	setAttr ".vt[498:663]" 13.62177181 95.62651062 11.12039948 14.10225201 93.84552002 11.0046024323
+		 -10.61360455 108.587677 13.46641541 -11.74005699 105.38358307 13.24349976 -12.26850224 102.6047821 12.53341866
+		 -12.9408989 98.16783142 11.43270874 -13.62174988 95.62650299 11.1203928 -14.10222912 93.84551239 11.0045928955
+		 19.41031075 95.085006714 4.81378841 18.22029495 94.84679413 7.48807573 -18.22027588 94.84679413 7.48806524
+		 -19.41029358 95.085006714 4.81377792 1.92792892 106.77899933 15.16241169 2.12162185 103.36909485 14.67590523
+		 2.30723548 100.2674408 13.96318054 2.62652612 93.9850235 12.27839661 2.98806453 91.2879715 10.68442631
+		 -1.92792881 106.77899933 15.16241169 -2.12162042 103.36909485 14.67590332 -2.30723381 100.2674408 13.96318054
+		 -2.6265223 93.9850235 12.2783947 -2.98806167 91.28797913 10.68442535 3.69013119 91.052650452 8.88291454
+		 -3.69012594 91.052650452 8.88291264 2.33099031 89.3862915 6.32149887 1.3967177e-06 90.31303406 6.56981039
+		 -2.33098769 89.3862915 6.32149839 8.439668e-07 88.89783478 1.25598156 2.12723541 88.070213318 1.094624758
+		 -2.12723351 88.070213318 1.094624519 1.5974385e-06 89.21408081 -2.40606523 2.33298087 88.14717865 -2.44369102
+		 -2.33297801 88.14718628 -2.44369197 3.3674285e-06 90.36893463 -5.32112074 3.45741177 88.25162506 -4.60294819
+		 -3.45740557 88.44610596 -4.60294867 -6.17953634 88.06539917 -7.41360521 -5.076974869 89.55356598 -8.21297741
+		 5.076984882 89.55356598 -8.21297359 6.17954445 88.06539917 -7.41360235 -4.091829777 91.59425354 -9.69666386
+		 4.1453777e-06 91.27446747 -9.034626961 4.091840267 91.58944702 -9.696661 -19.46242142 97.1504364 1.72944462
+		 -19.75562286 94.91603088 1.88420033 19.75563622 94.91603088 1.88420987 19.46243668 97.1504364 1.72945452
+		 -19.068305969 99.31494904 1.74104571 19.068321228 99.31494904 1.74105513 -18.48674393 96.082984924 -3.89069533
+		 -18.68956947 93.95204163 -3.34032774 18.68958092 93.95204163 -3.34031892 18.48675346 96.082984924 -3.89068627
+		 -18.2871685 98.35412598 -4.35948038 18.28717995 98.35412598 -4.35947227 -17.38353729 95.19376373 -6.082838535
+		 -17.69861031 93.18425751 -5.18056345 17.69862175 93.18425751 -5.18055439 17.38354874 95.19376373 -6.082829475
+		 -17.13725471 97.26000977 -7.095174789 17.13726616 97.26000977 -7.095166206 -15.12927914 93.52544403 -8.58782101
+		 -15.33840275 91.58586121 -7.59973478 15.33841705 91.58586121 -7.59972525 15.12929058 93.52544403 -8.58781147
+		 -14.70096779 95.5721817 -9.58439541 14.70098114 95.5721817 -9.58438683 -11.82459259 91.67941284 -9.94801235
+		 -12.21921253 89.84357452 -8.82761097 12.21922684 89.84357452 -8.82760143 11.8246069 91.67941284 -9.94800377
+		 -11.34931564 93.72584534 -10.83781815 11.34932709 93.72584534 -10.8378067 -8.43223667 90.39347839 -9.75607014
+		 -9.22778034 88.65351868 -8.70585346 9.22779465 88.65351868 -8.70584583 8.43225098 90.39347839 -9.75606346
+		 -7.65080452 92.585289 -10.6400013 7.65081596 92.585289 -10.63999557 -18.1013813 104.84334564 2.2163167
+		 18.10139084 104.84334564 2.21632266 -17.21811867 108.11708069 2.36827421 17.21812439 108.11708069 2.36827874
+		 -15.89142513 111.88443756 2.49087906 15.89142609 111.88443756 2.49088049 -17.0096569061 104.47911835 -4.21863079
+		 17.0096626282 104.47911835 -4.21862555 -16.18134689 107.69509888 -4.13500357 16.18135262 107.69509888 -4.13499928
+		 -14.23692703 111.50872803 -3.52878618 14.23692894 111.50870514 -3.52878523 -19.54924202 94.63851166 -0.66087538
+		 -19.25686646 96.74998474 -0.98072225 -18.9331646 98.9801178 -1.20766926 -17.78141785 104.79132843 -1.059854269
+		 -16.92218781 107.9878006 -1.022526979 19.54925728 94.63851166 -0.66086626 19.25688171 96.74998474 -0.98071319
+		 18.93317795 98.9801178 -1.20766079 17.78142738 104.79132843 -1.059848666 16.92219162 107.9878006 -1.022522569
+		 -15.084984779 110.6138382 9.86960983 15.084988594 110.6138382 9.86961079 -15.67479134 103.96581268 -7.19902182
+		 15.67479801 103.96581268 -7.19901705 -14.49818707 107.41736603 -6.58874846 14.49819279 107.41736603 -6.58874512
+		 -12.51437187 111.031661987 -5.51519442 12.51437283 111.031661987 -5.51519346 -13.32690907 103.21055603 -9.57395649
+		 13.32691574 103.21055603 -9.57394981 -11.9946413 106.93816376 -8.17629147 11.99464703 106.93816376 -8.17629051
+		 -10.76155663 110.67441559 -6.73172426 10.76155663 110.67441559 -6.7317214 -10.10805798 102.30555725 -10.64399719
+		 10.1080637 102.30558014 -10.64399052 -9.19987774 106.42817688 -9.31931877 9.19988346 106.42817688 -9.31931686
+		 -8.52526855 110.26288605 -7.6364522 8.52526855 110.26288605 -7.63645124 -6.78158665 101.62711334 -11.20049477
+		 6.78159618 101.62711334 -11.20048904 -6.21767235 105.76483917 -9.73312473 6.21767902 105.76483917 -9.73312283
+		 -5.74038839 109.95679474 -8.36235237 5.74038935 109.95679474 -8.36235142 -3.39103675 101.21396637 -11.52778625
+		 3.39104629 101.21396637 -11.52778435 -3.13192153 105.37776184 -9.93659306 3.13192773 105.37776184 -9.93659115
+		 -2.89669538 109.65718842 -8.43102264 2.896698 109.65718842 -8.43102169 4.4292683e-06 101.02822876 -11.63540649
+		 2.8819286e-06 105.22467804 -10.030368805 1.4084535e-06 109.44970703 -8.24578571 -15.42289352 111.830513 -0.65016264
+		 15.42289543 111.830513 -0.65016258 -4.96239614 97.74816132 13.39662552 -7.53381681 98.50943756 13.3815918
+		 -10.13167572 99.33309174 12.90978432 -12.62096786 100.074951172 11.90987015 -14.89613628 100.76815796 10.37103271
+		 -16.91213989 101.3477478 8.21999836 -18.219944 101.78000641 5.28613186 -18.66128349 101.92823029 2.028983593
+		 -18.52918816 101.76753235 -1.14375138 -17.93817329 101.26074982 -4.30393124 -16.61832428 100.34429169 -7.40210009
+		 -14.19270706 99.13457489 -9.86843395 -10.86310577 97.85321808 -11.29064941 -7.25908136 97.041809082 -11.73130035
+		 7.25909233 97.041809082 -11.73129368 10.86311626 97.85321808 -11.29064369 14.1927166 99.13458252 -9.86842823
+		 16.61833382 100.34429932 -7.40209389 17.93818092 101.26075745 -4.30392361 18.52920151 101.76754761 -1.1437428
+		 18.66129303 101.92823792 2.028991222 18.21995544 101.78000641 5.28613949 16.91215515 101.3477478 8.22000599
+		 14.89615345 100.76815796 10.37103939 12.62098408 100.074951172 11.90987587 10.13169003 99.33309937 12.90979004
+		 7.53382683 98.50943756 13.3815918 4.96240234 97.74816132 13.39662552;
+	setAttr ".vt[664:829]" 2.48002434 97.16490936 13.22000313 7.6556768e-07 96.86769104 13.11959457
+		 -2.48002195 97.16490936 13.22000313 -3.58802629 96.27805328 -11.81167984 3.58803725 96.27805328 -11.81167793
+		 4.7314265e-06 95.88868713 -11.73514938 3.3866303 106.97436523 13.74589539 1.77605748 106.82330322 13.93161774
+		 1.97535634 103.43350983 13.46792603 3.97492576 103.73492432 13.37778854 -1.77605736 106.82330322 13.93161774
+		 -1.97535634 103.43350983 13.46792603 2.8037372e-08 103.21959686 13.47146988 3.6200472e-08 106.62122345 14.06848526
+		 8.53373146 104.63687897 12.85512161 7.64987946 107.77341461 13.26019478 5.49518394 107.31089783 13.48985863
+		 6.19099951 104.11799622 13.19498825 -5.49518251 107.31089783 13.48985863 -6.19099045 104.11799622 13.19498253
+		 -3.97492003 103.7349472 13.37778473 -3.38663006 106.97436523 13.74589539 13.16961479 106.17541504 10.83821583
+		 12.016971588 109.4438324 11.42319107 9.90010834 108.55376434 12.3421936 10.9531517 105.37961578 12.14173126
+		 -9.90010452 108.55376434 12.34218979 -10.95314026 105.37961578 12.14172554 -8.53372002 104.63689423 12.85511971
+		 -7.64987803 107.77341461 13.26019287 2.17859221 100.36891174 12.79298401 4.36861515 100.78740692 12.78887939
+		 -2.17859197 100.36891174 12.79298401 -9.1769472e-09 100.10371399 12.76584816 6.65157509 101.32913971 12.66861153
+		 9.025986671 101.94249725 12.27785301 -6.6515646 101.32914734 12.6686058 -4.36860991 100.78740692 12.78887749
+		 11.41602802 102.65414429 11.49087143 13.64371872 103.35134125 10.14466 -11.41601467 102.65414429 11.4908638
+		 -9.025972366 101.94249725 12.2778492 15.070007324 107.018577576 8.63007355 15.95632935 107.65286255 5.63208485
+		 15.42817402 104.03453064 8.012090683 16.5351181 104.54625702 5.26585722 -15.069996834 107.018577576 8.63006783
+		 -13.16960335 106.17541504 10.83821106 -15.42816162 104.03453064 8.012084007 -13.64370346 103.35134125 10.14465237
+		 4.6287369e-08 97.024261475 12.0018577576 -2.35946226 97.31252289 12.095243454 -2.51743221 94.30015564 11.22268391
+		 3.8994699e-07 93.86258698 10.99798107 4.69248009 97.87648773 12.26169205 2.35946226 97.31252289 12.095243454
+		 2.51743317 94.30015564 11.22268295 4.91878557 95.11225891 11.58325386 1.0335326e-06 94.58584595 4.023714066
+		 1.94483781 93.92875671 3.71204901 2.16913438 94.66464996 5.83439445 8.2266178e-07 95.59737396 6.070572376
+		 -1.94483519 93.92875671 3.71204853 -2.16913223 94.66466522 5.83439398 -3.038440228 91.70225525 10.15502739
+		 1.3870512e-06 92.058685303 8.68025494 5.14885378 92.5839386 10.66493702 2.89139938 91.81738281 9.74806881
+		 9.43788242 99.42933655 11.82699013 7.062664032 98.61798859 12.25374985 7.37050533 96.17049408 11.70140934
+		 9.77620983 97.32297516 11.3209219 -4.69247389 97.87648773 12.26168823 -7.062651157 98.61798859 12.25374413
+		 -7.37049103 96.17049408 11.70140362 -4.91877699 95.11225891 11.58325386 13.79355621 100.82720947 9.50395966
+		 11.71684074 100.16120911 10.91113281 12.024185181 98.23152924 10.44824219 14.095546722 98.83267975 9.1544075
+		 -9.43786716 99.42933655 11.8269825 -11.71682167 100.16122437 10.91112518 -12.024162292 98.23152161 10.44823551
+		 -9.77619171 97.32297516 11.32091522 7.71889305 93.55638885 11.16908264 10.40453911 94.62503052 10.94694805
+		 -7.71887684 93.55638885 11.16908073 -5.1488452 92.5839386 10.66493702 12.69122887 95.62828064 10.14176273
+		 14.7247057 96.46957397 9.0089235306 -12.69120312 95.62827301 10.14175415 -10.40451908 94.62503052 10.94694233
+		 13.1523695 93.82286072 10.033961296 15.10320377 94.39071655 8.70503235 -13.15234375 93.82285309 10.033951759
+		 -10.93887615 93.011688232 11.00074386597 8.467453 91.8861084 11.10061455 10.93889618 93.011695862 11.00074863434
+		 -8.46743584 91.8861084 11.10060978 5.93131208 91.67722321 9.98744106 -5.93130302 91.67722321 9.98744106
+		 16.78081703 101.72145081 4.94076061 15.61380386 101.35388947 7.56780815 15.82072544 99.19306946 7.30961418
+		 17.089284897 99.32168579 4.7357769 -13.79354095 100.82720947 9.50394917 -15.6137867 101.35388947 7.56779861
+		 -15.82070923 99.19306946 7.30960464 -14.095527649 98.83267212 9.15439892 16.4896698 97.029258728 7.24892044
+		 17.61911201 97.21320343 4.52964354 -16.48964882 97.029258728 7.2489109 -14.72468376 96.46956635 9.0089139938
+		 -15.95632458 107.65284729 5.63207817 -16.53510666 104.54625702 5.26585054 -17.089269638 99.32168579 4.73576736
+		 -16.78080177 101.72145081 4.94075203 -17.61909294 97.21320343 4.529634 -12.016970634 109.4438324 11.42319107
+		 -15.10317993 94.39070892 8.70502281 16.8718853 94.8288269 6.86267519 17.9226532 95.030532837 4.50288105
+		 -17.92263603 95.030532837 4.50287151 -16.87186432 94.8288269 6.86266565 3.56731629 91.61855316 8.047113419
+		 -3.74874401 91.53905487 8.3939991 2.50799608 91.41851807 7.087393284 -2.63582492 91.3900528 7.35904312
+		 1.95684707 93.39858246 1.065084815 9.5791381e-07 94.24359894 1.21347308 -1.9568454 93.39858246 1.065084696
+		 2.217489 93.45141602 -2.065968275 2.6868217e-06 94.53599548 -2.21776032 -2.33021355 93.45140076 -2.25980783
+		 3.35975647 89.14920807 -3.94341683 3.3913373e-06 90.86542511 -4.91708803 -3.53052378 89.084877014 -4.23272753
+		 -5.98583221 88.64335632 -6.52778482 -4.92382431 90.1005249 -7.26904011 4.92383432 90.095733643 -7.26903772
+		 5.98584175 88.64335632 -6.52778149 -3.94615936 91.96379852 -8.62960625 4.532149e-06 91.73868561 -8.021552086
+		 3.94617033 91.94476318 -8.62960434 -18.21982002 94.85284424 1.87775278 -17.93654633 97.069732666 1.72419047
+		 18.21983528 94.85284424 1.87776208 17.93655968 97.069732666 1.7241993 -17.5615387 99.22322845 1.72083366
+		 17.56155396 99.22322845 1.72084212 -18.029811859 94.59973907 -0.41624737 -17.74582481 96.7026062 -0.73319453
+		 -17.035762787 96.089012146 -3.40410042 -17.23610687 93.95791626 -2.86552477 18.029827118 94.59973907 -0.41623864
+		 17.74583817 96.7026062 -0.73318595 -17.43527031 98.90939331 -0.97049886 -16.84391403 98.32212067 -3.86402559
+		 17.43528366 98.90939331 -0.97049075 -16.035421371 95.26448822 -5.39613676 -16.34225845 93.25299835 -4.53241491
+		 17.23612022 93.95791626 -2.86551642 17.035774231 96.089012146 -3.40409207 16.3422699 93.25299835 -4.53240776
+		 16.035434723 95.26448822 -5.3961277 -15.81311989 97.27738953 -6.33730268;
+	setAttr ".vt[830:995]" 16.84392548 98.32212067 -3.86401725 15.81313133 97.27738953 -6.33729506
+		 -14.0052785873 93.66934967 -7.66757202 -14.20717144 91.73964691 -6.74201155 14.20718384 91.73964691 -6.74200201
+		 14.0052900314 93.66934967 -7.66756392 -13.63418388 95.64126587 -8.5670681 13.63419533 95.64126587 -8.56705952
+		 -11.062391281 91.89295959 -8.86490536 -11.42649841 90.079299927 -7.8281846 11.42650986 90.079299927 -7.82817745
+		 11.062402725 91.89295959 -8.86489773 -10.64134312 93.85369873 -9.67350292 10.64135551 93.85369873 -9.67349625
+		 -8.03811264 90.66744995 -8.67715454 -8.78821754 88.96337891 -7.69828749 8.78823185 88.96337891 -7.69828272
+		 8.038127899 90.66744995 -8.67714977 -7.28390312 92.7842865 -9.48514652 7.28391647 92.7842865 -9.4851408
+		 -17.1778717 101.82139587 1.99035764 17.17788506 101.82139587 1.99036503 -15.83224106 107.95058441 2.33875012
+		 -16.65696907 104.70843506 2.18376064 16.65698051 104.70843506 2.1837678 15.83224964 107.95059204 2.33875585
+		 -14.60822773 111.29594421 6.094134808 -14.58416176 111.69642639 2.45688915 14.60822964 111.29594421 6.094136238
+		 14.58416367 111.69642639 2.45689082 -17.060014725 101.64305878 -0.9162693 -16.52307701 101.14339447 -3.81327534
+		 17.060026169 101.64305878 -0.91626191 -16.36621666 104.63343811 -0.82722777 -15.57555389 107.79664612 -0.76658648
+		 -14.92503357 107.46160126 -3.59977412 -15.66609097 104.30276489 -3.71781778 16.36622429 104.63343811 -0.82722133
+		 15.57556057 107.79665375 -0.7665801 16.52308846 101.14339447 -3.81326747 15.66609955 104.30276489 -3.71781111
+		 14.92504311 107.46160889 -3.59976697 -13.89842224 110.48480225 9.16197491 13.89842319 110.48480225 9.16197586
+		 -15.34035397 100.25504303 -6.60931587 15.34036541 100.25504303 -6.60930777 -13.43799973 107.15123749 -5.8111949
+		 -14.48608303 103.77942657 -6.40542173 14.48609161 103.7794342 -6.40541458 13.43800735 107.15124512 -5.81118727
+		 -11.5908432 110.73168945 -4.78355074 -13.11567688 111.23265839 -2.99806023 11.59084415 110.73168945 -4.78354931
+		 13.11568069 111.23265839 -2.9980588 -13.19016457 99.08240509 -8.80510044 13.19017601 99.08240509 -8.80509281
+		 -11.20372963 106.67531586 -7.22652006 -12.41701221 103.039848328 -8.52577591 12.4170208 103.039848328 -8.52576923
+		 11.20373821 106.67532349 -7.22651434 -10.041812897 110.38424683 -5.86390448 10.041812897 110.38424683 -5.86390448
+		 -10.19899082 97.8411026 -10.084476471 10.19900131 97.8411026 -10.084468842 -8.66031456 106.19239044 -8.2595911
+		 -9.50862694 102.15947723 -9.48216152 9.50863743 102.15947723 -9.4821558 8.6603241 106.19239807 -8.25958633
+		 -8.014027596 110.00074005127 -6.68114042 8.014027596 110.00074005127 -6.68114042
+		 -6.8757329 97.079727173 -10.49104881 6.8757453 97.079727173 -10.491045 -5.88923502 105.55215454 -8.62950516
+		 -6.41537571 101.49523926 -10.00020027161 6.41538715 101.49523926 -10.00019359589
+		 5.88924599 105.55215454 -8.62950039 -5.44033194 109.72842407 -7.34215403 5.44033241 109.72842407 -7.34215403
+		 -2.98318148 105.16207886 -8.82240582 -3.21553278 101.091743469 -10.3085804 3.21554565 101.091743469 -10.30857754
+		 2.98319387 105.16207886 -8.82240391 -2.77239513 109.43585968 -7.3942132 2.77239776 109.43585968 -7.3942132
+		 6.1852561e-06 105.0024719238 -8.91357708 6.0855896e-06 100.91262054 -10.40951538
+		 1.3638875e-06 109.21929932 -7.21657324 -14.17914963 111.60863495 -0.39695105 14.17915154 111.60863495 -0.39694971
+		 -3.41901231 96.3781662 -10.5743866 3.41902471 96.3781662 -10.57438087 5.5355117e-06 96.021148682 -10.50806427
+		 4.65670395 89.25165558 -5.4869113 4.80282354 88.50935364 -6.28157234 3.033335447 89.27656555 -7.04837656
+		 2.44421506 91.45947266 -9.43007565 2.14286137 96.12123108 -11.78085518 2.025212765 101.13916016 -11.57113266
+		 1.87046039 105.31610107 -9.97436333 1.72997522 109.57362366 -8.35641289 1.6557405 109.34863281 -7.32266378
+		 1.78163493 105.097801208 -8.85912704 1.9203999 101.019607544 -10.34923172 2.042000771 96.234375 -10.5476799
+		 2.35749793 91.86148071 -8.38480091 2.94223213 89.88764954 -6.19207907 -4.65669632 89.25166321 -5.48691273
+		 -4.80281496 88.50935364 -6.28157425 -3.033327341 89.27658081 -7.048377514 -2.444206 91.46868134 -9.4300766
+		 -2.14285159 96.12123108 -11.78085518 -2.025203466 101.13913727 -11.57113647 -1.87045443 105.31610107 -9.97436428
+		 -1.7299726 109.57362366 -8.35641575 -1.65573716 109.34863281 -7.32266378 -1.78162205 105.09778595 -8.859128
+		 -1.92038786 101.019607544 -10.34923553 -2.041989565 96.234375 -10.54768372 -2.35748792 91.88713074 -8.38480282
+		 -2.94222331 89.88764954 -6.19208002 -5.57607222 92.3186264 -9.047252655 -5.10695362 96.72063446 -10.53387642
+		 -4.77761841 101.28871155 -10.15818596 -4.4013052 105.35241699 -8.72827911 -4.0742836 109.5786438 -7.36880827
+		 -4.28434801 109.80338287 -8.39751339 -4.63769531 105.56665039 -9.83730507 -5.046004295 101.41561127 -11.36814117
+		 -5.38039541 96.65086365 -11.77259541 -5.82951117 92.068954468 -10.15712738 -6.71504021 89.85330963 -8.96607685
+		 -7.66787577 88.24645233 -8.044313431 -7.35434675 88.71887207 -7.099104404 -6.44448376 90.27803802 -7.9562993
+		 5.57608461 92.31450653 -9.04724884 5.1069684 96.72063446 -10.5338707 4.77763128 101.28871155 -10.15818024
+		 4.4013176 105.35241699 -8.72827625 4.074286461 109.5786438 -7.36880827 4.28435135 109.80338287 -8.39751148
+		 4.63770103 105.56665039 -9.83730221 5.046014309 101.41561127 -11.36813831 5.38040638 96.65086365 -11.77259254
+		 5.82952309 92.068954468 -10.15712452 6.71505165 89.85330963 -8.96607304 7.66788673 88.24645233 -8.044308662
+		 7.35435867 88.71887207 -7.099100113 6.44449568 90.2723999 -7.95629549 -10.029346466 89.47923279 -7.75956583
+		 -10.63476563 89.21269989 -8.76330471 -10.027501106 90.99768829 -9.84648323 -9.38967037 93.12121582 -10.73314667
+		 -8.95353127 97.42311096 -11.52454376 -8.34490299 101.94589233 -10.93921471 -7.61872339 106.076461792 -9.53879166
+		 -7.048482418 110.10057068 -8.0213871 -6.64923096 109.85635376 -7.03166914 -7.19113016 105.85290527 -8.45579338
+		 -7.86922121 101.80734253 -9.75699806 -8.4384861 97.43754578 -10.3003273 -8.86278248 93.28679657 -9.57387733
+		 -9.46060371 91.24330139 -8.76561451 10.029361725 89.47923279 -7.75955963 10.63477802 89.21269989 -8.76329613
+		 10.027513504 90.99768829 -9.8464756 9.38968372 93.12121582 -10.73313904;
+	setAttr ".vt[996:1161]" 8.95354176 97.42312622 -11.52453995 8.34491158 101.94589996 -10.93920898
+		 7.61873055 106.076461792 -9.5387907 7.048483372 110.10058594 -8.0213871 6.64923096 109.85635376 -7.031668186
+		 7.1911397 105.85290527 -8.45578766 7.86923313 101.80734253 -9.75699234 8.4384985 97.43754578 -10.30031586
+		 8.86279678 93.28679657 -9.57386971 9.46061707 91.24330139 -8.76560688 -12.8847723 90.94897461 -7.25971746
+		 -13.85483074 90.75616455 -8.18495274 -13.55762863 92.64634705 -9.23610592 -13.10648346 94.69290924 -10.18175507
+		 -12.60836411 98.52439117 -10.54615021 -11.79424572 102.77953339 -10.083763123 -10.6637373 106.69528198 -8.72083092
+		 -9.69633389 110.47839355 -7.16270018 -9.075936317 110.20156097 -6.25320911 -9.99254608 106.44530487 -7.71867895
+		 -11.032258034 102.6205368 -8.98144722 -11.76697063 98.4912796 -9.41476727 -12.21047115 94.78995514 -9.094392776
+		 -12.60574341 92.8234024 -8.23824787 12.88478565 90.94897461 -7.25970888 13.85484409 90.75616455 -8.18494415
+		 13.55764198 92.64634705 -9.23609829 13.10649681 94.69290924 -10.18174839 12.60837364 98.52439117 -10.54614258
+		 11.79425335 102.77953339 -10.083759308 10.66374111 106.69528198 -8.72082901 9.69633484 110.47839355 -7.16269922
+		 9.075936317 110.20156097 -6.25320864 9.99255562 106.4453125 -7.71867418 11.032266617 102.6205368 -8.98144054
+		 11.76698399 98.4912796 -9.41475964 12.2104826 94.78995514 -9.094384193 12.6057539 92.8234024 -8.23824024
+		 -15.21947861 92.4591217 -5.69057512 -16.45714188 92.34571075 -6.44852781 -16.19826126 94.31861115 -7.39588404
+		 -15.85781193 96.37477112 -8.40013599 -15.34611034 99.70992279 -8.69528961 -14.44416904 103.56984711 -8.44439888
+		 -13.18563461 107.16611481 -7.4212122 -11.59532642 110.84433746 -6.15309572 -10.77864552 110.5495224 -5.35004663
+		 -12.26663399 106.90167999 -6.55335379 -13.40151882 103.3916626 -7.51728964 -14.21245193 99.64013672 -7.76062441
+		 -14.66871452 96.41927338 -7.50623083 -14.9681015 94.42774963 -6.58678389 15.21949005 92.4591217 -5.69056654
+		 16.45715523 92.34571075 -6.44851828 16.19827461 94.31861115 -7.39587593 15.85782337 96.37477112 -8.40012741
+		 15.34611988 99.70993042 -8.69528198 14.44417667 103.56984711 -8.44439411 13.18563843 107.16611481 -7.42121077
+		 11.59532642 110.84433746 -6.15309381 10.77864552 110.5495224 -5.35004473 12.26663971 106.90168762 -6.55334806
+		 13.4015274 103.39167023 -7.51728201 14.21246338 99.64013672 -7.76061678 14.66872787 96.41927338 -7.50622177
+		 14.96811295 94.42774963 -6.58677483 -16.74394226 93.57093048 -3.77993536 -18.14375114 93.53053284 -4.34980488
+		 -17.87865067 95.59476471 -5.09317255 -17.65255356 97.75338745 -5.86008978 -17.21062469 100.75753784 -6.0034785271
+		 -16.27612686 104.19736481 -5.85386753 -15.2576561 107.54267883 -5.48139429 -13.29172802 111.24694061 -4.61875582
+		 -12.27896118 110.9577713 -3.97778416 -14.10895157 107.29129028 -4.81319571 -15.017613411 104.0154953 -5.19240808
+		 -15.87127304 100.65564728 -5.34711027 -16.27526474 97.74854279 -5.22072458 -16.4845829 95.63632202 -4.49684286
+		 16.7439537 93.57093048 -3.77992654 18.14376259 93.53053284 -4.34979582 17.87866211 95.59476471 -5.09316349
+		 17.65256691 97.75338745 -5.8600812 17.21063423 100.75754547 -6.0034713745 16.27613258 104.19736481 -5.85386229
+		 15.25766277 107.54267883 -5.48138952 13.29172897 111.24694061 -4.61875486 12.278965 110.9577713 -3.9777813
+		 14.1089592 107.29129791 -4.81318855 15.017621994 104.01550293 -5.19239998 15.87128448 100.65564728 -5.34710312
+		 16.27527618 97.74854279 -5.22071934 16.48459625 95.63632202 -4.4968338 6.64556503 90.85160828 13.30457783
+		 4.87961912 90.35891724 14.45718765 5.035704136 87.73587799 14.2048912 3.46747231 87.10137939 15.54754162
+		 3.45827746 90.11651611 15.43963242 1.12672102 87.11920929 16.30623245 1.14198756 90.12511444 15.75014973
+		 -1.3288089 87.13702393 16.3235321 -1.070047379 90.20953369 15.73521805 -3.78623676 87.23784637 15.28091526
+		 -3.74847245 90.37870026 15.23078537 -5.65058327 90.79553223 14.26610947 -5.66460085 87.96987915 13.94560146
+		 -6.50446892 88.37465668 13.1073494 -6.59664488 91.16147614 13.50205994 3.40586925 93.13249207 15.52828979
+		 1.15121806 93.11625671 15.64470387 -1.010150552 93.18524933 15.61904812 -3.64438558 93.37335205 15.40263844
+		 -5.36869192 93.71614075 14.6601944 4.83211327 93.27204895 14.76281929 6.34477568 93.64009094 13.90527439
+		 1.15530741 96.68145752 15.70632839 -0.90319222 96.75086212 15.66413975 3.34791827 96.81581116 15.72142506
+		 -3.36777234 96.90885162 15.72121525 1.24142444 100.50067139 15.90380669 -0.82787418 100.57021332 15.86932182
+		 3.41469193 100.63479614 15.90413952 -3.19126916 100.74656677 15.94579697 1.27299285 106.046043396 15.8472805
+		 -0.82590175 106.046401978 15.83418751 3.42069435 106.042663574 15.71087074 -3.20909786 106.11455536 15.74740314
+		 1.28954077 107.72084808 15.025341034 -0.85993958 107.69902802 14.97442055 3.46243 107.81489563 14.92414474
+		 -3.22927094 107.79769135 14.96537399 1.34014225 107.59229279 13.78734779 -0.86818916 107.56333923 13.8021946
+		 3.50931692 107.69902802 13.68517303 -3.20181894 107.76171875 13.77464485 1.30876064 106.45270538 13.069606781
+		 -0.86389464 106.46791077 13.098491669 3.56946516 106.35171509 12.92190266 -3.32897639 106.39823151 12.93258286
+		 -3.25788116 107.16201019 13.24350262 -0.8641504 107.076713562 13.37046432 1.321491 107.086463928 13.34237671
+		 3.53259468 107.10084534 13.19772339 -3.19872403 107.99489594 14.39775658 -0.85813642 107.82788849 14.43029404
+		 1.30520678 107.8757019 14.44684601 3.466434 107.99559784 14.33287621 -3.13235521 103.39147186 15.96470547
+		 -0.77596325 103.25808716 15.94454956 1.26810229 103.24784851 15.97165108 3.42646027 103.3343277 15.91277695
+		 -3.24666309 99.063484192 15.86561012 -0.86080378 98.905159 15.76422405 1.20398808 98.83546448 15.80541706
+		 3.38536286 98.9858017 15.83257484 -3.49826145 95.2395401 15.56670856 -0.95326495 95.067687988 15.62522602
+		 1.15333152 94.9982605 15.66316605 3.37489557 95.077072144 15.61339092 -5.49301672 92.37355804 14.46822453
+		 -3.69009018 91.99729156 15.31653118 -1.035707355 91.81719971 15.64453316 1.14573741 91.74094391 15.66342545
+		 3.42517424 91.74676514 15.47123718 4.86213875 91.91836548 14.61457253;
+	setAttr ".vt[1162:1327]" 6.51421452 92.2349472 13.61076164 6.69420576 89.77363586 13.16242027
+		 4.95872355 88.9380188 14.32751083 3.47079039 88.59820557 15.51172638 1.1246165 88.59843445 15.94713593
+		 -1.18771398 88.64813995 15.94299221 -3.76630473 88.79634094 15.25337982 -5.67810106 89.37140656 14.13043022
+		 -6.68284988 89.83001709 13.27892685 -6.43252277 92.73313141 13.78290367 -6.2618742 94.022727966 14.074790001
+		 -4.74369574 87.64782715 14.42562103 -4.71121359 89.12921143 14.45333195 -4.71855211 90.61808014 14.54787445
+		 -4.62932634 92.21251678 14.73334885 -4.54800892 93.57016754 14.89020348 -6.33824968 88.18109894 13.55952072
+		 -6.4174161 89.63743591 13.70552444 -6.32507896 91.016059875 13.87666607 -6.15406132 92.59252167 14.12452888
+		 -5.98516369 93.90210724 14.36254787 -2.44879341 90.29921722 15.80008602 -2.40441823 91.90587616 15.74776077
+		 -2.35305476 93.27237701 15.74920464 -2.23714089 95.1457901 15.7608757 -2.14029121 96.82372284 15.80620003
+		 -2.057815552 98.98118591 15.87721539 -2.014383078 100.6572113 15.95130634 -1.95996308 103.32585907 15.9904213
+		 -2.023697138 106.087280273 15.81568146 -2.050261736 107.75773621 14.97756767 -2.033518791 107.92372894 14.41339302
+		 -2.040617228 107.66608429 13.78619766 -2.066458225 107.1247406 13.29845238 -2.10228443 106.4354248 13.009147644
+		 -0.12700407 87.17780304 16.24522972 -0.054041564 88.60692596 15.8555994 0.014989457 90.15931702 15.64774418
+		 0.034941543 91.77565765 15.5370636 0.051434111 93.15074158 15.49627209 0.082189307 95.035720825 15.50674343
+		 0.10874218 96.7209549 15.56642437 0.15356746 98.87559509 15.69770432 0.18798013 100.53876495 15.82486248
+		 0.2269088 103.25276947 15.91868401 0.2039306 106.035247803 15.79846668 0.19591878 107.63774109 14.94179153
+		 0.20408122 107.77972412 14.44399548 0.21537305 107.54346466 13.81947613 0.20810829 107.062026978 13.38717556
+		 0.20199555 106.44467926 13.12029266 2.31752205 87.11680603 15.92976475 2.37033749 88.62734985 15.99152374
+		 2.34738827 90.13240051 15.81398392 2.31897807 91.7442627 15.75025368 2.30412769 93.12120056 15.74831009
+		 2.28372526 95.033943176 15.75883484 2.26828194 96.7454071 15.80520821 2.31080556 98.90866852 15.88156605
+		 2.34471416 100.56704712 15.95574093 2.36508989 103.29293823 15.99506569 2.36462283 106.053421021 15.81401539
+		 2.39234233 107.76759338 14.97314644 2.40143323 107.94869995 14.38813972 2.43988323 107.66070557 13.72476578
+		 2.44265342 107.10294342 13.25359726 2.45554304 106.40551758 12.98436356 -2.6140666 87.061378479 16.1591053
+		 -2.53410268 88.6872406 15.96448994 4.64484787 95.26938629 15.059968948 4.56259823 97.009765625 15.29481506
+		 4.48374367 99.083435059 15.54951477 4.50132704 100.69455719 15.68941975 -3.15904307 102.20477295 15.97413921
+		 -1.98413014 102.128479 15.98609161 -0.79886323 102.052055359 15.91986752 0.20928001 102.03490448 15.88797474
+		 1.25561976 102.015182495 15.95199585 2.35622025 102.069847107 15.99470997 3.42256856 102.12310028 15.93057251
+		 -3.17586994 104.87174225 15.89696026 -1.99530351 104.82717133 15.95759487 -0.80176497 104.77294159 15.94351196
+		 0.21390885 104.76434326 15.91535473 1.26948309 104.76815796 15.96210194 2.367522 104.79364014 15.95576859
+		 3.42710781 104.8061142 15.84663486 -3.22326589 107.13706207 15.45526505 -2.038918018 107.10290527 15.48820686
+		 -0.8390736 107.072822571 15.52829742 0.1964135 107.031738281 15.49099731 1.27754426 107.07460022 15.54858112
+		 2.38686872 107.09287262 15.48898697 3.45384431 107.11634827 15.42351723 4.47931623 102.10946655 15.74422741
+		 4.47588158 106.028190613 15.50143051 4.50600433 107.12958527 15.3064127 4.50554085 107.84243774 14.85870743
+		 4.4811306 107.96868896 14.28307343 4.50641108 107.640625 13.65608215 4.58112192 107.044807434 13.17852974
+		 4.62549353 106.32115936 12.88810539 4.48267603 103.32144928 15.72861004 4.48235321 104.79165649 15.63382053
+		 6.14044094 95.59596252 14.35720253 6.038475037 97.29447937 14.68764114 6.00011396408 99.27485657 14.97149372
+		 6.042295456 100.81622314 15.08506012 6.026335239 102.19304657 15.1651535 5.95241547 103.35557556 15.3396492
+		 5.88852119 104.70496368 15.43644142 5.80985928 105.97879028 15.50066662 5.80324554 107.15678406 15.31031418
+		 5.77413559 107.71376801 14.86373806 5.81030655 107.73238373 14.27845955 5.8235836 107.43188477 13.73539925
+		 5.85596561 106.90215302 13.2891655 5.86010361 106.25123596 12.95121861 -4.37570715 95.34558868 15.15410519
+		 -4.27076054 97.013565063 15.37536716 -4.1618166 99.14836121 15.61813259 -4.078360081 100.81079102 15.75636578
+		 -4.014225006 102.23433685 15.80178833 -3.9926672 103.40570068 15.78228664 -3.95986867 104.85987854 15.70013046
+		 -3.94808817 106.082206726 15.55819321 -3.95277119 107.11665344 15.32932377 -3.93677759 107.76766968 14.94746208
+		 -3.91582203 107.99693298 14.36458874 -3.88134408 107.74671173 13.74431419 -3.89917088 107.16521454 13.23389816
+		 -3.94905519 106.38959503 12.90590668 -5.18996143 95.40820313 14.93390751 -5.027002811 97.11984253 15.20551777
+		 -5.74332714 95.49172974 14.69662666 -6.12321663 95.62350464 14.38532639 -5.61309719 97.24066925 15.00015258789
+		 -6.037582397 97.38002014 14.69883156 -4.84865808 99.17352295 15.50557899 -5.50810909 99.21239471 15.30484009
+		 -5.9764843 99.27313995 14.99689865 -4.80385017 100.80016327 15.66588116 -5.42498589 100.81637573 15.51458168
+		 -5.94334221 100.87367249 15.20789814 -4.75286436 102.22737885 15.72961521 -5.36478472 102.21078491 15.62337112
+		 -5.93603086 102.20355225 15.31472492 -4.68188143 103.3897171 15.7197113 -4.61254501 104.84208679 15.62664413
+		 -5.31927252 103.37252808 15.66139603 -5.89739037 103.37987518 15.40052509 -5.23131752 104.83621216 15.64141273
+		 -5.82830238 104.82698059 15.48814774 -4.58950329 106.043792725 15.50270176 -5.18609953 106.032363892 15.56416702
+		 -5.76880074 106.038772583 15.51812935 -4.53057623 107.10837555 15.31473255 -5.13584709 107.10977173 15.38453388
+		 -5.75372648 107.12213135 15.34944153 -4.50188112 107.76293945 14.95689201 -5.13592672 107.76351166 14.98635292
+		 -5.7688508 107.68077087 14.9323349 -4.5274725 107.97175598 14.34792709 -5.13145351 107.91921234 14.32085419
+		 -5.78032827 107.75079346 14.27342224 -4.5384531 107.71409607 13.74803162;
+	setAttr ".vt[1328:1493]" -5.17922735 107.65046692 13.76525211 -5.80733681 107.46398163 13.76161671
+		 -4.57412529 107.12939453 13.23128033 -5.26214743 107.086860657 13.26700306 -5.87101173 106.96982574 13.34636497
+		 -4.58829737 106.35253143 12.89147282 -5.31389809 106.28690338 12.89775658 -5.93758726 106.21287537 12.96086216
+		 4.25713778 87.39146423 14.82080555 4.19737434 88.7694397 14.84808064 4.1571908 90.2396698 14.88176632
+		 4.140522 91.83791351 14.9849987 4.11620712 93.20787048 15.0838871 4.015704632 95.17897797 15.29424
+		 3.96636868 96.9180603 15.47655964 3.94684315 99.037834167 15.66530991 3.97115946 100.66672516 15.77071381
+		 3.96400452 102.11623383 15.81049156 3.96697903 103.32675171 15.79035568 3.96575046 104.7959671 15.70419693
+		 3.95871139 106.02885437 15.56379223 3.99299359 107.10782623 15.32694244 4.00066804886 107.81930542 14.88337326
+		 3.99065924 107.99119568 14.3062048 4.024477482 107.67707062 13.66360474 4.074147224 107.075874329 13.18094254
+		 4.11480665 106.33809662 12.89881516 5.95102739 89.27728271 14.020572662 5.86545753 90.55717468 14.16160583
+		 5.75227261 92.043449402 14.33574867 5.63219452 93.423172 14.5269165 5.40605021 95.40441132 14.858634
+		 5.30091333 97.12767792 15.12611103 5.24379587 99.15895081 15.41176033 5.28051329 100.74105835 15.5639143
+		 5.26321411 102.13973236 15.65199184 5.20396805 103.33396149 15.68572617 5.15213013 104.75324249 15.64624596
+		 5.099647522 106.010772705 15.5569582 5.11118078 107.1648941 15.36319351 5.10167217 107.83099365 14.89048958
+		 5.10942125 107.91365814 14.27092743 5.12683535 107.57621002 13.66641235 5.17971373 106.9979248 13.19909
+		 5.20334578 106.29911041 12.89460754 6.0091176033 88.015823364 13.74718857 6.62904263 88.66513062 13.046237946
+		 4.092450142 87.39774323 14.62091064 4.03744173 88.78038025 14.64391899 3.33620787 88.59151459 15.29013443
+		 3.33382511 87.10128021 15.33058357 2.2538774 87.10627747 15.68075943 2.31720257 88.60861969 15.73836994
+		 1.127563 88.55916595 15.69079494 1.11638927 87.074333191 16.052965164 -0.12893355 87.11318207 15.99457073
+		 -0.055181243 88.55760193 15.60098648 -1.19660366 88.60421753 15.68754959 -1.33046198 87.081008911 16.070972443
+		 -4.60616922 87.66941071 14.20935345 -4.57985067 89.15589905 14.22991562 -5.56384468 89.4095459 13.89859772
+		 -5.54408884 88.013458252 13.71787739 -6.15259552 88.23149109 13.3982935 -6.22767401 89.67610931 13.5302124
+		 -6.45671272 89.86883545 13.15596008 -6.26873636 88.43093872 13.0039949417 1.1695348 91.73200226 15.4053297
+		 2.29547548 91.74086761 15.49199772 2.28991508 93.12379456 15.48936653 1.17910707 93.11522675 15.38686466
+		 -1.058418512 91.80860138 15.38632679 0.036395255 91.76478577 15.27794933 0.053998899 93.14870453 15.23694706
+		 -1.0366081 93.18444824 15.36105442 -3.57688403 92.0047302246 15.083314896 -2.37089086 91.90386963 15.49059963
+		 -2.33198237 93.27600098 15.49074173 -3.54632163 93.3842392 15.16279316 -5.39050627 92.39649963 14.2311058
+		 -4.51946592 92.23134613 14.49917221 -4.446486 93.59204865 14.65255928 -5.27214956 93.74343109 14.42103958
+		 3.31623602 91.7509613 15.23591709 4.0058884621 91.85105896 14.76372528 3.99469066 93.22412109 14.85534859
+		 3.31134367 93.14078522 15.28692436 4.76225519 91.93978882 14.376194 5.61748981 92.063438416 14.11508179
+		 5.50559139 93.44714355 14.30184555 4.74010611 93.29692078 14.52162075 -0.98086905 95.072685242 15.36740208
+		 0.086151861 95.040542603 15.24747086 0.11358912 96.73178864 15.30734921 -0.92862701 96.76114655 15.40624714
+		 1.18257904 95.0027389526 15.40551186 2.27714014 95.040466309 15.49965191 2.26766658 96.75538635 15.54605484
+		 1.18263507 96.69081879 15.448596 -3.31080866 96.92473602 15.46870232 -3.42007589 95.25393677 15.31984711
+		 -2.22950125 95.15374756 15.50176334 -2.14370561 96.83486176 15.54711533 -0.88097864 98.9196167 15.50606632
+		 0.15863007 98.89131165 15.43888283 0.19256684 100.55245972 15.56591892 -0.84262919 100.58286285 15.61070538
+		 1.22615802 98.84873962 15.54736042 2.31174445 98.9203186 15.62248325 2.34403658 100.57654572 15.6965704
+		 1.25802612 100.5124588 15.64526272 -3.20702291 99.077560425 15.60969639 -2.065942764 98.99359894 15.61829472
+		 -2.022045612 100.66709137 15.69225979 -3.161134 100.7556076 15.68836594 -0.80745333 104.76003265 15.68455029
+		 0.21612941 104.75236511 15.65629673 0.2056843 105.98596191 15.54384899 -0.82987916 105.99620056 15.57977581
+		 1.27500689 104.75453949 15.70317173 2.35475945 104.77658844 15.69729805 2.3498795 106.0029144287 15.56006145
+		 1.27602959 105.99622345 15.59278107 -3.13958669 104.85154724 15.64096165 -1.99152553 104.8104248 15.69881725
+		 -2.017337799 106.035148621 15.56171131 -3.17369628 106.065002441 15.49530888 -0.84540462 106.94764709 15.30124664
+		 0.19922973 106.90638733 15.26397038 0.20035104 107.41723633 14.80535698 -0.87224436 107.47962189 14.83669662
+		 1.28302824 106.95304108 15.31954193 2.37645793 106.97581482 15.25778866 2.39381886 107.55419922 14.82575607
+		 1.3023262 107.50518036 14.88185978 -3.2004981 107.025810242 15.22210884 -2.036767483 106.98197937 15.25878525
+		 -2.058297157 107.54285431 14.83256912 -3.22317696 107.5896225 14.81069756 -0.87397754 107.56957245 14.44710541
+		 0.20873351 107.52089691 14.45979977 0.21917911 107.33138275 13.96869564 -0.88224167 107.35228729 13.95225906
+		 1.3237524 107.61743164 14.46141052 2.41541934 107.69025421 14.40452576 2.45685649 107.4536438 13.88000107
+		 1.35817921 107.3824234 13.93868542 -3.20494437 107.73566437 14.40194321 -2.051156521 107.66530609 14.42603207
+		 -2.059406281 107.4547348 13.93531609 -3.21216154 107.54830933 13.92165184 -0.87591553 106.93701935 13.58865356
+		 0.21117271 106.92220306 13.60557938 0.20479888 106.34114838 13.3578968 -0.87514168 106.36458588 13.33604813
+		 1.33693004 106.9489975 13.5617485 2.45763445 106.9704361 13.47603035 2.46943665 106.31121826 13.22550583
+		 1.32316208 106.35253143 13.30835724 -3.26773381 107.024986267 13.46347523 -2.082342148 106.98672485 13.51744843
+		 -2.11698985 106.33521271 13.24788284 -3.33873057 106.29972076 13.17226791 -3.13096261 102.20610809 15.71632195
+		 -1.98943186 102.13250732 15.72683144 -1.96144903 103.32369995 15.73108768;
+	setAttr ".vt[1494:1659]" -3.10165787 103.38492584 15.70726299 -0.81003857 102.058898926 15.66085434
+		 0.21316352 102.042556763 15.62876987 0.23013009 103.25518799 15.65936947 -0.78426552 103.25963593 15.68534184
+		 1.26836872 102.021209717 15.69303417 2.3528049 102.073242188 15.73540688 2.35732341 103.28967285 15.73585701
+		 1.27731907 103.24838257 15.71247005 -4.60164881 90.64383698 14.31685257 -5.54304171 90.82401276 14.030959129
+		 -2.40172768 90.28409576 15.54549503 -3.61832166 90.37820435 15.0064620972 0.015541336 90.1344986 15.3895874
+		 -1.08804512 90.18708801 15.4774704 2.31185651 90.11491394 15.55768013 1.16072071 90.10152435 15.49256039
+		 4.0094513893 90.25216675 14.66870499 3.33298159 90.11018372 15.21264935 5.72463608 90.58314514 13.94448471
+		 4.77211094 90.38871765 14.22176743 5.80155993 89.31630707 13.80987358 4.83758831 88.97292328 14.098762512
+		 -6.38512945 91.17814636 13.35233879 -6.1487422 91.036682129 13.6868782 -6.23117876 92.73974609 13.61978817
+		 -5.98703194 92.60653687 13.92662716 -6.074814796 94.035545349 13.89612961 -5.83019257 93.92171478 14.15552235
+		 -3.61892629 88.78934479 15.040176392 -3.63094163 87.22661591 15.074426651 3.2964859 95.088897705 15.36646271
+		 3.28726053 96.83028412 15.46968651 3.33844852 98.99976349 15.57788754 3.37581801 100.64429474 15.64789867
+		 3.38560653 102.12449646 15.67387676 3.38643169 103.32730865 15.65663433 3.38240886 104.78621674 15.59194279
+		 3.3784318 105.99572754 15.45933151 3.42562437 107.0077819824 15.18968964 3.45398211 107.60503387 14.77199936
+		 3.47079349 107.73686981 14.35041237 3.51561546 107.49343109 13.84312725 3.53962517 106.97123718 13.42225266
+		 3.57766533 106.26078796 13.16463089 -2.46572447 88.6576004 15.71607971 -2.53633213 87.027770996 15.92345047
+		 3.90943289 95.1987381 15.058491707 3.87863374 96.93940735 15.2334404 3.87856436 99.056999207 15.41584969
+		 3.9182632 100.67884064 15.51710892 3.91799617 102.11778259 15.55526352 3.91399455 105.98748779 15.31170177
+		 3.96558976 107.0088500977 15.088790894 3.99040389 107.61071777 14.72959709 3.98578882 107.73295593 14.32963562
+		 4.019349098 107.4743576 13.82526588 4.072910309 106.9464798 13.40570259 4.11697149 106.24536133 13.1409626
+		 3.92096329 103.31763458 15.53528595 3.91674328 104.77456665 15.45042706 5.29289389 95.43353271 14.62710094
+		 4.56233072 95.2975235 14.81571388 5.1998415 97.15821838 14.88922977 4.49328613 97.038375854 15.046541214
+		 5.15046072 99.18572998 15.17127895 4.42930794 99.10842133 15.29718018 5.18920326 100.75896454 15.32183456
+		 4.4597187 100.71070862 15.43394184 5.179842 102.14955902 15.40660954 4.44721651 102.11413574 15.48691654
+		 5.14174986 103.33482361 15.43395233 4.45905495 103.31393433 15.47044945 5.11920118 104.74356842 15.38917923
+		 4.46767759 104.77174377 15.37565517 5.092193127 105.98189545 15.29933262 4.47176313 105.99153137 15.24472046
+		 5.1097436 107.065689087 15.1235733 4.51141739 107.033378601 15.065630913 5.081552982 107.60997009 14.75631523
+		 4.50491762 107.62689209 14.71449089 5.071105957 107.66139221 14.31734371 4.46854734 107.71199799 14.31797981
+		 5.088785172 107.37811279 13.82942104 4.49098015 107.44021606 13.81997299 5.14926767 106.86183167 13.41775036
+		 4.57049179 106.91313934 13.40170956 5.17894697 106.19342041 13.12973785 4.61912775 106.22361755 13.12824631
+		 -4.28448868 95.37007904 14.91256809 -4.1947279 97.037994385 15.12862301 -4.10349751 99.16899872 15.36627007
+		 -4.033200741 100.82288361 15.50126839 -3.97447014 102.23550415 15.54550934 -3.95217228 103.39621735 15.52629471
+		 -3.91572309 104.83813477 15.44549561 -3.90718412 106.039306641 15.30570889 -3.92735028 107.01865387 15.090559006
+		 -3.92505741 107.56690216 14.78370762 -3.90975761 107.73768616 14.36902237 -3.87832141 107.53524017 13.8944273
+		 -3.89897346 107.02684021 13.45323563 -3.95098948 106.28882599 13.14482117 -5.10274267 95.438797 14.69158936
+		 -4.95208931 97.15048981 14.95912552 -5.60470915 95.51755524 14.47896004 -5.95338011 95.64459991 14.19079113
+		 -5.48881054 97.26943207 14.77435112 -5.88199139 97.40594482 14.49311066 -4.78836632 99.20041656 15.254776
+		 -5.39676571 99.23932648 15.072163582 -5.83248091 99.29812622 14.78276253 -4.75676489 100.81767273 15.41144466
+		 -5.32681036 100.83605957 15.27534294 -5.81013632 100.89278412 14.98633575 -4.71803999 102.23220062 15.47266102
+		 -5.28139734 102.22037506 15.37798309 -5.81456709 102.21498108 15.086004257 -4.65868902 103.3822403 15.46151161
+		 -4.60090113 104.82286072 15.36827469 -5.25709629 103.37266541 15.40961266 -5.7967453 103.38446808 15.1620903
+		 -5.20071983 104.82667542 15.38405323 -5.76359892 104.82404327 15.23803329 -4.58973694 106.008026123 15.24583435
+		 -5.18182564 106.0042724609 15.30638027 -5.73889351 106.01449585 15.26259613 -4.53708029 107.018882751 15.071404457
+		 -5.13762999 107.019554138 15.14139175 -5.73373365 107.029335022 15.11448765 -4.50127649 107.56159973 14.79342365
+		 -5.11785889 107.5537796 14.83488178 -5.73093605 107.48365021 14.80362892 -4.51475 107.71298981 14.359519
+		 -5.095008373 107.66383362 14.34743118 -5.72498798 107.5127182 14.30867958 -4.52284431 107.50432587 13.89974403
+		 -5.14019442 107.44397736 13.91723442 -5.75158978 107.26603699 13.91254425 -4.5619216 106.98960876 13.44939232
+		 -5.22804165 106.94384766 13.48065567 -5.82231522 106.82769012 13.5548811 -4.57941103 106.24789429 13.12851143
+		 -5.28424692 106.17644501 13.13001823 -5.8934598 106.09866333 13.18949699 4.90729809 87.77268982 13.98273468
+		 6.4539299 90.87970734 13.13032532 6.49476576 89.81590271 12.99795151 6.33205891 92.25137329 13.42685604
+		 6.17520952 93.65853882 13.71017075 5.98745728 95.6214447 14.14967537 5.89933252 97.32282257 14.47069168
+		 5.8648634 99.29991913 14.75165272 5.90470886 100.83306885 14.86593628 5.89393044 102.20530701 14.94263458
+		 5.84421253 103.36264801 15.10490704 5.81947899 104.70309448 15.18751144 5.77574205 105.9553299 15.24564838
+		 5.77956629 107.058044434 15.079859734 5.73339653 107.50981903 14.74920464 5.75358248 107.49543762 14.32764721
+		 5.76885271 107.23906708 13.89330578 5.81166172 106.76467133 13.5019865 5.8226862 106.14031982 13.18264198
+		 5.85654402 88.06552887 13.54952908 6.42593241 88.72016144 12.88715744;
 	setAttr -s 3316 ".ed";
 	setAttr ".ed[0:165]"  209 212 0 212 211 1 211 210 1 210 209 1 214 216 1 216 215 1
 		 215 213 1 213 214 1 217 220 1 220 219 1 219 218 1 218 217 0 221 224 0 224 223 1 223 222 1
@@ -6329,21 +6330,21 @@ createNode mesh -n "DETALES_Trusy_DETALESShapeOrig" -p "DETALES_Trusy_DETALES";
 	setAttr ".ndt" 0;
 	setAttr ".vcs" 2;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "5943BFEC-40E9-CB84-82B8-2D8C6AA4C196";
+	rename -uid "FD12E035-4662-CD22-1DB5-09B5A9BA936E";
 	setAttr -s 3 ".lnk";
 	setAttr -s 3 ".slnk";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "89450CED-4519-72CE-15F4-E0BF747750AC";
+	rename -uid "DB6EC518-459C-088F-AA6B-2FA0E5E3C0CD";
 createNode displayLayer -n "defaultLayer";
-	rename -uid "6831EF22-447A-5DEC-52C8-C7A095C5780A";
+	rename -uid "D93F12BF-4992-F423-5722-6CAA3E5DF8EB";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "1C3DBFB4-462E-EA81-4EF4-5791ABC6EDEF";
+	rename -uid "F4DDECE5-484E-E524-9BF3-35B9445BB10C";
 createNode renderLayer -n "defaultRenderLayer";
-	rename -uid "94D5092D-48B8-6401-A2B8-C7A51927978C";
+	rename -uid "0F07F614-4247-7B8B-D428-98A883DD3B4A";
 	setAttr ".g" yes;
-createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
-	rename -uid "7577A95F-41C4-586C-E9CE-B49A575C670D";
+createNode skinCluster -n "DETALES_Trusy_DETALES_v2_skinCluster";
+	rename -uid "913F5B9B-4075-7628-119E-F2A9773787B2";
 	setAttr -s 1660 ".wl";
 	setAttr ".wl[0:113].w"
 		4 1 0.64385669145711888 2 0.0067214667720969382 4 0.30882474675722621 
@@ -6356,20 +6357,20 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.079979728137625883
 		4 1 0.73534604416177385 2 0.046650402204689995 4 0.19041130845235107 
 		5 0.027592245181185037
-		4 1 0.74766085873221588 2 0.046164986356415416 4 0.15647857878253296 
-		5 0.049695576128835829
+		4 1 0.74766085883879285 2 0.046164988192655389 4 0.15647857771418874 
+		5 0.049695575254363182
 		4 1 0.70861409128014408 2 0.015072819227149096 4 0.14299801657338218 
 		5 0.13331507291932471
 		4 1 0.66906232172709046 2 0.0055751942719091188 4 0.16691709501522145 
 		5 0.15844538898577903
 		4 1 0.69828121084976846 2 0.015615673365212903 4 0.076367043388132633 
 		5 0.20973607239688608
-		4 1 0.65723190809043519 2 0.0060184992934503214 4 0.087495970705563419 
-		5 0.249253621910551
-		4 1 0.67803899081112839 2 0.017236859730038974 4 0.034705657957449204 
-		5 0.27001849150138346
-		4 1 0.63695683274717818 2 0.0067958683833256837 4 0.038449298690627118 
-		5 0.31779800017886906
+		4 1 0.65723190840326307 2 0.0060184993678008272 4 0.087495970705666018 
+		5 0.24925362152326996
+		4 1 0.67803898590638934 2 0.017236858876995269 4 0.034705656920911362 
+		5 0.27001849829570407
+		4 1 0.63695683344157439 2 0.0067958684984785874 4 0.038449298944865803 
+		5 0.31779799911508128
 		4 1 0.62934451938550806 2 0.008337478842868791 4 0.021313110699130708 
 		5 0.34100489107249249
 		4 1 0.66653423110894372 2 0.020681783089217951 4 0.020418518532561488 
@@ -6384,16 +6385,16 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.2061300586081326
 		4 1 0.75649250366195731 2 0.11071419492656366 4 0.097448317232218168 
 		5 0.035344984179260866
-		4 1 0.76369384880674318 2 0.11183587061646449 4 0.065056516781577228 
-		5 0.059413763795215159
+		4 1 0.76369384891837067 2 0.1118358703762702 4 0.06505651687527618 
+		5 0.059413763830083004
 		4 1 0.75950032060031925 2 0.11215707217643382 4 0.038796161497843762 
 		5 0.089546445725403059
 		4 1 0.70691801977197022 2 0.20791509534527355 4 0.054354710854744116 
 		5 0.030812174028012184
 		4 1 0.70949237694803391 2 0.21223263939661197 4 0.039902466544857629 
 		5 0.038372517110496496
-		4 1 0.70840387654443393 2 0.20955802736095308 4 0.030967017958911013 
-		5 0.051071078135701949
+		4 1 0.70840387601709964 2 0.20955802847737162 4 0.030967019240179843 
+		5 0.051071076265348826
 		4 1 0.62334228751801468 2 0.31593276010869153 4 0.026960668332296354 
 		5 0.033764284040997468
 		4 1 0.62139973986384611 2 0.32355838079784621 4 0.027409604864490345 
@@ -6406,14 +6407,14 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.023976299083541326 5 0.021489755778149721
 		5 1 0.54787203550116226 2 0.39853777069854585 3 0.0033740882533522185 
 		4 0.012671376658878379 5 0.037544728888061388
-		5 1 0.50628472634872446 2 0.44678354858302533 3 0.0048026072393345448 
-		4 0.02400857354342904 5 0.018120544285486571
+		5 1 0.50628472635986832 2 0.44678354856708813 3 0.0048026072390870795 
+		4 0.024008573565516975 5 0.018120544268439412
 		5 1 0.51322409845875472 2 0.43509174100146991 3 0.004846736533227672 
 		4 0.0083652942697840012 5 0.038472129736763526
 		5 1 0.51684002023082443 2 0.4307376343427205 3 0.0045101899586816735 
 		4 0.041753809017229533 5 0.0061583464505438803
-		5 1 0.50939344177032275 2 0.44745387453988783 3 0.0034850594496649021 
-		4 0.023119905369565954 5 0.016547718870558465
+		5 1 0.50939344178085255 2 0.44745387452407048 3 0.0034850594491625296 
+		4 0.023119905393861107 5 0.016547718852053212
 		5 1 0.51625790778393554 2 0.43566491685241115 3 0.0033098831887260673 
 		4 0.0082049434061636888 5 0.036562348768763499
 		5 1 0.5184275171308772 2 0.43226425849014549 3 0.0030168476406864314 
@@ -6424,8 +6425,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.022275316466019268 5 0.015601276966309439
 		5 1 0.52964447352465949 2 0.42562854218796209 3 0.0014412715176077785 
 		4 0.0093069893341203094 5 0.033978723435650421
-		4 1 0.74837291513043469 2 0.10975910671465046 4 0.11773562567646928 
-		5 0.024132352478445626
+		4 1 0.74837291018999286 2 0.10975911785160308 4 0.11773561867592562 
+		5 0.02413235328247848
 		4 1 0.703679528981208 2 0.20323134063679818 4 0.064706739571494407 
 		5 0.028382390810499383
 		5 1 0.62697448980981174 2 0.30404642538200738 3 0.0010565959494184586 
@@ -6436,20 +6437,20 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.002978742031034016 5 0.051068578330962518
 		5 1 0.52980412154484302 2 0.41448719736070883 3 0.0027647024528253406 
 		4 0.0035645660075698223 5 0.04937941263405294
-		5 1 0.53692641313558898 2 0.4104518639011871 3 0.0010693018389356815 
-		4 0.0052928624319048406 5 0.046259558692383462
+		5 1 0.53692641235964222 2 0.41045186590556271 3 0.0010693019022387652 
+		4 0.0052928629944645963 5 0.046259556838091867
 		4 1 0.74777540578532931 2 0.11167821992192477 4 0.024098903989773195 
 		5 0.11644747030297278
 		4 1 0.73971467144270275 2 0.11078788638860909 4 0.018946813653069407 
 		5 0.13055062851561886
 		4 1 0.70649735867242547 2 0.19905763112059272 4 0.026905205181123021 
 		5 0.067539805025858768
-		4 1 0.70789054366426341 2 0.18607091477009849 4 0.024591704495230723 
-		5 0.081446837070407396
+		4 1 0.70789053477215524 2 0.18607091874240989 4 0.024591707524965208 
+		5 0.081446838960469656
 		4 1 0.63393372960513183 2 0.29494360234769668 4 0.036688115351301842 
 		5 0.034434552695869605
-		4 1 0.64339646854013188 2 0.27528237893579022 4 0.036879256985362159 
-		5 0.044441895538715748
+		4 1 0.64339645892829755 2 0.2752823908625544 4 0.036879258892512215 
+		5 0.044441891316635881
 		5 1 0.56801953892164658 2 0.36904871684475171 3 0.0026966267458572416 
 		4 0.047365320815277764 5 0.012869796672466721
 		5 1 0.58180880624633435 2 0.34961976953676599 3 0.0018802419719408828 
@@ -6466,10 +6467,10 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.012307071007701797
 		4 1 0.56628910233390728 2 0.36580733432926876 4 0.048777222205074917 
 		5 0.019126341131749002
-		4 1 0.66816338081350568 2 0.0062642068115145349 4 0.20948258489210902 
-		5 0.11608982748287075
-		4 1 0.70515912622614829 2 0.016189760658599252 4 0.17984922652343502 
-		5 0.098801886591817503
+		4 1 0.66816338021175015 2 0.0062642068031317074 4 0.20948258763985839 
+		5 0.1160898253452597
+		4 1 0.7051589784718213 2 0.016189719680622702 4 0.17984933457976426 
+		5 0.098801967267791724
 		4 1 0.75163291589164583 2 0.047665298782038394 4 0.12992579318594921 
 		5 0.070775992140366645
 		4 1 0.75771167781171522 2 0.11302537150051657 4 0.082127126850609175 
@@ -6482,14 +6483,14 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.015130674176975813 5 0.026138955995172745
 		5 1 0.52551568246347335 2 0.4331489173165719 3 0.0017392959455112854 
 		4 0.015235679002913746 5 0.02436042527152963
-		4 1 0.65069606391634349 2 0.0067137642166491557 4 0.28756372789170187 
-		5 0.055026443975305414
+		4 1 0.65069606269336833 2 0.0067137642180264794 4 0.28756373169346833 
+		5 0.055026441395136752
 		4 1 0.68968628051702729 2 0.016641646700318827 4 0.24547021520898965 
 		5 0.048201857573664124
 		4 1 0.73868913849377482 2 0.047958715129237696 4 0.17675491969382673 
 		5 0.036597226683160768
-		4 1 0.74892321889457258 2 0.11168347119157303 4 0.11045611710108265 
-		5 0.028937192812771777
+		4 1 0.7489232177078321 2 0.11168347381949451 4 0.11045611578740179 
+		5 0.028937192685271666
 		4 1 0.70359830209451746 2 0.20561481818195157 4 0.061247517221790823 
 		5 0.029539362501740128
 		5 1 0.62537300629427439 2 0.30816472462740757 3 0.0011031093033758378 
@@ -6522,10 +6523,10 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.032070570600491552 5 0.010208113977623799
 		5 1 0.52645752272467239 2 0.43114646496710018 3 0.0016019305939986121 
 		4 0.03050648100287192 5 0.010287600711356953
-		4 1 0.64899803830779279 2 0.0068079061793611456 4 0.059491336017788332 
-		5 0.28470271949505777
-		4 1 0.68849799751095597 2 0.01731303990698602 4 0.052897069909930268 
-		5 0.24129189267212769
+		4 1 0.64899804144960449 2 0.0068079061076007624 4 0.059491344364045434 
+		5 0.28470270807874926
+		4 1 0.68849799556165303 2 0.017313039872162848 4 0.052897066672364386 
+		5 0.24129189789381955
 		4 1 0.73982501512961396 2 0.049640365254118649 4 0.040780558728054361 
 		5 0.1697540608882131
 		4 1 0.75098494109846814 2 0.11336934339140836 4 0.030967811478398995 
@@ -6544,8 +6545,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.043559018182791238 5 0.0085705281147825177
 		4 1 0.63499421214158136 2 0.0081508533641361323 4 0.027749799995219201 
 		5 0.32910513449906337
-		4 1 0.67168854712690296 2 0.020019267811269559 4 0.025677278071207944 
-		5 0.28261490699061953
+		4 1 0.6716885425246083 2 0.020019266582221782 4 0.025677277440966602 
+		5 0.2826149134522033
 		4 1 0.72371371469308721 2 0.053505911870392914 4 0.022521971875210996 
 		5 0.20025840156130889
 		4 1 0.74058964406110483 2 0.11214089647253216 4 0.021145375802732291 
@@ -6581,14 +6582,14 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.14655201374731977
 		4 1 0.72412929771064194 2 0.029969541174042248 4 0.06788389215790297 
 		5 0.17801726895741291
-		4 1 0.71513999038768727 2 0.031366821563570187 4 0.047995870614224487 
-		5 0.20549731743451805
-		4 1 0.70639774850558545 2 0.032589065129824145 4 0.033425237106485942 
-		5 0.22758794925810452
+		4 1 0.71513998882445251 2 0.031366821782124368 4 0.047995868008792179 
+		5 0.20549732138463084
+		4 1 0.70639774496482199 2 0.032589066343127256 4 0.033425233192798817 
+		5 0.22758795549925204
 		4 1 0.69897222927515745 2 0.035133546171197877 4 0.025217640326863286 
 		5 0.24067658422678137
-		4 1 0.6947914866964251 2 0.036423622556383844 4 0.021157317850403104 
-		5 0.24762757289678797
+		4 1 0.69479149073129731 2 0.036423627471216531 4 0.021157318529515821 
+		5 0.24762756326797022
 		4 1 0.73483334818534507 2 0.08075648403147552 4 0.019086662511124047 
 		5 0.16532350527205539
 		4 1 0.73743571314877721 2 0.080404497548133558 4 0.021809216710215403 
@@ -6603,16 +6604,16 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.096480621990886792
 		4 1 0.76230105891109878 2 0.077065330042390176 4 0.084259741949653869 
 		5 0.076373869096857186
-		4 1 0.75839023538129868 2 0.077454492665780153 4 0.10555423610175547 
-		5 0.058601035851165516
+		4 1 0.7583902351339642 2 0.077454492622585594 4 0.10555423730460395 
+		5 0.058601034938846087
 		4 1 0.75424065104484583 2 0.076729808345722503 4 0.12573468483959374 
 		5 0.043294855769837916
 		4 1 0.7482851330524255 2 0.0770307984805359 4 0.14166840299102534 
 		5 0.033015665476013277
 		4 1 0.74606851306538857 2 0.076131114703569466 4 0.15083417658549805 
 		5 0.026966195645543933
-		4 1 0.72746882539478863 2 0.1478179597251757 4 0.021498594653828116 
-		5 0.10321462022620749
+		4 1 0.72746886893076956 2 0.14781781447043896 4 0.021498586052478841 
+		5 0.10321473054631246
 		4 1 0.72728939729785191 2 0.15124196012400046 4 0.023098639094531193 
 		5 0.09837000348361627
 		4 1 0.73007822526868593 2 0.15429567915160466 4 0.025435682011000639 
@@ -6629,12 +6630,12 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.040339730727894367
 		4 1 0.73394391306067663 2 0.15803540960090726 4 0.07471305580491118 
 		5 0.033307621533504958
-		4 1 0.73028240185458604 2 0.1569014616940452 4 0.083779319418589182 
-		5 0.029036817032779594
+		4 1 0.73028240049602344 2 0.15690146416917597 4 0.083779318732551317 
+		5 0.029036816602249309
 		4 1 0.72893333081914491 2 0.15570181718370082 4 0.088707293154618796 
 		5 0.026657558842535546
-		4 1 0.67648820782531016 2 0.23143114502737372 4 0.030458706266628589 
-		5 0.061621940880687565
+		4 1 0.67648820725300185 2 0.23143114458250838 4 0.030458706610489768 
+		5 0.061621941553999991
 		4 1 0.67326375264954086 2 0.23907226823559377 4 0.031120132322766138 
 		5 0.05654384679209927
 		4 1 0.67076759189864787 2 0.24763585621980047 4 0.031415165497002781 
@@ -6685,8 +6686,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.011094079477401621 5 0.037163266246136986
 		5 1 0.52505482401122405 2 0.4252822875254571 3 0.0041627151421547636 
 		4 0.017232831604180012 5 0.02826734171698423
-		5 1 0.52350441613479859 2 0.42786014216164331 3 0.0041526469288169759 
-		4 0.024577466503552144 5 0.019905328271188946
+		5 1 0.52350441615994503 2 0.42786014212568074 3 0.0041526469282585641 
+		4 0.024577466553394104 5 0.019905328232721627
 		5 1 0.52756216757567242 2 0.42205702494385555 3 0.0040625384737026041 
 		4 0.032620237066296374 5 0.013698031940473003
 		5 1 0.53309898914376108 2 0.41330208667489121 3 0.0039601254103644509 
@@ -6695,8 +6696,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.045679172675423832 5 0.0083897869695519905
 		5 1 0.55032512852928916 2 0.38832757294539544 3 0.0031367308429820447 
 		4 0.049744078829602689 5 0.0084664888527306789
-		5 1 0.55858261860513991 2 0.37729066976403025 3 0.0025423353917465442 
-		4 0.05148538235311334 5 0.010098993885969925
+		5 1 0.55858260650100078 2 0.37729068287092782 3 0.0025423354940278219 
+		4 0.051485384768482703 5 0.010098990365560808
 		5 1 0.5636444190340586 2 0.37073432101770531 3 0.0021283417625943485 
 		4 0.05219435043758739 5 0.011298567748054327
 		5 1 0.52696129381082069 2 0.41626647236905029 3 0.0038826844983428869 
@@ -6707,8 +6708,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.0091252025044808571 5 0.036577521688952043
 		5 1 0.50946047002002204 2 0.4435985791446842 3 0.004218516995645182 
 		4 0.015953698922505911 5 0.026768734917142874
-		5 1 0.50786368196830545 2 0.44611869375219054 3 0.0042242740953120075 
-		4 0.024124052181053009 5 0.017669298003139045
+		5 1 0.50786368197984322 2 0.44611869373485918 3 0.0042242740947615494 
+		4 0.024124052207673604 5 0.017669297982862535
 		5 1 0.51165477801072601 2 0.44042391063182917 3 0.0040434029950708571 
 		4 0.032871126500512174 5 0.011006781861861671
 		5 1 0.5174595411829177 2 0.43109665632094329 3 0.0038007274347138702 
@@ -6721,16 +6722,16 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.05334520077804477 5 0.0073231519288143735
 		5 1 0.55054130835423265 2 0.38492311541946439 3 0.0016820019499956278 
 		4 0.053897779320918465 5 0.008955794955388929
-		5 1 0.5336057290615982 2 0.41299006845851649 3 0.0017429100779999419 
-		4 0.004700894846251343 5 0.046960397555633894
+		5 1 0.53360572929999128 2 0.41299006827644225 3 0.0017429100625689336 
+		4 0.0047008949167857755 5 0.046960397444211641
 		5 1 0.52848315903472232 2 0.42134219163531667 3 0.0020551262945381313 
 		4 0.0060458823912608239 5 0.042073640644162247
 		5 1 0.52317041199659131 2 0.43071585044447058 3 0.0023005293682238333 
 		4 0.0094871246454765901 5 0.034326083545237709
 		5 1 0.51934051086171407 2 0.43759118719950585 3 0.0024668818916054936 
 		4 0.01556693861150754 5 0.025034481435667146
-		5 1 0.51814335719883686 2 0.43973261810345321 3 0.0024622371413114 
-		4 0.023053646061966415 5 0.016608141494432231
+		5 1 0.51814335757992502 2 0.43973261786815843 3 0.0024622370948739255 
+		4 0.023053646039951102 5 0.016608141417091587
 		5 1 0.52073384331547024 2 0.43491886142658598 3 0.0023111198804807798 
 		4 0.031263666739273006 5 0.010772508638189864
 		5 1 0.52589296752385395 2 0.425738982526016 3 0.0020412241324931535 
@@ -6751,22 +6752,22 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.078204854113919808
 		4 1 0.68322190270543814 2 0.010105722040881965 4 0.19589245108968301 
 		5 0.11077992416399692
-		4 1 0.68529614616987067 2 0.0097531137974910809 4 0.15590812123572564 
-		5 0.14904261879691269
+		4 1 0.68529614581156828 2 0.0097531138420047254 4 0.15590811665555376 
+		5 0.14904262369087337
 		4 1 0.68229048752473764 2 0.010126521315483228 4 0.11748685484909832 
 		5 0.19009613631068079
 		4 1 0.67441111408892651 2 0.010164932461941058 4 0.08416294736871173 
 		5 0.23126100608042063
 		4 1 0.66519425768045526 2 0.010852706988927254 4 0.058065483929292644 
 		5 0.26588755140132475
-		4 1 0.65575105932288369 2 0.011262040507720464 4 0.039020849592834569 
-		5 0.29396605057656133
-		4 1 0.65013745393183275 2 0.012576907538023079 4 0.027980109294083833 
-		5 0.30930552923606031
+		4 1 0.65575105865368977 2 0.011262040664464828 4 0.039020848276675763 
+		5 0.29396605240516965
+		4 1 0.65013745126352152 2 0.012576907900672256 4 0.027980105580199078 
+		5 0.30930553525560717
 		4 1 0.64606774170171799 2 0.013130020587577812 4 0.02231568686673651 
 		5 0.31848655084396771
-		4 1 0.65081471898999743 2 0.0063307750003677365 4 0.28807534471450924 
-		5 0.054779161295125674
+		4 1 0.65081471810931868 2 0.0063307750995259954 4 0.28807534783962868 
+		5 0.054779158951526671
 		4 1 0.66634462425578334 2 0.0086832389336141593 4 0.27282323296162325 
 		5 0.052148903848979279
 		4 1 0.67540224484070122 2 0.0085046582700439317 4 0.23881928244682044 
@@ -6783,61 +6784,61 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.061656919400347267
 		4 1 0.67026500249124665 2 0.0056372828146113831 4 0.16529183777138973 
 		5 0.15880587692275233
-		4 1 0.67039331647633271 2 0.0064153214740126606 4 0.20635060927592747 
-		5 0.1168407527737272
+		4 1 0.67039331586651441 2 0.0064153214850465809 4 0.2063506126856918 
+		5 0.11684074996274729
 		4 1 0.68397432055452423 2 0.0089479537631967521 4 0.19565110848473738 
 		5 0.11142661719754153
-		4 1 0.68561509234922935 2 0.0087084164382555691 4 0.15490748212565542 
-		5 0.15076900908685958
+		4 1 0.68561509188993641 2 0.0087084164753778309 4 0.15490747751844713 
+		5 0.15076901411623855
 		4 1 0.66764730057229871 2 0.0060989533993782733 4 0.12295295272984143 
 		5 0.20330079329848166
 		4 1 0.68176226391495176 2 0.0090198205386959537 4 0.11625941794459277 
 		5 0.19295849760175954
-		4 1 0.67258262466790031 2 0.0089331122924106113 4 0.082820247468472594 
-		5 0.23566401557121658
+		4 1 0.67258262258526369 2 0.0089331124821893319 4 0.082820241336293468 
+		5 0.23566402359625366
 		4 1 0.65985609895835673 2 0.0066421965380725019 4 0.087496831261696911 
 		5 0.24600487324187392
-		4 1 0.65002647779004263 2 0.0068616973999962019 4 0.059606278915942827 
-		5 0.28350554589401844
-		4 1 0.66384741342610587 2 0.0097291019376475867 4 0.057100024006954693 
-		5 0.26932346062929191
+		4 1 0.65002648229058324 2 0.0068616972981776344 4 0.059606291733940366 
+		5 0.28350552867729878
+		4 1 0.66384741153699656 2 0.0097291020008327088 4 0.057100020573475942 
+		5 0.26932346588869477
 		4 1 0.65328274865729108 2 0.010082458750860957 4 0.03789861912322439 
 		5 0.29873617346862347
 		1 1 0.64278184989384457;
 	setAttr ".wl[228:342].w"
 		3 2 0.0077618409589857397 4 0.040582007381736007 5 0.30887430176543373
-		4 1 0.64782447684620892 2 0.011711150045772382 4 0.027007591038918248 
-		5 0.31345678206910044
+		4 1 0.64782447572475199 2 0.011711151179436044 4 0.027007587787262092 
+		5 0.31345678530854987
 		4 1 0.64625656642404072 2 0.013296126721561488 4 0.022461446228103428 
 		5 0.31798586062629441
 		4 1 0.63548747539680506 2 0.0096469816220634639 4 0.023382796574794609 
 		5 0.33148274640633696
-		4 1 0.64027200356961 2 0.0093177064977394298 4 0.029680548747667016 
-		5 0.32072974118498365
+		4 1 0.6402720032550292 2 0.0093177064281895639 4 0.029680548632585423 
+		5 0.32072974168419599
 		4 1 0.73360814653192563 2 0.026100580895749109 4 0.15339856625949161 
 		5 0.086892706312833717
 		4 1 0.73537399209736309 2 0.02577751563755239 4 0.12172013778070588 
 		5 0.11712835448437864
 		4 1 0.70827525709699191 2 0.015613889305546325 4 0.14063310683921237 
 		5 0.13547774675824947
-		4 1 0.70673466143302321 2 0.016462021074411231 4 0.17568509761903495 
-		5 0.10111821987353059
-		4 1 0.73180990203276741 2 0.026359540994039522 4 0.091861253781011176 
-		5 0.14996930319218188
-		4 1 0.72456946570749292 2 0.026825670743862932 4 0.066124758731626959 
-		5 0.18248010481701721
-		4 1 0.6974054506115257 2 0.016277372720433024 4 0.076598090114557441 
-		5 0.20971908655348387
-		4 1 0.70481321841405919 2 0.016817655889678707 4 0.10633796716984344 
-		5 0.1720311585264187
-		4 1 0.71487144771810995 2 0.02915544461994752 4 0.046617521930068052 
-		5 0.20935558573187443
-		4 1 0.70511308162097541 2 0.032144704582564174 4 0.033009624464805751 
-		5 0.22973258933165472
-		4 1 0.67859397044413228 2 0.019005978595270378 4 0.036639321652082849 
-		5 0.26576072930851458
-		4 1 0.68867957054996842 2 0.018541974468324625 4 0.054238739425915755 
-		5 0.23853971555579118
+		4 1 0.70673450677811145 2 0.01646197001685356 4 0.17568523328667127 
+		5 0.1011182899183637
+		4 1 0.73180990116964018 2 0.026359541049606517 4 0.091861250712981873 
+		5 0.14996930706777142
+		4 1 0.72456946339530526 2 0.026825671299324307 4 0.06612475408073927 
+		5 0.18248011122463118
+		4 1 0.69740544661109594 2 0.016277371939818316 4 0.076598087790206826 
+		5 0.20971909365887895
+		4 1 0.70481321898750326 2 0.016817656296081708 4 0.10633796336472141 
+		5 0.17203116135169369
+		4 1 0.7148714459731782 2 0.029155445154468853 4 0.046617519496786365 
+		5 0.20935558937556661
+		4 1 0.70511307815820157 2 0.03214470648027147 4 0.033009620485977838 
+		5 0.22973259487554915
+		4 1 0.67859396677612271 2 0.01900597772565905 4 0.036639320503891085 
+		5 0.26576073499432717
+		4 1 0.68867956633033844 2 0.018541973459871765 4 0.054238737478021624 
+		5 0.23853972273176816
 		4 1 0.67265004732600564 2 0.021246077336639364 4 0.026882032704416518 
 		5 0.27922184263293842
 		4 1 0.69865800338907791 2 0.035682287390476318 4 0.025592551662050215 
@@ -6868,14 +6869,14 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.059196748781832377
 		4 1 0.70678422435867239 2 0.21236081335133034 4 0.035240972502656454 
 		5 0.045613989787340749
-		4 1 0.70524420452986247 2 0.2096819619744309 4 0.032020846754175318 
-		5 0.053052986741531361
+		4 1 0.70524420498882423 2 0.20968196277279083 4 0.032020847713847576 
+		5 0.053052984524537508
 		4 1 0.66716991879540988 2 0.26219890957364078 4 0.031254118849331908 
 		5 0.03937705278161744
 		4 1 0.66613606333383668 2 0.26659336449695492 4 0.031301058898988078 
 		5 0.035969513270220396
-		4 1 0.62576354293604541 2 0.31735053410880582 4 0.029201645893853732 
-		5 0.027684277061295098
+		4 1 0.62576353045653377 2 0.31735054885931974 4 0.029201645708917281 
+		5 0.027684274975229271
 		4 1 0.62902837963508118 2 0.30937184161538156 4 0.032577717302300281 
 		5 0.029022061447236992
 		5 1 0.58962372906996641 2 0.3581994958030843 3 0.0018688427969203968 
@@ -6886,10 +6887,10 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.016097673212205073 5 0.02926240310210998
 		5 1 0.53785541000811687 2 0.41586281170530737 3 0.0040551925914435721 
 		4 0.014436808110053587 5 0.027789777585078602
-		5 1 0.53809481259607173 2 0.41702890596564762 3 0.0038959008702549782 
-		4 0.021952018958415503 5 0.0190283616096103
-		5 1 0.55983046172612938 2 0.39264035096341465 3 0.003001782037475352 
-		4 0.022490941408629905 5 0.022036463864350573
+		5 1 0.53809481267080495 2 0.41702890587102043 3 0.0038959008697415174 
+		4 0.021952019007192066 5 0.019028361581241184
+		5 1 0.5598304617349078 2 0.39264035095377225 3 0.0030017820370997553 
+		4 0.022490941408362088 5 0.022036463865857961
 		5 1 0.56219397408127514 2 0.38832889550392752 3 0.0030424654427859766 
 		4 0.029759766151991832 5 0.016674898820019574
 		5 1 0.5424822035895146 2 0.41001265844229395 3 0.0038060273070753868 
@@ -6902,8 +6903,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.014542010124214213 5 0.026375387748914698
 		5 1 0.52662584605685514 2 0.42998072996227221 3 0.0034536027641573564 
 		4 0.014805965116145748 5 0.02513385610056966
-		5 1 0.52600775121360299 2 0.43169562773677966 3 0.0034342360180973268 
-		4 0.022879262971864045 5 0.015983122059655987
+		5 1 0.52600775121684318 2 0.43169562772582992 3 0.0034342360199477715 
+		4 0.022879262997631988 5 0.015983122039747191
 		5 1 0.53029855523322733 2 0.42543959528831055 3 0.0038897360989767525 
 		4 0.022745833042033658 5 0.017626280337451516
 		5 1 0.53322530102996102 2 0.42056734162157772 3 0.0037253275155727959 
@@ -6926,16 +6927,16 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.015303040399906534 5 0.024420320413100449
 		5 1 0.53029371603927367 2 0.42849236375027544 3 0.0018138482167034987 
 		4 0.015543266929043117 5 0.023856805064704344
-		5 1 0.52919710611586568 2 0.43039237237298689 3 0.0018721209792626151 
-		4 0.022828679834351828 5 0.015709720697532847
+		5 1 0.52919710612442339 2 0.43039237236037081 3 0.0018721209793537514 
+		4 0.022828679857562841 5 0.015709720678289154
 		5 1 0.52854678125307297 2 0.42947467657267696 3 0.0025382387464683541 
 		4 0.023054382239405629 5 0.016385921188376146
 		4 1 0.76105724139913833 2 0.071854018657188518 4 0.12532266353990634 
 		5 0.04176607640376695
 		4 1 0.75424100754344847 2 0.072660984018453514 4 0.14232305917074142 
 		5 0.030774949267356466
-		4 1 0.75185192356193753 2 0.10956050087458803 4 0.11023029775758997 
-		5 0.028357277805884522
+		4 1 0.7518519206874138 2 0.10956050646048544 4 0.11023029515473991 
+		5 0.028357277697360902
 		4 1 0.75468579261104063 2 0.11088449490175552 4 0.097648764466324797 
 		5 0.036780948020878869
 		4 1 0.73657808025226901 2 0.1562588232164456 4 0.074302221700673951 
@@ -6948,8 +6949,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.032419110666567601
 		4 1 0.66615119042733695 2 0.26104042913802405 4 0.039537863112614993 
 		5 0.033270517322024025
-		4 1 0.62730484555370425 2 0.31037789555420592 4 0.027373237971104192 
-		5 0.034944020920985641
+		4 1 0.62730483738586185 2 0.31037790540733623 4 0.027373236023638312 
+		5 0.034944021183163622
 		4 1 0.66601409509564369 2 0.25692481598128047 4 0.043408716857104124 
 		5 0.033652372065971749
 		5 1 0.62744108747939353 2 0.30504641287633133 3 0.0011254070428652614 
@@ -6962,8 +6963,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.010953257350237434 5 0.043194403611499059
 		5 1 0.54418192319328129 2 0.39998689040449159 3 0.0042752876912890156 
 		4 0.0067604363486706851 5 0.044795462362267342
-		5 1 0.54315692940783489 2 0.40590302753919044 3 0.0039752112000142736 
-		4 0.010252930667941895 5 0.036711901185018513
+		5 1 0.54315692799604187 2 0.40590302992477112 3 0.0039752112118479109 
+		4 0.010252931476683011 5 0.036711899390656139
 		5 1 0.5642333755254807 2 0.38215706010506989 3 0.0032128233206330141 
 		4 0.01411246584207607 5 0.036284275206740324
 		5 1 0.53479505655829951 2 0.4107919320572308 3 0.0041391966936357733 
@@ -6972,16 +6973,16 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.0053684993303184268 5 0.044255362681151829
 		5 1 0.53021197607558368 2 0.42184620082914714 3 0.0033541018513073588 
 		4 0.0093049428682567409 5 0.035282778375705037
-		5 1 0.5343060623972905 2 0.41612654410127076 3 0.0038814520862174256 
-		4 0.0099038922761114142 5 0.035782049139109824
+		5 1 0.53430606145927284 2 0.41612654586052666 3 0.0038814521176612324 
+		4 0.0099038931054715156 5 0.035782047457067694
 		5 1 0.53384303442181213 2 0.41476516038624278 3 0.0023501505351727131 
 		4 0.0061317908343475631 5 0.042909863822424787
-		5 1 0.53167313156694873 2 0.42172494620156392 3 0.0024337374912482609 
-		4 0.010042699779215509 5 0.034125484961023543
+		5 1 0.5316731310520495 2 0.42172494749483108 3 0.0024337375076767635 
+		4 0.01004270071983771 5 0.034125483225604887
 		5 1 0.53589023943901515 2 0.41403022213078722 3 0.0015074337223834951 
 		4 0.0067514413273309882 5 0.041820663380483215
-		5 1 0.53281532053657776 2 0.42173257518407836 3 0.0017334283001306972 
-		4 0.010435718255532155 5 0.033282957723681054
+		5 1 0.53281532009794508 2 0.42173257638248396 3 0.0017334283165412561 
+		4 0.010435719165423589 5 0.033282956037606226
 		4 1 0.74761723850454065 2 0.11055322458268158 4 0.023935575993993312 
 		5 0.11789396091878453
 		4 1 0.74506243593085453 2 0.077637255906209124 4 0.026183620729637751 
@@ -6990,8 +6991,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.1371594952162542
 		4 1 0.74976925037724895 2 0.11251331528491254 4 0.031113791635377457 
 		5 0.10660364270246112
-		4 1 0.73760305257931125 2 0.11172099988459787 4 0.019583909065638012 
-		5 0.13109203847045298
+		4 1 0.73760305283103589 2 0.11172099977336207 4 0.01958390898969032 
+		5 0.13109203840591188
 		4 1 0.73314750735454448 2 0.081699839352880027 4 0.019690800725412651 
 		5 0.16546185256716284
 		4 1 0.7361938735872201 2 0.080990796507074636 4 0.022216149983092931 
@@ -7000,16 +7001,16 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.12716651342278562
 		4 1 0.70650253400223439 2 0.19653025028442586 4 0.027047183127926838 
 		5 0.069920032585412933
-		4 1 0.7306778093372559 2 0.15238966567812215 4 0.025206062081147444 
-		5 0.091726462903474526
+		4 1 0.73067787954324259 2 0.15238949189102488 4 0.025206056541372715 
+		5 0.091726572024359895
 		4 1 0.73163213771826963 2 0.15665427518918706 4 0.029734898376426722 
 		5 0.081978688716116604
 		4 1 0.70318814081475112 2 0.20452700470444024 4 0.03005178370356042 
 		5 0.06223307077724826
 		4 1 0.70635255584288537 2 0.18675796967751412 4 0.025115730369772205 
 		5 0.081773744109828309
-		4 1 0.72544157482943494 2 0.14866406946777014 4 0.022103803818019751 
-		5 0.10379055188477516
+		4 1 0.72544162702083537 2 0.14866391092531531 4 0.022103793003804679 
+		5 0.10379066905004468
 		4 1 0.72550462554826212 2 0.1506578694364033 4 0.023657439267390449 
 		5 0.10018006574794411
 		4 1 0.70378430395818836 2 0.1917239366637517 4 0.026582584887373126 
@@ -7087,20 +7088,20 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.01601847595403072
 		4 1 0.56239327743003997 2 0.37157241615881659 4 0.049436688260904686 
 		5 0.016597618150238858
-		4 1 0.65041723593295808 2 0.0072502092761835826 4 0.29826396860264642 
-		5 0.044068586188212022
-		4 1 0.66529310551788501 2 0.010296016279227887 4 0.28163766140998259 
-		5 0.042773216792904398
+		4 1 0.6504172355419191 2 0.0072502092446680728 4 0.29826396923211784 
+		5 0.044068585981295025
+		4 1 0.66529310526811736 2 0.010296016262727754 4 0.28163766180791144 
+		5 0.042773216661243341
 		4 1 0.71283933508744857 2 0.029064003546349484 4 0.22408189160494613 
 		5 0.034014769761255836
-		4 1 0.68830998546901312 2 0.017565958230327177 4 0.25427396941483393 
-		5 0.039850086885825947
+		4 1 0.68830998347691807 2 0.017565957665932667 4 0.25427397221246278 
+		5 0.039850086644686727
 		4 1 0.74709560737197112 2 0.075500453895679553 4 0.15046036522996456 
 		5 0.026943573502384813
 		4 1 0.74517920934350379 2 0.11193486568173873 4 0.11675788997478202 
 		5 0.026128034999975479
-		4 1 0.7277386707662038 2 0.15641840459244263 4 0.088396008956318328 
-		5 0.027446915685035222
+		4 1 0.72773867140466231 2 0.15641840320911257 4 0.088396009821925262 
+		5 0.027446915564299824
 		4 1 0.70042257995211121 2 0.20484056068271556 4 0.064896804863074767 
 		5 0.029840054502098472
 		4 1 0.66515818531979509 2 0.25502468376245885 4 0.045901901423732031 
@@ -7115,12 +7116,12 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.011548377389663968 5 0.045182346679165868
 		5 1 0.53144490817974654 2 0.41256820969247976 3 0.0035894939068031777 
 		4 0.0039461786234760935 5 0.048451209597494362
-		5 1 0.53496849123071011 2 0.40811384019366531 3 0.0041618616495908865 
-		4 0.0046858671831529726 5 0.048069939742880756
+		5 1 0.53496849242467559 2 0.4081138388076484 3 0.0041618616569993085 
+		4 0.0046858673759138511 5 0.048069939734762854
 		5 1 0.53547139381528097 2 0.41156535911552833 3 0.0016687186870595354 
 		4 0.0052925519265615692 5 0.046001976455569665
-		5 1 0.5326408644904207 2 0.41334648163873994 3 0.0025932663954651917 
-		4 0.004733771847988762 5 0.046685615627385442
+		5 1 0.53264086420528245 2 0.41334648145318542 3 0.0025932666329843393 
+		4 0.0047337716602119037 5 0.046685616048335841
 		4 1 0.73910944807597945 2 0.15940414197967034 4 0.052223138418771471 
 		5 0.049263271525578772
 		4 1 0.70522035402938454 2 0.21279601078897883 4 0.041381895548975964 
@@ -7135,14 +7136,14 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.040908374264623543
 		4 1 0.70305074325180472 2 0.21146920951861564 4 0.048797940319425394 
 		5 0.036682106910154236
-		4 1 0.66508464116579114 2 0.26402335824174794 4 0.036804168588533893 
-		5 0.034087832003927114
+		4 1 0.66508464129293365 2 0.26402335788615505 4 0.036804168914415673 
+		5 0.034087831906495607
 		5 1 0.62631758310994867 2 0.31238494947732398 3 0.0010499236871812892 
 		4 0.027860843172657739 5 0.032386700552888385
 		5 1 0.59176651957120785 2 0.3532987800789007 3 0.0020853561109715176 
 		4 0.021946078768446627 5 0.030903265470473309
-		4 1 0.74080890885209927 2 0.046865741618815494 4 0.17504734842762348 
-		5 0.037278001101461761
+		4 1 0.74080890922681564 2 0.046865743325577351 4 0.17504734696212509 
+		5 0.037278000485481876
 		4 1 0.73402247302656998 2 0.049520148643563237 4 0.18500023065267485 
 		5 0.031457147677191967
 		4 1 0.74734394156927686 2 0.046791387643487337 4 0.15309229749479603 
@@ -7167,12 +7168,12 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		4 0.0070691545884519549 5 0.040758973668387974
 		5 1 0.53592932449002728 2 0.41252450635771615 3 0.0013211432311700936 
 		4 0.0058848563156394555 5 0.044340169605447032
-		5 1 0.53189104881268645 2 0.42340799255320211 3 0.0014573778544208563 
-		4 0.010445397234814573 5 0.032798183544875854
+		5 1 0.5318910482988517 2 0.42340799371441795 3 0.0014573778850247437 
+		4 0.0104453983221148 5 0.032798181779590707
 		5 1 0.52907336879071176 2 0.42952103461595742 3 0.0016118346539596407 
 		4 0.015882494234403837 5 0.023911267704967466
-		5 1 0.52831231147957813 2 0.43113003126206306 3 0.0016053596589835491 
-		4 0.022861331499508794 5 0.016090966099866568
+		5 1 0.52831231149008429 2 0.431130031250815 3 0.0016053596585587754 
+		4 0.022861331499607371 5 0.016090966100934682
 		5 1 0.5301783339586621 2 0.42716289945638652 3 0.0014514947008682276 
 		4 0.030541392669325644 5 0.01066587921475754
 		5 1 0.53494159697103461 2 0.41787720986712762 3 0.0012070144062452251 
@@ -7196,8 +7197,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		1 1 1
 		4 1 0.93388867378234863 2 0.028861022587297624 4 0.0087547377950045659 
 		5 0.028495565835349172
-		4 1 0.83780140586421803 2 0.051687576192045281 4 0.014636168444166674 
-		5 0.095874849499570036
+		4 1 0.8378010822298585 2 0.051687651416851631 4 0.014636190252958684 
+		5 0.095875076100331205
 		4 1 0.85239170115670848 2 0.054964773846947867 4 0.076736754925394363 
 		5 0.015906770070949372
 		4 1 0.9518047571182251 2 0.023207051548728222 4 0.018111711196788251 
@@ -7236,49 +7237,49 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.15347121281134646
 		4 1 0.73355816052738831 2 0.11342099150212437 4 0.13350391007758272 
 		5 0.019516937892904575
-		4 1 0.80539808099695276 2 0.043244884330128158 4 0.13242985831961424 
-		5 0.018927176353304775
-		4 1 0.94559504139937689 2 0.010144304107532476 4 0.01793654074008573 
-		5 0.026324113753004922
-		4 1 0.82554923273452641 2 0.031605188670927542 4 0.013314342410226792 
-		5 0.12953123618431928
-		4 1 0.82128526790983802 2 0.030494287552303472 4 0.014645734168831859 
-		5 0.13357471036902668
-		4 1 0.92422097919308577 2 0.013745187841225411 4 0.016120631890640749 
-		5 0.045913201075048107
-		4 1 0.92498977513174307 2 0.014721234592542732 4 0.040350603876804149 
-		5 0.019938386398910147
-		4 1 0.79818635864743936 2 0.040676679484060389 4 0.14168302507570521 
-		5 0.019453936792795126
-		4 1 0.96899788320038449 2 0.0058044587136161334 4 0.0094967689447555854 
-		5 0.015700889141243766
-		4 1 0.96960869738415723 2 0.0057811132453547149 4 0.01201228911025096 
-		5 0.012597900260237153
-		4 1 0.96745256892660192 2 0.0063221266168892402 4 0.015453919816099494 
-		5 0.01077138464040938
+		4 1 0.80602766629753786 2 0.043463313091801389 4 0.13152966866306545 
+		5 0.018979351947595213
+		4 1 0.95806693537975152 2 0.0083933695722109153 4 0.016558439141708223 
+		5 0.0169812559063293
+		4 1 0.82497900051506401 2 0.032009435984005234 4 0.013465517250259355 
+		5 0.12954604625067145
+		4 1 0.77576971167906794 2 0.039861050750024489 4 0.019956961479960098 
+		5 0.16441227609094741
+		4 1 0.90176162582895369 2 0.018294846590112733 4 0.018906260315564576 
+		5 0.061037267265368941
+		4 1 0.89970443124312205 2 0.020424480498067672 4 0.058530285564620345 
+		5 0.021340802694189875
+		4 1 0.76375574746804731 2 0.048700958086531326 4 0.16580790045381588 
+		5 0.021735393991605474
+		4 1 0.95791168793930548 2 0.0079509040980766665 4 0.013173506118298177 
+		5 0.020963901844319573
+		4 1 0.95119013192243995 2 0.0094717261208565537 4 0.020581331686361642 
+		5 0.01875681027034172
+		4 1 0.95711166979747386 2 0.0083830828689749198 4 0.020241020622738082 
+		5 0.014264226710813057
 		4 1 0.82341654479643034 2 0.044559131471646231 4 0.1128916580695068 
 		5 0.019132665662416615
-		4 1 0.93247190399779267 2 0.015269398323365187 4 0.022732466997982141 
-		5 0.029526230680860067
+		4 1 0.93377811855037596 2 0.01504711763865953 4 0.022295421428691863 
+		5 0.028879342382272726
 		4 1 0.82633818004506687 2 0.035988208263595854 4 0.01495792316649997 
 		5 0.12271568852483726
-		4 1 0.64324801642371432 2 0.076467205846686898 4 0.02238519658918596 
-		5 0.25789958114041295
+		4 1 0.64324786191857664 2 0.076467222695026441 4 0.022385198217942825 
+		5 0.25789971716845422
 		2 1 0.64892446805122916 2 0.092371171592767032;
 	setAttr ".wl[459:586].w"
 		2 4 0.23104375306213376 5 0.02766060729386996
-		4 1 0.58171638100398348 2 0.10178503684193319 4 0.019592760430447484 
-		5 0.29690582172363589
+		4 1 0.58171638338605658 2 0.10178503913202733 4 0.019592759672442936 
+		5 0.29690581780947312
 		4 1 0.59893841555418992 2 0.11578397582086418 4 0.26075931378116007 
 		5 0.024518294843785763
-		4 1 0.58503232058606436 2 0.078313722334295205 4 0.024828838840426668 
-		5 0.31182511823921377
+		4 1 0.5850322840744957 2 0.07831372718522335 4 0.024828838607553135 
+		5 0.31182515013272777
 		4 1 0.58399232895107089 2 0.096652517680195699 4 0.2892494480544916 
 		5 0.030105705314241858
-		4 1 0.57764231523938414 2 0.074794815891090424 4 0.025580312172080084 
-		5 0.32198255669744535
-		4 1 0.56995083609042019 2 0.090405884348311108 4 0.31121597500008602 
-		5 0.028427304561182747
+		4 1 0.5776422855739618 2 0.07479482064231692 4 0.025580311823148145 
+		5 0.32198258196057306
+		4 1 0.56995094994731865 2 0.090405852345720725 4 0.31121589375986325 
+		5 0.028427303947097467
 		4 1 0.516103081189906 2 0.1006660605720968 4 0.017016149825536862 
 		5 0.36621470841246029
 		4 1 0.53186891887230059 2 0.11607061086613674 4 0.3293102968907678 
@@ -7294,8 +7295,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.12584511849335656
 		4 1 0.72128785196846579 2 0.057524007463214753 4 0.019997485910782882 
 		5 0.20119065465753661
-		4 1 0.66274545523466355 2 0.059068645060670583 4 0.023719262750144715 
-		5 0.25446663695452126
+		4 1 0.66274558814962004 2 0.059068605915579143 4 0.023719260716480364 
+		5 0.25446654521832063
 		1 1 1
 		4 1 0.90005228767080503 2 0.034829159871534836 4 0.054189577795138853 
 		5 0.010928974662521332
@@ -7303,10 +7304,10 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.020515390825752215
 		4 1 0.71997240274564889 2 0.07121929287436117 4 0.18393275377354615 
 		5 0.024875550606443902
-		4 1 0.65022554844778746 2 0.076573739895418186 4 0.24425340103838267 
-		5 0.028947310618411742
-		4 1 0.65607579718778664 2 0.056713619683047313 4 0.025490049753220351 
-		5 0.2617205333759457
+		4 1 0.65022556694579492 2 0.076573735922308997 4 0.24425338770797758 
+		5 0.028947309423918658
+		4 1 0.65607600398007482 2 0.056713586864373777 4 0.025490036179417211 
+		5 0.26172037297613421
 		4 1 0.63817232818552738 2 0.071230371079505486 4 0.26253794765114569 
 		5 0.028059353083821431
 		4 1 0.63662592486099623 2 0.11571895289260012 4 0.015169325414735299 
@@ -7339,10 +7340,10 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.11190174086076501
 		4 1 0.6928776880828762 2 0.091472859515518479 4 0.023460750548386242 
 		5 0.19218870185321915
-		4 1 0.58795969199970066 2 0.091218264225790616 4 0.022297504228216455 
-		5 0.29852453954629232
-		4 1 0.50089260838297944 2 0.092153236928459878 4 0.023873374741707629 
-		5 0.38308077994685313
+		4 1 0.5879596816204955 2 0.091218264337248056 4 0.022297504416074858 
+		5 0.29852454962618169
+		4 1 0.50089261841321475 2 0.092153235278661177 4 0.023873374855607827 
+		5 0.38308077145251629
 		4 1 0.49469178244063061 2 0.088080208092962714 4 0.024604627753481705 
 		5 0.39262338171292505
 		4 1 0.90427619218826294 2 0.04913677990607792 4 0.032736936981044518 
@@ -7355,14 +7356,14 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.027865296252888184
 		4 1 0.50683214390793374 2 0.11244086513273978 4 0.35065763392053917 
 		5 0.030069357038787426
-		4 1 0.48913445745511086 2 0.10423398915066906 4 0.3792151903396378 
-		5 0.027416363054582372
+		4 1 0.48913445268145123 2 0.104233987662047 4 0.37921519751846688 
+		5 0.027416362138035017
 		4 1 0.60957234246200032 2 0.11094845906329595 4 0.01015404826526653 
 		5 0.26932515020943726
-		4 1 0.56177400923486476 2 0.10595057522274801 4 0.01353637763873183 
-		5 0.31873903790365554
-		4 1 0.56876552521420143 2 0.11404520966168767 4 0.30120872462161863 
-		5 0.015980540502492355
+		4 1 0.56177400078364437 2 0.10595057349244004 4 0.013536378145053823 
+		5 0.3187390475788619
+		4 1 0.56876552489124232 2 0.11404520969375406 4 0.30120872473827365 
+		5 0.015980540676730017
 		4 1 0.61642261838036794 2 0.11604137413966234 4 0.25535268996157834 
 		5 0.012183317518391365
 		1 1 1
@@ -7370,73 +7371,73 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.018392093665728207
 		4 1 0.95667613969806653 2 0.01200055094397608 4 0.0059414851467494475 
 		5 0.025381824211207937
-		4 1 0.9040760665833466 2 0.020234041867064251 4 0.014158654156742598 
-		5 0.061531237392846674
-		4 1 0.91347791978253789 2 0.01559500500873047 4 0.011399004694522527 
-		5 0.059528070514209143
+		4 1 0.90487718369012904 2 0.020114280870508976 4 0.014014498287914377 
+		5 0.060994037151447668
+		4 1 0.91060227226954893 2 0.016678595191104973 4 0.011944883804433466 
+		5 0.060774248734912592
 		1 1 1
 		4 1 0.96899589251679008 2 0.010060169876866589 4 0.015488384436398564 
 		5 0.0054555531699447754
 		4 1 0.95767676490783815 2 0.013657104222647412 4 0.021572814824074419 
 		5 0.0070933160454400412
-		4 1 0.91519227767915357 2 0.021000846443078904 4 0.047008879761495009 
-		5 0.016797996116272473
-		4 1 0.96348530054092407 2 0.0070042883863564642 4 0.020737248387025682 
-		5 0.0087731626856937823
-		4 1 0.88455732890226058 2 0.020357969692375268 4 0.01466415189341265 
-		5 0.080420549511951531
-		4 1 0.89031155629471703 2 0.021937881695635583 4 0.071007234536697189 
-		5 0.016743327472950154
-		4 1 0.94830136565562873 2 0.0095793724053737199 4 0.014671515834182247 
-		5 0.027447746104815256
-		4 1 0.95285904876095462 2 0.0089138649773049007 4 0.017695866282893009 
-		5 0.02053121997884743
-		4 1 0.94742202856057323 2 0.010217877437994627 4 0.025333820176396293 
-		5 0.01702627382503585
-		4 1 0.97982778164881823 2 0.0040237023464793492 4 0.0076423033304348709 
-		5 0.0085062126742675489
-		4 1 0.97546779721395205 2 0.0049266569321877746 4 0.007441030613250613 
-		5 0.012164515240609569
-		4 1 0.97770198633764038 2 0.004508845416930138 4 0.009883164322447657 
-		5 0.0079060039229819374
-		4 1 0.97122188236172047 2 0.006664456539210782 4 0.0098713621186216367 
-		5 0.012242298980447128
-		4 1 0.96377506055579121 2 0.0082015448094580438 4 0.0097646072740201727 
-		5 0.018258787360730621
-		4 1 0.96947011945180295 2 0.0071250219843164483 4 0.013130667477486355 
-		5 0.010274191086394205
-		4 1 0.85528863595572202 2 0.044766301843370576 4 0.049634803388166025 
-		5 0.050310258812741405
-		4 1 0.8882472052612107 2 0.032195905497631939 4 0.029445157670132574 
-		5 0.050111731571024831
-		4 1 0.88532393949159327 2 0.033010062350427638 4 0.050209878628965962 
-		5 0.03145611952901313
-		4 1 0.7796541380323333 2 0.060113836618406309 4 0.12325908712675247 
-		5 0.036972938222507953
-		4 1 0.7611470428473347 2 0.071226787912527526 4 0.12527394822339452 
-		5 0.042352221016743206
-		4 1 0.77354349526471733 2 0.068145298892912265 4 0.039125804907568014 
-		5 0.1191854009348024
-		4 1 0.81131858363003961 2 0.050882509132569399 4 0.029352913139315481 
-		5 0.10844599409807558
-		4 1 0.76014975932493878 2 0.077989414953703984 4 0.11596203399058898 
-		5 0.045898791730768065
-		4 1 0.79874456897566093 2 0.068549625213464943 4 0.066364411512832927 
-		5 0.066341394298041229
-		4 1 0.76581978423753982 2 0.076691581527108921 4 0.044408279893397767 
-		5 0.11308035434195346
+		4 1 0.91567906339691374 2 0.020939355596656214 4 0.046735600715142232 
+		5 0.01664598029128779
+		4 1 0.90712740230620825 2 0.019563348487973826 4 0.056705432459648861 
+		5 0.016603816746169068
+		4 1 0.88152722398685768 2 0.021867537269950332 4 0.017086380996688164 
+		5 0.079518857746503774
+		4 1 0.8787105167618986 2 0.025202044102557688 4 0.077185655546330043 
+		5 0.0189017835892136
+		4 1 0.93127539642380697 2 0.01280709246255601 4 0.018580700053504012 
+		5 0.037336811060132841
+		4 1 0.93347968693210537 2 0.012982800601863175 4 0.026270249071001832 
+		5 0.027267263395029665
+		4 1 0.93351095859807864 2 0.013088965382300749 4 0.033418061911749376 
+		5 0.019982014107871218
+		4 1 0.97151026918618011 2 0.0057021137465423522 4 0.011502423897625215 
+		5 0.011285193169652314
+		4 1 0.97163509913485413 2 0.0056052797130529269 4 0.0088330674919207576 
+		5 0.013926553660172276
+		4 1 0.97140617964027343 2 0.005780035078034703 4 0.012570559172494691 
+		5 0.010243226109197128
+		4 1 0.89890904548680073 2 0.030826793790560143 4 0.034215012619569322 
+		5 0.036049148103069958
+		4 1 0.91030603665201104 2 0.025942550891612997 4 0.026061696936659429 
+		5 0.037689715519716414
+		4 1 0.92245519617523208 2 0.022099708977241957 4 0.030547828774465803 
+		5 0.024897266073060333
+		4 1 0.81807619845329504 2 0.061908504239203771 4 0.059773227670969167 
+		5 0.060242069636532003
+		4 1 0.84712495807952259 2 0.046783176631025727 4 0.037640461655967107 
+		5 0.068451403633484537
+		4 1 0.83709761043406872 2 0.049320054263046476 4 0.073022459231420089 
+		5 0.040559876071464648
+		4 1 0.77448763371180274 2 0.061887424302052282 4 0.12588415597107261 
+		5 0.037740786015072331
+		4 1 0.76039364514947982 2 0.07176873939069775 4 0.12531282910136138 
+		5 0.042524786358461103
+		4 1 0.77216059188148467 2 0.068882038965174475 4 0.039451111791717286 
+		5 0.11950625736162364
+		4 1 0.80175307031144682 2 0.054102896185918056 4 0.031088706493273596 
+		5 0.11305532700936145
+		4 1 0.7601295828632928 2 0.078018365152689104 4 0.11595119107927913 
+		5 0.045900860904738765
+		4 1 0.7982885259727216 2 0.068818150176838733 4 0.066458744460735714 
+		5 0.066434579389703943
+		4 1 0.76579649791620863 2 0.076714392673685503 4 0.044412190495931932 
+		5 0.1130769189141739
 		4 1 0.6581553038377056 2 0.12263662117212346 4 0.20745114141946858 
 		5 0.011756933570702347
 		4 1 0.65725770821990781 2 0.1146873433764085 4 0.21852940385745279 
 		5 0.0095255445462308578
-		4 1 0.65371965583058567 2 0.11189760674786202 4 0.0084393632833323334 
-		5 0.22594337413822008
-		4 1 0.64932630930571378 2 0.11989386199635768 4 0.011223205376736748 
-		5 0.21955662332119172
+		4 1 0.65371966596632936 2 0.11189760545999282 4 0.0084393629751629892 
+		5 0.22594336559851502
+		4 1 0.64932632354882536 2 0.11989386090372502 4 0.011223204559517927 
+		5 0.21955661098793164
 		4 1 0.67822209363780095 2 0.12108068076330289 4 0.18654802190140479 
 		5 0.014149203697491342
-		4 1 0.66873375996067286 2 0.11761317702141399 4 0.013210320877329665 
-		5 0.20044274214058352
+		4 1 0.66873376948968488 2 0.11761317640414301 4 0.013210320122079311 
+		5 0.20044273398409279
 		4 1 0.70643417977284839 2 0.11029537510080049 4 0.17643909009608064 
 		5 0.0068313550302705897
 		4 1 0.7081272756107454 2 0.1009120069684927 4 0.18545624674694888 
@@ -7479,14 +7480,14 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.015312836898257657
 		4 1 0.73300330868488428 2 0.052555870817984622 4 0.014923817320850144 
 		5 0.19951700317628096
-		4 1 0.73056011233766149 2 0.06727653111916658 4 0.015187613217303782 
-		5 0.18697574332586814
+		4 1 0.7305601147862506 2 0.067276533062105209 4 0.015187610477529879 
+		5 0.18697574167411432
 		4 1 0.74669939073373182 2 0.076151284965047708 4 0.16138021818533302 
 		5 0.015769106115887471
-		4 1 0.7464469592425711 2 0.076484477978232129 4 0.016046432467455043 
-		5 0.16102213031174178
-		4 1 0.6929683245727134 2 0.075772141707415835 4 0.19051050367825267 
-		5 0.040749030041618034
+		4 1 0.74644696162360802 2 0.076484478868300232 4 0.016046429798844943 
+		5 0.1610221297092469
+		4 1 0.69296832954853083 2 0.075772140135989652 4 0.19051050019906723 
+		5 0.040749030116412226
 		4 1 0.69181417089100661 2 0.065887669792378784 4 0.19948583313050217 
 		5 0.04281232618611238
 		4 1 0.69237788230518615 2 0.063653181996330119 4 0.042499630850266749 
@@ -7532,14 +7533,14 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.012847917152615034
 		4 1 0.85148269478521832 2 0.070659550212419417 4 0.068821380966631582 
 		5 0.0090363740357306578
-		4 1 0.68435727467452956 2 0.10823074536404495 4 0.0070685823342297033 
-		5 0.20034339762719586
-		4 1 0.67919627921930792 2 0.11760244520706409 4 0.0095093732940197632 
-		5 0.19369190227960822
-		4 1 0.69537880886433945 2 0.1158871622427872 4 0.011098487827998368 
-		5 0.17763554106487503
-		4 1 0.76223646969779291 2 0.10631565100135494 4 0.012825327028416189 
-		5 0.11862255227243598
+		4 1 0.68435729187276906 2 0.10823073911189562 4 0.007068580952104879 
+		5 0.20034338806323049
+		4 1 0.67919629491963751 2 0.11760244069118519 4 0.0095093717115031281 
+		5 0.19369189267767414
+		4 1 0.69537882016214536 2 0.11588715963081743 4 0.011098486626932798 
+		5 0.17763553358010442
+		4 1 0.7622364694050402 2 0.10631565102157496 4 0.012825327059946878 
+		5 0.11862255251343798
 		4 1 0.84768882306642179 2 0.070496885767944217 4 0.0090655669891167526 
 		5 0.072748724176517315
 		4 1 0.91105341911315918 2 0.04682306381598509 4 0.031697523015403364 
@@ -7552,8 +7553,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.10174832540100273
 		4 1 0.88359755899881554 2 0.054560963961041348 4 0.058110406079768917 
 		5 0.0037310709603742762
-		4 1 0.8827659199415524 2 0.05490983498797293 4 0.0038666139982448614 
-		5 0.058457631072229843
+		4 1 0.88276591842574859 2 0.054909836135582743 4 0.0038666144384866385 
+		5 0.058457631000182093
 		4 1 0.96244668960571289 2 0.020677351101542927 4 0.015523750135644438 
 		5 0.0013522091570997445
 		4 1 0.96180987358093262 2 0.020988933852040398 4 0.0014342979797077546 
@@ -7570,12 +7571,12 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		3 1 0.97769560060066563 2 0.012117511380557631 5 0.010186888018776794
 		4 1 0.8099154110003175 2 0.074532663858390524 4 0.10470793301874264 
 		5 0.010843992122549478
-		4 1 0.80958382625706804 2 0.074624705751209913 4 0.011000271276261357 
-		5 0.10479119671546065
+		4 1 0.80958383262207634 2 0.074624703811296308 4 0.011000270349994571 
+		5 0.10479119321663266
 		4 1 0.89164137244228336 2 0.044091676190579097 4 0.0577063587809062 
 		5 0.006560592586231366
-		4 1 0.89131500231467964 2 0.044204303248130454 4 0.0066501074414675255 
-		5 0.057830586995722418
+		4 1 0.89131500352184834 2 0.044204303217426612 4 0.0066501066629228948 
+		5 0.057830586597802221
 		3 1 0.97821991543303988 2 0.01139792197530402 4 0.010382162591656108
 		3 1 0.97786815941079197 2 0.01156435539899462 5 0.010567485190213438
 		4 1 0.7828796235856651 2 0.082394560303433007 4 0.10891024983728138 
@@ -7590,24 +7591,24 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.004638274964917412
 		4 1 0.94711542129516602 2 0.025596404460139825 4 0.0046394002720867092 
 		5 0.022648773972607446
-		4 1 0.77837053099963871 2 0.085268482105294349 4 0.093769135789825347 
-		5 0.042591851105241565
-		4 1 0.77900967371340202 2 0.084921604737166492 4 0.04253869688916298 
-		5 0.093530024660268538
+		4 1 0.77837052942808649 2 0.085268482422422062 4 0.093769138204624569 
+		5 0.042591849944866825
+		4 1 0.77900963442117899 2 0.084921607885675779 4 0.042538705418026124 
+		5 0.093530052275119097
 		4 1 0.85440135940844719 2 0.05893615163134247 4 0.059079425187982204 
 		5 0.027583063772228179
 		4 1 0.85482045139762475 2 0.058671031138977883 4 0.027582409498313764 
 		5 0.058926107965083657
-		4 1 0.92629975080490112 2 0.034195066739129622 4 0.027393210307878404 
-		5 0.012111972148090844
+		4 1 0.92629974983501895 2 0.03419506735417218 4 0.027393211041253217 
+		5 0.012111971769555578
 		4 1 0.92676442861557007 2 0.03390943026509248 4 0.012108831123358386 
 		5 0.027217309995979062
 		4 1 0.79074470529473184 2 0.081823968724999072 4 0.063751084415182888 
 		5 0.063680241565086032
 		4 1 0.85940815795727665 2 0.057159756139128944 4 0.041746335402536798 
 		5 0.041685750501057613
-		4 1 0.92938947677612305 2 0.032129930837561188 4 0.019256021825429733 
-		5 0.019224570560886028
+		4 1 0.92938947677572681 2 0.03212993083775182 4 0.0192560218255271 
+		5 0.01922457056099422
 		4 1 0.9354698657989502 2 0.035337625093124908 4 0.024203445628544804 
 		5 0.0049890634793801
 		4 1 0.93337196111679077 2 0.036136149305625496 4 0.0051981247053838071 
@@ -7618,8 +7619,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.023761618851077276
 		4 1 0.69146471276245558 2 0.093768787143885993 4 0.18694682690221875 
 		5 0.027819673191439732
-		4 1 0.64678711568510416 2 0.11073908347904081 4 0.21326087500074553 
-		5 0.029212925835109576
+		4 1 0.64678711978515724 2 0.11073908301534943 4 0.21326087144666137 
+		5 0.029212925752831999
 		4 1 0.64276370991658172 2 0.11879095472292478 4 0.21187629793172488 
 		5 0.026569037428768559
 		4 1 0.65864605827027289 2 0.12252714514496893 4 0.19573333107342422 
@@ -7648,14 +7649,14 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.13448737609255124
 		4 1 0.76050050139788317 2 0.10005437918702649 4 0.0062329419213357608 
 		5 0.13321217749375469
-		4 1 0.73631034021032249 2 0.11308173790314922 4 0.01016129213954902 
-		5 0.14044662974697927
+		4 1 0.7363103390680239 2 0.11308173815546708 4 0.010161292297705515 
+		5 0.14044663047880346
 		4 1 0.71714575068354081 2 0.11731492904047019 4 0.01281471781414399 
 		5 0.15272460246184505
-		4 1 0.69359652416638129 2 0.11894144104151562 4 0.015351067954271391 
-		5 0.1721109668378317
-		4 1 0.66556526346759026 2 0.11745067703342786 4 0.017614282206175225 
-		5 0.19936977729280672
+		4 1 0.69359652257307436 2 0.11894144094368786 4 0.015351068087108836 
+		5 0.17211096839612897
+		4 1 0.66556525189622462 2 0.11745067502069272 4 0.017614283100498722 
+		5 0.19936978998258406
 		4 1 0.6378316490117184 2 0.11262666383301284 4 0.019757747704620309 
 		5 0.22978393945064846
 		4 1 0.61844821543206596 2 0.10488631875227529 4 0.021651081902754315 
@@ -7683,8 +7684,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		1 1 1
 		1 1 1
 		1 1 1
-		4 1 0.85457055659745507 2 0.053266232481283191 4 0.018373088829339704 
-		5 0.073790122091922067
+		4 1 0.8545702931665905 2 0.053266299238397957 4 0.018373114439354656 
+		5 0.073790293155656952
 		1 1 1
 		1 1 1
 		1 1 1
@@ -7700,8 +7701,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		1 1 1
 		4 1 0.75065803426128663 2 0.10875576353699212 4 0.10597803771471651 
 		5 0.034608164487004586
-		4 1 0.87319026269825872 2 0.053640118180625834 4 0.055933881574158267 
-		5 0.017235737546957158
+		4 1 0.87319028537360677 2 0.053640108589025265 4 0.055933871572400838 
+		5 0.017235734464967116
 		1 1 1
 		4 1 0.62042350701867943 2 0.16659433248061722 4 0.042332374309968182 
 		5 0.17064978619073518
@@ -7709,8 +7710,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.041144285537411528
 		4 1 0.88328200578689575 2 0.054087117919755484 4 0.015711369935845324 
 		5 0.046919506357503436
-		4 1 0.60404747866109665 2 0.15975295573429754 4 0.046699752347464228 
-		5 0.18949981325714146
+		4 1 0.60404747368945455 2 0.15975295356504507 4 0.046699751751193889 
+		5 0.18949982099430637
 		4 1 0.90416252613067627 2 0.049192138790187356 4 0.032810528696169856 
 		5 0.013834806382966507
 		4 1 0.63720286813978622 2 0.17243857762478662 4 0.14231926446651724 
@@ -7726,8 +7727,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		1 1 1
 		4 1 0.69672639529880021 2 0.093266180120251091 4 0.033718258567180991 
 		5 0.17628916601376773
-		4 1 0.63007565572255553 2 0.11680202415652061 4 0.037588922145177478 
-		5 0.21553339797574633
+		4 1 0.63007558820873544 2 0.1168019621369753 4 0.037588908509794385 
+		5 0.21553354114449486
 		4 1 0.72913314743920254 2 0.10069020018304825 4 0.13725435262894722 
 		5 0.032922299748802002
 		4 1 0.86312644783934112 2 0.049835627477262584 4 0.070462266102442439 
@@ -7746,8 +7747,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.14343160530410884
 		4 1 0.60650419048878168 2 0.15431566045561715 4 0.032858652047727456 
 		5 0.20632149700787372
-		4 1 0.63324047273898521 2 0.15937747796746907 4 0.029602666655352338 
-		5 0.17777938263819343
+		4 1 0.63324040855607155 2 0.15937742306365704 4 0.029602648752864683 
+		5 0.17777951962740682
 		4 1 0.65039750957969933 2 0.17661058034918928 4 0.13402173273299781 
 		5 0.038970177338113657
 		4 1 0.64027452011676655 2 0.17344293340768707 4 0.14340050514522701 
@@ -7758,104 +7759,104 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.038327204964997967
 		1 1 1
 		1 1 1
-		4 1 0.97340846061706565 2 0.0060728300079784699 4 0.014112395307215447 
-		5 0.0064063140677406627
-		4 1 0.9884839653968811 2 0.0026165315963007718 4 0.0046344761182241321 
-		5 0.0042650268885939925
+		4 1 0.97436818506318057 2 0.0058645242041498406 4 0.013653593897528706 
+		5 0.0061136968351410415
+		4 1 0.98932654179770019 2 0.0024250917566892619 4 0.0042953923124793292 
+		5 0.0039529741331312219
 		4 1 0.8297359796552769 2 0.042465965640132226 4 0.017090894066047496 
 		5 0.11070716063854336
 		1 1 1
-		4 1 0.98019528388977051 2 0.004335290359000773 4 0.0055112084724694274 
-		5 0.0099582172787592918
-		4 1 0.81861932381350055 2 0.038283821082060611 4 0.017921552726183135 
-		5 0.12517530237825564
-		4 1 0.96666766182711217 2 0.0064520602309347677 4 0.013397998906783346 
-		5 0.013482279035169697
-		4 1 0.96564298537885862 2 0.0065258579664825254 4 0.011025568812984865 
-		5 0.01680558784167396
-		1 1 0.94477233572159292;
+		4 1 0.98077201688063465 2 0.0042062047999545044 4 0.0052661782706903545 
+		5 0.009755600048720477
+		4 1 0.81859288009649234 2 0.038315988686888638 4 0.017923826580860287 
+		5 0.12516730463575867
+		4 1 0.96250653384362073 2 0.0075501958307434263 4 0.01481804542501461 
+		5 0.015125224900621185
+		4 1 0.94487836327774932 2 0.010342242860421324 4 0.01658206198214766 
+		5 0.028197331879681594
+		1 1 0.9512066972122023;
 	setAttr ".wl[724:849].w"
-		3 2 0.010361729945795968 4 0.016610434344941326 5 0.028255499987669686
-		4 1 0.94552065661465567 2 0.010535460720098458 4 0.021696506475876402 
-		5 0.022247376189369502
-		4 1 0.96495259834780267 2 0.0068444782467564852 4 0.016312849967939143 
-		5 0.011890073437501735
-		4 1 0.94373876237183452 2 0.011012042694321968 4 0.027115168076535988 
-		5 0.018134026857307479
-		4 1 0.89568945729377281 2 0.021810734900985614 4 0.063781859046746547 
-		5 0.018717948758494991
-		4 1 0.92746253338795281 2 0.014205793453065784 4 0.028555854980813523 
-		5 0.029775818178167893
-		4 1 0.81530911844753395 2 0.034430489328432679 4 0.017782295569967625 
-		5 0.13247809665406562
-		4 1 0.90055302111220947 2 0.018642242876935236 4 0.017085148960726507 
-		5 0.063719587050128743
+		3 2 0.0095453929994524372 4 0.01083471561214739 5 0.02841319417619783
+		4 1 0.99023636011565941 2 0.0022183740414546205 4 0.0039292479580343379 
+		5 0.0036160178848516334
+		4 1 0.94384653465549229 2 0.01099087028880729 4 0.027060289246857092 
+		5 0.018102305808843283
+		4 1 0.95742406627353849 2 0.0091779164569691547 4 0.023531723312331713 
+		5 0.0098662939571606944
+		4 1 0.90840856219597765 2 0.019404769387514446 4 0.056153373640582836 
+		5 0.016033294775925064
+		4 1 0.96029810801344073 2 0.0079696226516914326 4 0.015683783727680707 
+		5 0.01604848560718708
+		4 1 0.81412502514764329 2 0.0351841889144957 4 0.017914998862995919 
+		5 0.13277578707486506
+		4 1 0.91849134642348673 2 0.015451995641259883 4 0.014245473142203058 
+		5 0.051811184793050323
 		4 1 0.60270462719133233 2 0.10255927505903993 4 0.034289885939178713 
 		5 0.26044621181044908
 		4 1 0.67292991843646233 2 0.080962475245312457 4 0.031662299768538529 
 		5 0.21444530654968672
-		4 1 0.65757325970517522 2 0.07066216092289257 4 0.030612867331409166 
-		5 0.2411517120405231
-		4 1 0.58347575072048685 2 0.090168228813639895 4 0.031542271289130314 
-		5 0.29481374917674291
-		4 1 0.84924038614752562 2 0.04551957385084697 4 0.088952874200895649 
-		5 0.016287165800731678
+		4 1 0.65757332078614816 2 0.070662120223002597 4 0.030612857599107032 
+		5 0.24115170139174222
+		4 1 0.58347573519101381 2 0.09016823123703592 4 0.031542271228247744 
+		5 0.29481376234370249
+		4 1 0.8492404041194721 2 0.045519568424490911 4 0.088952863596886714 
+		5 0.016287163859150213
 		4 1 0.70289271810041642 2 0.09047986719430319 4 0.17553346866478098 
 		5 0.031093946040499337
 		4 1 0.67533148882196714 2 0.080837458814335628 4 0.21411056241211321 
 		5 0.029720489951583971
-		4 1 0.8272390245257728 2 0.04325990693928395 4 0.1116277964044512 
-		5 0.017873272130492182
+		4 1 0.82726230376816945 2 0.043286377185406733 4 0.11157931943794099 
+		5 0.017871999608482996
 		4 1 0.54463668026020251 2 0.12887293713080622 4 0.029955656221467855 
 		5 0.29653472638752343
 		4 1 0.52438745730351111 2 0.12234057814044103 4 0.036368157747621283 
 		5 0.31690380680842656
-		4 1 0.49854338038407892 2 0.10628354369118383 4 0.031952331045626503 
-		5 0.36322074487911088
-		4 1 0.52788045832820041 2 0.11439264946375687 4 0.024997801237382704 
-		5 0.33272909097066017
-		4 1 0.63273253759191161 2 0.11535851929368079 4 0.21729761860038962 
-		5 0.034611324514017987
+		4 1 0.49854337941181409 2 0.10628354238989576 4 0.031952330664517664 
+		5 0.36322074753377259
+		4 1 0.52788047107954972 2 0.11439265094478968 4 0.024997799557825467 
+		5 0.33272907841783522
+		4 1 0.63273252921134215 2 0.11535852222005358 4 0.21729762364616997 
+		5 0.034611324922434385
 		4 1 0.56243122509106724 2 0.13990671336449384 4 0.25962469200939203 
 		5 0.038037369535046855
 		4 1 0.52133904095261141 2 0.12171133282938142 4 0.324891880481887 
 		5 0.032057745736120337
 		4 1 0.60209096193871181 2 0.10289614415891311 4 0.2636492606336438 
 		5 0.031363633268731296
-		4 1 0.65180162336840708 2 0.063153441792614451 4 0.029567276102090079 
-		5 0.25547765873688838
+		4 1 0.65178292531651216 2 0.063183786124754629 4 0.029570219293590196 
+		5 0.25546306926514289
 		4 1 0.57510854169606374 2 0.081190233085134594 4 0.029315659525927466 
 		5 0.31438556569287412
-		4 1 0.6522456935749843 2 0.074073136103991785 4 0.24480388405688558 
-		5 0.028877286264138331
-		4 1 0.80850867021233996 2 0.041407016137959787 4 0.13081427815052463 
-		5 0.019270035499175584
-		4 1 0.4903874319523065 2 0.095367548280227574 4 0.028755358371297845 
-		5 0.38548966139616819
-		4 1 0.52177257825789947 2 0.10411070969231426 4 0.021195216612629478 
-		5 0.35292149543715684
+		4 1 0.65227929501290671 2 0.074102038958338917 4 0.24473882172575465 
+		5 0.028879844302999814
+		4 1 0.80927797628737497 2 0.041956591553547432 4 0.12956964745842445 
+		5 0.019195784700653161
+		4 1 0.49038743222207082 2 0.095367547583968357 4 0.028755358109284649 
+		5 0.38548966208467633
+		4 1 0.52177259297585887 2 0.10411071182033714 4 0.021195214970216394 
+		5 0.3529214802335876
 		4 1 0.493265503252588 2 0.1083445878867491 4 0.37047083867934361 
 		5 0.02791907018131936
 		4 1 0.57902659713406401 2 0.093705131908132067 4 0.2981963243312355 
 		5 0.02907194662656858
-		4 1 0.49265037908721965 2 0.08952690264003095 4 0.026557432361273725 
-		5 0.39126528591147575
-		4 1 0.52248324758082931 2 0.098820140505462534 4 0.019166063440765716 
-		5 0.35953054847294252
+		4 1 0.49265038030399089 2 0.0895269017777338 4 0.026557431197311476 
+		5 0.39126528672096389
+		4 1 0.52248324450375527 2 0.098820139001897747 4 0.019166060632666366 
+		5 0.35953055586168081
 		4 1 0.48532070893995249 2 0.10304470658699272 4 0.38495046489428175 
 		5 0.026684119578773136
-		4 1 0.56853702712196186 2 0.089520633268387023 4 0.31381108726466855 
-		5 0.028131252344982687
-		4 1 0.65372695407798909 2 0.058820903839543748 4 0.028141853963181997 
-		5 0.25931028811928514
-		4 1 0.57478204752516415 2 0.076083213863949936 4 0.027398814505615814 
-		5 0.32173592410527008
-		4 1 0.63984996632341062 2 0.070926810230112242 4 0.26088158483307089 
-		5 0.028341638613406286
-		4 1 0.81815725323399291 2 0.031669408253439509 4 0.016403350391443021 
-		5 0.13376998812112462
-		4 1 0.79944711384039135 2 0.040327797556448837 4 0.14064157215339096 
-		5 0.019583516449768908
+		4 1 0.56853705687603873 2 0.089520625510439503 4 0.31381106518075919 
+		5 0.028131252432762679
+		4 1 0.6534125132969687 2 0.058937155631743232 4 0.028156422426324476 
+		5 0.25949390864496363
+		4 1 0.57478201812474838 2 0.076083218345909753 4 0.027398813460015933 
+		5 0.32173595006932582
+		4 1 0.63973755125953002 2 0.071033568773940708 4 0.26088151302059032 
+		5 0.028347366945938965
+		4 1 0.79429008483859032 2 0.036996467738171758 4 0.018761154114313946 
+		5 0.14995229330892396
+		4 1 0.78295696149594196 2 0.045237081696171119 4 0.15113996643103 
+		5 0.020665990376856843
 		4 1 0.61920785227522868 2 0.14391186027540331 4 0.023851279807648396 
 		5 0.21302900764171956
 		4 1 0.58327474003436153 2 0.13711277499484956 4 0.026533910889960759 
@@ -7870,10 +7871,10 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.028441889089308628
 		4 1 0.58502802020133438 2 0.13137418734333067 4 0.26150228023555933 
 		5 0.022095512219775713
-		4 1 0.55179453841350545 2 0.12726997730218098 4 0.2940508986943573 
-		5 0.0268845855899561
-		4 1 0.56729471229884609 2 0.11229150447264744 4 0.01669333864869596 
-		5 0.30372044457981051
+		4 1 0.55179443443714615 2 0.12726992654176397 4 0.29405106389425267 
+		5 0.026884575126836997
+		4 1 0.56729471225746608 2 0.11229150415227837 4 0.0166933385335294 
+		5 0.30372044505672607
 		4 1 0.6134859697194337 2 0.11753569924548586 4 0.013827230894290332 
 		5 0.25515110014079007
 		4 1 0.57126910220420868 2 0.11902753024313678 4 0.29207223641136826 
@@ -7894,62 +7895,62 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.012335299812959178
 		4 1 0.52474397668314587 2 0.10965856815396091 4 0.34452143890671982 
 		5 0.021076016256173353
-		4 1 0.56660047255151447 2 0.1069166033985824 4 0.014761164351981264 
-		5 0.31172175969792182
-		4 1 0.61255446173187356 2 0.11144805621325664 4 0.0115395500905285 
-		5 0.26445793196434136
+		4 1 0.56660046909935891 2 0.10691660270762521 4 0.014761163475945539 
+		5 0.3117217647170703
+		4 1 0.61255446318125673 2 0.11144805582181687 4 0.01153954875807324 
+		5 0.26445793223885322
 		4 1 0.6145210434852777 2 0.1155523823029244 4 0.25754306022743334 
 		5 0.012383513984364526
 		4 1 0.56982491189670847 2 0.11457092259042745 4 0.29883636504178501 
 		5 0.01676780047107913
-		4 1 0.88045825927848043 2 0.021418315015900878 4 0.016803103706122709 
-		5 0.08132032199949607
-		4 1 0.87562697334829698 2 0.025131692131377083 4 0.080137040355691705 
-		5 0.01910429416463422
-		4 1 0.91922852689527801 2 0.014932756563997009 4 0.019522506230629573 
-		5 0.046316210310095439
-		4 1 0.91795451105995696 2 0.016267690717826893 4 0.044039666822461354 
-		5 0.021738131399754935
-		4 1 0.97379340588234475 2 0.0052736955114041639 4 0.0080433477723309468 
-		5 0.012889550833920155
-		4 1 0.97472012223864357 2 0.0051471722893507684 4 0.0092720126805603976 
-		5 0.010860692791445112
-		4 1 0.97373070365310821 2 0.0053966318800493613 4 0.01122261848300962 
-		5 0.009650045983832789
-		4 1 0.96282484945816105 2 0.0084322828242182936 4 0.0098312273698706754 
-		5 0.018911640347750006
-		4 1 0.9663205444215458 2 0.007839957014133531 4 0.011199507006642129 
-		5 0.014639991557678639
-		4 1 0.96454166795956575 2 0.0083389065176883923 4 0.014938776547424631 
-		5 0.012180648975321217
-		4 1 0.88770475588100828 2 0.032652635073433391 4 0.029521300373769981 
-		5 0.050121308671788267
-		4 1 0.85548642610242565 2 0.045633595003506666 4 0.049040280651904668 
-		5 0.049839698242163138
-		4 1 0.8839154558296709 2 0.033758131005968792 4 0.050343341230749995 
-		5 0.031983071933610163
-		4 1 0.78056070979291148 2 0.060279041434612907 4 0.12204812883642899 
-		5 0.037112119936046663
-		4 1 0.76452646621428189 2 0.071038524338757708 4 0.12285324661544927 
-		5 0.041581762831511132
-		4 1 0.77605625026678415 2 0.070277226263943629 4 0.037763613414030117 
-		5 0.11590291005524207
-		4 1 0.7965884279430695 2 0.05786911438215208 4 0.032725324770149264 
-		5 0.11281713290462921
-		4 1 0.73516035825419201 2 0.090611429864945303 4 0.12609579707368024 
-		5 0.048132414807182514
-		4 1 0.77537904737257923 2 0.080483431528576913 4 0.072022986338903014 
-		5 0.072114534759940743
-		4 1 0.74175440052379438 2 0.090605741960426131 4 0.045864391514595468 
-		5 0.12177546600118405
+		4 1 0.89108877355909044 2 0.020205015763713943 4 0.017068863191699073 
+		5 0.071637347485496453
+		4 1 0.86984023552231671 2 0.027425606562618856 4 0.083823084200866843 
+		5 0.018911073714197556
+		4 1 0.90318357886497547 2 0.018113596047594323 4 0.019054457065413137 
+		5 0.059648368022017076
+		4 1 0.89848337276858015 2 0.020729943093568196 4 0.059742564867068304 
+		5 0.021044119270783312
+		4 1 0.96654514617516829 2 0.0063872575253029092 4 0.010695470150264697 
+		5 0.016372126149264074
+		4 1 0.96128633026385479 2 0.0073630282711103483 4 0.012937018157810801 
+		5 0.018413623307223966
+		4 1 0.96592423324678423 2 0.0066842183726568676 4 0.015749420113628863 
+		5 0.011642128266930018
+		4 1 0.80376542250079286 2 0.066253327665816569 4 0.052225057636299692 
+		5 0.077756192197090984
+		4 1 0.7980077464089057 2 0.070639064196942158 4 0.065530841192256398 
+		5 0.065822348201895683
+		4 1 0.79776234564488024 2 0.067562520333592557 4 0.081162824894006835 
+		5 0.053512309127520433
+		4 1 0.84345381960674159 2 0.048138086852032635 4 0.038315303801201198 
+		5 0.070092789740024572
+		4 1 0.81604751248744578 2 0.062791061818686905 4 0.060355255109935751 
+		5 0.060806170583931576
+		4 1 0.83222206459334636 2 0.051068803811300828 4 0.075299864403268149 
+		5 0.04140926719208482
+		4 1 0.77258632545080175 2 0.063077030586476276 4 0.12628173263643686 
+		5 0.038054911326285128
+		4 1 0.75929020140009729 2 0.07369896662598395 4 0.12477770711885723 
+		5 0.042233124855061602
+		4 1 0.77042217974123839 2 0.073085738759513588 4 0.038567971769660106 
+		5 0.11792410972958792
+		4 1 0.78749849179333742 2 0.061362098871268131 4 0.033731627287007349 
+		5 0.11740778204838714
+		4 1 0.73448765687614592 2 0.091055348362105729 4 0.12622623635974894 
+		5 0.048230758401999314
+		4 1 0.77330604372852729 2 0.081605219952449043 4 0.072501465555516939 
+		5 0.072587270763506614
+		4 1 0.74114909714778698 2 0.09096895159216925 4 0.045962277729776152 
+		5 0.12191967353026771
 		4 1 0.65580697836804736 2 0.1141112904752395 4 0.22024378624546359 
 		5 0.009837944911249525
 		4 1 0.65520468295075407 2 0.12156237683839355 4 0.21064682578823543 
 		5 0.012586114422616951
-		4 1 0.6536618865730347 2 0.11154017793756361 4 0.0091500462301704836 
-		5 0.22564788925923124
-		4 1 0.65164150305011259 2 0.1189610784574873 4 0.012072696317504822 
-		5 0.21732472217489532
+		4 1 0.65366189738511904 2 0.11154017639366269 4 0.0091500456326099634 
+		5 0.22564788058860832
+		4 1 0.65164151668585912 2 0.11896107686418907 4 0.012072695432893844 
+		5 0.217324711017058
 		4 1 0.656041916680005 2 0.13524259803427055 4 0.19153195839259851 
 		5 0.017183526893125921
 		4 1 0.64975901485038512 2 0.13221069543322334 4 0.01668735969338608 
@@ -7962,10 +7963,10 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.0080301113198635587
 		4 1 0.70483002920712101 2 0.10097624217425109 4 0.1878392069841692 
 		5 0.0063545216344588285
-		4 1 0.68389466570691537 2 0.10722311807481262 4 0.0074791459075463085 
-		5 0.20140307031072566
-		4 1 0.68023773613956129 2 0.11561968990481297 4 0.010217532634086517 
-		5 0.19392504132153926
+		4 1 0.68389468356589234 2 0.10722311145524906 4 0.0074791446066448091 
+		5 0.20140306037221378
+		4 1 0.68023774941460635 2 0.11561968532216731 4 0.010217531357835255 
+		5 0.19392503390539109
 		4 1 0.6798551349955031 2 0.13123269818261571 4 0.17452860732570391 
 		5 0.014383559496177289
 		4 1 0.69792156166906683 2 0.12352947587519512 4 0.16725513464220282 
@@ -7982,61 +7983,61 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.18261392135480201
 		4 1 0.73095684655504245 2 0.076113971969075184 4 0.003546075411370659 
 		5 0.1893831060645117
-		4 1 0.727025572981156 2 0.087455014850656598 4 0.0048239885521115912 
-		5 0.18069542361607582
+		4 1 0.72702558821209673 2 0.087454970912032484 4 0.0048239836010902691 
+		5 0.18069545727478054
 		4 1 0.7229168881405037 2 0.10382498500806053 4 0.16701943404694014 
 		5 0.0062386928044955393
 		4 1 0.69550684992413181 2 0.12351219887720248 4 0.011451036573677553 
 		5 0.16952991462498826
-		4 1 0.72212064911141183 2 0.10483744670618837 4 0.0064543886646489411 
-		5 0.16658751551775075
-		4 1 0.73979936514564337 2 0.067098376725034325 4 0.18798488156997942 
-		5 0.0051173765593429243
+		4 1 0.72212066811456777 2 0.10483737936139943 4 0.0064543823479866697 
+		5 0.16658757017604603
+		4 1 0.73979936517547706 2 0.0670983762954558 4 0.18798488195711549 
+		5 0.0051173765719516786
 		4 1 0.74029989132171681 2 0.059891245174616893 4 0.19447994715375094 
 		5 0.0053289163499153861
 		4 1 0.74152374024519707 2 0.056928002767228002 4 0.0049647613987158874 
 		5 0.19658349558885901
-		4 1 0.738973538702413 2 0.069125903122890159 4 0.0054043413515151963 
-		5 0.18649621682318165
+		4 1 0.73897354888667144 2 0.069125854410438461 4 0.0054043395960477313 
+		5 0.18649625710684237
 		4 1 0.73638881508361043 2 0.086284396995253268 4 0.17183370880522728 
 		5 0.0054930791159090112
-		4 1 0.7359266715067152 2 0.087432014601632385 4 0.0056543545402738876 
-		5 0.17098695935137856
-		4 1 0.73309144825190453 2 0.061725286226464351 4 0.19113382438641291 
-		5 0.014049441135218282
+		4 1 0.73592668331119859 2 0.087431943678229707 4 0.0056543535716473128 
+		5 0.17098701943892441
+		4 1 0.733091448161999 2 0.061725285824762645 4 0.19113382479730215 
+		5 0.014049441215936298
 		4 1 0.73158308373242076 2 0.054985849835974633 4 0.19802740171279321 
 		5 0.015403664718811286
 		4 1 0.73325407110113439 2 0.051769497713732501 4 0.014836880402720349 
 		5 0.2001395507824128
-		4 1 0.73197273390769557 2 0.063576103979424911 4 0.014566487726425215 
-		5 0.18988467438645434
+		4 1 0.73197273648050931 2 0.063576100962134049 4 0.014566485710953632 
+		5 0.18988467684640306
 		4 1 0.73171561715893074 2 0.080254777856087964 4 0.17489108938075609 
 		5 0.013138515604225274
-		4 1 0.73128624380131502 2 0.081188000713299013 4 0.013330433672095405 
-		5 0.1741953218132905
+		4 1 0.73128624529732711 2 0.081187996699921661 4 0.01333043251072619 
+		5 0.17419532549202502
 		4 1 0.6938677859499901 2 0.074191463282985454 4 0.19240782917731616 
 		5 0.039532921589708392
-		4 1 0.69178757731706531 2 0.066264440780357342 4 0.19915016904605548 
-		5 0.042797812856521886
-		4 1 0.72149285871229896 2 0.065983027424384402 4 0.033323893493628007 
-		5 0.17920022036968861
+		4 1 0.69190470379233493 2 0.06628698622344821 4 0.1991028556489573 
+		5 0.042705454335259518
+		4 1 0.72148751245956089 2 0.066011249587979173 4 0.03327956126360581 
+		5 0.17922167668885416
 		4 1 0.7250313911038625 2 0.07595028050161981 4 0.031066333535181383 
 		5 0.16795199485933643
 		4 1 0.69473124018172083 2 0.092758957823295629 4 0.17677016607831986 
 		5 0.035739635916663695
-		1 1 0.71494322611400207;
+		1 1 0.71494322671530353;
 	setAttr ".wl[849:975].w"
-		3 2 0.092308502677734633 4 0.031247775024566202 5 0.16150049618369716
+		3 2 0.092308501702708615 4 0.031247775013751446 5 0.16150049656823645
 		4 1 0.65920244919663018 2 0.15068461582357434 4 0.16790147891038709 
 		5 0.022211456069408386
-		4 1 0.65080293374362985 2 0.14762080834934016 4 0.021771136551363816 
-		5 0.17980512135566631
+		4 1 0.65080292809398899 2 0.14762080768612856 4 0.021771136923322415 
+		5 0.17980512729656012
 		4 1 0.67020716768274702 2 0.17477995980597508 4 0.12539939225757321 
 		5 0.029613480253704728
 		4 1 0.66422314584524256 2 0.16383663762978312 4 0.14564776274509358 
 		5 0.026292453779880813
-		4 1 0.65652259712117811 2 0.1615508871597662 4 0.026246888677260667 
-		5 0.155679627041795
+		4 1 0.65652256984007828 2 0.16155084207255774 4 0.026246875144676295 
+		5 0.15567971294268768
 		4 1 0.66404288469674499 2 0.17151487937759508 4 0.029281692227714762 
 		5 0.13516054369794514
 		4 1 0.91778326034545898 2 0.044243411206671662 4 0.029226085590401761 
@@ -8061,24 +8062,24 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.019228795018494449
 		4 1 0.69170560452217289 2 0.15473617559639394 4 0.13635381822010689 
 		5 0.017204401661326234
-		4 1 0.6744473137996756 2 0.15984653248023556 4 0.022070852901339109 
-		5 0.1436353008187497
+		4 1 0.67444730928990981 2 0.15984649068671195 4 0.022070842520625723 
+		5 0.14363535750275247
 		4 1 0.67696164469162878 2 0.16895255555876409 4 0.024302625200949602 
 		5 0.12978317454865759
 		4 1 0.69140117180192606 2 0.14030411747248323 4 0.014789559478520583 
 		5 0.15350515124707015
-		4 1 0.6892022452774057 2 0.15501665436936476 4 0.017589171034095782 
-		5 0.13819192931913385
-		4 1 0.68893757463952399 2 0.16503992114475019 4 0.019419686677504929 
-		5 0.12660281753822095
+		4 1 0.68920225143751868 2 0.1550166131533946 4 0.017589163191212724 
+		5 0.13819197221787408
+		4 1 0.68893757325084293 2 0.16503992159065292 4 0.019419687257188442 
+		5 0.12660281790131572
 		4 1 0.90890449285507202 2 0.04741537547963745 4 0.033109621736140529 
 		5 0.010570509929149997
 		4 1 0.89897942543029785 2 0.050061632639371904 4 0.011339496100777948 
 		5 0.039619445829552305
 		4 1 0.71766962974444881 2 0.1240703314804557 4 0.1502368994095287 
 		5 0.0080231393655668289
-		4 1 0.71685692094052245 2 0.12489176389276295 4 0.0082613993002265788 
-		5 0.14998991586648808
+		4 1 0.71685690379237843 2 0.12489173513363744 4 0.0082614004694209972 
+		5 0.14998996060456324
 		4 1 0.71038085347063307 2 0.15591938137959468 4 0.12324806278089181 
 		5 0.010451702368880423
 		4 1 0.71343531168193564 2 0.14153690258352195 4 0.13544963493053835 
@@ -8097,14 +8098,14 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.02238482192652148
 		4 1 0.73260492735863703 2 0.10785812292267463 4 0.15365712681959393 
 		5 0.0058798228990944775
-		4 1 0.73228152800635182 2 0.10869491788875435 4 0.0059736440540552015 
-		5 0.15304991005083868
+		4 1 0.73228152233430066 2 0.1086948869961408 4 0.0059736434823647998 
+		5 0.15304994718719386
 		4 1 0.7270167752114135 2 0.14156426527742386 4 0.12523417784297006 
 		5 0.0061847816681926881
 		4 1 0.72895878761257238 2 0.12674440412510854 4 0.13792105967468002 
 		5 0.0063757485876390855
-		4 1 0.72881304814326908 2 0.12765350241241685 4 0.0063547778399069251 
-		5 0.13717867160440717
+		4 1 0.72881305620603187 2 0.12765345834164871 4 0.0063547769539305122 
+		5 0.13717870849838881
 		4 1 0.72613748512752541 2 0.14043594927441061 4 0.0067490227939957714 
 		5 0.12667754280406823
 		3 1 0.97792292560653582 2 0.012050354959934654 4 0.010026719433529575
@@ -8117,8 +8118,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.010127987861686361
 		4 1 0.72762117309212959 2 0.11992079396012179 4 0.14103837473760603 
 		5 0.011419658210142659
-		4 1 0.72834780406386157 2 0.12025845515546091 4 0.011134812590085499 
-		5 0.14025892819059216
+		4 1 0.72834780768176455 2 0.12025841656398541 4 0.011134814476687677 
+		5 0.14025896127756252
 		4 1 0.72631021188291933 2 0.13296085115667505 4 0.010835401710640576 
 		5 0.12989353524976516
 		3 1 0.97813552935104009 2 0.011505614604292032 4 0.010358856044667891
@@ -8127,8 +8128,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.031863986806126225
 		4 1 0.69574932804592249 2 0.11380129904955964 4 0.031717202670418505 
 		5 0.1587321702340993
-		4 1 0.69657854631163252 2 0.14442164328393242 4 0.13306975389577269 
-		5 0.025930056508662334
+		4 1 0.69657856124869133 2 0.14442163621493484 4 0.13306974729988694 
+		5 0.025930055236486893
 		4 1 0.69535682603914273 2 0.13161694748136213 4 0.14402290984936875 
 		5 0.029003316630126452
 		4 1 0.69617414201892525 2 0.13169569415331403 4 0.028503659549954583 
@@ -8141,8 +8142,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.022508624183300196
 		4 1 0.67535126423061487 2 0.14689791996188148 4 0.12436943238792914 
 		5 0.053381383419574643
-		4 1 0.683797847057103 2 0.13360581330625748 4 0.12760525433596503 
-		5 0.054991085300674453
+		4 1 0.68379784551674683 2 0.13360581435818611 4 0.12760525606557416 
+		5 0.054991084059492767
 		4 1 0.68464400870416742 2 0.1337681393434256 4 0.054093751478361693 
 		5 0.1274941004740453
 		4 1 0.67700190811719541 2 0.14595970650395926 4 0.054015667992274571 
@@ -8153,8 +8154,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.026980480925663922
 		4 1 0.6795580285351589 2 0.14199270790479945 4 0.08938381880782631 
 		5 0.089065444752215381
-		4 1 0.69570658797326934 2 0.12746631942602274 4 0.088477082744980742 
-		5 0.088350009855727218
+		4 1 0.69570658797792151 2 0.12746631942266151 4 0.088477082744274252 
+		5 0.088350009855142672
 		4 1 0.92870670557022095 2 0.032392380237538244 4 0.01947972781068898 
 		5 0.019421186381551825
 		4 1 0.93429267406463623 2 0.035762505124055488 4 0.024842201967497712 
@@ -8165,16 +8166,16 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.054532799855505958
 		4 1 0.70404790725986377 2 0.11439772245429647 4 0.053520018667371827 
 		5 0.12803435161846796
-		4 1 0.72742238044156171 2 0.10643477703878264 4 0.083092078518460039 
-		5 0.083050764001195571
-		4 1 0.83331988651180411 2 0.049412344717680606 4 0.034079970525759062 
-		5 0.083187798244756209
-		4 1 0.8347494149668343 2 0.04817943134931002 4 0.034011973458783436 
-		5 0.08305918022507229
-		4 1 0.80455813505913309 2 0.061521953572784782 4 0.045051775067601524 
-		5 0.088868136300480599
-		4 1 0.78445495051754466 2 0.072802275794313212 4 0.053244632121652487 
-		5 0.089498141566489636
+		4 1 0.7274223804519756 2 0.10643477703273449 4 0.083092078516151732 
+		5 0.083050763999138091
+		4 1 0.80547766312109714 2 0.059880921468723813 4 0.038054256566561709 
+		5 0.096587158843617363
+		4 1 0.80451805075601479 2 0.059417266967169813 4 0.036895067918836344 
+		5 0.099169614357979052
+		4 1 0.79400082101043801 2 0.068029264649881044 4 0.045631377138634625 
+		5 0.092338537201046428
+		4 1 0.78431326484164399 2 0.072904770094686017 4 0.053276786548637836 
+		5 0.089505178515032188
 		4 1 0.76869731379784489 2 0.084445942863894188 4 0.057154062012777722 
 		5 0.089702681325483299
 		4 1 0.786628630386358 2 0.083032410804030579 4 0.051740682740325721 
@@ -8191,22 +8192,22 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.10743511505189601
 		4 1 0.72248356533467928 2 0.10825126609327926 4 0.065241526072074368 
 		5 0.10402364249996719
-		4 1 0.76240221389372564 2 0.085067515329219592 4 0.05639332061640228 
-		5 0.096136950160652657
-		4 1 0.80681619419368489 2 0.062597670328587623 4 0.044319296302024032 
-		5 0.086266839175703519
-		4 1 0.82401193732653544 2 0.051043816839988314 4 0.087715002801298542 
-		5 0.037229243032177832
-		4 1 0.82217804836245945 2 0.051451919718187293 4 0.08867425368580506 
-		5 0.037695778233548256
-		4 1 0.79759455566239179 2 0.063281665442069701 4 0.091958651957060628 
-		5 0.047165126938477873
-		4 1 0.78094588628856232 2 0.073669468024841311 4 0.091161878851494293 
-		5 0.054222766835102111
+		4 1 0.76129035341152462 2 0.085704299656505459 4 0.056618612621960017 
+		5 0.096386734310010075
+		4 1 0.79698030200607384 2 0.067516819743388523 4 0.046874440810435923 
+		5 0.088628437440101931
+		4 1 0.79559248374014624 2 0.061116242335229144 4 0.10201320612920646 
+		5 0.041278067795418281
+		4 1 0.79367327289247203 2 0.06082263836144805 4 0.10517868037758939 
+		5 0.040325408368490731
+		4 1 0.78771552513350174 2 0.068558368993995589 4 0.095789282427460279 
+		5 0.047936823445042541
+		4 1 0.78079999867275873 2 0.073785689529178605 4 0.091160163066155597 
+		5 0.054254148731907134
 		4 1 0.76729466119125767 2 0.084857166490126562 4 0.090362417945494544 
 		5 0.057485754373121277
-		4 1 0.78606980084395206 2 0.083266414843188766 4 0.078851721892993415 
-		5 0.051812062419865745
+		4 1 0.78606979992612758 2 0.083266415081853784 4 0.078851723671287718 
+		5 0.0518120613207309
 		4 1 0.85726531290317276 2 0.057896935372358599 4 0.050739974853912753 
 		5 0.034097776870555895
 		4 1 0.92918193340301514 2 0.032225418875774223 4 0.023282416932138592 
@@ -8217,14 +8218,14 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.070307671896392573
 		4 1 0.69455226505572198 2 0.12787749425345629 4 0.10787598321825072 
 		5 0.069694257472571006
-		4 1 0.72091058511898365 2 0.10821449561633988 4 0.10493530725819271 
-		5 0.06593961200648378
-		4 1 0.75894237928062447 2 0.085150671126360697 4 0.098154031241667578 
-		5 0.057752918351347271
-		4 1 0.80074180223096691 2 0.063216651827153345 4 0.089440640327580007 
-		5 0.046600905614299845
-		4 1 0.71694035899052466 2 0.092134738061193433 4 0.14968102681556003 
-		5 0.041243876132721832
+		4 1 0.72091058335098113 2 0.10821449597952953 4 0.10493531012103681 
+		5 0.065939610548452474
+		4 1 0.75769722109073956 2 0.08589129141853992 4 0.098414701961200612 
+		5 0.057996785529519909
+		4 1 0.79143253894723675 2 0.068020669780793686 4 0.091579204451650784 
+		5 0.04896758682031891
+		4 1 0.71687715305524924 2 0.092175188616946652 4 0.14969382534608225 
+		5 0.041253832981721729
 		4 1 0.66962896477635858 2 0.12419812742308142 4 0.15629347132388297 
 		5 0.049879436476677065
 		4 1 0.67087640374113933 2 0.14243003022748899 4 0.14211426732992585 
@@ -8243,53 +8244,53 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.039546261305845043
 		4 1 0.74283870740753111 2 0.079797751285772364 4 0.13766834166334344 
 		5 0.039695199643353087
-		4 1 0.73588082832215318 2 0.072630132728240204 4 0.15220836550557079 
-		5 0.03928067344403581
-		4 1 0.74452097889602697 2 0.063313867491961634 4 0.15441082125061525 
-		5 0.037754332361396151
-		4 1 0.74566636402625019 2 0.063245685856626488 4 0.15370752486328454 
-		5 0.03738042525383882
-		4 1 0.73850517647796088 2 0.072268448599848351 4 0.15121365027414838 
-		5 0.038012724648042423
-		4 1 0.72623410157172918 2 0.092647256572487055 4 0.038585259560081062 
-		5 0.1425333822957027
+		4 1 0.73581688726798988 2 0.072713814283610276 4 0.15217972153616799 
+		5 0.039289576912231908
+		4 1 0.7435730114556518 2 0.063624670550852608 4 0.15493734728050595 
+		5 0.037864970712989658
+		4 1 0.74297190999280227 2 0.064131783703057929 4 0.15526238834221498 
+		5 0.037633917961924848
+		4 1 0.73685712056121744 2 0.073202441385879655 4 0.15176212728897892 
+		5 0.038178310763923889
+		4 1 0.72620875238360127 2 0.092661058224715126 4 0.03858971871905615 
+		5 0.1425404706726274
 		4 1 0.66973056213505366 2 0.12426288769434925 4 0.049748958723579213 
 		5 0.15625759144701792
-		4 1 0.67118181866393511 2 0.14234729679438501 4 0.044460504061729647 
-		5 0.14201038047995035
-		4 1 0.67214393019315433 2 0.15384443017196703 4 0.041554398233594997 
-		5 0.13245724140128373
+		4 1 0.67118182310124208 2 0.14234729491891923 4 0.044460501225622708 
+		5 0.14201038075421615
+		4 1 0.67214393053040367 2 0.15384443014817883 4 0.041554395917857222 
+		5 0.13245724340356052
 		4 1 0.92457449436187744 2 0.036490557082735256 4 0.0093674116449101105 
 		5 0.029567536910477196
 		4 1 0.9241141676902771 2 0.036433615187529189 4 0.0094938960709372213 
 		5 0.029958321051256485
 		4 1 0.85428642355951767 2 0.058732194652408802 4 0.022176901741704776 
 		5 0.064804480046368865
-		4 1 0.77078011510856437 2 0.086692205562335548 4 0.036077380961288583 
-		5 0.1064502983678115
-		4 1 0.74706079245538892 2 0.087922362778012256 4 0.039423355572392502 
-		5 0.12559348919420632
-		4 1 0.74774268834909796 2 0.079136122987446836 4 0.038361618082264508 
-		5 0.13475957058119073
-		4 1 0.74325105594260366 2 0.071939489196390677 4 0.036973441517840877 
-		5 0.14783601334316476
-		1 1 0.75100723355978205;
+		4 1 0.77078006944016808 2 0.0866922061337876 4 0.036077373153570652 
+		5 0.10645035127247365
+		4 1 0.74706079153041638 2 0.087922362421279293 4 0.039423353242683069 
+		5 0.12559349280562115
+		4 1 0.7477426860861297 2 0.079136122770377071 4 0.038361617957450779 
+		5 0.13475957318604254
+		4 1 0.74319154633584361 2 0.072024773203856321 4 0.036985496944995526 
+		5 0.14779818351530447
+		1 1 0.75001338410240215;
 	setAttr ".wl[975:1125].w"
-		3 2 0.062639207137967515 4 0.03537992894174203 5 0.15097363036050854
-		4 1 0.75970208219395385 2 0.063517977449952981 4 0.032597471296646502 
-		5 0.14418246905944662
-		4 1 0.75387080342372781 2 0.073067382177327944 4 0.033308289960551719 
-		5 0.13975352443839256
+		3 2 0.062929732354196577 4 0.035518103566448793 5 0.15153877997695264
+		4 1 0.75773623812933599 2 0.064432483810386007 4 0.032676804883960943 
+		5 0.14515447317631708
+		4 1 0.75224921995580774 2 0.073965036977469784 4 0.03350327657481153 
+		5 0.14028246649191103
 		4 1 0.71485672761536911 2 0.060528380550458574 4 0.19781139645000567 
 		5 0.026803495384166626
-		4 1 0.7140663790433287 2 0.062564908837195302 4 0.19605937795485215 
-		5 0.027309334164623934
+		4 1 0.71406639061997945 2 0.062564904290561663 4 0.19605937879035157 
+		5 0.027309326299107393
 		4 1 0.71425335925802924 2 0.072792278190528234 4 0.18669797478026909 
 		5 0.026256387771173489
 		4 1 0.73639674195208316 2 0.078331903146265619 4 0.16079912468118254 
 		5 0.024472230220468759
-		4 1 0.75547250386376963 2 0.084110168010245262 4 0.13860897322393453 
-		5 0.021808354902050641
+		4 1 0.75547250737716853 2 0.084110167324116289 4 0.13860897273290473 
+		5 0.021808352565810405
 		4 1 0.79687520514184751 2 0.077899973411125339 4 0.10784615738538819 
 		5 0.017378664061638991
 		4 1 0.87985499380719701 2 0.048245219140238847 4 0.06143765116444147 
@@ -8302,8 +8303,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.01763743291849448
 		4 1 0.71405635199377504 2 0.12252563487566789 4 0.14423024427159103 
 		5 0.019187768858966014
-		4 1 0.71470875232595599 2 0.10467717648358212 4 0.15955348715914305 
-		5 0.021060584031318871
+		4 1 0.71470875355815022 2 0.10467717495966548 4 0.15955348805653069 
+		5 0.021060583425653506
 		4 1 0.71488063203535079 2 0.085511476565489603 4 0.1761858190207522 
 		5 0.023422072378407328
 		4 1 0.71417414846315364 2 0.070489151656349502 4 0.18938471725862172 
@@ -8326,22 +8327,22 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.016054523231549621
 		4 1 0.96441441774368286 2 0.017414588518677342 4 0.0022281844085756996 
 		5 0.015942809329064098
-		4 1 0.71330519884281096 2 0.13504552071199058 4 0.018130348437992942 
-		5 0.13351893200720544
+		4 1 0.71330518319887293 2 0.13504550366340368 4 0.018130359354654471 
+		5 0.1335189537830688
 		4 1 0.71428348807091258 2 0.12258491164499591 4 0.019105766162797036 
 		5 0.14402583412129452
 		4 1 0.71479581829781269 2 0.10500593890903434 4 0.021029053037420937 
 		5 0.15916918975573202
-		4 1 0.71465412968957309 2 0.086076972947319141 4 0.023557794927912736 
-		5 0.17571110243519508
-		4 1 0.71382812549257779 2 0.070953782670233709 4 0.026200986647133828 
-		5 0.18901710519005466
-		4 1 0.73835914299773042 2 0.057071124159661618 4 0.19541308398580259 
-		5 0.0091566488568053835
-		4 1 0.73732609116535719 2 0.059983001557312031 4 0.19326267251066456 
-		5 0.0094282347666663109
-		4 1 0.73609974542156931 2 0.071326379947745155 4 0.18339127599923263 
-		5 0.0091825986314530168
+		4 1 0.71465412964033947 2 0.086076972045906752 4 0.02355779508545924 
+		5 0.17571110322829467
+		4 1 0.71382812559384123 2 0.070953781942404676 4 0.026200986669720521 
+		5 0.18901710579403355
+		4 1 0.73835914415450654 2 0.057071125840584734 4 0.1954130834296097 
+		5 0.0091566465752990212
+		4 1 0.73732609285744666 2 0.059983002095253188 4 0.1932626727840891 
+		5 0.0094282322632111368
+		4 1 0.73609974568412195 2 0.071326380101358028 4 0.18339127606179847 
+		5 0.0091825981527217312
 		4 1 0.75184931712013892 2 0.078075920243054819 4 0.15986539122506255 
 		5 0.010209371411743596
 		4 1 0.77166490785348563 2 0.083328096817582104 4 0.13593651776376098 
@@ -8370,8 +8371,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.18351176452293466
 		4 1 0.75144035551344435 2 0.0783510860810889 4 0.010449951458349323 
 		5 0.15975860694711752
-		4 1 0.77123048166763453 2 0.083540966087763138 4 0.0092773339891558306 
-		5 0.13595121825544648
+		4 1 0.77123047372951847 2 0.083540963615196015 4 0.0092773418649850746 
+		5 0.13595122079030045
 		4 1 0.81323908631691288 2 0.075817792361835723 4 0.0073099605895307583 
 		5 0.10363316073172063
 		4 1 0.89469049055915228 2 0.0441184491000969 4 0.0044731388698078627 
@@ -8380,18 +8381,18 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		3 1 0.9794712633632684 2 0.010852840069617007 5 0.0096758965671146467
 		4 1 0.72818018361759407 2 0.13394348505853773 4 0.0081519733539322028 
 		5 0.12972435796993609
-		4 1 0.73044523465378508 2 0.12082522594778292 4 0.0081464120987583336 
-		5 0.14058312729967376
-		4 1 0.73293659568291147 2 0.10252646646459043 4 0.0083840210646934574 
-		5 0.15615291678780469
+		4 1 0.73044523826535701 2 0.12082518666529321 4 0.0081464149896017593 
+		5 0.14058316007974808
+		4 1 0.73293659877574313 2 0.10252641834106917 4 0.0083840249909111694 
+		5 0.15615295789227654
 		4 1 0.73511099403185476 2 0.083044209548096548 4 0.0088324511832785016 
 		5 0.17301234523677017
-		4 1 0.73630602728975414 2 0.067721340961642562 4 0.0094335252428215215 
-		5 0.18653910650578182
-		4 1 0.73605042368503215 2 0.069488360791174528 4 0.19032403924167574 
-		5 0.0041371762821175925
-		4 1 0.73533542925362183 2 0.072309612510666962 4 0.18818297788630262 
-		5 0.0041719803494087134
+		4 1 0.73630602763078989 2 0.067721339461728189 4 0.009433525182894472 
+		5 0.18653910772458748
+		4 1 0.73605042118096542 2 0.069488364478588444 4 0.19032403818142132 
+		5 0.0041371761590247268
+		4 1 0.7353354274862961 2 0.072309614967299582 4 0.18818297741212964 
+		5 0.0041719801342747845
 		4 1 0.73294110315396432 2 0.083845567612978789 4 0.1787941792290082 
 		5 0.0044191500040487068
 		4 1 0.74917688787229775 2 0.088492579476451852 4 0.15671768640855399 
@@ -8414,12 +8415,12 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.0055574240759940774
 		4 1 0.73356448790016082 2 0.07917754373882252 4 0.18241459709626584 
 		5 0.0048433712647508939
-		4 1 0.73665433704272831 2 0.06793590289853009 4 0.0039653703015335917 
-		5 0.19144438975720801
-		4 1 0.73590498417747285 2 0.070684084435624642 4 0.0040167319738676236 
-		5 0.18939419941303481
-		4 1 0.73264359202807994 2 0.084065891035312465 4 0.0045343790044530428 
-		5 0.1787561379321545
+		4 1 0.73665434952300735 2 0.067935874685285086 4 0.0039653728629726994 
+		5 0.19144440292873482
+		4 1 0.73590499651457231 2 0.070684054936133611 4 0.0040167341354726774 
+		5 0.18939421441382132
+		4 1 0.73264360272554496 2 0.084065868831300378 4 0.0045343809736453581 
+		5 0.17875614746950932
 		4 1 0.74855036587951485 2 0.088910549648219123 4 0.0057840571235120673 
 		5 0.15675502734875396
 		4 1 0.76743455488222256 2 0.093347269161383278 4 0.0057302852275133874 
@@ -8434,12 +8435,12 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.12717908899160224
 		4 1 0.72171640937905912 2 0.13276833911948546 4 0.0076257012172240663 
 		5 0.13788955028423133
-		4 1 0.72563979871235373 2 0.11470960779803435 4 0.0066953088328237194 
-		5 0.15295528465678826
-		4 1 0.72985679440604356 2 0.09533509360950379 4 0.0057241884906097515 
-		5 0.16908392349384294
-		4 1 0.73312756078308516 2 0.07996297862039517 4 0.0049794721739425327 
-		5 0.1819299884225771
+		4 1 0.72563981641177266 2 0.11470954838473654 4 0.0066953054791391705 
+		5 0.15295532972435172
+		4 1 0.72985681966048366 2 0.095335017352054657 4 0.0057241854403209721 
+		5 0.16908397754714075
+		4 1 0.73312758655783239 2 0.079962909372506621 4 0.0049794690787933523 
+		5 0.18193003499086755
 		4 1 0.7191473172024353 2 0.090897617467516012 4 0.18501751701095448 
 		5 0.0049375483190942154
 		4 1 0.71934229830164365 2 0.092770868151793667 4 0.18315529580683959 
@@ -8448,8 +8449,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.0055980337267399812
 		4 1 0.73279657241042029 2 0.10417079312454547 4 0.15608066348724919 
 		5 0.0069519709777851341
-		4 1 0.7514546563944936 2 0.10688623003151036 4 0.13392295251136818 
-		5 0.0077361610626278804
+		4 1 0.75145465398920264 2 0.10688623153987487 4 0.13392295277353791 
+		5 0.0077361616973845278
 		4 1 0.79254290522214543 2 0.096206099969343789 4 0.10378886518373048 
 		5 0.0074621296247802671
 		4 1 0.87344611684024909 2 0.060432248424777603 4 0.061053403809843698 
@@ -8468,12 +8469,12 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.0085257598438865222
 		4 1 0.71549074079268205 2 0.099574591359486694 4 0.17842093594173311 
 		5 0.0065137319060983205
-		4 1 0.71933589102833451 2 0.089756616173844936 4 0.0047483903493366047 
-		5 0.18615910244848399
-		4 1 0.71940122935955519 2 0.091661579048330361 4 0.0045601111081090698 
-		5 0.18437708048400536
-		4 1 0.71566305295825894 2 0.10308945662452162 4 0.0057302616053042021 
-		5 0.17551722881191525
+		4 1 0.71933593051012135 2 0.089756569823442114 4 0.0047483862645139822 
+		5 0.18615911340192262
+		4 1 0.71940126497512946 2 0.091661534930914723 4 0.0045601073652421116 
+		5 0.18437709272871367
+		4 1 0.71566307916213134 2 0.10308942946613907 4 0.005730258148319403 
+		5 0.17551723322341026
 		4 1 0.73089924127568484 2 0.10437058027587529 4 0.00708719268589809 
 		5 0.15764298576254188
 		4 1 0.74975995527124117 2 0.10717345987750801 4 0.0079215540260954131 
@@ -8490,15 +8491,15 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		5 0.12640690454426295
 		4 1 0.70217118702879511 2 0.14724631516929326 4 0.013304989663966971 
 		5 0.13727750813794468
-		4 1 0.70577300116192432 2 0.13127445444278585 4 0.011138953980822212 
-		5 0.15181359041446757
-		4 1 0.71030348609513905 2 0.1139825449445652 4 0.0087151536150452975 
-		5 0.16699881534525055
-		4 1 0.7142874510827939 2 0.099956102008824932 4 0.0066396312172281365 
-		5 0.17911681569115309
-		2 1 0.99346644049859534 5 0.0065335595014046873
-		2 1 0.99567384105975787 5 0.004326158940242123
-		2 1 0.99273639845068584 5 0.0072636015493141495
+		4 1 0.70577302205136161 2 0.13127439612355224 4 0.011138944624339713 
+		5 0.15181363720074639
+		4 1 0.71030354988483813 2 0.11398244375006868 4 0.0087151387714285728 
+		5 0.16699886759366467
+		4 1 0.71428751765221132 2 0.099956006795011584 4 0.0066396188630783778 
+		5 0.17911685668969868
+		2 1 0.99350223837435014 5 0.0064977616256498101
+		2 1 0.99568079220471783 5 0.0043192077952821381
+		2 1 0.99275020793642132 5 0.0072497920635786767
 		2 1 0.99774447221758256 5 0.0022555277824174345
 		2 1 0.99866438092308163 5 0.0013356190769184544
 		1 1 1
@@ -8507,10 +8508,10 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		1 1 1
 		2 1 0.99701863851151351 4 0.0029813614884865386
 		2 1 0.99864560870773678 4 0.0013543912922632086
-		2 1 0.99674958952326398 4 0.0032504104767360621
-		2 1 0.99322544681657676 4 0.0067745531834232471
-		2 1 0.99179595214332972 4 0.0082040478566703257
-		2 1 0.99565957930648163 4 0.0043404206935183116
+		2 1 0.99675132014999457 4 0.0032486798500054332
+		2 1 0.99324942887692003 4 0.0067505711230799979
+		2 1 0.99188979769718599 4 0.0081102023028140294
+		2 1 0.9956672695164801 4 0.0043327304835198872
 		1 1 1
 		1 1 1
 		1 1 1
@@ -8570,24 +8571,24 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		1 1 1
 		2 1 0.99749736710448178 5 0.0025026328955182167
 		2 1 0.99636452486709237 5 0.003635475132907628
-		2 1 0.99105774434850391 5 0.0089422556514960859
-		2 1 0.99389322937316793 5 0.0061067706268320742
+		2 1 0.99114515209774845 5 0.0088548479022516127
+		2 1 0.99391212743696034 5 0.0060878725630397115
 		2 1 0.9979733738925719 5 0.0020266261074281329
 		1 1 1
 		1 1 1
 		2 1 0.99770619741397659 4 0.0022938025860233979
-		2 1 0.99498746828932405 4 0.0050125317106759259
-		2 1 0.99352752615891571 4 0.0064724738410843292
+		2 1 0.99500215343852605 4 0.0049978465614740186
+		2 1 0.99357313430965233 4 0.0064268656903477134
 		2 1 0.99767101430353911 4 0.0023289856964608812
 		2 1 0.99885454877334168 4 0.0011454512266583573
-		2 1 0.9952918340431347 4 0.0047081659568653884
-		2 1 0.99645596443351703 4 0.0035440355664829422
-		2 1 0.99768685688320746 4 0.0023131431167925814
+		2 1 0.99529959218409025 4 0.0047004078159099396
+		2 1 0.99646754133386095 4 0.0035324586661389448
+		2 1 0.99768884257268275 4 0.0023111574273172075
 		2 1 0.99867827327211767 4 0.0013217267278823499
 		1 1 1
-		2 1 0.99256255314638608 4 0.0074374468536138744
-		2 1 0.99431199237280732 4 0.0056880076271926556
-		2 1 0.99618514353400656 4 0.0038148564659934766
+		2 1 0.99258886123023859 4 0.0074111387697615144
+		2 1 0.99432923132410844 4 0.0056707686758915073
+		2 1 0.99618681689844391 4 0.0038131831015561762
 		2 1 0.99780160568539633 4 0.0021983943146036819
 		2 1 0.99889072465272777 4 0.0011092753472723056
 		1 1 1
@@ -8744,7 +8745,7 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		2 1 0.99850897897186441 2 0.0014910210281356816
 		2 1 0.99857801757079412 2 0.0014219824292058827
 		2 1 0.99563151424967644 5 0.0043684857503236444
-		2 1 0.99624153069061872 5 0.003758469309381281
+		2 1 0.99624387558667871 5 0.003756124413321358
 		2 1 0.99728818630911198 5 0.0027118136908880694
 		2 1 0.99832746814469209 5 0.0016725318553078945
 		1 1 1
@@ -8762,8 +8763,8 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		1 1 1
 		1 1 1
 		1 1 1
-		2 1 0.99215397180608289 5 0.0078460281939171216
-		2 1 0.9945442800087384 5 0.0054557199912615749
+		2 1 0.99217503110173366 5 0.0078249688982664004
+		2 1 0.99454927574863305 5 0.0054507242513668732
 		2 1 0.9967575330405557 5 0.0032424669594443771
 		2 1 0.99833857844078744 5 0.0016614215592125981
 		1 1 1
@@ -8780,10 +8781,10 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		1 1 1
 		1 1 1
 		1 1 1
-		2 1 0.9911170833586217 5 0.0088829166413783474
-		2 1 0.99076483606793064 5 0.0092351639320694141
-		2 1 0.99583621942905187 5 0.0041637805709481644
-		2 1 0.99681697389383217 5 0.0031830261061678096
+		2 1 0.99113217688168276 5 0.0088678231183172748
+		2 1 0.99079588483306957 5 0.0092041151669305325
+		2 1 0.9958400560495323 5 0.0041599439504677992
+		2 1 0.99682763930835105 5 0.0031723606916489221
 		2 1 0.99833536497184872 5 0.0016646350281513029
 		2 1 0.9977642068334841 5 0.0022357931665158946
 		2 1 0.99893634257678554 5 0.0010636574232144613
@@ -8794,14 +8795,14 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		1 1 1
 		1 1 1
 		1 1 1
-		2 1 0.99525738779470341 4 0.0047426122052966393
-		2 1 0.99628019723328354 4 0.0037198027667164498
-		2 1 0.99476931840968685 4 0.0052306815903131673
-		2 1 0.99369950311362676 4 0.006300496886373276
-		2 1 0.99282178592068016 4 0.0071782140793199131
-		2 1 0.99416392876422788 4 0.0058360712357721466
-		2 1 0.99375870265660127 4 0.0062412973433988014
-		2 1 0.992792166145682 4 0.0072078338543180116
+		2 1 0.99527399425217355 4 0.0047260057478264996
+		2 1 0.99630927842378447 4 0.0036907215762154938
+		2 1 0.99480696302999028 4 0.0051930369700097729
+		2 1 0.99372717619538731 4 0.0062728238046128497
+		2 1 0.99286158777613742 4 0.0071384122238627289
+		2 1 0.99420460152859724 4 0.0057953984714028363
+		2 1 0.99383352031425198 4 0.0061664796857480789
+		2 1 0.99284250046308875 4 0.0071574995369112562
 		1 1 1
 		1 1 1
 		1 1 1
@@ -8910,27 +8911,27 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		1 1 1
 		1 1 1
 		1 1 1
-		2 1 0.99767333088780852 4 0.0023266691121915104
-		2 1 0.99671384564587528 4 0.0032861543541247416
+		2 1 0.9976825579538775 4 0.0023174420461225509
+		2 1 0.99672302894861131 4 0.0032769710513886824
 		1 1 1
 		2 1 0.99856329434377411 4 0.0014367056562258642
 		1 1 1
 		1 1 1
 		1 1 1
 		1 1 1
-		2 1 0.99798499711027056 5 0.0020150028897294317
+		2 1 0.99799250162037656 5 0.0020074983796233843
 		2 1 0.99887798707457576 5 0.0011220129254242801
-		2 1 0.99487044480079978 5 0.0051295551992002865
-		2 1 0.99638387137409701 5 0.0036161286259029459
-		2 1 0.99262461607154617 5 0.0073753839284538547
-		2 1 0.99461934229998661 5 0.0053806577000134557
-		2 1 0.99584577831951215 4 0.0041542216804878176
-		2 1 0.99617832522588712 4 0.0038216747741128452
+		2 1 0.99488961959455369 5 0.005110380405446353
+		2 1 0.99640688613542638 5 0.0035931138645736663
+		2 1 0.99267057211170906 5 0.007329427888291073
+		2 1 0.99465798297170416 5 0.0053420170282958476
+		2 1 0.99586494031063622 4 0.0041350596893637388
+		2 1 0.99618713011681936 4 0.0038128698831806336
 		2 1 0.99763030831978283 4 0.0023696916802172195
 		2 1 0.99779301914228291 4 0.002206980857717083
 		2 1 0.99876508964423305 4 0.0012349103557669724
 		2 1 0.99882914360030672 4 0.0011708563996932397
-		2 1 0.99770018474672884 4 0.0022998152532712089
+		2 1 0.99770139447186279 4 0.0022986055281373013
 		2 1 0.99711888490138623 4 0.0028811150986137839
 		1 1 1
 		1 1 1
@@ -9047,10 +9048,10 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		2 1 0.99873242025723497 2 0.0012675797427649982
 		2 1 0.99866211927665005 2 0.0013378807233499713
 		2 1 0.99867925563784543 2 0.0013207443621545856
-		2 1 0.99343019157433443 5 0.0065698084256655288
-		2 1 0.99397859620996787 5 0.006021403790032161
-		2 1 0.99194525373523379 5 0.0080547462647662625
-		2 1 0.99657096363911202 5 0.0034290363608879778
+		2 1 0.99346000240322407 5 0.0065399975967759113
+		2 1 0.99403867401328805 5 0.0059613259867119196
+		2 1 0.99205930766623074 5 0.0079406923337692701
+		2 1 0.99657347821071185 5 0.0034265217892881306
 		2 1 0.99827195665241863 5 0.0017280433475814038
 		1 1 1
 		1 1 1
@@ -9066,25 +9067,25 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 		1 1 1
 		1 1 1
 		1 1 1
-		2 1 0.9918229672728347 5 0.0081770327271653374
-		2 1 0.99151103376110405 5 0.0084889662388959834;
+		2 1 0.99184449914711514 5 0.0081555008528849237
+		2 1 0.99154271136122385 5 0.0084572886387761694;
 	setAttr -s 6 ".pm";
 	setAttr ".pm[0]" -type "matrix" 1 -0 0 -0 -0 1 -0 0 0 -0 1 -0 -0 0 -0 1;
 	setAttr ".pm[1]" -type "matrix" 4.1188918503045364e-15 -9.3952536214850187e-16 1 -0
 		 0.9619218513014629 -0.27332462748308345 -4.2245129778242103e-15 0 0.27332462748308362 0.9619218513014629 -1.6161678164216271e-16 -0
-		 -107.80647852777626 30.632598213670164 4.7345828251840786e-13 1;
+		 -95.966560397816352 27.268352762833324 4.2146041207943353e-13 1;
 	setAttr ".pm[2]" -type "matrix" 4.2188474935755956e-15 2.2204460492502596e-16 1 -0
 		 1 -1.2767564783189312e-15 -4.2245129778242103e-15 0 1.4432899320127033e-15 1.0000000000000002 -1.6161678164216271e-16 -0
-		 -122.04480068447042 -2.8331318869329332 4.7164004874067227e-13 1;
+		 -109.73619358302999 -2.8331318869329492 4.1964217830169789e-13 1;
 	setAttr ".pm[3]" -type "matrix" 4.2188474935755925e-15 2.2204460492502581e-16 1 -0
 		 0.99999999999999933 -1.2767564783189304e-15 -4.2245129778242103e-15 0 1.4432899320127023e-15 0.99999999999999956 -1.6161678164216271e-16 -0
-		 -131.32256762744822 -2.8331318869329234 4.707622214473995e-13 1;
+		 -119.01396052600781 -2.8331318869329394 4.1876435100842507e-13 1;
 	setAttr ".pm[4]" -type "matrix" -0.11925037999825434 0.1056486388960944 -0.9872272848587984 0
 		 -0.99110228618215335 0.046543816051895108 0.12469936452058353 0 0.059123643280687199 0.99331366560957512 0.099158239791194466 -0
-		 105.91531614999842 -3.939267338450593 -23.691134941250734 1;
+		 93.716227512042906 -3.3663777936660995 -22.156259457567572 1;
 	setAttr ".pm[5]" -type "matrix" -0.11925039696748321 0.1056412871885658 -0.98722806952813069 -0
 		 0.9911022837119472 -0.0465447501545928 -0.12469903549751352 0 -0.059123650462917648 -0.99331440373840729 -0.099150841054169797 0
-		 -105.91578689389146 3.9394679737775973 23.691152438634468 1;
+		 -93.716698286340744 3.3665669314900049 22.156281004767003 1;
 	setAttr ".gm" -type "matrix" 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1;
 	setAttr -s 6 ".ma";
 	setAttr -s 6 ".dpf[0:5]"  4 4 4 4 4 4;
@@ -9095,35 +9096,48 @@ createNode skinCluster -n "DETALES_Trusy_DETALES_skinCluster";
 	setAttr -s 6 ".ifcl";
 	setAttr -s 6 ".ifcl";
 createNode phong -n "skeldarTexture_PlayerMale_Details";
-	rename -uid "9D611F87-4F6D-5662-B355-CC8FB5433858";
+	rename -uid "29702865-422F-E572-2A66-738302A93235";
 	addAttr -ci true -sn "skeldarTexture" -ln "skeldarTexture" -dt "string";
 	setAttr ".dc" 1;
 	setAttr ".sc" -type "float3" 0.2 0.2 0.2 ;
 	setAttr ".rfl" 0;
 	setAttr ".skeldarTexture" -type "string" "PlayerMale/PlayerMale_Details_Color.jpg";
 createNode file -n "PlayerMale_Details_color";
-	rename -uid "CD646937-4E20-631C-74A5-5CA3659E3356";
+	rename -uid "0F9D0246-4D36-C933-2230-6996AE52AD95";
 	addAttr -ci true -sn "skeldarAssetImage" -ln "skeldarAssetImage" -dt "string";
 	setAttr ".ftn" -type "string" "PlayerMale/PlayerMale_Details_Color.jpg";
 	setAttr ".cs" -type "string" "sRGB";
 	setAttr ".ifr" yes;
 	setAttr ".skeldarAssetImage" -type "string" "PlayerMale/PlayerMale_Details_Color.jpg";
 createNode place2dTexture -n "PlayerMale_Details_color_place2d";
-	rename -uid "8DAC5238-4AD3-E664-5935-E28130592788";
+	rename -uid "8BE21268-44E5-19A8-84EB-5AA1629F0E81";
 createNode shadingEngine -n "skeldarTexture_PlayerMale_DetailsSG";
-	rename -uid "767E1FA2-4A32-F40B-31F5-8E9B37D99240";
+	rename -uid "C1DBA9DC-479C-AFB5-1E9A-30A641DF80E8";
 	setAttr ".ihi" 0;
 	setAttr ".ro" yes;
 createNode materialInfo -n "materialInfo1";
-	rename -uid "FB5AE531-439F-7745-B61D-9EB070BD63AA";
+	rename -uid "5AB7E5C1-4A7F-6D87-2252-09BE8508A0BA";
+createNode file -n "PlayerMale_Details_normal";
+	rename -uid "DDD02A60-4828-470F-B7A0-F1BCA662512B";
+	addAttr -ci true -sn "skeldarAssetImage" -ln "skeldarAssetImage" -dt "string";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "PlayerMale/PlayerMale_Details_Normal.jpg";
+	setAttr ".cs" -type "string" "Raw";
+	setAttr ".ifr" yes;
+	setAttr ".skeldarAssetImage" -type "string" "PlayerMale/PlayerMale_Details_Normal.jpg";
+createNode place2dTexture -n "PlayerMale_Details_normal_place2d";
+	rename -uid "C24E8E5A-41E2-2E1A-22E5-5AA7A38D705D";
+createNode bump2d -n "PlayerMale_Details_bump";
+	rename -uid "87E41A33-472E-04DD-57F3-14B452D866C9";
+	setAttr ".bi" 1;
 createNode dagPose -n "bindPose1";
-	rename -uid "6B194D2B-4B1E-1D64-E2A7-D09D7A680974";
+	rename -uid "D4B32C57-43D4-7D01-A4E1-CDAAEEFCA601";
 	setAttr -s 59 ".wm";
 	setAttr -s 59 ".xm";
 	setAttr ".xm[0]" -type "matrix" "xform" 1 1 1 6.123233995736766e-17 -0 0 0 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
 	setAttr ".xm[1]" -type "matrix" "xform" 1 1 1 4.9303806576313238e-32 -2.9582283945787943e-31
-		 -5.5511151231257827e-17 0 0 112.07405090332031 -8.3266726846886741e-15 0 0 0 0
+		 -5.5511151231257827e-17 0 0 99.765443801879883 -8.3266726846886741e-15 0 0 0 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.56420843388837416 0.42622628160312698 0.56420843388837227 0.42622628160312931 1
 		 1 1 yes;
 	setAttr ".xm[2]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999989 1 6.1234333379870328e-18
@@ -9162,83 +9176,83 @@ createNode dagPose -n "bindPose1";
 		 0 0 0 0 0 0 0 0 0 0 0 1 -0.061017226905453373 0.81967785183736219 0.042281767957663925 0.56799416310947259 1.0000000000000002
 		 1.0000000000000002 1 yes;
 	setAttr ".xm[12]" -type "matrix" "xform" 1 0.99999999999999933 0.99999999999999944 0.11685837947310791
-		 -0.0029880343416068544 6.1162827771798109e-05 5 9.5387363433837979 5.9674487573602164e-15
-		 -4.4408920985006262e-13 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0063802594652133541 0.1859597609686221 0.033690902876535027 0.98195884977580061 1.0000000000000011
+		 -0.0029880343416068544 6.1162827771798109e-05 5 9.5387363433837891 6.8001160258290838e-15
+		 -4.2632564145606011e-13 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0063802594652133541 0.1859597609686221 0.033690902876535027 0.98195884977580061 1.0000000000000011
 		 1.0000000000000004 1 yes;
 	setAttr ".xm[13]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999978
 		 1 -0.0409677769975254 0.032000724770995054 0.0027132971197458442 5 24.421575069427508
-		 -4.4408920985006262e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.0022783147141212361 -0.012483703424261146 0.11168103000685542 0.99366307869794901 1
+		 0 1.7763568394002505e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.0022783147141212361 -0.012483703424261146 0.11168103000685542 0.99366307869794901 1
 		 1.0000000000000007 1.0000000000000007 yes;
 	setAttr ".xm[14]" -type "matrix" "xform" 1.0000000000000004 0.99999999999999944 1 -0.064733970965993981
-		 0.029515012253434478 -0.014396412052170288 1 23.316671848297091 0 3.5527136788005009e-14 0
-		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.056322582856556364 0.0962258758097079 0.2334325254700915 0.96595942126865553 1.0000000000000004
+		 0.029515012253434478 -0.014396412052170288 1 23.316671848297112 -8.8817841970012523e-15
+		 1.7763568394002505e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.056322582856556364 0.0962258758097079 0.2334325254700915 0.96595942126865553 1.0000000000000004
 		 1.0000000000000002 1 yes;
 	setAttr ".xm[15]" -type "matrix" "xform" 0.99999999999999978 0.99999999999999967
-		 0.99999999999999989 -1.457167719820517e-16 -3.0531133177191815e-16 3.0357660829594124e-16 5 12.008503675460833
-		 -6.4407342672348022 4.2931666970252991 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.026216806510552335 -0.050311256716215939 -0.28193735274555282 0.95775403190529718 0.99999999999999956
+		 0.99999999999999989 -1.457167719820517e-16 -3.0531133177191815e-16 3.0357660829594124e-16 5 12.008503675460819
+		 -6.4407342672347934 4.2931666970253168 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.026216806510552335 -0.050311256716215939 -0.28193735274555282 0.95775403190529718 0.99999999999999956
 		 1.0000000000000007 1 yes;
 	setAttr ".xm[16]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999956
-		 0.99999999999999989 1.353084311261909e-16 1.6653345369377353e-16 3.2688695500437959e-16 5 4.7029232978820756
-		 -1.1102230246251565e-14 -1.7763568394002505e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		 0.99999999999999989 1.353084311261909e-16 1.6653345369377353e-16 3.2688695500437959e-16 5 4.7029232978820712
+		 -6.6613381477509392e-15 -3.5527136788005009e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0.006050432326601643 0.030424968697145449 0.0022101621909558357 0.99951629738165271 1.0000000000000002
 		 1.0000000000000004 1.0000000000000002 yes;
 	setAttr ".xm[17]" -type "matrix" "xform" 0.99999999999999956 0.99999999999999978
 		 1 -2.8845777871878607e-17 -1.0947521348649614e-17 3.0531133177191805e-16 5 3.1936374306678861
-		 4.4408920985006262e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
-		 1.0000000000000004 1.0000000000000002 yes;
+		 4.4408920985006262e-15 3.5527136788005009e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 1.0000000000000004 1.0000000000000004 1.0000000000000002 yes;
 	setAttr ".xm[18]" -type "matrix" "xform" 1 0.99999999999999978 0.99999999999999978 -1.6653345369377356e-16
-		 -2.7755575615628918e-16 -1.1796119636642296e-16 5 9.0063190460205256 0 -3.5527136788005009e-14 0
+		 -2.7755575615628918e-16 -1.1796119636642296e-16 5 9.0063190460205078 0 -3.5527136788005009e-14 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.094957056318888761 0.11843769905865642 -0.089683804562226105 0.9843335227940716 0.99999999999999956
 		 1.0000000000000007 1 yes;
 	setAttr ".xm[19]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999989
 		 0.99999999999999989 -5.2735593669694965e-16 -4.8572257327350589e-16 -2.57389595748059e-16 5 4.1621896624565125
-		 -1.7763568394002505e-14 -1.7763568394002505e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		 8.8817841970012523e-15 -1.7763568394002505e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		-0.0097247327390786575 -0.016513245113195973 -0.052689303581768196 0.99842705271694898 1
 		 1.0000000000000002 1.0000000000000002 yes;
 	setAttr ".xm[20]" -type "matrix" "xform" 1.0000000000000004 0.99999999999999989 1 -1.542995963861134e-16
-		 -2.4527999603768486e-16 -3.3306690738754706e-16 5 3.3067071437835782 -1.7763568394002505e-14
+		 -2.4527999603768486e-16 -3.3306690738754706e-16 5 3.3067071437835605 -1.7763568394002505e-14
 		 1.7763568394002505e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000002 1.0000000000000002 yes;
 	setAttr ".xm[21]" -type "matrix" "xform" 1 0.99999999999999989 1.0000000000000002 1.3682631416767068e-16
-		 -1.9428902930940235e-16 4.9222778630841914e-17 5 9.9627298116684102 -8.5646259784698486
-		 4.2931666970252813 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.02689894819630902 -0.065866666904061344 -0.36900933798066821 0.92669851476084208 0.99999999999999956
+		 -1.9428902930940235e-16 4.9222778630841914e-17 5 9.9627298116683995 -8.5646259784698486
+		 4.2931666970252991 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.02689894819630902 -0.065866666904061344 -0.36900933798066821 0.92669851476084208 0.99999999999999956
 		 1.0000000000000007 1 yes;
 	setAttr ".xm[22]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999956
-		 1.0000000000000002 -3.0173039410828184e-16 -4.4181238528784316e-16 3.9571243339603395e-16 5 5.3308868408203214
-		 1.5543122344752192e-14 -1.7763568394002505e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		 1.0000000000000002 -3.0173039410828184e-16 -4.4181238528784316e-16 3.9571243339603395e-16 5 5.3308868408203036
+		 1.8873791418627661e-14 -3.5527136788005009e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		-1.0587911840678754e-22 -0.00041861373990304397 -0.0010278528216005065 0.99999938414036738 1
 		 1.0000000000000002 0.99999999999999978 yes;
 	setAttr ".xm[23]" -type "matrix" "xform" 1 0.99999999999999944 1.0000000000000002 -2.3428931321052241e-18
-		 -4.2851715762439245e-16 3.9811903773667713e-16 5 2.6310154795646534 -4.7739590058881731e-14
-		 1.7763568394002505e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
-		 1.0000000000000004 0.99999999999999978 yes;
+		 -4.2851715762439245e-16 3.9811903773667713e-16 5 2.6310154795646712 -4.7739590058881731e-14
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002 1.0000000000000004
+		 0.99999999999999978 yes;
 	setAttr ".xm[24]" -type "matrix" "xform" 1 0.99999999999999967 1.0000000000000002 2.8839777788114449e-17
-		 -4.6317116808580749e-16 8.5770556238970465e-17 5 8.1208348274231223 -10.422719717025757
-		 4.3086183071136297 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0017162031248815286 0.0052784567475720606 -0.43704027986927935 0.89942480859323637 0.99999999999999956
+		 -4.6317116808580749e-16 8.5770556238970465e-17 5 8.1208348274231099 -10.422719717025757
+		 4.3086183071136475 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0017162031248815286 0.0052784567475720606 -0.43704027986927935 0.89942480859323637 0.99999999999999956
 		 1.0000000000000007 1 yes;
 	setAttr ".xm[25]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999967
-		 0.99999999999999989 3.191891195797327e-16 -3.3306690738754681e-16 4.6187012547882499e-16 5 3.1625097990035922
-		 -8.8817841970012523e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0098741654427602701 -0.058458564122046919 -0.029313276450647966 0.99781051756399375 1
+		 0.99999999999999989 3.191891195797327e-16 -3.3306690738754681e-16 4.6187012547882499e-16 5 3.16250979900361
+		 1.1102230246251565e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0098741654427602701 -0.058458564122046919 -0.029313276450647966 0.99781051756399375 1
 		 1.0000000000000004 0.99999999999999978 yes;
 	setAttr ".xm[26]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999956
-		 1 9.5647268597068279e-17 -5.0316605521946739e-16 4.9960036108132054e-16 5 1.9695955514907926
-		 -5.5511151231257827e-16 1.7763568394002505e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
-		0 0 0 1 1.0000000000000004 1.0000000000000004 1.0000000000000002 yes;
+		 1 9.5647268597068279e-17 -5.0316605521946739e-16 4.9960036108132054e-16 5 1.9695955514907659
+		 -3.8857805861880479e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
+		 1.0000000000000004 1.0000000000000002 yes;
 	setAttr ".xm[27]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999956
-		 1.0000000000000002 -1.0061396160665481e-16 -2.0816681711721685e-16 5.4643789493269399e-17 5 13.401539325714129
-		 -3.6557117104530334 3.4102791547775269 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.024542642740146149 -0.041156228807285748 -0.22669419529170542 0.97278649524895133 0.99999999999999956
+		 1.0000000000000002 -1.0061396160665481e-16 -2.0816681711721685e-16 5.4643789493269399e-17 5 13.401539325714111
+		 -3.6557117104530334 3.4102791547775446 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.024542642740146149 -0.041156228807285748 -0.22669419529170542 0.97278649524895133 0.99999999999999956
 		 1.0000000000000007 1 yes;
 	setAttr ".xm[28]" -type "matrix" "xform" 1.0000000000000002 0.99999999999999956 1.0000000000000002 6.7654215563095464e-17
-		 -3.4694469519536123e-17 1.1373280789372939e-16 5 3.9365431666374295 -8.8817841970012523e-15
+		 -3.4694469519536123e-17 1.1373280789372939e-16 5 3.9365431666374207 1.3322676295501878e-14
 		 -1.7763568394002505e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0047959654899479938 0.015443526562426001 -0.0076586595638339933 0.99983990775324627 1.0000000000000004
 		 1.0000000000000004 0.99999999999999978 yes;
 	setAttr ".xm[29]" -type "matrix" "xform" 1 0.99999999999999956 1.0000000000000007 -1.3478039090979334e-17
-		 -1.9050513452721407e-17 1.6653345369377346e-16 5 3.2554435729980469 8.8817841970012523e-15
-		 7.1054273576010019e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
-		 1.0000000000000004 0.99999999999999978 yes;
-	setAttr ".xm[30]" -type "matrix" "xform" 1.0000000232459021 1.0000000650859069 0.99999968520379745 0
-		 0 0 0 9.994679862900675 -3.852754600389062 -0.15662266085003296 0 0 0 0 0 0 0
-		 0 0 0 0 0 0 0 0 0 0 0 1 0.10430076736727835 0.78376387665964797 0.56819273560237438 0.228018750936688 1
+		 -1.9050513452721407e-17 1.6653345369377346e-16 5 3.2554435729980513 0 7.1054273576010019e-14 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 1.0000000000000004
+		 0.99999999999999978 yes;
+	setAttr ".xm[30]" -type "matrix" "xform" 1.0000000232459019 1.0000000650859069 0.99999968520379734 0
+		 0 0 0 9.994679862900707 -3.8527546003890834 -0.15662266085001875 0 0 0 0 0 0 0
+		 0 0 0 0 0 0 0 0 0 0 0 1 0.10430076736727781 0.78376387665964831 0.56819273560237371 0.2280187509366885 1
 		 1 1 yes;
 	setAttr ".xm[31]" -type "matrix" "xform" 0.99999999999999978 0.99999999999999956
 		 1 0 0 0 2 13.996021747589111 -0.8410218358039856 9.1115599870681763 0 0 0 0
@@ -9250,111 +9264,111 @@ createNode dagPose -n "bindPose1";
 		0.006380259465209163 0.18595976096862177 0.033690902876535242 0.98195884977580072 1.0000000000000002
 		 1.0000000000000004 1 yes;
 	setAttr ".xm[33]" -type "matrix" "xform" 0.99999999999999867 0.99999999999999911
-		 0.99999999999999878 -0.043609200701634793 0.032597161214732835 0.0028061534014747229 5 -24.421572685241593
-		 -3.49637057084351e-07 -3.0027522317510602e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		 0.99999999999999878 -0.043609200701634793 0.032597161214732835 0.0028061534014747229 5 -24.42157268524161
+		 -3.4963705930479705e-07 -3.0027522317510602e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		-0.0022783147141573219 -0.012483703424265968 0.11168103000685486 0.9936630786979489 1.0000000000000009
 		 1.0000000000000007 1.0000000000000011 yes;
 	setAttr ".xm[34]" -type "matrix" "xform" 1 0.99999999999999944 0.999999999999999 -0.06249332380821758
-		 0.02801058398431713 -0.013899859882597383 1 -23.316864967346199 5.421487458523444e-05
-		 0.00021865778764507127 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.056322582856594222 0.096225875809698741 0.23343252547009555 0.96595942126865342 1.0000000000000013
+		 0.02801058398431713 -0.013899859882597383 1 -23.316864967346184 5.4214874580793548e-05
+		 0.0002186577876273077 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.056322582856594222 0.096225875809698741 0.23343252547009555 0.96595942126865342 1.0000000000000013
 		 1.0000000000000009 1.0000000000000013 yes;
 	setAttr ".xm[35]" -type "matrix" "xform" 0.99999999999999889 0.99999999999999967
 		 0.99999999999999911 -4.649058915617845e-16 -1.0963452368173421e-15 -1.5699247457590154e-16 5 -12.008326053619388
-		 6.4405816793441684 -4.2932984232902882 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.026216806510552339 -0.050311256716216037 -0.28193735274555276 0.95775403190529718 1
+		 6.4405816793441595 -4.2932984232902882 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.026216806510552339 -0.050311256716216037 -0.28193735274555276 0.95775403190529718 1
 		 1.0000000000000007 1.0000000000000011 yes;
 	setAttr ".xm[36]" -type "matrix" "xform" 0.999999999999999 0.99999999999999989 0.99999999999999911 -5.134781488891348e-16
-		 -1.2420620087993939e-15 2.5912431922402912e-17 5 -4.7031080722808838 1.4545956905642754e-05
-		 0.00016141055308338537 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0060504323266108084 0.030424968697145487 0.0022101621909553816 0.99951629738165271 1.0000000000000011
+		 -1.2420620087993939e-15 2.5912431922402912e-17 5 -4.7031080722808793 1.454595691896543e-05
+		 0.0001614105531189125 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0060504323266108084 0.030424968697145487 0.0022101621909553816 0.99951629738165271 1.0000000000000011
 		 1.0000000000000004 1.0000000000000009 yes;
 	setAttr ".xm[37]" -type "matrix" "xform" 0.99999999999999944 0.99999999999999978
-		 0.99999999999999889 0 0 0 5 -3.1931820511817932 -6.419571946025826e-05 -0.00046909884984458472 0
+		 0.99999999999999889 0 0 0 5 -3.193182051181811 -6.419571946025826e-05 -0.00046909884982682115 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000011 1.0000000000000002
 		 1.0000000000000009 yes;
 	setAttr ".xm[38]" -type "matrix" "xform" 0.99999999999999967 1 0.99999999999999845 -6.9388939039072303e-16
-		 -8.6042284408449612e-16 -2.2898349882893913e-16 5 -9.0060055255889928 -0.00032784075301606208
+		 -8.6042284408449612e-16 -2.2898349882893913e-16 5 -9.0060055255890035 -0.00032784075302494387
 		 -0.00038749552913941443 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.094957056318888483 0.11843769905865649 -0.089683804562226063 0.9843335227940716 1
 		 1.0000000000000007 1.0000000000000011 yes;
 	setAttr ".xm[39]" -type "matrix" "xform" 0.99999999999999978 0.99999999999999989
-		 0.99999999999999889 -4.5102810375396984e-16 -9.2287288921966137e-16 -6.125742274543142e-17 5 -4.1624963283538907
-		 0.00028376953196129762 0.00018711185475694947 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		 0.99999999999999889 -4.5102810375396984e-16 -9.2287288921966137e-16 -6.125742274543142e-17 5 -4.1624963283538818
+		 0.00028376953198794297 0.0001871118547391859 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		-0.0097247327390871888 -0.016513245113195293 -0.052689303581767891 0.99842705271694909 1.0000000000000004
 		 1 1.0000000000000016 yes;
 	setAttr ".xm[40]" -type "matrix" "xform" 1 0.99999999999999967 0.99999999999999911 0
-		 0 0 5 -3.3067491650581537 1.7524671438451378e-05 9.562997504986015e-08 0 0 0 0
+		 0 0 5 -3.306749165058136 1.752467142068781e-05 9.562997504986015e-08 0 0 0 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002 1.0000000000000002 1.0000000000000011 yes;
 	setAttr ".xm[41]" -type "matrix" "xform" 0.99999999999999944 0.99999999999999922
-		 0.99999999999999933 -2.7408630920433552e-16 -9.1593399531575395e-16 -2.4475864043860512e-17 5 -9.9625569581985509
-		 8.5644692182540894 -4.2932984232902882 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.026898948196306359 -0.065866666904062426 -0.3690093379806681 0.92669851476084197 1
+		 0.99999999999999933 -2.7408630920433552e-16 -9.1593399531575395e-16 -2.4475864043860512e-17 5 -9.9625569581985651
+		 8.5644692182540805 -4.2932984232902882 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.026898948196306359 -0.065866666904062426 -0.3690093379806681 0.92669851476084197 1
 		 1.0000000000000007 1.0000000000000011 yes;
 	setAttr ".xm[42]" -type "matrix" "xform" 0.99999999999999878 0.99999999999999878
-		 0.99999999999999933 -3.9635752684374321e-16 -8.8004690340648395e-16 1.9964025042656054e-16 5 -5.3307598829269232
-		 -2.9865452721988817e-06 -0.00023454264010069892 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		 0.99999999999999933 -3.9635752684374321e-16 -8.8004690340648395e-16 1.9964025042656054e-16 5 -5.3307598829269365
+		 -2.9865452533250902e-06 -0.00023454264010069892 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		-1.5881867761018131e-22 -0.00041861373989357856 -0.0010278528215773581 0.99999938414036738 1.0000000000000007
 		 1.0000000000000009 1.0000000000000007 yes;
 	setAttr ".xm[43]" -type "matrix" "xform" 0.999999999999999 0.99999999999999944 0.99999999999999933 0
-		 0 0 5 -2.6308584213256836 2.9211332719381033e-06 -9.4608803919982165e-05 0 0
+		 0 0 5 -2.6308584213256747 2.9211332719381033e-06 -9.4608803937745733e-05 0 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000013 1.0000000000000013 1.0000000000000007 yes;
 	setAttr ".xm[44]" -type "matrix" "xform" 0.99999999999999911 0.99999999999999944
-		 0.99999999999999878 -1.110223024625156e-16 -8.9511731360403226e-16 5.6710549884569805e-17 5 -8.1208759546279996
-		 10.422765016555795 -4.3085515499115168 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0017162031249076937 0.005278456747559398 -0.43704027986927979 0.89942480859323637 1
+		 0.99999999999999878 -1.110223024625156e-16 -8.9511731360403226e-16 5.6710549884569805e-17 5 -8.1208759546280085
+		 10.422765016555786 -4.3085515499115346 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0017162031249076937 0.005278456747559398 -0.43704027986927979 0.89942480859323637 1
 		 1.0000000000000007 1.0000000000000011 yes;
 	setAttr ".xm[45]" -type "matrix" "xform" 0.999999999999999 0.99999999999999967 0.99999999999999944 2.4633073358870671e-16
-		 -1.124100812432971e-15 7.0256300777060958e-17 5 -3.1625625491142273 -5.2671811168192306e-06
+		 -1.124100812432971e-15 7.0256300777060958e-17 5 -3.1625625491142273 -5.2671811001658853e-06
 		 -9.7352505967762681e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0098741654427378801 -0.058458564122047627 -0.029313276450645662 0.99781051756399419 1.0000000000000009
 		 1.0000000000000007 1.0000000000000013 yes;
 	setAttr ".xm[46]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999967
-		 0.99999999999999933 2.5044376305255688e-16 -1.3020195521829533e-15 5.5511151231258147e-17 5 -1.9694437086582361
-		 2.696466708418388e-05 -6.4594710238452535e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		 0.99999999999999933 2.5044376305255688e-16 -1.3020195521829533e-15 5.5511151231258147e-17 5 -1.9694437086582228
+		 2.6964667085294103e-05 -6.4594710238452535e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1.0000000000000011 1.0000000000000004 1.0000000000000007 yes;
 	setAttr ".xm[47]" -type "matrix" "xform" 0.99999999999999933 0.99999999999999956
 		 0.999999999999999 -7.2164496600635215e-16 -9.1593399531575454e-16 -1.6609977282477999e-16 5 -13.401559591293344
-		 3.6556828022003085 -3.410268425941485 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.024542642740147228 -0.041156228807285485 -0.22669419529170562 0.97278649524895122 1
+		 3.6556828022002996 -3.410268425941485 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -0.024542642740147228 -0.041156228807285485 -0.22669419529170562 0.97278649524895122 1
 		 1.0000000000000007 1.0000000000000011 yes;
 	setAttr ".xm[48]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999933
-		 0.999999999999999 -3.8510861166685098e-16 -8.6389229103644974e-16 1.0570971181733632e-16 5 -3.9365109801292286
-		 4.0902950799726057e-05 -7.9978517515399972e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		 0.999999999999999 -3.8510861166685098e-16 -8.6389229103644974e-16 1.0570971181733632e-16 5 -3.9365109801292331
+		 4.0902950808607841e-05 -7.9978517515399972e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0.0047959654899537765 0.01544352656242602 -0.0076586595638339638 0.99983990775324627 1.0000000000000007
 		 1.0000000000000004 1.0000000000000011 yes;
 	setAttr ".xm[49]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999978
-		 0.999999999999999 0 0 0 5 -3.2552650570869712 -0.00010963860405333037 -0.00015833715224289335 0
+		 0.999999999999999 0 0 0 5 -3.255265057086949 -0.00010963860405333037 -0.00015833715226065692 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002 1.0000000000000007
 		 1.0000000000000011 yes;
-	setAttr ".xm[50]" -type "matrix" "xform" 1.0000000232459023 1.0000000650859073 0.99999968520379778 0
-		 0 0 0 -9.9945480758799761 3.8526333873206653 0.15649657217916513 0 0 0 0 0 0 0
-		 0 0 0 0 0 0 0 0 0 0 0 1 0.10430076736728601 0.78376387665963798 0.56819273560239225 0.2280187509366744 1
+	setAttr ".xm[50]" -type "matrix" "xform" 1.0000000232459021 1.0000000650859073 0.99999968520379778 0
+		 0 0 0 -9.9945480758799761 3.8526333873206795 0.15649657217913671 0 0 0 0 0 0 0
+		 0 0 0 0 0 0 0 0 0 0 0 1 0.10430076736728526 0.78376387665963843 0.5681927356023917 0.22801875093667476 1
 		 1 1 yes;
 	setAttr ".xm[51]" -type "matrix" "xform" 0.99999999999999956 0.99999999999999967
 		 0.99999999999999978 -0.099535725162228791 -0.00067644534373860563 6.4355434763657804e-05 2 -3.812597393989563
 		 1.0833278298377991 -10.341914892196655 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.16688588689339251 0.98417916405955053 -0.0064655784499866066 0.059149556905840048 1
 		 1 1 yes;
 	setAttr ".xm[52]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999956
-		 0.99999999999999978 0.018589987766387539 0.012095839248534532 -0.00052856171831842881 2 48.065319061279297
-		 1.1102230246251565e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -2.691727780018173e-05 -0.0053653746193892751 -0.054050180677386796 0.99852380542448538 1.0000000000000004
+		 0.99999999999999978 0.018589987766387539 0.012095839248534532 -0.00052856171831842881 2 42.778134346008301
+		 9.8809847603452156e-16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -2.691727780018173e-05 -0.0053653746193892751 -0.054050180677386796 0.99852380542448538 1.0000000000000004
 		 1.0000000000000004 1.0000000000000002 yes;
 	setAttr ".xm[53]" -type "matrix" "xform" 1 0.99999999999999967 0.99999999999999967 0.046286101368436069
-		 -0.093786825279792554 0.00094237173753013224 0 49.216384887695312 -3.3029134982598407e-14
-		 1.3322676295501878e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0076574491130097407 0.012954980375853539 0.55038208917977138 0.83477726841754196 1.0000000000000002
+		 -0.093786825279792554 0.00094237173753013224 0 42.080011367797852 -2.8239911172451291e-14
+		 1.139088848676399e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0076574491130097407 0.012954980375853539 0.55038208917977138 0.83477726841754196 1.0000000000000002
 		 1.0000000000000004 1.0000000000000002 yes;
 	setAttr ".xm[54]" -type "matrix" "xform" 0.99999999999999978 0.99999999999999933
-		 0.99999999999999956 -0.015271308146120422 0.019742678439149942 -0.00025342762753773567 5 17.941758632659916
-		 -0.0099648034665644758 -0.35415332764387575 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		 0.99999999999999956 -0.015271308146120422 0.019742678439149942 -0.00025342762753773567 5 17.941758632659912
+		 -0.0099648034665633656 -0.35415332764387575 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1 1.0000000000000004 1.0000000000000004 yes;
 	setAttr ".xm[55]" -type "matrix" "xform" 0.99999999999999978 1.0000000000000007 1.0000000000000002 -0.099528277681259963
 		 -0.00067646272311631971 6.4362618184078761e-05 2 -3.8121417164802551 1.0831984132528305
 		 10.341900587081909 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.98417916405955019 -0.16688588689339218 -0.059149556905845037 -0.006465578449982288 1
 		 1 1 yes;
 	setAttr ".xm[56]" -type "matrix" "xform" 0.99999999999999978 1.0000000000000004 0.99999999999999967 0.018592161224801715
-		 0.012095113341148361 -0.00052848281605014059 2 -48.065757751464844 3.0689136565342778e-05
-		 4.3630339519040717e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -2.6917280884485755e-05 -0.0053653746192217295 -0.054050180677403428 0.99852380542448538 1.0000000000000002
+		 0.012095113341148361 -0.00052848281605014059 2 -42.778525352478027 2.7313330974720884e-05
+		 3.8831001347716665e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -2.6917280884485755e-05 -0.0053653746192217295 -0.054050180677403428 0.99852380542448538 1.0000000000000002
 		 0.99999999999999933 0.99999999999999978 yes;
 	setAttr ".xm[57]" -type "matrix" "xform" 1.0000000000000002 0.99999999999999856 0.99999999999999989 0.046282472363966702
-		 -0.09377949416652169 0.00094235581728533649 0 -49.216461181640625 -9.0105072558799293e-06
-		 5.4423512665380258e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0076574491155989525 0.012954980374154882 0.55038208917981124 0.83477726841751831 1.0000000000000002
+		 -0.09377949416652169 0.00094235581728533649 0 -42.080073356628418 -7.7039834422976128e-06
+		 4.6532104533980601e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0.0076574491155989525 0.012954980374154882 0.55038208917981124 0.83477726841751831 1.0000000000000002
 		 0.99999999999999956 1.0000000000000004 yes;
 	setAttr ".xm[58]" -type "matrix" "xform" 0.99999999999999956 0.99999999999999944
-		 0.99999999999999989 -0.015271518932432067 0.019744122130725843 -0.00025347787041926661 5 -17.941728830337528
-		 0.009928101208086515 0.3541791066527411 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
-		 1.0000000000000016 1.0000000000000002 yes;
+		 0.99999999999999989 -0.015271518932432067 0.019744122130725843 -0.00025347787041926661 5 -17.941728830337524
+		 0.0099281012080709719 0.35417910665274555 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 0.99999999999999978 1.0000000000000016 1.0000000000000002 yes;
 	setAttr -s 59 ".m";
 	setAttr -s 59 ".p";
 	setAttr ".bp" yes;
@@ -9375,8 +9389,10 @@ select -ne :defaultShaderList1;
 select -ne :postProcessList1;
 	setAttr -s 2 ".p";
 select -ne :defaultRenderUtilityList1;
+	setAttr -s 3 ".u";
 select -ne :defaultRenderingList1;
 select -ne :defaultTextureList1;
+	setAttr -s 2 ".tx";
 select -ne :standardSurface1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
@@ -9460,7 +9476,7 @@ connectAttr "Hip.s" "Left_Thigh.is";
 connectAttr "Left_Thigh.s" "Left_Knee.is";
 connectAttr "Left_Knee.s" "Left_Ankle.is";
 connectAttr "Left_Ankle.s" "Left_Toes.is";
-connectAttr "DETALES_Trusy_DETALES_skinCluster.og[0]" "DETALES_Trusy_DETALESShape.i"
+connectAttr "DETALES_Trusy_DETALES_v2_skinCluster.og[0]" "DETALES_Trusy_DETALES_v2Shape.i"
 		;
 relationship "link" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
@@ -9470,30 +9486,31 @@ relationship "shadowLink" ":lightLinker1" ":initialParticleSE.message" ":default
 relationship "shadowLink" ":lightLinker1" "skeldarTexture_PlayerMale_DetailsSG.message" ":defaultLightSet.message";
 connectAttr "layerManager.dli[0]" "defaultLayer.id";
 connectAttr "renderLayerManager.rlmi[0]" "defaultRenderLayer.rlid";
-connectAttr "DETALES_Trusy_DETALESShapeOrig.w" "DETALES_Trusy_DETALES_skinCluster.ip[0].ig"
+connectAttr "DETALES_Trusy_DETALES_v2ShapeOrig.w" "DETALES_Trusy_DETALES_v2_skinCluster.ip[0].ig"
 		;
-connectAttr "DETALES_Trusy_DETALESShapeOrig.o" "DETALES_Trusy_DETALES_skinCluster.orggeom[0]"
+connectAttr "DETALES_Trusy_DETALES_v2ShapeOrig.o" "DETALES_Trusy_DETALES_v2_skinCluster.orggeom[0]"
 		;
-connectAttr "Root.wm" "DETALES_Trusy_DETALES_skinCluster.ma[0]";
-connectAttr "Hip.wm" "DETALES_Trusy_DETALES_skinCluster.ma[1]";
-connectAttr "Spine1.wm" "DETALES_Trusy_DETALES_skinCluster.ma[2]";
-connectAttr "Spine2.wm" "DETALES_Trusy_DETALES_skinCluster.ma[3]";
-connectAttr "Right_Thigh.wm" "DETALES_Trusy_DETALES_skinCluster.ma[4]";
-connectAttr "Left_Thigh.wm" "DETALES_Trusy_DETALES_skinCluster.ma[5]";
-connectAttr "Root.liw" "DETALES_Trusy_DETALES_skinCluster.lw[0]";
-connectAttr "Hip.liw" "DETALES_Trusy_DETALES_skinCluster.lw[1]";
-connectAttr "Spine1.liw" "DETALES_Trusy_DETALES_skinCluster.lw[2]";
-connectAttr "Spine2.liw" "DETALES_Trusy_DETALES_skinCluster.lw[3]";
-connectAttr "Right_Thigh.liw" "DETALES_Trusy_DETALES_skinCluster.lw[4]";
-connectAttr "Left_Thigh.liw" "DETALES_Trusy_DETALES_skinCluster.lw[5]";
-connectAttr "Root.obcc" "DETALES_Trusy_DETALES_skinCluster.ifcl[0]";
-connectAttr "Hip.obcc" "DETALES_Trusy_DETALES_skinCluster.ifcl[1]";
-connectAttr "Spine1.obcc" "DETALES_Trusy_DETALES_skinCluster.ifcl[2]";
-connectAttr "Spine2.obcc" "DETALES_Trusy_DETALES_skinCluster.ifcl[3]";
-connectAttr "Right_Thigh.obcc" "DETALES_Trusy_DETALES_skinCluster.ifcl[4]";
-connectAttr "Left_Thigh.obcc" "DETALES_Trusy_DETALES_skinCluster.ifcl[5]";
-connectAttr "bindPose1.msg" "DETALES_Trusy_DETALES_skinCluster.bp";
+connectAttr "Root.wm" "DETALES_Trusy_DETALES_v2_skinCluster.ma[0]";
+connectAttr "Hip.wm" "DETALES_Trusy_DETALES_v2_skinCluster.ma[1]";
+connectAttr "Spine1.wm" "DETALES_Trusy_DETALES_v2_skinCluster.ma[2]";
+connectAttr "Spine2.wm" "DETALES_Trusy_DETALES_v2_skinCluster.ma[3]";
+connectAttr "Right_Thigh.wm" "DETALES_Trusy_DETALES_v2_skinCluster.ma[4]";
+connectAttr "Left_Thigh.wm" "DETALES_Trusy_DETALES_v2_skinCluster.ma[5]";
+connectAttr "Root.liw" "DETALES_Trusy_DETALES_v2_skinCluster.lw[0]";
+connectAttr "Hip.liw" "DETALES_Trusy_DETALES_v2_skinCluster.lw[1]";
+connectAttr "Spine1.liw" "DETALES_Trusy_DETALES_v2_skinCluster.lw[2]";
+connectAttr "Spine2.liw" "DETALES_Trusy_DETALES_v2_skinCluster.lw[3]";
+connectAttr "Right_Thigh.liw" "DETALES_Trusy_DETALES_v2_skinCluster.lw[4]";
+connectAttr "Left_Thigh.liw" "DETALES_Trusy_DETALES_v2_skinCluster.lw[5]";
+connectAttr "Root.obcc" "DETALES_Trusy_DETALES_v2_skinCluster.ifcl[0]";
+connectAttr "Hip.obcc" "DETALES_Trusy_DETALES_v2_skinCluster.ifcl[1]";
+connectAttr "Spine1.obcc" "DETALES_Trusy_DETALES_v2_skinCluster.ifcl[2]";
+connectAttr "Spine2.obcc" "DETALES_Trusy_DETALES_v2_skinCluster.ifcl[3]";
+connectAttr "Right_Thigh.obcc" "DETALES_Trusy_DETALES_v2_skinCluster.ifcl[4]";
+connectAttr "Left_Thigh.obcc" "DETALES_Trusy_DETALES_v2_skinCluster.ifcl[5]";
+connectAttr "bindPose1.msg" "DETALES_Trusy_DETALES_v2_skinCluster.bp";
 connectAttr "PlayerMale_Details_color.oc" "skeldarTexture_PlayerMale_Details.c";
+connectAttr "PlayerMale_Details_bump.o" "skeldarTexture_PlayerMale_Details.n";
 connectAttr ":defaultColorMgtGlobals.cme" "PlayerMale_Details_color.cme";
 connectAttr ":defaultColorMgtGlobals.cfe" "PlayerMale_Details_color.cmcf";
 connectAttr ":defaultColorMgtGlobals.cfp" "PlayerMale_Details_color.cmcp";
@@ -9523,9 +9540,47 @@ connectAttr "PlayerMale_Details_color_place2d.ofs" "PlayerMale_Details_color.fs"
 		;
 connectAttr "skeldarTexture_PlayerMale_Details.oc" "skeldarTexture_PlayerMale_DetailsSG.ss"
 		;
-connectAttr "DETALES_Trusy_DETALESShape.iog" "skeldarTexture_PlayerMale_DetailsSG.dsm"
+connectAttr "DETALES_Trusy_DETALES_v2Shape.iog" "skeldarTexture_PlayerMale_DetailsSG.dsm"
 		 -na;
 connectAttr "skeldarTexture_PlayerMale_DetailsSG.msg" "materialInfo1.sg";
+connectAttr ":defaultColorMgtGlobals.cme" "PlayerMale_Details_normal.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "PlayerMale_Details_normal.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "PlayerMale_Details_normal.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "PlayerMale_Details_normal.ws";
+connectAttr "PlayerMale_Details_normal_place2d.c" "PlayerMale_Details_normal.c";
+connectAttr "PlayerMale_Details_normal_place2d.tf" "PlayerMale_Details_normal.tf"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.rf" "PlayerMale_Details_normal.rf"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.mu" "PlayerMale_Details_normal.mu"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.mv" "PlayerMale_Details_normal.mv"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.s" "PlayerMale_Details_normal.s";
+connectAttr "PlayerMale_Details_normal_place2d.wu" "PlayerMale_Details_normal.wu"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.wv" "PlayerMale_Details_normal.wv"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.re" "PlayerMale_Details_normal.re"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.of" "PlayerMale_Details_normal.of"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.r" "PlayerMale_Details_normal.ro"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.n" "PlayerMale_Details_normal.n";
+connectAttr "PlayerMale_Details_normal_place2d.vt1" "PlayerMale_Details_normal.vt1"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.vt2" "PlayerMale_Details_normal.vt2"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.vt3" "PlayerMale_Details_normal.vt3"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.vc1" "PlayerMale_Details_normal.vc1"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.o" "PlayerMale_Details_normal.uv"
+		;
+connectAttr "PlayerMale_Details_normal_place2d.ofs" "PlayerMale_Details_normal.fs"
+		;
+connectAttr "PlayerMale_Details_normal.oa" "PlayerMale_Details_bump.bv";
 connectAttr "Root.msg" "bindPose1.m[0]";
 connectAttr "Hip.msg" "bindPose1.m[1]";
 connectAttr "Spine1.msg" "bindPose1.m[2]";
@@ -9707,9 +9762,13 @@ connectAttr "skeldarTexture_PlayerMale_DetailsSG.pa" ":renderPartition.st" -na;
 connectAttr "skeldarTexture_PlayerMale_Details.msg" ":defaultShaderList1.s" -na;
 connectAttr "PlayerMale_Details_color_place2d.msg" ":defaultRenderUtilityList1.u"
 		 -na;
+connectAttr "PlayerMale_Details_normal_place2d.msg" ":defaultRenderUtilityList1.u"
+		 -na;
+connectAttr "PlayerMale_Details_bump.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "defaultRenderLayer.msg" ":defaultRenderingList1.r" -na;
 connectAttr "PlayerMale_Details_color.msg" ":defaultTextureList1.tx" -na;
+connectAttr "PlayerMale_Details_normal.msg" ":defaultTextureList1.tx" -na;
 dataStructure -fmt "raw" -as "name=externalContentTable:string=node:string=key:string=upath:uint32=upathcrc:string=rpath:string=roles";
-applyMetadata -fmt "raw" -v "channel\nname externalContentTable\nstream\nname v1.0\nindexType numeric\nstructure externalContentTable\n0\n\"PlayerMale_Details_color\" \"fileTextureName\" \"PlayerMale/PlayerMale_Details_Color.jpg\" 163998724 \"\" \"sourceImages\"\nendStream\nendChannel\nendAssociations\n" 
+applyMetadata -fmt "raw" -v "channel\nname externalContentTable\nstream\nname v1.0\nindexType numeric\nstructure externalContentTable\n0\n\"PlayerMale_Details_color\" \"fileTextureName\" \"PlayerMale/PlayerMale_Details_Color.jpg\" 163998724 \"\" \"sourceImages\"\n1\n\"PlayerMale_Details_normal\" \"fileTextureName\" \"PlayerMale/PlayerMale_Details_Normal.jpg\" 2866132677 \"\" \"sourceImages\"\nendStream\nendChannel\nendAssociations\n" 
 		-scn;
 // End of PlayerMale_Pants.ma
