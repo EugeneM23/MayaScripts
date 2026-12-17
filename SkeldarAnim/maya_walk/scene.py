@@ -270,6 +270,42 @@ def read_bones(root):
     return bones, ""
 
 
+UE_CORE = ("pelvis", "thigh_l", "thigh_r")      # a clip whose bones carry these is read by its own names
+
+
+def ue_named(clip, statics):
+    """A cycle read off a skeleton of another convention (Unity's Lugal: Root, Hip, Left_Thigh...) renamed
+    onto the UE names the model reads (2026-12-17, «почему walk builder не принимает скелет нового лугаля»:
+    his own keys as a cycle were refused «not a skeleton this model reads (UE names)»): each bone takes its
+    canonical name (maya_skeletonmap, read_bones' `canonical`) where it has one no other bone took, the rest
+    keep theirs; the statics follow, and `parent` with them. A UE-named clip is handed back as it is.
+    Returns (clip, statics) - `clip` renamed in place."""
+    if all(n in clip.names for n in UE_CORE):
+        return clip, statics
+    rename, taken = {}, set()
+    for name in clip.names:
+        canon = (statics.get(name) or {}).get("canonical")
+        if canon and canon not in taken and (canon == name or canon not in clip.names):
+            rename[name] = canon
+            taken.add(canon)
+    for name in clip.names:
+        rename.setdefault(name, name if name not in taken else name + "_own")
+    clip.names = [rename[n] for n in clip.names]
+    statics = dict((rename.get(leaf, leaf), dict(b, parent=rename.get(b.get("parent"), b.get("parent"))))
+                   for leaf, b in statics.items())
+    return clip, statics
+
+
+def his_names(bones):
+    """{the name a cycle read off `bones` carries (ue_named): the bone's own leaf} - restore_source's way back."""
+    out = {}
+    for leaf, b in bones.items():
+        canon = b.get("canonical")
+        if canon and canon not in bones and canon not in out:
+            out[canon] = leaf
+    return out
+
+
 WEAPON_HANDS = {"l": "hand_l", "r": "hand_r"}    # the hands Weapon overlap looks in
 
 
@@ -419,6 +455,7 @@ def save_walk(root, name=None):
     bones, note = read_bones(root)
     statics = dict((leaf, {"parent": b["parent"], "canonical": b["canonical"], "rest": b["rest"]})
                    for leaf, b in bones.items() if leaf in clip.names)
+    clip, statics = ue_named(clip, statics)
     missing = [n for n in clip.names if n not in statics]
     if missing:
         raise Refusal("%d bones of the cycle read twice or unnamed: %s" % (len(missing), ", ".join(missing[:4])))
@@ -576,6 +613,7 @@ def capture_source(root):
     bones, _note = read_bones(root)
     statics = dict((leaf, {"parent": b["parent"], "canonical": b["canonical"], "rest": b["rest"]})
                    for leaf, b in bones.items() if leaf in clip.names)
+    clip, statics = ue_named(clip, statics)
     missing = [n for n in clip.names if n not in statics]
     if missing:
         raise Refusal("%d bones of %s read twice or unnamed: %s"
@@ -611,8 +649,10 @@ def restore_source(root):
     data = wf.load(walk_path(own_name(root)))
     bones, _note = read_bones(root)
     om = _om()
-    names = [n for n in data["names"] if n in bones]
-    index = dict((n, i) for i, n in enumerate(data["names"]))
+    back = his_names(bones)                      # a cycle read off another convention carries UE names
+    leaf_of = dict((n, n if n in bones else back.get(n)) for n in data["names"])
+    names = [leaf_of[n] for n in data["names"] if leaf_of[n] in bones]
+    index = dict((leaf_of[n], i) for i, n in enumerate(data["names"]) if leaf_of[n])
     worlds = data["worlds"]
     frames = [dict((n, om.MMatrix([float(v) for v in worlds[index[n], f].reshape(16)])) for n in names)
               for f in range(worlds.shape[1])]
@@ -718,6 +758,7 @@ def save_walk_card(root, name=None):
     bones, note = read_bones(root)
     statics = dict((leaf, {"parent": b["parent"], "canonical": b["canonical"], "rest": b["rest"]})
                    for leaf, b in bones.items() if leaf in clip.names)
+    clip, statics = ue_named(clip, statics)
     missing = [n for n in clip.names if n not in statics]
     if missing:
         raise Refusal("%d bones of the cycle read twice or unnamed: %s" % (len(missing), ", ".join(missing[:4])))

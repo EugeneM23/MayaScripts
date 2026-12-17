@@ -19218,3 +19218,13 @@ else clothing; **weapon bones as in UE5's skeleton**. Then «Делай все �
     head and hair shown, no `Main.head`; gate 4: body, head and hair x10 of the FBX's to 1.9e-5 cm; the
     retarget 0.127 deg / lengths 0.0034 cm; both Unity exports; the pants worn). **Not seen in a GUI Maya
     hub.** A PlayerMale added before this is the long-legged one: re-add it.
+    hub.** A PlayerMale added before this is the long-legged one: re-add it.
+- **…and Walk Builder takes his own animation as a cycle** (2026-12-17, «почему walk builder не принимает скелет
+  нового лугаля»). A walk CARD put onto him always worked; what was refused was a cycle read off HIS skeleton
+  (Pick with no card / «each on its own animation», Save walk, Save as a card): the model reads UE names only,
+  «not a skeleton this model reads (UE names): no root, pelvis, thigh_l...». `scene.ue_named(clip, statics)`
+  renames such a clip onto each bone's canonical name (`read_bones`' `canonical`, maya_skeletonmap: Root -> root,
+  Hip -> pelvis, Spine3 -> spine_04, Left_Toes -> ball_l...), the statics' parents with it; a UE-named clip is
+  left as it is. Called in `save_walk`, `capture_source`, `save_walk_card`; `restore_source` maps the names back
+  (`his_names`). Measured in mayapy: his own keys captured and Picked (54 bones x1.00), Restore puts every joint
+  back to 9.4e-8. `tests/test_walk_ue_named.py`; the walk suite 1399 OK. Not seen in a GUI Maya.
