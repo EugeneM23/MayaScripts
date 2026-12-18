@@ -110,8 +110,8 @@ def main():
     bow, controls = bow_controls(A)
     say("bow controls", list(controls))
     limb = controls.get("LimbTop_FK")
-    cmds.setKeyframe(bow + ".draw", time=0, value=0.0)
-    cmds.setKeyframe(bow + ".draw", time=10, value=1.0)
+    cmds.setKeyframe(controls["String_CTRL"] + ".draw", time=0, value=0.0)
+    cmds.setKeyframe(controls["String_CTRL"] + ".draw", time=10, value=1.0)
     cmds.setKeyframe(limb + ".rotateX", time=0, value=0.0)
     cmds.setKeyframe(limb + ".rotateX", time=10, value=15.0)
     go(10)
@@ -125,7 +125,7 @@ def main():
     records = dict((r["name"], r) for r in (weapons[0]["controls"] if weapons else []))
     marked = records.get(bow.rsplit("|", 1)[-1].split(":")[-1]) or {}
     gate("2 its controls' values, the bow's place in the hand left out",
-         abs(marked.get("attrs", {}).get("draw", -1) - 1.0) < 1e-6
+         abs(records.get("String_CTRL", {}).get("attrs", {}).get("draw", -1) - 1.0) < 1e-6
          and "translateX" not in marked.get("attrs", {})
          and abs(records.get("LimbTop_FK", {}).get("attrs", {}).get("rotateX", -1) - 15.0) < 1e-6,
          sorted(marked.get("attrs", {})))
@@ -139,9 +139,9 @@ def main():
     bb, bc = bow_controls(B)
     go(0)
     gate("4 an empty hand gets the bow, its Draw and limb on the card's",
-         abs(cmds.getAttr(bb + ".draw") - 1.0) < 1e-6
+         abs(cmds.getAttr(bc["String_CTRL"] + ".draw") - 1.0) < 1e-6
          and abs(cmds.getAttr(bc["LimbTop_FK"] + ".rotateX") - 15.0) < 1e-4,
-         "draw %.4f limb %.4f" % (cmds.getAttr(bb + ".draw"),
+         "draw %.4f limb %.4f" % (cmds.getAttr(bc["String_CTRL"] + ".draw"),
                                   cmds.getAttr(bc["LimbTop_FK"] + ".rotateX")))
     gate("5 the line says the bow was added", "Sparrow Bow into" in line)
     gate("6 weapon_l in the hand where A's stands", diff(hand_rel(B, "L"), a_rel) < 1e-3,
@@ -155,18 +155,18 @@ def main():
          held(C, "L")[1] == BOW and "replaced Long Sword" in line, held(C, "L")[1])
 
     count = bows()
-    cmds.setAttr(bb + ".draw", 0.2)
-    cmds.setKeyframe(bb + ".draw", time=0, value=0.2)
+    cmds.setAttr(bc["String_CTRL"] + ".draw", 0.2)
+    cmds.setKeyframe(bc["String_CTRL"] + ".draw", time=0, value=0.2)
     go(0)
     ok, line = ap.apply_onto(data, B.skeleton_root)   # no time change before the undo: trap 222
     gate("8 a target already holding the bow gets no second one, Draw on the card's",
-         bows() == count and abs(cmds.getAttr(bb + ".draw") - 1.0) < 1e-6,
-         "bows %d -> %d draw %.4f" % (count, bows(), cmds.getAttr(bb + ".draw")))
+         bows() == count and abs(cmds.getAttr(bc["String_CTRL"] + ".draw") - 1.0) < 1e-6,
+         "bows %d -> %d draw %.4f" % (count, bows(), cmds.getAttr(bc["String_CTRL"] + ".draw")))
     cmds.undo()
     go(1)
     go(0)
-    gate("9 one Ctrl+Z puts its Draw back", abs(cmds.getAttr(bb + ".draw") - 0.2) < 1e-6,
-         "%.4f" % cmds.getAttr(bb + ".draw"))
+    gate("9 one Ctrl+Z puts its Draw back", abs(cmds.getAttr(bc["String_CTRL"] + ".draw") - 0.2) < 1e-6,
+         "%.4f" % cmds.getAttr(bc["String_CTRL"] + ".draw"))
 
     D = add()
     ok, line = ap.apply(data, [D.main], mirror=True)
@@ -189,8 +189,8 @@ def main():
     worst = 0.0
     for t in (0, 5, 10):
         go(t)
-        a_draw = cmds.getAttr(bow + ".draw")
-        worst = max(worst, abs(cmds.getAttr(eb + ".draw") - a_draw))
+        a_draw = cmds.getAttr(controls["String_CTRL"] + ".draw")
+        worst = max(worst, abs(cmds.getAttr(_ec["String_CTRL"] + ".draw") - a_draw))
     gate("12 the animation adds the bow and its Draw plays A's", worst < 1e-4, "%.6f" % worst)
 
     go(0)

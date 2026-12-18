@@ -85,6 +85,22 @@ BOW = {"key": "Sparrow_Bow", "label": "Sparrow Bow", "hand": "L",
 
 class Pure(unittest.TestCase):
 
+    def test_legacy_draw_curves_join_the_string_without_changing_the_card(self):
+        curve = {"times": [0, 3.5], "values": [0.0, 1.0]}
+        old = [{"name": "Bow_CTRL", "attrs": {"draw": curve, "stringAim": 0.3, "autoBend": 0.8}},
+               {"name": "String_CTRL", "attrs": {"translateY": -2}, "shape": {"visibility": 1}}]
+        bow, string = W._string_records(old)
+        self.assertEqual(bow["attrs"], {"autoBend": 0.8})
+        self.assertEqual(string["attrs"], {"draw": curve, "stringAim": 0.3, "translateY": -2})
+        self.assertEqual(string["shape"], {"visibility": 1})
+        self.assertIn("draw", old[0]["attrs"])
+        self.assertNotIn("draw", old[1]["attrs"])
+
+    def test_legacy_draw_only_card_creates_one_string_record(self):
+        records = W._string_records([{"name": "Bow_CTRL", "attrs": {"draw": 0.75}}])
+        self.assertEqual(records, [{"name": "String_CTRL", "attrs": {"draw": 0.75}}])
+        self.assertEqual(W._string_records(records), records)
+
     def test_the_hand_is_the_cards_unless_mirrored(self):
         self.assertEqual(W.hand_for("L"), "L")
         self.assertEqual(W.hand_for("L", True), "R")

@@ -79,7 +79,7 @@ def arrow_miss(rig):
 
 def solve_one(clip, start=None):
     weapon, rig = rigged_bow()
-    held = [s[0] for s in bowrig.SWITCHES if s[0] != "draw"]      # draw is the one the clip keys
+    held = [s[0] for s in bowrig.SWITCHES]
     switches = [cmds.getAttr(weapon + "." + a) for a in held]
     result = bowimport.apply_clip(weapon, "{0}/{1}.fbx".format(SRC, clip), clip, clip_fps=30.0, start=start)
     worst = result["worst"]
@@ -106,9 +106,33 @@ def solve_one(clip, start=None):
 
 def main():
     weapon, rig, result = solve_one("AS_BowRig_Draw")
-    keys = cmds.keyframe(weapon, attribute="draw", query=True, timeChange=True) or []
-    gate(len(keys) == result["last"] - result["first"] + 1 and abs(cmds.getAttr(weapon + ".draw", time=result["last"]) - 1.0) < 0.01,
+    string = rig["string"]
+    keys = cmds.keyframe(string, attribute="draw", query=True, timeChange=True) or []
+    gate(len(keys) == result["last"] - result["first"] + 1 and abs(cmds.getAttr(string + ".draw", time=result["last"]) - 1.0) < 0.01,
          "Draw: draw keyed on every frame and 1 at its last", "{0} keys".format(len(keys)))
+    gate(not cmds.objExists(weapon + ".draw") and not cmds.objExists(weapon + ".stringAim")
+         and cmds.objExists(string + ".stringAim"), "the string owns both channels")
+    from maya_timebar import scene
+    before = cmds.keyframe(string, query=True, valueChange=True)
+    origin = cmds.getAttr(weapon + ".translateX")
+    for frame, value in ((keys[0], origin), (keys[-1], origin + 20.0)):
+        cmds.setKeyframe(weapon, attribute="translateX", time=frame, value=value)
+    cmds.currentTime(keys[0])
+    cmds.select(weapon, replace=True)
+    scene.delete_keys((keys[0], keys[-1]), keys[0])
+    gate(not cmds.keyframe(weapon, query=True, keyframeCount=True)
+         and cmds.keyframe(string, query=True, valueChange=True) == before
+         and cmds.keyframe(string + ".draw", query=True, timeChange=True) == keys,
+         "Time Bar Delete on the bow preserves every string key")
+    # Maya can retain the last evaluated translate when its curve is removed.
+    # Compare two explicit placements at the same frame and the same draw.
+    cmds.currentTime(keys[-1])
+    cmds.setAttr(weapon + ".translateX", origin)
+    start_x = cmds.xform(string, query=True, worldSpace=True, translation=True)[0]
+    cmds.setAttr(weapon + ".translateX", origin + 20.0)
+    moved = cmds.xform(string, query=True, worldSpace=True, translation=True)[0] - start_x
+    cmds.setAttr(weapon + ".translateX", origin)
+    gate(abs(moved - 20.0) < 1e-4, "the string still follows the bow in world space", str(moved))
 
     # round trip: the solved bow back out, beside the game's own file
     fbx = os.path.join(OUT, "AS_BowRig_Draw.roundtrip.fbx").replace("\\", "/")
@@ -142,7 +166,7 @@ def main():
 
     solve_one("AS_BowRig_FullDraw")
     weapon, rig, result = solve_one("AS_BowRig_Ready", start=10)
-    gate(result["first"] == 10.0 and min(cmds.keyframe(weapon, attribute="draw", query=True, timeChange=True)) == 10.0,
+    gate(result["first"] == 10.0 and min(cmds.keyframe(bowrig.parts(weapon)["string"], attribute="draw", query=True, timeChange=True)) == 10.0,
          "Ready at start 10: its first frame lands on frame 10", str(result["first"]))
 
     # on the plugin's own rig: no bow -> one added to the left hand and the clip on it
@@ -154,8 +178,9 @@ def main():
     asks = {"fetch": lambda record: fetched.append(record) or (draw_fbx, 30.0)}
     line = bowimport.with_bow("AS_Bow_Draw retargeted", "AS_Bow_Draw", root, 0.0, asks)
     weapon, _where = equip.occupant(root, "L")
+    string = bowrig.parts(weapon)["string"] if weapon else None
     gate(bool(weapon) and cmds.getAttr(weapon + "." + bowrig.HAND_ATTR) == "L"
-         and cmds.keyframe(weapon, attribute="draw", query=True, keyframeCount=True) == 76,
+         and cmds.keyframe(string, attribute="draw", query=True, keyframeCount=True) == 76,
          "no bow: Sparrow Bow added to the left hand, the clip on it", line)
     gate("bow: AS_BowRig_Draw on" in line and "left" in line.lower(), "the line says the bow was added and the clip landed")
     gate(fetched and fetched[0].name == "AS_BowRig_Draw", "the pair asked of the editor is AS_BowRig_Draw")
@@ -165,16 +190,16 @@ def main():
     gate(fetched and fetched[0].package.endswith("/AM_BowRig_Draw") and fetched[0].clip == "DefaultSlot",
          "a montage asks for AM_BowRig_Draw in DefaultSlot", str(fetched[:1]))
     # a clip with no pair leaves the bow as it is
-    before = cmds.keyframe(weapon, attribute="draw", query=True, valueChange=True)
+    before = cmds.keyframe(string, attribute="draw", query=True, valueChange=True)
     gate(bowimport.with_bow("walk retargeted", "AS_Walk", root, 0.0, asks) == "walk retargeted"
-         and cmds.keyframe(weapon, attribute="draw", query=True, valueChange=True) == before,
+         and cmds.keyframe(string, attribute="draw", query=True, valueChange=True) == before,
          "no pair: the line unchanged, the bow untouched")
     # the bow in the right hand: refused, nothing keyed on it
     equip.take_off(root, "L")
     equip.to_hand(root, "R", catalog.by_key(bowdata.CATALOG_KEY))
     right, _where = equip.occupant(root, "R")
     line = bowimport.with_bow("x", "AS_Bow_Draw", root, 0.0, asks)
-    gate(line.endswith(bowdata.RIGHT_HAND) and not cmds.keyframe(right, attribute="draw", query=True,
+    gate(line.endswith(bowdata.RIGHT_HAND) and not cmds.keyframe(bowrig.parts(right)["string"], attribute="draw", query=True,
                                                                   keyframeCount=True),
          "the bow in the right hand: refused, nothing keyed", line)
 

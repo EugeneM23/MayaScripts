@@ -60,6 +60,30 @@ def without_place(record):
     return dict(record, attrs=attrs)
 
 
+def _string_records(records):
+    """Route legacy bow pose values and animation curves to String_CTRL without editing the card."""
+    moved, out = {}, []
+    for record in records:
+        if record.get("name") == "Bow_CTRL":
+            attrs = dict(record.get("attrs") or {})
+            for name in ("draw", "stringAim"):
+                if name in attrs:
+                    moved[name] = attrs.pop(name)
+            if not attrs and not record.get("shape"):
+                continue
+            record = dict(record, attrs=attrs)
+        out.append(record)
+    if moved:
+        for i, record in enumerate(out):
+            if record.get("name") == "String_CTRL":
+                moved.update(record.get("attrs") or {})
+                out[i] = dict(record, attrs=moved)
+                break
+        else:
+            out.append({"name": "String_CTRL", "attrs": moved})
+    return out
+
+
 def pair_controls(records, controls):
     """([(record, scene path)], [missing names]) - each card control record paired with the scene
     weapon's control of the same leaf name (`controls` {leaf without namespace: path}). Pure."""
@@ -209,6 +233,9 @@ def ensure(data, refs, mirror=False):
             hand = hand_for(weapon.get("hand"), mirror)
             _path, key = _held_key(root, hand)
             if key == weapon["key"]:
+                if key == "Sparrow_Bow" and scene.leaf(_path) == "Bow_CTRL" and cmds.objExists(_path + ".draw"):
+                    from maya_scenesetup import bowrig
+                    bowrig.separate_string(_path)
                 continue
             entry = catalog.by_key(weapon["key"])
             label = weapon.get("label") or weapon["key"]
@@ -251,7 +278,11 @@ def matched(data, refs, mirror=False):
             if not path or key != weapon["key"]:
                 notes.append(NO_WEAPON % (name, HAND_WORD[hand], label))
                 continue
-            found, missing = pair_controls(records, controls_by_name(path))
+            controls = controls_by_name(path)
+            if key == "Sparrow_Bow" and "String_CTRL" in controls and "Bow_CTRL" in controls and cmds.objExists(
+                    controls["String_CTRL"] + ".draw"):
+                records = _string_records(records)
+            found, missing = pair_controls(records, controls)
             pairs.extend(found)
             if missing:
                 notes.append(NO_CONTROL % (label, ", ".join(missing)))

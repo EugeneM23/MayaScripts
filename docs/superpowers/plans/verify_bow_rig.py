@@ -99,7 +99,7 @@ def main():
     cmds.setAttr(string + ".translate", 0, 0, 0)
 
     # 4
-    cmds.setAttr(weapon + ".draw", 1.0)
+    cmds.setAttr(string + ".draw", 1.0)
     t = cmds.getAttr(j["bow_string_mid"] + ".translate")[0]
     want = [a + b for a, b in zip(bowdata.BIND_MID, bowdata.FULL_DRAW)]
     miss = max(abs(a - b) for a, b in zip(t, want))
@@ -131,16 +131,16 @@ def main():
     off = math.degrees((toward * game_m).angle(toward * ours_m))
     gate(off < 1.5, "stringAim 1: the top string end points as the game's within 1.5 deg",
          "{0:.3f} deg (ours {1}, game {2})".format(off, [round(v, 2) for v in ours], game))
-    cmds.setAttr(weapon + ".stringAim", 0.0)
+    cmds.setAttr(string + ".stringAim", 0.0)
     rest_turn = max(abs(v) for v in rel(j["bow_string_top"], bind["bow_string_top"]))
     gate(rest_turn < 1e-3, "stringAim 0: the string end at its bind", "{0:.5f} deg".format(rest_turn))
-    cmds.setAttr(weapon + ".stringAim", 1.0)
+    cmds.setAttr(string + ".stringAim", 1.0)
 
     # 8
     base_inv = world(j["bow_base"]).inverse()
     misses = []
     for amount in (0.0, 0.5, 1.0):
-        cmds.setAttr(weapon + ".draw", amount)
+        cmds.setAttr(string + ".draw", amount)
         nock = world(j["arrow_nock"]) * base_inv
         origin = om.MVector(nock[12], nock[13], nock[14])
         axis = om.MVector(nock[8], nock[9], nock[10]).normal()
@@ -162,7 +162,7 @@ def main():
     gate(diff < 0.01, "arrowRest 0: the arrow turns with Arrow_CTRL alone", "{0:.5f} deg".format(diff))
     cmds.setAttr(rig["arrow"] + ".rotateZ", 0.0)
     cmds.setAttr(weapon + ".arrowRest", 1.0)
-    cmds.setAttr(weapon + ".draw", 0.5)
+    cmds.setAttr(string + ".draw", 0.5)
 
     # 9  the skin follows the bones once, not twice
     shape = cmds.listRelatives(rig["mesh"], shapes=True, noIntermediate=True, fullPath=True)[0]

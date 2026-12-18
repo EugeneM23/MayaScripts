@@ -91,10 +91,9 @@ def solve_frame(row, bind, strength):
 
 
 def _cut(parts):
-    cmds.cutKey(parts["weapon"], attribute="draw", clear=True)
-    for node, attrs in ((parts["string"], _STRING), (parts["limb_top"], _ROTATE),
+    for node, attrs in ((parts["string"], _STRING + ("draw",)), (parts["limb_top"], _ROTATE),
                         (parts["limb_bot"], _ROTATE), (parts["arrow"], _ARROW)):
-        cmds.cutKey(node, attribute=list(attrs), clear=True)
+        cmds.cutKey(node, attribute=list(attrs), animation="objects", hierarchy="none", shape=False, clear=True)
 
 
 def _key(node, attrs, frame, values):
@@ -181,9 +180,10 @@ def apply_clip(weapon, ref, name, clip_fps=None, start=None):
     now = cmds.currentTime(query=True)
     cmds.refresh(suspend=True)
     try:
+        bowrig.separate_string(weapon)
         _cut(parts)
         for frame, values in solved:
-            _key(weapon, ("draw",), frame, (values["draw"],))
+            _key(parts["string"], ("draw",), frame, (values["draw"],))
             _key(parts["string"], _STRING, frame, values["string"])
             _key(parts["limb_top"], _ROTATE, frame, values["top"])
             _key(parts["limb_bot"], _ROTATE, frame, values["bot"])

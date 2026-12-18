@@ -6,11 +6,11 @@ becomes `Bow_CTRL`. Every node made here lives in the bow's namespace, so `remov
 namespace delete. The numbers come from `bowdata`; nothing in the rig is keyed, and only the
 joints' baked channels ever leave for Unreal.
 
-    weapon (Bow_CTRL: draw, autoBend, bendScale, stringAim, arrowRest)
+    weapon (Bow_CTRL: autoBend, bendScale, arrowRest)
       Socket_GRP            the game's weapon_l_socket, locked
         <bow root>          the FBX's own root, now at identity: bow_base and the skinned mesh
         String_DRAW         at rest + draw x the game's full draw
-          String_CTRL       -> bow_string_mid (parent constraint)
+          String_CTRL       draw, stringAim -> bow_string_mid (parent constraint)
             Arrow_SPACE     the arrow at rest: +Z through R, X across the bow as the game rolls it
               Arrow_AIM     aimed through Rest_LOC as the string moves (weight arrowRest)
                 Arrow_CTRL  -> arrow_nock (parent constraint): its shape lies on the arrow
@@ -26,8 +26,8 @@ import maya.cmds as cmds
 from maya_scenesetup import bowdata, fbximport
 
 ROOT_MARKER = "mayaRiggedWeapon"      # on bow_base: the UE bridge's root search skips it
-SWITCHES = (("draw", 0.0, 0.0, 1.0), ("autoBend", 1.0, 0.0, 1.0), ("bendScale", 1.0, 0.0, 3.0),
-            ("stringAim", 1.0, 0.0, 1.0), ("arrowRest", 1.0, 0.0, 1.0))
+SWITCHES = (("autoBend", 1.0, 0.0, 1.0), ("bendScale", 1.0, 0.0, 3.0), ("arrowRest", 1.0, 0.0, 1.0))
+STRING_CHANNELS = (("draw", 0.0, 0.0, 1.0), ("stringAim", 1.0, 0.0, 1.0))
 NAMESPACE = "Sparrow_Bow"
 HAND_ATTR = "bowHand"                 # on Bow_CTRL: "L" / "R", the hand its socket stands it for
 _TRS = ("translate", "rotate", "scale")
@@ -236,6 +236,52 @@ def _skinned_mesh(namespace):
 
 # ------------------------------------------------------------------ the rig
 
+def _channel(node, name, default, low, high):
+    if not cmds.attributeQuery(name, node=node, exists=True):
+        cmds.addAttr(node, longName=name, attributeType="double", defaultValue=default,
+                     minValue=low, maxValue=high, keyable=True)
+
+
+def separate_string(weapon):
+    """Upgrade a legacy bow in place. Keep the actual curves, including subframes and tangents.
+
+    The existing String_DRAW group stays in the socket. Only the owner of the two
+    scalar channels changes. Preflight both before touching either one.
+    """
+    string = parts(weapon)["string"]
+    pending = []
+    for spec in STRING_CHANNELS:
+        old, new = (node + "." + spec[0] for node in (weapon, string))
+        if cmds.objExists(new) and not cmds.objExists(old):
+            continue
+        if not cmds.objExists(old) or cmds.objExists(new):
+            raise RuntimeError("Ambiguous or missing string channel: " + old)
+        outputs = cmds.listConnections(old, source=False, destination=True, plugs=True) or []
+        if not outputs or cmds.getAttr(old, lock=True) or any(cmds.getAttr(p, lock=True) for p in outputs):
+            raise RuntimeError("Missing or locked string connection: " + old)
+        source = cmds.connectionInfo(old, sourceFromDestination=True)
+        pending.append((spec, old, new, source, outputs, cmds.getAttr(old)))
+    if not pending:
+        return string
+    for node in (weapon, string):
+        if cmds.referenceQuery(node, isNodeReferenced=True) or cmds.lockNode(node, query=True, lock=True)[0]:
+            raise RuntimeError("Cannot upgrade a referenced or locked bow: " + node)
+    cmds.undoInfo(openChunk=True, chunkName="Separate bow string")
+    try:
+        for spec, old, new, source, outputs, value in pending:
+            _channel(string, *spec)
+            if source:
+                cmds.connectAttr(source, new)
+            else:
+                cmds.setAttr(new, value)
+            for plug in outputs:
+                cmds.connectAttr(new, plug, force=True)
+            cmds.deleteAttr(old)
+    finally:
+        cmds.undoInfo(closeChunk=True)
+    return string
+
+
 def build(weapon, bow_root, arrow, namespace):
     """Rig the imported bow under `weapon`. Returns the controls and key nodes, long names."""
     for plugin in ("matrixNodes", "quatNodes"):
@@ -279,18 +325,14 @@ def _build(weapon, bow_root, arrow, namespace):
     cmds.xform(mesh, matrix=cmds.getAttr(skin + ".geomMatrix"), objectSpace=True)
     _lock(mesh)
 
-    for name, default, low, high in SWITCHES:
-        if not cmds.attributeQuery(name, node=weapon, exists=True):
-            cmds.addAttr(weapon, longName=name, attributeType="double", defaultValue=default,
-                         minValue=low, maxValue=high, keyable=True)
+    for spec in SWITCHES:
+        _channel(weapon, *spec)
     bow_ring = _circle(9.0, "Z")
     _add_shape(weapon, bow_ring, _YELLOW, socket_tm.asMatrix())
 
     # ---- the string: draw along the game's path, the control on top
     draw = cmds.createNode("multiplyDivide", name="Draw_MUL")
     cmds.setAttr(draw + ".input1", *bowdata.FULL_DRAW)
-    for axis in "XYZ":
-        cmds.connectAttr(weapon + ".draw", draw + ".input2" + axis)
     at_rest = cmds.createNode("plusMinusAverage", name="Draw_SUM")
     cmds.connectAttr(draw + ".output", at_rest + ".input3D[0]")
     cmds.setAttr(at_rest + ".input3D[1]", *bowdata.BIND_MID)
@@ -298,6 +340,10 @@ def _build(weapon, bow_root, arrow, namespace):
     cmds.connectAttr(at_rest + ".output3D", string_draw + ".translate")
     _lock(string_draw, ("rotate", "scale"))
     string = _group("String_CTRL", string_draw)
+    for spec in STRING_CHANNELS:
+        _channel(string, *spec)
+    for axis in "XYZ":
+        cmds.connectAttr(string + ".draw", draw + ".input2" + axis)
     _add_shape(string, [(-3, 0, -3), (3, 0, -3), (3, 0, 3), (-3, 0, 3), (-3, 0, -3)], _CYAN)
     _lock(string, ("scale",))
     cmds.parentConstraint(string, j["bow_string_mid"], maintainOffset=False, name="String_PC")
@@ -383,7 +429,7 @@ def _build(weapon, bow_root, arrow, namespace):
                                         maintainOffset=False, name=end + "_AIM")[0]
         cmds.setAttr(constraint + ".enableRestPosition", 1)
         cmds.setAttr(constraint + ".restRotate", *bind[end])
-        cmds.connectAttr(weapon + ".stringAim", _weight_alias(constraint, 0))
+        cmds.connectAttr(string + ".stringAim", _weight_alias(constraint, 0))
 
     # ---- the arrow: on the string, its axis through the rest point
     rest = cmds.spaceLocator(name="Rest_LOC")[0]

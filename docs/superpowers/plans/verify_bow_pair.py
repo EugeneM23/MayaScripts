@@ -51,8 +51,8 @@ def main():
     weapon = cmds.ls(cmds.createNode("transform", name=ns + ":Bow_CTRL"), long=True)[0]
     cmds.setAttr(weapon + ".translate", 30.0, 100.0, -20.0)     # a held bow is never at the origin
     rig = bowrig.build(weapon, bow_root, arrow, ns)
-    cmds.setKeyframe(weapon, attribute="draw", time=0, value=0.0)
-    cmds.setKeyframe(weapon, attribute="draw", time=9, value=1.0)
+    cmds.setKeyframe(rig["string"], attribute="draw", time=0, value=0.0)
+    cmds.setKeyframe(rig["string"], attribute="draw", time=9, value=1.0)
     cmds.playbackOptions(minTime=0, maxTime=9, animationStartTime=0, animationEndTime=9)
 
     gate(bowpair.find_bow() == rig["joints"]["bow_base"], "find_bow answers the rig's bow_base")
@@ -63,7 +63,7 @@ def main():
     gate(os.path.isfile(fbx), "the bow's clip is written", fbx)
     gate(not cmds.namespace(exists=":" + bowpair.TEMP_NAMESPACE)
          and not cmds.ls(bowpair.TEMP_NAMESPACE + ":*"), "the export copy is gone")
-    gate(cmds.objExists(rig["joints"]["bow_string_mid"]) and cmds.getAttr(weapon + ".draw") is not None,
+    gate(cmds.objExists(rig["joints"]["bow_string_mid"]) and cmds.getAttr(rig["string"] + ".draw") is not None,
          "the rig is untouched")
 
     # read it back

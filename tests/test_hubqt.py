@@ -2082,6 +2082,22 @@ class RailCardHeight(unittest.TestCase):
         self.assertEqual(hubqt.card_rect(self.skin, self.host)[3], natural)
         self.assertEqual(card.inner.verticalScrollBar().maximum(), 0)
 
+    def test_inventory_keeps_its_tile_width_when_scrolling_starts(self):
+        card = self.skin.add_card("weapons", "Inventory", "backpack", "#7fa9e6",
+                                  "#4a3322", collapsible=False)
+        tiles = QtWidgets.QWidget()
+        tiles.setFixedHeight(300)
+        card.body_layout.addWidget(tiles)
+        self.skin.show_card("weapons")
+        self.settle()
+        width = card.inner.viewport().width()
+        self.assertGreater(width, 0)
+        self.assertEqual(card.inner.verticalScrollBar().maximum(), 0)
+        hubqt.set_card_height(self.skin, 200, 1.0)
+        self.settle()
+        self.assertGreater(card.inner.verticalScrollBar().maximum(), 0)
+        self.assertEqual(card.inner.viewport().width(), width)
+
     def test_the_rail_skin_is_see_through_round_its_card(self):
         sheet = self.skin.root.styleSheet()
         self.assertIn("background: transparent", sheet)

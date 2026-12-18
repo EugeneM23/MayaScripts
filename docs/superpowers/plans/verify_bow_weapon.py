@@ -178,7 +178,7 @@ def main():
     gate(min(det) > 0.999 and max(det) < 1.001 and world(base).det4x4() > 0,
          "the right-hand bow is turned, not reflected (a proper frame, scale 1)",
          "scale {0}, det {1:.4f}".format([round(v, 4) for v in det], world(base).det4x4()))
-    cmds.setAttr(weapon + ".draw", 0.5)
+    cmds.setAttr(bowrig.parts(weapon)["string"] + ".draw", 0.5)
     nock = world(bowrig.joint(ns, "arrow_nock")) * world(base).inverse()
     origin = om.MVector(nock[12], nock[13], nock[14])
     axis = om.MVector(nock[8], nock[9], nock[10]).normal()
@@ -187,7 +187,7 @@ def main():
     miss = (offset - axis * (offset * axis)).length()
     gate(miss < 0.05, "right hand: the arrow rests on the other side of the riser (R mirrored)",
          "{0:.4f} cm".format(miss))
-    cmds.setAttr(weapon + ".draw", 0.0)
+    cmds.setAttr(bowrig.parts(weapon)["string"] + ".draw", 0.0)
     cmds.setAttr(weapon + ".rotateY", 12.0)
     err = max_diff(world(weapon), world(bone_r))
     gate(err < 1e-3, "moving the right-hand Bow_CTRL: weapon_r follows it", "{0:.2e}".format(err))

@@ -1134,6 +1134,12 @@ class Card(object):
             #  inside a scroll of its own (2026-10-22): a card held shorter than its
             #  content scrolls inside its frame (set_card_height)
             view = _named(_inner_scroll_class()(scale), "skeldarHubCardScroll_" + key)
+            if key == "weapons":
+                # Inventory's square tiles shrink when the scrollbar appears. Near
+                # a row-height boundary they then fit without it, so QScrollArea
+                # resizes its content recursively until Maya runs out of stack.
+                # Reserve the same width on both Inventory tabs, even at zero range.
+                view.setVerticalScrollBarPolicy(q.QtCore.Qt.ScrollBarAlwaysOn)
             view.setWidget(content)
             port = view.viewport()
             port.setObjectName("skeldarHubCardView_" + key)
