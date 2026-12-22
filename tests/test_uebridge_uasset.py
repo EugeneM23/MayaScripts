@@ -14,6 +14,7 @@ import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 
 def _install_fake_maya():
@@ -435,7 +436,7 @@ class ExportToUasset(unittest.TestCase):
         self.paired = getattr(self, "paired", []) + [args]
         return "bow: paired"
 
-    def _run(self, answer=True, run_script=None):
+    def _run(self, answer=True, run_script=None, bow=""):
         def confirm(message):
             self.calls.append(("confirm", message))
             return answer
@@ -448,7 +449,40 @@ class ExportToUasset(unittest.TestCase):
             REC, self.content, "Atone", self.folder,
             asks={"confirm": confirm,
                   "run_script": run_script or script,
+                  "planned": lambda clip: bow,
                   "pair": self._pair})
+
+    def test_the_dialog_names_the_bow_clip_it_overwrites(self):
+        """2026-12-22: a 1P clip takes the bow along, and 1P and 3P share it."""
+        line = self._run(bow="AS_BowRig_Draw")
+        self.assertIn("AS_BowRig_Draw", self.calls[0][1])
+        self.assertIn(uassetexport.CLIP_ONLY, self.calls[0][1])
+        self.assertIn("bow: paired", line)
+
+    def test_no_bow_no_word_about_it(self):
+        self._run()
+        self.assertNotIn("bow", self.calls[0][1].lower())
+
+    def test_clip_only_exports_the_clip_and_leaves_the_bow(self):
+        line = self._run(answer=uassetexport.CLIP_ONLY, bow="AS_BowRig_Draw")
+        self.assertEqual([call[0] for call in self.calls], ["confirm", "export", "editor"])
+        self.assertEqual(getattr(self, "paired", []), [])
+        self.assertIn("bow: AS_BowRig_Draw left as it was", line)
+
+    def test_the_buttons_and_their_answers(self):
+        seen = []
+
+        def asked(press, bow):
+            fake = types.SimpleNamespace(
+                confirmDialog=lambda **kw: seen.append(kw["button"]) or press)
+            with mock.patch.object(uassetexport, "cmds", fake):
+                return uassetexport._ask_overwrite("?", bow)
+        self.assertIs(asked(uassetexport.WITH_BOW, "AS_BowRig_Draw"), True)
+        self.assertEqual(asked(uassetexport.CLIP_ONLY, "AS_BowRig_Draw"), uassetexport.CLIP_ONLY)
+        self.assertFalse(asked(uassetexport.CANCEL, "AS_BowRig_Draw"))
+        self.assertIs(asked(uassetexport.CONFIRM, ""), True)
+        self.assertFalse(asked(uassetexport.CANCEL, ""))
+        self.assertEqual([len(b) for b in seen], [3, 3, 3, 2, 2])
 
     def test_the_bow_pairs_after_a_landed_clip(self):
         """2026-12-03: the rigged bow's clip goes after the character's, with its name."""
