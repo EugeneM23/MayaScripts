@@ -99,6 +99,14 @@ DIR_TABS = "skeldarWalkDirections"
 DIR_MODES = (("all", "All"), ("fwd", "Fwd"), ("back", "Back"), ("left", "Left"), ("right", "Right"))
 DIR_MARK = " ~"           # a parameter some direction (All) / this direction (a direction) sets for itself
 DIR_NAMES = {"fwd": "forward", "back": "back", "left": "left", "right": "right"}
+#  Under the directions, only when the one shown is none a working walker travels in (2026-12-22, «она не реагирует
+#  почему то на изменение ручек»: Right was lit, the walker walked forward, and every knob went where nothing read it)
+DIR_NOTE = "skeldarWalkDirectionNote"
+#  The Weapon tab (2026-12-22): Grip, then one set of settings for both hands or a block a hand
+WEAPON_NOTE = "skeldarWalkWeaponNote"
+WEAPON_BOTH = "skeldarWalkWeaponBoth"
+WEAPON_HANDS = "skeldarWalkWeaponHands"
+HAND_BLOCKS = (("r", "Right hand"), ("l", "Left hand"))
 PIN_MARK = " \u2022"     # a parameter set by hand (pinned): the physics' links leave it alone
 OPTION = "skeldarWalk_"
 NO_POSE = scene.NO_POSE
@@ -258,8 +266,9 @@ def _cmds():
     return cmds
 
 
-def _control(name):
-    return OPTION + name
+def _control(name, side=None):
+    """A parameter's control; `side` ("l" / "r"): that hand's own in the Weapon tab's blocks."""
+    return OPTION + name + ("_" + side if side else "")
 
 
 def _part_control(part):
@@ -1086,11 +1095,17 @@ def show_values():
     mode = side_mode()
     quiet, _QUIET[0] = _QUIET[0], True
     try:
-        for p in gait.PARAMS:
-            control = _control(p.name)
-            key = _key(p.name, mode)
+        shown = [(p, None) for p in gait.PARAMS]
+        shown += [(p, side) for side, _ in HAND_BLOCKS for p in gait.PARAMS if p.group == gait.WEAPON and p.sided]
+        for p, side in shown:
+            control = _control(p.name, side)
+            key = _key(p.name, side or mode)
             value = float(vals.get(key, gait.own_value(own, key)))
-            label = _label(p, mode, changes, pins, overrides)
+            label = _label(p, side or mode, changes, pins, overrides)
+            if p.choices:
+                if cmds.optionMenu(control, exists=True):
+                    cmds.optionMenu(control, edit=True, value=p.choices[_choice(p, value)])
+                continue
             if p.kind == "toggle":
                 if cmds.checkBox(control, exists=True):
                     cmds.checkBox(control, edit=True, value=value >= 0.5, label=label)
@@ -1118,8 +1133,73 @@ def show_values():
         if cmds.checkBox(PHYSICS_BOX, exists=True):
             cmds.checkBox(PHYSICS_BOX, edit=True, value=params["physics"])
         _grey_timing(whole_on() and scene.whole_clip(active[0], walk))
+        _show_hands(vals.get("weapon_grip", 0.0))
+        _show_direction_note()
     finally:
         _QUIET[0] = quiet
+
+
+def _choice(p, value):
+    """The index of the word a menu parameter's `value` stands for."""
+    return min(max(int(round(float(value))), 0), len(p.choices) - 1)
+
+
+def _weapons_held():
+    """The weapons in the first working walker's hands ({} with none, or where they cannot be read)."""
+    try:
+        working = scene.working()
+        return scene.weapons_in_hands(working[0]) if working else {}
+    except Exception:                                        # noqa: BLE001 - a label never stops the card
+        return {}
+
+
+def hands_split(grip, weapons):
+    """Whether the Weapon tab shows a block a hand: the same answer the model takes (model.hands_apart) - pure."""
+    return scene.wm.hands_apart(grip, weapons)
+
+
+def _show_hands(grip):
+    """The Weapon tab as Grip has it: one set of settings, or the two hands' blocks - and the line saying why."""
+    cmds = _cmds()
+    if not cmds.columnLayout(WEAPON_HANDS, exists=True):
+        return
+    weapons = _weapons_held()
+    split = hands_split(grip, weapons)
+    cmds.columnLayout(WEAPON_BOTH, edit=True, manage=not split)
+    cmds.columnLayout(WEAPON_HANDS, edit=True, manage=split)
+    if _choice(gait.P["weapon_grip"], grip) == scene.wm.GRIP_AUTO:
+        text = ("Auto: a weapon in each hand - each on its own" if split else
+                "Auto: one set of settings - Separate gives each hand its own")
+    else:
+        text = "Each hand on its own" if split else "Both hands hold one thing"
+    if cmds.text(WEAPON_NOTE, exists=True):
+        cmds.text(WEAPON_NOTE, edit=True, label=text)
+
+
+def direction_note(mode, travels):
+    """What the card says when the direction shown is one no working walker travels in - "" when it is fine. `travels`
+    {walker's label: its loop's direction (None: not read)} - pure."""
+    if mode == "all" or not travels or any(d in (mode, None) for d in travels.values()):
+        return ""
+    name, way = sorted(travels.items())[0]
+    return "%s is lit, but %s walks %s: nothing set here moves it - press All" % (
+        dict(DIR_MODES)[mode], name, DIR_NAMES.get(way, way))
+
+
+def _show_direction_note():
+    cmds = _cmds()
+    if not cmds.text(DIR_NOTE, exists=True):
+        return
+    mode, travels = direction_mode(), {}
+    if mode != "all" and not whole_on():               # a whole clip mixes the directions by its travel
+        try:
+            for root in scene.working():
+                memo = scene.memo_of(root)
+                travels[scene.walker_label(root)] = scene.walk_travel(memo.get("walk") or "", memo.get("knobs"))[0]
+        except Exception:                                    # noqa: BLE001 - a label never stops the card
+            travels = {}
+    note = direction_note(mode, travels)
+    cmds.text(DIR_NOTE, edit=True, label=note, manage=bool(note))
 
 
 TIMING_PARAMS = ("tempo", "step", "ground_time")
@@ -1182,9 +1262,19 @@ def _set_direction_key(direction, key, value, active):
                                                base.get(key, gait.own_value(own, key)), value))
 
 
-def param_changed(name):
+def _keep(key, value, active):
+    """The parameter key `key` set by hand to `value`: for the direction lit, else in the base."""
+    direction = direction_mode()
+    if direction == "all":
+        _set_key(key, value, active[2])
+    else:
+        _set_direction_key(direction, key, value, active)
+
+
+def param_changed(name, side=None):
     """A released parameter: its value kept as a change from the active cycle's own, pinned - in Left / Right the
-    side's alone, in Both the parameter's (its sides linked again). Every walker keyed again."""
+    side's alone, in Both the parameter's (its sides linked again); `side`: that hand's own control (the Weapon
+    tab's blocks), whatever Both / Left / Right shows. Every walker keyed again."""
     def changed(*_):
         if _QUIET[0]:
             return None
@@ -1192,8 +1282,12 @@ def param_changed(name):
         if active is None:
             return status(NO_WALK)
         cmds = _cmds()
-        control = _control(name)
-        if gait.P[name].kind == "toggle":
+        control = _control(name, side)
+        if gait.P[name].choices:
+            if not cmds.optionMenu(control, exists=True):
+                return None
+            value = float(gait.P[name].choices.index(cmds.optionMenu(control, query=True, value=True)))
+        elif gait.P[name].kind == "toggle":
             if not cmds.checkBox(control, exists=True):
                 return None
             value = 1.0 if cmds.checkBox(control, query=True, value=True) else 0.0
@@ -1201,22 +1295,22 @@ def param_changed(name):
             if not cmds.floatSliderGrp(control, exists=True):
                 return None
             value = float(cmds.floatSliderGrp(control, query=True, value=True))
-        direction = direction_mode()
-        if direction == "all":
-            _set_key(_key(name), value, active[2])
-        else:
-            _set_direction_key(direction, _key(name), value, active)
+        _keep(_key(name, side) if side else _key(name), value, active)
+        if name == "weapon_type" and side:
+            for each, start in gait.WEAPON_STARTS.get(gait.P[name].choices[int(value)], {}).items():
+                _keep(_key(each, side), start, active)
         show_values()
         return slider_changed()
     return changed
 
 
-def _let_go(name, keep_pin):
-    """A parameter's change dropped - in Left / Right its side's, in Both every key of it: `keep_pin` holds it at the
-    clip's value, else it follows the links and the macros again. Every walker keyed again."""
+def _let_go(name, keep_pin, side=None):
+    """A parameter's change dropped - in Left / Right its side's (`side`: that hand's), in Both every key of it:
+    `keep_pin` holds it at the clip's value, else it follows the links and the macros again. Every walker keyed
+    again."""
     def run():
         changes, pins = _hand()
-        mode = side_mode()
+        mode = side or side_mode()
         keys = [_key(name, mode)] if (gait.P[name].sided and mode != "both") else _keys(name)
         direction = direction_mode()
         if direction != "all":            # a direction's own value dropped: the base serves it again
@@ -1239,12 +1333,12 @@ def _let_go(name, keep_pin):
     return _press(run)
 
 
-def reset_param(name):
-    return _let_go(name, True)
+def reset_param(name, side=None):
+    return _let_go(name, True, side)
 
 
-def free_param(name):
-    return _let_go(name, False)
+def free_param(name, side=None):
+    return _let_go(name, False, side)
 
 
 def speed_changed(*_):
@@ -1526,6 +1620,8 @@ def _take(root):
     params = scene.memo_params(root, memo)
     name, pose = memo["walk"], memo.get("pose")
     card = memo.get("pose_card") or (scene.wcards.legacy_card(pose) if pose else "")
+    if direction_mode() != "all":       # another walker's direction would take its knobs where nothing reads them
+        show_direction("all")
     quiet, _QUIET[0] = _QUIET[0], True
     try:
         _set_walk(name)
@@ -2538,32 +2634,62 @@ def _slider(name):
                         value=float(_stored("knob_" + name, scene.ALL_DEFAULTS[name])))
 
 
-def _param_menu(control, name):
+def _param_menu(control, name, side=None):
     """A parameter's right button: back to the clip's (held), or let it follow the links again."""
     cmds = _cmds()
     cmds.popupMenu(parent=control, button=3)
-    cmds.menuItem(label="Back to the clip's", annotation=TIPS["param_menu"], command=lambda *_: reset_param(name))
-    cmds.menuItem(label="Follow the links", annotation=TIPS["param_menu"], command=lambda *_: free_param(name))
+    cmds.menuItem(label="Back to the clip's", annotation=TIPS["param_menu"], command=lambda *_: reset_param(name, side))
+    cmds.menuItem(label="Follow the links", annotation=TIPS["param_menu"], command=lambda *_: free_param(name, side))
     cmds.setParent("..", menu=True)
 
 
-def _param_control(p):
-    """A parameter's slider (a toggle's chip), its range and value set by show_values."""
+def _param_control(p, side=None):
+    """A parameter's slider (a toggle's chip, a menu for one with choices), its range and value set by show_values;
+    `side`: that hand's own (the Weapon tab's blocks)."""
     import maya_hubstyle as hubstyle
     cmds = _cmds()
-    control = _control(p.name)
+    control = _control(p.name, side)
     tip = p.tip + " | " + TIPS["param_menu"]
+    if p.choices:
+        hubstyle.mark(cmds.rowLayout(numberOfColumns=2, adjustableColumn=2,
+                                     columnAttach=[(1, "left", 0), (2, "both", 3)]), "fill", layout=True)
+        cmds.text(label=p.label, width=hubstyle.pick(52, 56), align="left", annotation=tip)
+        cmds.optionMenu(control, changeCommand=param_changed(p.name, side), annotation=tip)
+        for word in p.choices:
+            cmds.menuItem(label=word, parent=control)
+        cmds.setParent("..")
+        return
     if p.kind == "toggle":
         hubstyle.mark(cmds.checkBox(control, label=p.label, value=p.default >= 0.5, annotation=tip,
-                                    changeCommand=param_changed(p.name)), "chip")
+                                    changeCommand=param_changed(p.name, side)), "chip")
     else:
         fine = p.unit in ("", "x")
         cmds.floatSliderGrp(control, label=p.label, field=True,
                             columnWidth3=hubstyle.pick((92, 44, 100), (110, 50, 150)), adjustableColumn=3,
                             height=hubstyle.height("small", 22), annotation=tip, minValue=0.0, maxValue=1.0,
                             fieldMinValue=-1000.0, fieldMaxValue=1000.0, value=0.0, step=0.01 if fine else 0.1,
-                            precision=2 if fine else 1, changeCommand=param_changed(p.name))
-    _param_menu(control, p.name)
+                            precision=2 if fine else 1, changeCommand=param_changed(p.name, side))
+    _param_menu(control, p.name, side)
+
+
+def _weapon_rows():
+    """The Weapon tab: Grip and what it came to, the settings both hands share, and a block a hand - what it holds
+    and its own settings (_show_hands shows the one or the other)."""
+    import maya_hubstyle as hubstyle
+    cmds = _cmds()
+    names = [gait.P[n] for n in _names(gait.WEAPON) if n not in ("weapon_grip", "weapon_type")]
+    _param_control(gait.P["weapon_grip"])
+    hubstyle.mark(cmds.text(WEAPON_NOTE, label="", align="left"), "caption")
+    cmds.columnLayout(WEAPON_BOTH, adjustableColumn=True, rowSpacing=hubstyle.row_spacing(2))
+    for p in names:
+        _param_control(p)
+    cmds.setParent("..")
+    cmds.columnLayout(WEAPON_HANDS, adjustableColumn=True, rowSpacing=hubstyle.row_spacing(2), manage=False)
+    for side, label in HAND_BLOCKS:
+        hubstyle.mark(cmds.text(WEAPON_HANDS + "_" + side, label=label, align="left"), "heading")
+        for p in [gait.P["weapon_type"]] + names:
+            _param_control(p, side)
+    cmds.setParent("..")
 
 
 def _macro_rows():
@@ -2826,6 +2952,7 @@ def build_panel():
                         % DIR_NAMES[mode]),
             onCommand=direction_changed(mode)), "segment")
     cmds.setParent("..")
+    hubstyle.mark(cmds.text(DIR_NOTE, label="", align="left", wordWrap=True, manage=False), "caption")
     _preset_row()
     _section_head(MAIN_HEAD, "Main", "The whole walk at once: tempo, step, width, bounce, lean, the arms - and the "
                   "macros under them", "main")
@@ -2855,7 +2982,9 @@ def build_panel():
         cmds.columnLayout(_group_column(key), adjustableColumn=True, rowSpacing=hubstyle.row_spacing(2),
                           manage=key == shown)
         _section_head("skeldarWalkHead_" + key, label, "The %s settings" % label, key)
-        for name in names:
+        if key == "weapon":               # a hand at a time (2026-12-22)
+            _weapon_rows()
+        for name in names if key != "weapon" else ():
             if name in gait.P:
                 _param_control(gait.P[name])
             else:

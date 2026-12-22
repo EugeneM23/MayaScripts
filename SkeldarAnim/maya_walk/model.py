@@ -161,6 +161,17 @@ KNOBS = (
     # about its own pivot so the shoulder follows the hand: 0 nothing (matrix for matrix), 1 the shoulder
     # takes all of it and the elbow holds its mean bend (_shoulder_assist).
     ("weapon_shoulder", 0.0, 0.0, 1.0),
+    # Grip (2026-12-22, «когда у нас предметы в обеих руках как два меча или щит и меч мы должны контролировать
+    # каждую руку отдельно»): 0 auto - a pose whose hands meet holds one thing, unless the scene gives EACH
+    # hand a weapon of its own; 1 two hands on one thing; 2 each hand on its own (asked_grip).
+    ("weapon_grip", 0.0, 0.0, 2.0),
+    # The elbow (2026-12-22, «гуляет локоть очень сильно и у меня нету ручки для его контроля»): Hold keeps the
+    # hand on the chest while the elbow's plane stayed the swinging arm's, so it orbited a still hand (29 deg a
+    # cycle on the animator's walker). `elbow_steady`: the share of that orbit, read in the chest's frame, taken
+    # out; `elbow_out` (deg): the plane turned about the shoulder-hand line, + away from the body. The hand
+    # stays where it is (_elbow_hints).
+    ("elbow_steady", 0.0, 0.0, 1.0),
+    ("elbow_out", 0.0, -90.0, 90.0),
     ("torso_lag", 0.0, -10.0, 15.0),
     ("head_lag", 0.0, -10.0, 15.0),
     # The bob's timing: its regular part later (frames of the new cycle: the low point after the contact moves
@@ -218,7 +229,7 @@ SIDED = ("stance", "lift", "swing_out", "leg_turn", "knee_foot", "foot_lag", "fo
          "elbow_swing_add", "shoulder_add", "toe_add", "knee_bend", "passing_knee", "knee_soft", "g_arm", "g_elbow",
          "arm_swing_add", "duty", "push", "heel_strike", "slap", "arm_lag", "elbow_lag", "hand_lag",
          "arm_overlap", "elbow_overlap", "hand_overlap", "weapon_overlap", "weapon_hold", "weapon_inherit", "weapon_aim", "weapon_shoulder",
-         "spring_comp")
+         "elbow_steady", "elbow_out", "spring_comp")
 SIDE_KNOBS = dict(("%s_%s" % (name, side), name) for name in SIDED for side in ("l", "r"))
 
 WEIGHT_BOB_DOWN = 0.5     # the bob's low half x (1 + this . weight)
@@ -295,6 +306,8 @@ AIM_QUIET = 1e-9          # an Aim target this near 1 keeps the whole animation:
 INHERIT_QUIET = 1e-9      # an Inherit this near 1 rides the chest whole: the chest's cycle is read as it is
 # Shoulder: the clavicle follows the hand (_shoulder_assist)
 SHOULDER_QUIET = 1e-9     # a Shoulder under this touches nothing
+ELBOW_QUIET = 1e-9        # an Elbow steady / Elbow out (deg) under this touches nothing
+GRIP_AUTO, GRIP_ONE_THING, GRIP_APART = 0, 1, 2       # the values of the knob weapon_grip
 SHOULDER_MAX_DEG = 35.0   # the clavicle turns no further than this off the frames' own...
 SHOULDER_FREE = 0.6       # ...freely up to this share of it, then easing in with no corner (soft_reach)
 # the trunk and the head on springs (docs/superpowers/specs/2026-10-14-walk-sprint-legs-and-body-design.md)
@@ -841,6 +854,26 @@ def aim_swing(a, b):
     if s < 1e-12:
         return np.eye(3) if c > 0.0 else exp_rot(_any_perpendicular(a) * math.pi)
     return exp_rot(axis / s * math.atan2(s, c))
+
+
+def hands_apart(mode, weapons):
+    """Whether Grip (`mode`, the knob weapon_grip) keeps the two hands apart: asked to, or - on auto - the scene
+    gives each hand a weapon of its own (`weapons`, scene.weapons_in_hands)."""
+    mode = int(round(float(mode)))
+    return mode == GRIP_APART or (mode == GRIP_AUTO and all(s in (weapons or {}) for s in SIDES))
+
+
+def asked_grip(pose, mode, weapons):
+    """`pose` with its grip as Grip asks: a pose's hands near each other hold one thing on auto, but a sword and
+    a shield are two. The very same object where nothing changes; None stays None. An arm the pose leaves out
+    (`arm_sides`) grips nothing."""
+    if pose is None:
+        return None
+    if hands_apart(mode, weapons):
+        return dict(pose, grip=False, grip_sides=()) if pose.get("grip") or pose.get("grip_sides") else pose
+    if int(round(float(mode))) == GRIP_ONE_THING and len(tuple(pose.get("arm_sides", SIDES))) == 2:
+        return dict(pose, grip=True, grip_sides=tuple(SIDES))
+    return pose
 
 
 def swung_about(origin, rot):
@@ -3033,6 +3066,7 @@ class Walk(object):
         else:
             ctx["spread"] = fix["width"]
         ctx["ks"] = ks = sided(k)
+        ctx["pose"] = asked_grip(ctx["pose"], k["weapon_grip"], ctx["weapons"])
         ctx["held_sides"], ctx["held_by"] = self.held_together(ctx)
         ctx["foot_lag"] = dict((side, ks[side]["foot_lag"] * P / float(n)) for side in SIDES)
         ctx["spine_map"] = self._spine_map(ctx["pose"], ctx["alpha"])
@@ -3098,6 +3132,8 @@ class Walk(object):
                              or s in self.rigid_sides(ctx)     # the Weapon tab's Hold moves the arms
                              or float(ks[s]["weapon_aim"]) < 1.0 - AIM_QUIET      # ...and so does its Aim target
                              or float(ks[s]["weapon_shoulder"]) > SHOULDER_QUIET  # ...and its Shoulder
+                             or float(ks[s]["elbow_steady"]) > ELBOW_QUIET         # ...and the elbow's own
+                             or abs(float(ks[s]["elbow_out"])) > ELBOW_QUIET
                              for s in SIDES)
             swinging = (moved_arms and bool(self._arm_chains())) or self._bodies_on(k)
             still = list(bases)
@@ -4479,6 +4515,8 @@ class Walk(object):
         #  processes it as an arm with no pose (Hold where the scene gives it a weapon, Aim, Shoulder)
         held = dict((side, w) for side, w in (ctx.get("weapons") or {}).items() if side in chains)
         grip = bool(pose and pose.get("grip") and ctx["alpha"] > 0.0 and len(chains) == 2)
+        if pose is None and len(chains) == 2:            # Grip asks for two hands on one thing with no pose too
+            grip = int(round(float(ctx["k"].get("weapon_grip", 0.0)))) == GRIP_ONE_THING
         if grip:                      # hands holding one thing move as one: the two sides' mean
             for table in (lags, turns):
                 mean = sum(table.values()) / float(len(table))
@@ -4502,6 +4540,9 @@ class Walk(object):
             holds = {carrier: mean}
             inherits = {carrier: sum(inherits.values()) / float(len(inherits))}
             followers = {carrier: [carrier] + others}
+        elif grip and pose is None and len(holds) == 1:   # one weapon, no pose: the free hand goes with it
+            carrier = list(holds)[0]
+            followers = {carrier: [carrier] + [s for s in sorted(chains) if s != carrier]}
         #  Aim target (2026-11-10): a side whose blade aims at a target keeping less than all of its own
         #  motion - {carrier: (the share kept, the hands that swing with it)}. The tab's rule: only where
         #  the additive pose holds that arm; it needs no Hold. Hands holding one thing swing as one (the
@@ -4524,9 +4565,14 @@ class Walk(object):
             shoulders = dict((side, min(max(float(ks[side]["weapon_shoulder"]), 0.0), 1.0))
                              for side in chains)
             shoulders = dict((side, v) for side, v in shoulders.items() if v > SHOULDER_QUIET)
+        #  The elbow (2026-12-22): how much of its orbit about a still hand goes, and how far out it stands
+        steady = dict((side, (min(max(float(ks[side]["elbow_steady"]), 0.0), 1.0), float(ks[side]["elbow_out"])))
+                      for side in chains)
+        steady = dict((side, v) for side, v in steady.items() if v[0] > ELBOW_QUIET or abs(v[1]) > ELBOW_QUIET)
         biggest = lambda table: max([abs(v) for v in table.values()] or [0.0])
         out = {"frames": biggest(lags), "elbow": biggest(elbows), "hand": biggest(turns), "grip": grip,
                "shoulder": {"asked": sorted(shoulders), "share": {}, "deg": 0.0, "reach": {}},
+               "elbow_plane": {"asked": sorted(steady), "deg": {}},
                "hold": sorted(set(s for row in followers.values() for s in row)),
                "weapon": biggest(holds), "hold_cm": 0.0,
                "inherit": min(list(inherits.values()) or [1.0]),     # the least share a held hand takes
@@ -4534,7 +4580,7 @@ class Walk(object):
                "held": sorted(held),          # the sides the SCENE gives a weapon (the line's own wording)
                "out_of_pose": sorted(s for s in out_of_pose if s in chains)}
         if not chains or (max(out["frames"], out["elbow"], out["hand"]) < OVERLAP_QUIET and not holds
-                          and not aims and not shoulders):
+                          and not aims and not shoulders and not steady):
             out["frames"] = out["elbow"] = out["hand"] = out["weapon"] = 0.0
             out["hold"] = []
             return out
@@ -4573,10 +4619,77 @@ class Walk(object):
         if shoulders:                  # last: the clavicle follows the hand everything above has placed
             base, turned, did = self._shoulder_assist(kin, n, chains, hands, shoulders)
             out["shoulder"].update(did)
+        if steady:                     # the plane alone: every hand stays where all of the above has put it
+            out["elbow_plane"]["deg"] = self._elbow_hints(base, n, chains, hands, hints, steady)
         new = self._arm_to_hand(base, n, chains, hands, hints)
         new.update(turned)
         self._reattach(worlds, kin, new, only)
         return out
+
+    def _elbow_hints(self, kin, n, chains, hands, hints, asked):
+        """Elbow steady and Elbow out, as the plane each elbow is bent toward (into `hints`, what _arm_to_hand
+        takes). `asked` {side: (steady 0..1, out in degrees)}. The plane the elbow has - Elbow overlap's late one
+        where it is dialled, else the frames' - is read in the CHEST's frame, where a held hand is still; its mean
+        over the cycle is the plane a calm elbow keeps. Per frame, about the line from the shoulder to the wanted
+        hand, `a` the angle from the mean plane to the frame's:
+
+            a' = a (1 - steady) + out
+
+        + out turns the elbow away from the body on either side. The hand is not touched: only the elbow moves,
+        on its circle about that line. A hand nothing has moved joins `hands` at the frames'. Returns {side: (the
+        orbit before, after), degrees peak to peak}."""
+        chest = self._chest_joint()
+        did = {}
+        for side, (steady, out) in sorted(asked.items()):
+            up_j, low_j, hand_j = chains[side]
+            if side not in hands:
+                hands[side] = np.array(kin[hand_j])
+            S, E, W, H = (np.asarray(m, float)[:, 3, :3] for m in (kin[up_j], kin[low_j], kin[hand_j], hands[side]))
+            R = [np.eye(3) if chest is None else orthonormal(kin[chest, f, :3, :3]) for f in range(n + 1)]
+            late = hints.get(side)
+            axes, planes = [], []
+            for f in range(n + 1):
+                axis = _unit(H[f] - S[f])
+                if late is None:
+                    old = _unit(W[f] - S[f])
+                    bend = (E[f] - S[f]) - np.dot(E[f] - S[f], old) * old
+                else:
+                    bend = np.asarray(late[f], float)
+                bend = bend - np.dot(bend, axis) * axis
+                axes.append(axis)
+                planes.append(_unit(bend) if np.linalg.norm(bend) > 1e-4 else _any_perpendicular(axis))
+            mean = np.mean([planes[f] @ R[f].T for f in range(n)], axis=0)
+            sign = 1.0 if side == "l" else -1.0
+            hint, before, after = np.zeros((n + 1, 3)), [], []
+            for f in range(n + 1):
+                axis, bend = axes[f], planes[f]
+                calm = mean @ R[f]
+                calm = calm - np.dot(calm, axis) * axis
+                calm = _unit(calm) if np.linalg.norm(calm) > 1e-4 else bend
+                angle = math.atan2(float(np.dot(_cross3(calm, bend), axis)), float(np.dot(calm, bend)))
+                want = angle * (1.0 - steady) + sign * math.radians(out)
+                hint[f] = calm * math.cos(want) + _cross3(axis, calm) * math.sin(want)
+                before.append(angle)
+                after.append(angle * (1.0 - steady))
+            hints[side] = hint
+            did[side] = (math.degrees(max(before) - min(before)), math.degrees(max(after) - min(after)))
+        return did
+
+    def steady_elbows(self, worlds, given):
+        """(worlds, {side: (orbit before, after)}): Elbow steady and Elbow out laid on frames already evaluated -
+        under a rig pose's layer, which turns each arm's bones in their parents' frames: an elbow calmed before it
+        carried the hand off by centimetres (2026-12-22, the animator's walker). The hands stay where `worlds` has
+        them. The very same array where neither knob is dialled."""
+        ks, chains = sided(knobs(**(given or {}))), self._arm_chains()
+        asked = dict((s, (min(max(float(ks[s]["elbow_steady"]), 0.0), 1.0), float(ks[s]["elbow_out"]))) for s in chains)
+        asked = dict((s, v) for s, v in asked.items() if v[0] > ELBOW_QUIET or abs(v[1]) > ELBOW_QUIET)
+        if not asked:
+            return worlds, {}
+        kin, out = np.array(worlds, float), np.array(worlds, float)
+        n, hands, hints = kin.shape[1] - 1, {}, {}
+        deg = self._elbow_hints(kin, n, chains, hands, hints, asked)
+        self._reattach(out, kin, self._arm_to_hand(kin, n, chains, hands, hints))
+        return out, deg
 
     def _shoulder_assist(self, kin, n, chains, hands, shares):
         """Shoulder (2026-11-10): the clavicle turned about its own pivot so the SHOULDER follows the hand,
@@ -4942,6 +5055,16 @@ def hold_line(info):
     if swung.get("weapon"):
         text += ", %.1f fr late (moved %.1f cm)" % (swung["weapon"], swung["hold_cm"])
     return text
+
+
+def elbow_line(info):
+    """What Elbow steady did, for a status line ("" with neither elbow knob dialled): the elbow's orbit about the
+    shoulder-hand line, before and after."""
+    deg = (((info.get("arms") or {}).get("overlap") or {}).get("elbow_plane") or {}).get("deg") or {}
+    if not deg:
+        return ""
+    return " | the elbow turns " + ", ".join("%s %.0f -> %.0f deg" % (s.upper(), a, b)
+                                                for s, (a, b) in sorted(deg.items()))
 
 
 def aim_line(info):

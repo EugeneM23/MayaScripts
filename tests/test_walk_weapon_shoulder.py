@@ -184,7 +184,8 @@ class GaitTests(unittest.TestCase):
 
     def test_the_weapon_tab_s_order(self):
         names = [p.name for p in gait.PARAMS if p.group == gait.WEAPON]
-        self.assertEqual(names, ["weapon_hold", "weapon_inherit", "weapon_overlap", "weapon_aim", "weapon_shoulder"])
+        self.assertEqual(names, ["weapon_hold", "weapon_inherit", "weapon_overlap", "weapon_aim", "weapon_shoulder",
+                                 "weapon_grip", "weapon_type", "elbow_steady", "elbow_out"])
 
     def test_its_own_value_is_zero(self):
         self.assertEqual(gait.own_value(self.own, "weapon_shoulder"), 0.0)

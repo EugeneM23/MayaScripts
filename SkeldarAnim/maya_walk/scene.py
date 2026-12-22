@@ -306,6 +306,7 @@ def his_names(bones):
     return out
 
 
+ELBOW_KNOBS = ("elbow_steady", "elbow_out")       # laid on after the rig pose's layer (animate)
 WEAPON_HANDS = {"l": "hand_l", "r": "hand_r"}    # the hands Weapon overlap looks in
 
 
@@ -1627,7 +1628,9 @@ def animate(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, pose_c
         result = evaluated(walk, knobs, pose, prepared, parts, weapons)
         moving = result.worlds if amount <= 0.0 else None
     else:
-        base = evaluated(walk, dict(knobs, in_place=0.0), pose, prepared, parts, weapons)
+        #  the elbows' own knobs wait for the layer: calmed under it they took the hand along (steady_elbows)
+        base = evaluated(walk, dict(dict((k, v) for k, v in knobs.items() if not k.startswith(ELBOW_KNOBS)),
+                                    in_place=0.0), pose, prepared, parts, weapons)
         if kp.is_empty(keys) and not with_steps:
             moving = base.worlds
         else:
@@ -1636,7 +1639,9 @@ def animate(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, pose_c
                 # a hand the Weapon tab holds still stays still under the layer (2026-11-20), then a two-handed
                 # hold kept (the layer turns each arm on its own, 2026-11-19)
                 moving = kp.keep_still_hands(walk, base.worlds, moving, held_still(walk, knobs, pose, weapons))
-                moving, _carrier = kp.keep_hold(walk, base.worlds, moving, weapons)
+                if not wm.hands_apart(wm.knobs(**knobs)["weapon_grip"], weapons):     # two things: two hands
+                    moving, _carrier = kp.keep_hold(walk, base.worlds, moving, weapons)
+        moving, elbows = walk.steady_elbows(moving, knobs)
         if snap:            # Snap weapon (2026-11-11): last of everything, the rig pose's layer under it
             moving, done = sw.apply(walk, moving, snap, knobs)
             snap_note = sw.line(snap, done)
@@ -1644,8 +1649,14 @@ def animate(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, pose_c
             moving, done = ha.apply(walk, moving, head, head_share)
             snap_note = "; ".join(t for t in (snap_note, ha.line(head, head_share, done)) if t)
         worlds = kp.in_place(moving, walk, amount) if amount > 0.0 else moving
-        result = wm.Result(worlds, base.frames, dict(base.info, knobs=dict(base.info["knobs"], in_place=amount),
-                                                     in_place=amount))
+        info = dict(base.info, in_place=amount,
+                    knobs=dict(base.info["knobs"], in_place=amount,
+                               **dict((k, v) for k, v in knobs.items() if k.startswith(ELBOW_KNOBS))))
+        if elbows:                                     # the line's own numbers (model.elbow_line)
+            arms = dict(info.get("arms") or {})
+            arms["overlap"] = dict(arms.get("overlap") or {}, elbow_plane={"asked": sorted(elbows), "deg": elbows})
+            info["arms"] = arms
+        result = wm.Result(worlds, base.frames, info)
     return Animation(root=root, walk_name=walk_name, given=given, params=params, walk=walk, statics=statics,
                      start=start, report=report, knobs=knobs, values_asked=values_asked, pose=pose,
                      weapons=weapons,
@@ -1969,7 +1980,8 @@ def apply(root, walk_name, given=None, pose_name=None, parts=ALL_PARTS, record=T
         if arm:
             text += " | " + arm
     swung = (result.info.get("arms") or {}).get("overlap") or {}
-    text += wm.hold_line(result.info) + wm.aim_line(result.info) + wm.shoulder_line(result.info)
+    text += wm.hold_line(result.info) + wm.aim_line(result.info) + wm.shoulder_line(result.info) + \
+        wm.elbow_line(result.info)
     knobs = result.info.get("knobs") or {}
     dialled = lambda names: any(abs(float(knobs.get(name + s, 0.0) or 0.0)) >= wm.OVERLAP_QUIET
                                 for name in names for s in ("", "_l", "_r"))

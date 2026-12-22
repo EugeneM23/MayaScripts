@@ -404,12 +404,15 @@ class CardTests(unittest.TestCase):
         self.assertIn("Walk: asd", self.fake.values[panel.WALK_WELL_TEXT])        # no Qt here: its line
         self.assertIn(panel.POSE_WELL, [c[1] for c in self.made("columnLayout")])   # the well's placeholder
         #  the walks folder; the presets; Pick's own; the list; and every parameter's right button
-        self.assertEqual(len(self.made("popupMenu")), 4 + len(gait.PARAMS))
+        hands = [(p, s) for s, _ in panel.HAND_BLOCKS for p in gait.PARAMS if p.group == gait.WEAPON and p.sided]
+        self.assertEqual(len(self.made("popupMenu")), 4 + len([p for p in gait.PARAMS if not p.choices]) +
+                         len([p for p, _ in hands if not p.choices]))
         self.assertEqual(marks[panel.MEAN_UPDATE_BTN], ("primary", "refresh"))
         self.assertIn("rigpose", [key for row in panel.GROUP_ROWS for key in row])
         chips = [c[1] for c in self.made("checkBox")]
-        toggles = [panel._control(p.name) for key, _, names in panel.GROUPS for p in gait.PARAMS
-                   if p.name in names and p.kind == "toggle"]
+        toggles = [c for key, _, names in panel.GROUPS
+                   for c in [panel._control(p.name) for p in gait.PARAMS if p.name in names and p.kind == "toggle"]
+                   + [panel._control(p.name, s) for p, s in hands if key == gait.WEAPON and p.kind == "toggle"]]
         self.assertEqual(chips, [panel._part_control(p) for p, _ in panel.PART_LABELS] + [panel.IN_PLACE_BOX, panel.WHOLE_BOX, panel.FOLLOW_BOX]
                          + toggles + [panel.PHYSICS_BOX, panel.KNEE_POPS_BOX])
         self.assertTrue(all(marks[c][0] == "chip" for c in chips))
@@ -422,7 +425,10 @@ class CardTests(unittest.TestCase):
                          + [(panel._dir_tab(m), panel.DIR_TABS) for m, _ in panel.DIR_MODES]
                          + [(panel._group_tab(k), panel.GROUP_TABS) for k in rows])
         sliders = [c[1] for c in self.made("floatSliderGrp")]
-        self.assertEqual(sorted(sliders), sorted([panel._control(p.name) for p in gait.PARAMS if p.kind != "toggle"]
+        self.assertEqual(sorted(sliders), sorted([panel._control(p.name) for p in gait.PARAMS
+                                                  if p.kind != "toggle" and not p.choices]
+                                                 + [panel._control(p.name, s) for p, s in hands
+                                                    if p.kind != "toggle" and not p.choices]
                                                  + [panel._control(k) for k in ("pose", "seam", "smooth")]
                                                  + [panel.SPEED, panel.WEIGHT, panel.STRENGTH]))
         self.assertEqual(self.made("intSliderGrp"), [])

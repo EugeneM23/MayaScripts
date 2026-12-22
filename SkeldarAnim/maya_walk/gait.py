@@ -71,6 +71,20 @@ CHARACTER = dict(CHARACTERS)
 FROUDE_TEMPO = 1.15                       # the guide's step time: 1.15 f sqrt(h / g) Fr^-0.2 (Diagnosis, a walk)
 
 
+# What a hand holds (2026-12-22), and where its settings start when it is picked: {parameter: value in its unit}
+WEAPON_GRIPS = ("Auto", "Two-handed", "Separate")
+WEAPON_TYPES = ("Custom", "Empty", "Sword", "Axe", "Dagger", "Shield")
+_HELD = {"weapon_hold": 1.0, "weapon_inherit": 1.0, "weapon_overlap": 0.0, "weapon_aim": 1.0, "weapon_shoulder": 0.0,
+         "elbow_steady": 0.0}
+WEAPON_STARTS = {
+    "Empty": dict(_HELD, weapon_hold=0.0),                 # the arm plays the clip
+    "Sword": dict(_HELD, weapon_overlap=60.0, weapon_aim=0.8, weapon_shoulder=0.2, elbow_steady=0.8),
+    "Axe": dict(_HELD, weapon_overlap=100.0, weapon_aim=0.6, weapon_shoulder=0.3, elbow_steady=0.8),   # a heavy head
+    "Dagger": dict(_HELD, weapon_overlap=30.0, elbow_steady=0.6),
+    "Shield": dict(_HELD, weapon_inherit=0.7, weapon_overlap=40.0, weapon_shoulder=0.2, elbow_steady=1.0),   # a calm wall
+}
+
+
 # ---- the parameters ----
 
 class Param(object):
@@ -78,9 +92,10 @@ class Param(object):
     "offset" (stored as an offset), "added" (not measured: its own is `default`, stored as an offset), "toggle"
     (on / off). `rule(own, leg)` its range from the walk's own value (a sided one's mean) and its leg length."""
 
-    def __init__(self, name, group, label, unit, kind, sided=False, rule=None, default=0.0, tip=""):
+    def __init__(self, name, group, label, unit, kind, sided=False, rule=None, default=0.0, tip="", choices=()):
         self.name, self.group, self.label, self.unit, self.kind = name, group, label, unit, kind
         self.sided, self.rule, self.default, self.tip = sided, rule, default, tip
+        self.choices = tuple(choices)      # a menu's words, the value their index: no slider
 
     def store(self, own):
         """How a change of this parameter from `own` is stored: "ratio" or "offset"."""
@@ -292,6 +307,23 @@ PARAMS = (
               "every change of the arm's reach. 0 - nothing, the elbow pays for all of it; 1 - the shoulder "
               "takes all of it and the elbow keeps its mean bend. The clavicle turns no further than 35 deg. "
               "It acts where the additive pose holds that arm and needs no Hold"),
+    # Grip and the types (2026-12-22): «переключение между двуручным одноручным и в каждой руке типами оружия»
+    Param("weapon_grip", WEAPON, "Grip", "", "added", rule=_fixed(0.0, 2.0), choices=WEAPON_GRIPS,
+          tip="What the two hands hold. Auto: one thing where the pose's hands meet, but each hand on its own when "
+              "the scene gives both a weapon (two swords, a sword and a shield). Two-handed: one thing, both "
+              "hands move as one and share one set of settings. Separate: each hand has its own settings below"),
+    Param("weapon_type", WEAPON, "Holds", "", "added", sided=True, rule=_fixed(0.0, len(WEAPON_TYPES) - 1.0),
+          choices=WEAPON_TYPES,
+          tip="What this hand holds: picking one sets this hand's settings below to a start that suits it - dial "
+              "them from there. Custom leaves them as they are"),
+    # The elbow (2026-12-22): «гуляет локоть очень сильно и у меня нету ручки для его контроля»
+    Param("elbow_steady", WEAPON, "Elbow steady", "", "added", sided=True, rule=_fixed(0.0, 1.0), default=0.0,
+          tip="Calms the elbow: with the hand held on the chest it still orbits the hand as the clip's arm swung. "
+              "0 - the clip's own orbit; 1 - none, the elbow keeps its mean place beside the chest. The hand "
+              "does not move"),
+    Param("elbow_out", WEAPON, "Elbow out", "deg", "added", sided=True, rule=_fixed(-60.0, 60.0),
+          tip="The elbow turned about the line from the shoulder to the hand: + away from the body, - toward it. "
+              "The hand does not move"),
     # the physics
     Param("whip", PHYSICS, "Whip", "", "added", rule=_fixed(0.0, 1.0), default=0.3,
           tip="The arms, the trunk and the head overshoot as they catch up with the body (springs whose stride "
@@ -878,6 +910,7 @@ def engine_knobs(walk, own_values, asked, pins=(), physics=True, lift_scale=None
     e["head_lag"] = get("head_lag")
     e["head_aim"] = min(max(get("head_aim"), 0.0), 1.0)       # the share the head looks at its target (own 1)
     e["leg_match"] = get("leg_match")
+    e["weapon_grip"] = float(min(max(int(round(get("weapon_grip"))), 0), len(WEAPON_GRIPS) - 1))
     # per side: the timing, the legs, the arms
     scale = lift_scale or _lift_scale
     fps = float(fps_out or getattr(walk, "fps", 30.0) or 30.0)
@@ -921,6 +954,8 @@ def engine_knobs(walk, own_values, asked, pins=(), physics=True, lift_scale=None
         e["weapon_inherit" + sfx] = min(max(sv("weapon_inherit"), 0.0), 1.0)   # the chest's share (own 1)
         e["weapon_aim" + sfx] = min(max(sv("weapon_aim"), 0.0), 1.0)    # the share its target keeps (own 1)
         e["weapon_shoulder" + sfx] = min(max(sv("weapon_shoulder"), 0.0), 1.0)   # the clavicle's share (own 0)
+        e["elbow_steady" + sfx] = min(max(sv("elbow_steady"), 0.0), 1.0)   # the elbow's orbit taken out (own 0)
+        e["elbow_out" + sfx] = sv("elbow_out")
         e["arm_fwd_add" + sfx] = sv("arms_forward") - so("arms_forward")
         e["arm_out_add" + sfx] = sv("arm_out") - so("arm_out")
         e["elbow_add" + sfx] = _solved_elbow(walk, s, sv("elbow"), sv("elbow") - so("elbow"))
