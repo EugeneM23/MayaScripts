@@ -265,6 +265,8 @@ STRAIGHT_DEG_SHARE = 1.25
 STRAIGHT_DEG_FLOOR = 1.5  # deg a frame at a 30-frame stride: a cycle whose knee barely moves still straightens
 KNEE_SWEEPS = 24         # sweeps of the knee pace: each only lowers the hips, so it settles
 KNEE_SETTLED = 1e-4       # cm: a sweep that moves the hips less than this is the last
+RISE_BLUR = 0.1           # the hips' whole rise for it averaged this share of a stride either way: built frame by
+                          # frame it left notches - 92.3, 93.2, 91.0 cm, a tremble the animator saw in the game
 STRAIGHT_QUIET = 1e-4    # cm: a lift under this is none (an ask the cycle already meets)
 OUTSIDE = -1e9           # a frame left out of a knee's target track (its leg is in the air there)
 HEIGHT_KEEP = 0.2         # Height's step: a raise losing more than this share of itself to the legs' reach...
@@ -630,6 +632,17 @@ def smooth_under(need, room, rate):
     if y.size == 0 or y.max() <= 1e-9:
         return np.zeros(len(y))
     return rate_limited(y, rate)
+
+
+def smooth_cycle(curve, reach):
+    """A periodic curve (one value a frame) averaged under a cosine window of `reach` frames either way: its notches
+    gone, its mean kept. The curve itself at 0."""
+    curve = np.asarray(curve, float)
+    if reach <= 0 or curve.size == 0 or float(np.abs(curve).max()) <= 1e-9:
+        return curve
+    steps = np.arange(-reach, reach + 1)
+    window = np.cos(0.5 * math.pi * steps / (reach + 1.0)) ** 2
+    return sum(w * np.roll(curve, s) for w, s in zip(window / window.sum(), steps))
 
 
 def lift_to(q, up, target):
@@ -3512,6 +3525,18 @@ class Walk(object):
         if ctx.get("straight"):
             drop = self._knee_paced(drop, own, times, legs, ctx)
             self._passing_told(ctx, np.maximum(own - drop, 0.0), times, legs, drop)
+            told = ctx.get("passing") or {}               # what the pace held of the shortfall, before the average
+            shares = dict((s, v / max(told["short"].get(s, 0.0), v, 1e-9)) for s, v in (told.get("paced") or {}).items())
+            if lift is None:                             # a round with no lift reads the last round's words: no pace in it
+                shares = dict((s, 0.0) for s in shares)
+            rise = np.maximum(own - drop, 0.0)           # paced a frame at a time, so its corners come off last
+            even = smooth_cycle(rise, int(round(RISE_BLUR * n / self.strides)))
+            if float(even.max()) > 1e-9:                 # as high as it was: the average took the depth of the ask
+                even = even * float(rise.max()) / float(even.max())
+            drop = drop + rise - even
+            self._passing_told(ctx, np.maximum(own - drop, 0.0), times, legs, drop)
+            if ctx.get("passing"):
+                ctx["passing"]["paced"] = dict((s, v * ctx["passing"]["short"].get(s, 0.0)) for s, v in shares.items())
         ctx["reel"] = None
         short = self._swing_excess(times, legs, ctx, drop, 0.0).max()
         if weight > 0.0 or short > 0.0:          # a swing past its reach (or near it, with the margin): drawn in
