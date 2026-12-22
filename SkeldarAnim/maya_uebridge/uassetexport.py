@@ -24,6 +24,7 @@ uasset exactly as it was), and the editor is asked last.
 Design: docs/superpowers/specs/2026-09-01-uasset-export-design.md
 """
 
+import functools
 import os
 
 import maya.cmds as cmds
@@ -45,6 +46,9 @@ CANCELLED = "cancelled - {0} untouched"
 READONLY_FAILED = "cannot clear read-only on {0}: {1}"
 
 CONFIRM = "Overwrite"
+WITH_BOW = "Overwrite with bow"
+CLIP_ONLY = "Clip only, no bow"
+BOW_KEPT = "bow: {0} left as it was"
 CANCEL = "Cancel"
 
 
@@ -63,7 +67,7 @@ def refusal(record, content_dir, uasset, uasset_exists):
     return ""
 
 
-def overwrite_message(name, package, root, read_only):
+def overwrite_message(name, package, root, read_only, bow=""):
     """The confirm dialog's text. Pure, so the wording is tested.
 
     It names the three things actually at stake rather than asking "are you
@@ -74,6 +78,13 @@ def overwrite_message(name, package, root, read_only):
         "",
         "    asset:    {0}".format(package),
         "    skeleton: {0}".format(root.split("|")[-1] if root else "?"),
+    ]
+    if bow:
+        lines += ["    bow:      {0}".format(bow),
+                  "",
+                  "The bow clip is overwritten too, over the same frames. 1P and 3P",
+                  "share it: press \"{0}\" to leave it alone.".format(CLIP_ONLY)]
+    lines += [
         "",
         "The asset is REBUILT from an FBX of the scene, so curves the FBX",
         "does not carry do not survive it ({0}).".format(LOST_CURVES),
@@ -109,8 +120,9 @@ def result_line(name, info, payload, extra=()):
 # the file
 # ---------------------------------------------------------------------------
 
-def _ask_overwrite(message):
-    """The confirm dialog. Cancel is both the default and the dismiss.
+def _ask_overwrite(message, bow=""):
+    """The confirm dialog: True, CLIP_ONLY (the bow's clip left alone) or False.
+    Cancel is both the default and the dismiss.
 
     Injectable through `asks` because a modal raised over the command port
     blocks Maya's idle queue, and every live proof here runs over that port.
@@ -118,11 +130,13 @@ def _ask_overwrite(message):
     answer = cmds.confirmDialog(
         title="Export to uasset",
         message=message,
-        button=[CONFIRM, CANCEL],
+        button=[WITH_BOW, CLIP_ONLY, CANCEL] if bow else [CONFIRM, CANCEL],
         defaultButton=CANCEL,
         cancelButton=CANCEL,
         dismissString=CANCEL)
-    return answer == CONFIRM
+    if bow and answer == CLIP_ONLY:
+        return CLIP_ONLY
+    return answer == (WITH_BOW if bow else CONFIRM)
 
 
 # ---------------------------------------------------------------------------
@@ -137,7 +151,6 @@ def export_to_uasset(record, content_dir, project, temp_folder, asks=None):
     the window.
     """
     asks = asks or {}
-    confirm = asks.get("confirm", _ask_overwrite)
     run_script = asks.get("run_script", uelink.run_script)
 
     uasset = (records.uasset_path_of(record.package, content_dir)
@@ -154,8 +167,11 @@ def export_to_uasset(record, content_dir, project, temp_folder, asks=None):
         return str(exc)
 
     read_only = is_read_only(uasset)
-    if not confirm(overwrite_message(record.name, record.package, root,
-                                    read_only)):
+    bow = asks.get("planned", _planned)(record.name)
+    confirm = asks.get("confirm") or functools.partial(_ask_overwrite, bow=bow)
+    answer = confirm(overwrite_message(record.name, record.package, root,
+                                       read_only, bow))
+    if not answer:
         return CANCELLED.format(record.name)
 
     # The export first, and into a temp file: a failed export must leave the
@@ -179,9 +195,17 @@ def export_to_uasset(record, content_dir, project, temp_folder, asks=None):
              animimport.fps_warning(record.fps, animimport.scene_fps())]
     if (payload or {}).get("ok") and not (payload or {}).get("error"):
         # the rigged bow's own clip goes in pair (2026-12-03, maya_uebridge.bowpair)
-        extra.append(asks.get("pair", _pair)(record.name, None, None, content_dir, project,
-                                             temp_folder, {"run_script": run_script}))
+        if answer == CLIP_ONLY:
+            extra.append(BOW_KEPT.format(bow))
+        else:
+            extra.append(asks.get("pair", _pair)(record.name, None, None, content_dir, project,
+                                                 temp_folder, {"run_script": run_script}))
     return result_line(record.name, info, payload, extra)
+
+
+def _planned(clip):
+    from maya_uebridge import bowpair
+    return bowpair.planned(clip)
 
 
 def _pair(*args):
