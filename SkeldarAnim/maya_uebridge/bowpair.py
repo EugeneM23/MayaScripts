@@ -123,6 +123,13 @@ def fragment(name, payload):
                                       records.cleared_note(payload))
 
 
+def planned(clip, find=None):
+    """The bow clip `after_character` would write for `clip`: "" with no rigged bow in the scene or
+    no pair by name. Read-only - the confirm dialog names it before anything is written."""
+    name = bowdata.pair_name(clip)
+    return name if name and (find or find_bow)() else ""
+
+
 def after_character(clip, start, end, content_dir, project, temp_folder, asks=None):
     """Send the bow's clip for character clip `clip`. "" when the scene has no rigged bow."""
     asks = asks or {}

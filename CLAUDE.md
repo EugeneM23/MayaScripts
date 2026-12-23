@@ -19084,8 +19084,9 @@ The animator, with the game's bow pulled into their Maya: «сделай удо�
   (the marker is spelled in three packages; `tests/test_bow_markers.py` pins them equal).
 - **Paired export** (`maya_uebridge/bowpair.py`): after `AS_Bow_<Action>` lands through Export to
   uasset or a moveset slot, the bow's clip goes as `AS_BowRig_<Action>` onto `SK_SparrowBow`
-  (`_Overlay` pairs with its action; a `_1P` clip does not - the game plays one bow clip under both
-  views). `uescripts.import_new_script` creates the clip when it does not exist yet.
+  (`_Overlay` and, since 2026-12-15, `_1P` pair with their action - the game plays one bow clip under
+  both views, so the last one exported with the bow sets it; Export to uasset's dialog names the bow clip
+  and offers `Clip only, no bow`). `uescripts.import_new_script` creates the clip when it does not exist yet.
 - **Proof** (mayapy): `verify_bow_rig.py` 15/15, `verify_bow_weapon.py` 11/11 (on the Manny rig the
   hand lands 0.003 cm from where the game's approved Full Draw 1P holds it in `bow_base` space),
   `verify_bow_pair.py` 10/10, and its FBX imported into the Atone editor IN MEMORY (never saved: the

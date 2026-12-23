@@ -30,6 +30,11 @@ class AfterCharacter(unittest.TestCase):
     def test_a_first_person_clip_is_paired(self):
         self.assertIn("AS_BowRig_Draw", self.pair("AS_Bow_Draw_1P"))
 
+    def test_planned_names_the_bow_clip_only_with_a_bow_in_the_scene(self):
+        self.assertEqual(bowpair.planned("AS_Bow_Draw_1P", lambda: "|b"), "AS_BowRig_Draw")
+        self.assertEqual(bowpair.planned("AS_Bow_Draw_1P", lambda: None), "")
+        self.assertEqual(bowpair.planned("AS_Sword_Idle", lambda: "|b"), "")
+
     def test_another_clip_is_not_paired(self):
         self.assertEqual(self.pair("AS_Sword_Idle"), "bow not paired: the clip is not AS_Bow_<Action>")
 
