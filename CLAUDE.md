@@ -19247,3 +19247,13 @@ The animator: «сделаем версию интерфейса в стиле �
 - Not built: the AT bar's colours (its own literals), the chat's bubbles, a light title on frameless windows.
 - Proof: `tests/test_hub_maya_look.py`, `render_hub_maya_look.py` -> `hub_maya_look.png`. **Not seen in a GUI
   Maya**: the live switch, an open Pose Library and section windows rebuilt.
+
+## AT bar: JT, the jitter track (2026-12-23)
+
+«щоб в граф едіторі я могла ламати криву щоб додавати джитерінг»: a fifth Blend track (`core.SliderSession("JT")`),
+in Compact behind the Blend chip. Keys selected in the Graph Editor, drag: right shakes frame to frame, left is a softer
+tremble; 100 = 1 cm / 1 deg / 0.1 of a unitless channel. Every whole frame inside a selected block gets a key (inserted,
+the shape kept); the block's first and last key stay and their neighbour-made tangents are pinned, so nothing outside
+moves. The block is left selected (a second drag adds another random jitter); let go at 0 the keys are undone; bool /
+enum channels are skipped; no keys selected: the key on the current frame. Proof: `verify_atbar_jitter.py [weighted]`
+48/48 each, `tests/test_atbar_core.py`. Not seen in a GUI Maya.
