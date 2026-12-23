@@ -3377,12 +3377,13 @@ def sheet(scale=1.0):
         arrow = None
     values = dict(hubstyle.TOKENS)
     values.update(ROOT=ROOT, TREE=TREE_NAME, SCROLL=SCROLL_NAME, BAR=BAR_NAME,
-                  POPUP=FOLDER_POPUP, bevel="#26282c", edge="#101113")
+                  POPUP=FOLDER_POPUP, bevel=hubstyle.TOKENS["panel"] if hubstyle.maya_look() else "#26282c",
+                  edge=hubstyle.TOKENS["field"] if hubstyle.maya_look() else "#101113")
     values["b1"] = hubstyle.px(1, scale)
     for n in (2, 3, 4, 6, 8, 10):
         values["p%d" % n] = hubstyle.px(n, scale)
-        values["r%d" % n] = hubstyle.px(n, scale)
-    text = hubstyle.stylesheet(scale, arrow=arrow) + _SHEET.format(**values).strip() + "\n"
+        values["r%d" % n] = hubstyle.px(hubstyle.corner(n), scale)
+    text = hubstyle.stylesheet(scale, arrow=arrow, tick=maya_hubqt.tick_file()) + _SHEET.format(**values).strip() + "\n"
     #  the tree's arrows, the hub's chevrons: with no ::branch rule Maya's own style drew the
     #  open arrow as a white box beside the dark skin, and then a picked folder's arrow on a
     #  blue square - the branch area takes the style's selection unless told (the live run,

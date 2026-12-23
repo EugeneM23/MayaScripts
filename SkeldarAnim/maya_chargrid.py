@@ -43,6 +43,7 @@ import traceback
 
 import maya_charlook as look
 import maya_hubcopy as hubcopy
+import maya_hubstyle as hubstyle
 
 OBJECT_NAME = "skeldarCharacterGrid"
 GHOST_NAME = "skeldarCharacterGhost"
@@ -586,7 +587,7 @@ def _classes():
             """A portrait at rest: the face, the picture, the ring, the
             name."""
             k = self.k
-            radius = look.RADIUS * k
+            radius = hubstyle.corner(look.RADIUS) * k
             model = self.models[index]
             state = look.state(model.key, self.kind, self.selected,
                                catalog.kinds_of(model.key))
@@ -653,7 +654,7 @@ def _classes():
             shape; whoever calls draws the ring after it."""
             k = self.k
             nx, ny, nw, nh = look.name_rect(rect, k)
-            radius = look.RADIUS * k
+            radius = hubstyle.corner(look.RADIUS) * k
             shape = QtGui.QPainterPath()
             shape.addRoundedRect(QtCore.QRectF(*rect), radius, radius)
             shade = QtGui.QLinearGradient(nx, ny, nx, ny + nh)

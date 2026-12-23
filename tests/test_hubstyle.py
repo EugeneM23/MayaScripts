@@ -241,6 +241,7 @@ class Compact(unittest.TestCase):
         self.assertEqual(style.row_spacing(4), 3)
 
     def test_a_grip_mark_names_its_list(self):
+        style.take_marks()                  # what another module's test left
         self.assertEqual(style.grip("aGrip", "aList"), "aGrip")
         mark = style.take_marks()[0]
         self.assertEqual((mark.name, mark.role, mark.target),

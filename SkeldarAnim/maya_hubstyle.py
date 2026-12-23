@@ -32,6 +32,7 @@ Spec: docs/superpowers/specs/2026-09-28-hub-skin-design.md
 """
 
 import collections
+import sys
 
 import maya_hubcopy
 
@@ -78,6 +79,99 @@ TOKENS = {
     "track_edge": "#26282c",
     "thumb": "#44474e",
 }
+
+# -------------------------------------------------------------------- looks
+
+#  The same skin in Maya's own colours and shapes (2026-12-23, the animator:
+#  «сделаем версию интерфейса в стиле стандартной маи»; variant B of the
+#  mockups, the Tool Box). Spec: docs/superpowers/specs/
+#  2026-12-23-hub-maya-look-design.md. TOKENS is read by reference by every
+#  painted panel, so a look changes it in place.
+LOOK_VAR = "skeldarAnimHub_look"
+SKELDAR_LOOK = "skeldar"
+MAYA_LOOK = "maya"
+LOOKS = (SKELDAR_LOOK, MAYA_LOOK)
+MAYA_TOKENS = {
+    "panel": "#444444",         # Maya's window
+    "card": "#494949",
+    "card_active": "#525252",
+    "card_edge": "#5285a6",
+    "field": "#2b2b2b",
+    "field_hover": "#323232",
+    "line": "#666666",
+    "hover": "#585858",
+    "strip": "#434343",
+    "text": "#eeeeee",
+    "text2": "#dddddd",
+    "muted": "#c0c0c0",
+    "faint": "#a6a6a6",
+    "accent": "#5285a6",        # Maya's selection blue
+    "accent_hover": "#6096b8",
+    "on_accent": "#ffffff",
+    "accent_tint": "#3c5666",
+    "accent_text": "#a9d3ee",
+    "danger": "#eab0aa",
+    "danger_tint": "#6a4a48",
+    "status": "#373737",
+    "status_text": "#cfcfcf",
+    "ok": "#9fd6a7",
+    "ok_tint": "#3b5040",
+    "inset": "#404040",
+    "inset_line": "#383838",
+    "tool_icon": "#8fb8e8",
+    "track": "#363636",
+    "track_edge": "#2f2f2f",
+    "thumb": "#5285a7",
+}
+#  what only Maya's shapes need: a button's face, a header strip's
+MAYA_FACES = {"button": "#5d5d5d", "button_hover": "#6b6b6b",
+              "header": "#4f4f4f", "handle": "#bdbdbd"}
+MAYA_CORNER = 2             # logical px: no corner is rounder in Maya's look
+
+_SKELDAR_TOKENS = dict(TOKENS)
+_LOOK = [SKELDAR_LOOK]
+
+
+def look():
+    """The look the tokens stand in."""
+    return _LOOK[0]
+
+
+def maya_look():
+    return _LOOK[0] == MAYA_LOOK
+
+
+def set_look(name):
+    """TOKENS turned, in place, into look `name`'s (an unknown one:
+    Skeldar's). What is painted already keeps its colours until it is built
+    again (maya_hub.set_look). Answers the look."""
+    name = name if name in LOOKS else SKELDAR_LOOK
+    TOKENS.update(MAYA_TOKENS if name == MAYA_LOOK else _SKELDAR_TOKENS)
+    _LOOK[0] = name
+    return name
+
+
+def remembered_look():
+    """The animator's look from Maya's prefs; Skeldar's outside Maya. This
+    module imports no Maya: it asks a cmds that is loaded already."""
+    cmds = sys.modules.get("maya.cmds")
+    try:
+        if cmds is not None and cmds.optionVar(exists=LOOK_VAR):
+            value = cmds.optionVar(query=LOOK_VAR)
+            return value if value in LOOKS else SKELDAR_LOOK
+    except Exception:                                        # noqa: BLE001
+        pass
+    return SKELDAR_LOOK
+
+
+def corner(value):
+    """A painted corner's radius (any unit of logical px) in this look."""
+    return min(value, MAYA_CORNER) if maya_look() else value
+
+
+#  A panel may stand up before the hub does (a docked Time Bar, the Pose
+#  Library): the look is there from the import on.
+set_look(remembered_look())
 
 #  The objectNames the stylesheet scopes by (hubqt names its widgets so).
 ROOT = "skeldarAnimHubRoot"
@@ -515,22 +609,97 @@ def tone(text):
     return ""
 
 
-def stylesheet(scale=1.0, tokens=None, arrow=None):
+#  Maya's shapes over the skin's rules (2026-12-23): the same selectors, later
+#  in the sheet, so each wins over the rule it replaces.
+_MAYA_SHEET = """
+QFrame[skCard="true"] {{ background: {panel}; border: none; border-radius: 0px; }}
+QWidget[skRole="cardhead"] {{ background: {header}; }}
+QPushButton {{ background: {button}; border: none; color: {text}; }}
+QPushButton:hover {{ background: {button_hover}; color: {text}; }}
+QPushButton:pressed {{ background: {field}; }}
+QPushButton:disabled {{ background: {card}; color: {faint}; }}
+QPushButton[skRole="primary"] {{ background: {button}; color: {text};
+    font-weight: normal; }}
+QPushButton[skRole="primary"]:hover {{ background: {button_hover}; }}
+QPushButton[skRole="primary"]:pressed {{ background: {field}; }}
+QPushButton[skRole="danger"]:hover {{ background: {danger_tint}; }}
+QPushButton[skRole="secondary"] {{ color: {text}; }}
+QPushButton[skRole="tool"] {{ background: {button}; }}
+QPushButton[skRole="tool"]:hover {{ background: {button_hover}; }}
+QWidget[skRole="segments"] {{ background: transparent; border: none; }}
+QPushButton[skRole="segment"] {{ background: {button}; color: {text}; }}
+QPushButton[skRole="segment"]:hover {{ background: {button_hover}; }}
+QPushButton[skRole="segment"]:checked {{ background: {accent}; color: {on_accent};
+    font-weight: normal; }}
+QPushButton[skRole="segment"][skState="want"] {{ background: {accent_tint};
+    border: {b1}px solid {accent_text}; color: {text}; font-weight: normal; }}
+QComboBox {{ background: {button}; }}
+QComboBox:hover {{ background: {button_hover}; }}
+QComboBox QAbstractItemView {{ background: {field};
+    selection-background-color: {accent}; selection-color: {on_accent}; }}
+QLineEdit {{ selection-background-color: {accent}; }}
+QListWidget::item:selected {{ background: {accent}; color: {on_accent}; }}
+QCheckBox::indicator, QCheckBox[skRole="chip"]::indicator {{ width: {p13}px;
+    height: {p13}px; background: {field}; border: none; border-radius: {b1}px; }}
+QCheckBox::indicator:checked, QCheckBox[skRole="chip"]::indicator:checked {{
+    background: {field}; border: none; {tick} }}
+QCheckBox[skRole="chip"] {{ background: transparent; border: none;
+    padding: {b1}px 0px; spacing: {p3}px; color: {text2}; }}
+QCheckBox[skRole="chip"]:checked {{ background: transparent; color: {text}; }}
+QCheckBox[skRole="chip"][skState="want"] {{ background: {accent_tint};
+    border: {b1}px solid {accent_text}; color: {text}; }}
+QSlider::sub-page:horizontal {{ background: {field}; }}
+QSlider::handle:horizontal {{ background: {handle}; width: {p8}px;
+    height: {p13}px; margin: -{p5}px 0px; border-radius: {b1}px; }}
+QLabel[skRole="heading"] {{ color: {text}; font-size: {plain}px;
+    border-bottom: none; padding: {p7}px 0px {p3}px 0px; }}
+QLabel[skRole="label"] {{ color: {text2}; }}
+QPushButton[skRole="toolrow"] {{ background: {button}; }}
+QPushButton[skRole="toolrow"]:hover {{ background: {button_hover}; }}
+QPushButton[skRole="toolrow"]:pressed {{ background: {field}; }}
+QPushButton[skRole="toolrow"][skState="wait"] {{ background: {accent};
+    font-weight: normal; }}
+QLabel[skRole="rowhint"] {{ color: {muted}; }}
+QPushButton[skRole="subhead"] {{ background: {header}; border: none;
+    border-radius: {r2}px; }}
+QPushButton[skRole="subhead"]:hover {{ background: {button}; color: {text}; }}
+QLabel[skRole="headhint"] {{ color: {muted}; }}
+QScrollBar:vertical, QScrollBar:horizontal {{ background: {track}; }}
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {{ background: {button};
+    border-radius: 0px; }}
+QMenu {{ background: {panel}; border-radius: 0px; padding: {b1}px; }}
+QMenu::item:selected {{ background: {accent}; color: {on_accent}; }}
+QWidget[skRole="message"] {{ border-radius: 0px; }}
+QWidget[skRole="rail"] {{ border: none; border-right: {b1}px solid {track};
+    border-radius: 0px; }}
+QToolButton[skRole="jump"]:hover {{ background: {hover}; }}
+QToolButton[skRole="headbtn"]:hover {{ background: {hover}; }}
+"""
+
+
+def stylesheet(scale=1.0, tokens=None, arrow=None, tick=None):
     """The hub's whole Qt stylesheet at display `scale`. `arrow` is a file
-    (an SVG the Qt layer writes) drawn as every dropdown's arrow."""
+    (an SVG the Qt layer writes) drawn as every dropdown's arrow, `tick` the
+    one a check box shows in Maya's look."""
     values = dict(TOKENS)
     values.update(tokens or {})
     values.update(ROOT=ROOT, CONTENT=CONTENT, VIEWPORT=VIEWPORT,
                   SCROLL=SCROLL)
     for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 16, 24):
         values["p%d" % n] = px(n, scale)
-        values["r%d" % n] = px(n, scale)
+        values["r%d" % n] = px(corner(n), scale)
     values["b1"] = px(1, scale)
     values["small"] = px(9.5, scale)     # the UI font is ~10.7 logical
     #  a section's caption: spaced capitals read as large as the text at
     #  this size (2026-10-16, the card rules)
     values["caption"] = px(8.5, scale)
     sheet = _SHEET.format(**values).strip() + "\n"
+    if maya_look():
+        values.update(MAYA_FACES)
+        values["plain"] = px(10.7, scale)
+        values["tick"] = ("image: url({0});".format(tick.replace("\\", "/"))
+                          if tick else "")
+        sheet += _MAYA_SHEET.format(**values).strip() + "\n"
     if arrow:
         sheet += ("QComboBox::drop-down {{ border: none; width: {0}px; }}\n"
                   "QComboBox::down-arrow {{ image: url({1}); width: {2}px; "

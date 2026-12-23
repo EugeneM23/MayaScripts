@@ -461,6 +461,8 @@ def _callbacks():
         #  Layout switches rail / accordion
         "popup": _press_popup,
         "layout": set_layout,
+        #  ⋮ -> Look: the skin in Maya's own colours and shapes (2026-12-23)
+        "look": set_look,
         "toggled": remember,
         #  a card's ⧉ (2026-10-09; since 2026-10-18 the section's floating
         #  window, the edge's card going back to the rail)
@@ -717,7 +719,7 @@ def _build_skin(host=None, kind=None, windowed=False):
             setter = getattr(qt, "set_card_height", None)
             if setter is not None:
                 setter(skin, card_height(current()), scale)
-        skin.finish(hubstyle.stylesheet(scale, arrow=_arrow(qt)))
+        skin.finish(hubstyle.stylesheet(scale, arrow=_arrow(qt), tick=_tick(qt)))
         #  no field holds the keyboard until it is clicked (2026-11-19)
         quiet = getattr(qt, "quiet_focus", None)
         if quiet is not None:
@@ -735,6 +737,14 @@ def _arrow(qt):
     """The dropdowns' arrow as a file, or None (the style's own arrow)."""
     try:
         return qt.icon_file("chevron-down", hubstyle.TOKENS["muted"])
+    except Exception:                                        # noqa: BLE001
+        return None
+
+
+def _tick(qt):
+    """A check box's tick as a file (Maya's look), or None."""
+    try:
+        return qt.tick_file()
     except Exception:                                        # noqa: BLE001
         return None
 
@@ -1101,6 +1111,64 @@ def set_classic(on):
     cmds.optionVar(intValue=(CLASSIC_VAR, int(bool(on))))
     cmds.evalDeferred(rebuild, lowestPriority=True)
     return bool(on)
+
+
+#  What stood of our interface before Maya's look took it off (JSON,
+#  maya_interface.snapshot): given back with Skeldar's look.
+LOOK_INTERFACE_VAR = "skeldarAnimHub_lookInterface"
+
+
+def set_look(choice):
+    """⋮ -> Look ▸ Skeldar / Maya (2026-12-23, variant B of the mockups).
+    Deferred: the press comes from inside what the switch deletes."""
+    choice = choice if choice in hubstyle.LOOKS else hubstyle.SKELDAR_LOOK
+    cmds.evalDeferred(lambda: _switch_look(choice), lowestPriority=True)
+    return choice
+
+
+def _switch_look(choice):
+    """The look changed and everything drawn in it built again. Maya's look
+    comes with Maya's own time slider, Channel Box and bars, as the mockup
+    shows; Skeldar's gives back exactly what stood. What goes back to Maya
+    goes in the colours it was dressed in, so before the tokens change."""
+    before = hubstyle.look()
+    if choice == before:
+        return choice
+    import maya_interface
+    maya = choice == hubstyle.MAYA_LOOK
+    if maya:
+        try:
+            cmds.optionVar(stringValue=(LOOK_INTERFACE_VAR,
+                                        maya_interface.snapshot()))
+            maya_interface.use(maya_interface.MAYA)
+        except Exception:                                    # noqa: BLE001
+            print(traceback.format_exc())
+    cmds.optionVar(stringValue=(hubstyle.LOOK_VAR, choice))
+    hubstyle.set_look(choice)
+    try:
+        if maya:
+            pass
+        elif cmds.optionVar(exists=LOOK_INTERFACE_VAR):
+            #  ours may stand in Maya's look (Use Skeldar interface pressed
+            #  there): built again in these colours whatever the memory says
+            standing = maya_interface.current() != maya_interface.MAYA
+            maya_interface.restore(cmds.optionVar(query=LOOK_INTERFACE_VAR))
+            cmds.optionVar(remove=LOOK_INTERFACE_VAR)
+            if standing:
+                maya_interface.reload_live()
+    except Exception:                                        # noqa: BLE001
+        print(traceback.format_exc())
+    rebuild()
+    _adopt_popups()                 # the section windows, in their places
+    try:
+        import maya_poselib.window as poses
+        if poses.is_open():
+            poses.rebuild()
+    except Exception:                                        # noqa: BLE001
+        print(traceback.format_exc())
+    say("Look: Maya - our Time Bar and side panel are off, ⋮ -> Use Skeldar "
+        "interface brings them back" if maya else "Look: Skeldar")
+    return choice
 
 
 # --------------------------------------------------------------- the edge

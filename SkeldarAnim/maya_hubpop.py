@@ -455,7 +455,7 @@ class Popup(object):
         card_column.addWidget(self.scroll, 1)
         column.addWidget(self.card, 1)
 
-        sheet = hubstyle.stylesheet(s, arrow=_arrow())
+        sheet = hubstyle.stylesheet(s, arrow=_arrow(), tick=hubqt.tick_file())
         #  the frame and the card paint themselves (maya_hubwindow); the scroll area and
         #  its body paint nothing of their own
         root.setStyleSheet(

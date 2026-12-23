@@ -235,13 +235,14 @@ class TheShell(SeamsMixin, unittest.TestCase):
                          ["Check update", "Hotkey Editor...",
                           "Interface sounds",
                           "Viewport bar", "Main bar", "1P in its camera",
-                          "Time bar", "Side panel", "Layout", "Edge panel", "Classic look"])
+                          "Time bar", "Side panel", "Layout", "Look", "Edge panel", "Classic look"])
         self.skin.paint_sounds(True)
-        #  "Layout" (2026-10-16) and "Edge panel" (2026-10-09) are submenus:
+        #  "Layout" (2026-10-16), "Look" (2026-12-23) and "Edge panel" (2026-10-09) are submenus:
         #  their own rows call nothing
         self.assertEqual(actions[8].menu().objectName(),
                          "skeldarHubLayoutMenu")
-        self.assertIs(actions[9].menu(), self.skin.edge_menu)
+        self.assertEqual(actions[9].menu().objectName(), "skeldarHubLookMenu")
+        self.assertIs(actions[10].menu(), self.skin.edge_menu)
         for action in actions:
             action.trigger()
         self.assertEqual(actions[6].menu().objectName(), "skeldarHubTimeBarMenu")

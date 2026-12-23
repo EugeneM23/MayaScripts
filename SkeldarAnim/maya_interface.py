@@ -117,6 +117,48 @@ def use(choice):
     return message
 
 
+def snapshot():
+    """What of ours stands, as JSON (2026-12-23, the hub's Maya look): each
+    switch on its own, so a mix made by hand comes back as it was."""
+    import json
+    import maya_timebar
+    import maya_sidepanel
+    import maya_viewportbar
+    import maya_mainbar
+    return json.dumps({"timebar": maya_timebar.mode(),
+                       "sidepanel": maya_sidepanel.mode(),
+                       "viewportbar": bool(maya_viewportbar.enabled()),
+                       "mainbar": bool(maya_mainbar.enabled())})
+
+
+def restore(text):
+    """`snapshot`'s answer stood up again; what is off in it stays as it is.
+    Never raises; returns the names switched on."""
+    import json
+    try:
+        was = json.loads(text)
+        was = was if isinstance(was, dict) else {}
+    except (TypeError, ValueError):
+        was = {}
+    done = []
+    for name, wanted, turn in (
+            ("timebar", was.get("timebar") in ("docked", "edge"),
+             lambda m: m.set_mode(was["timebar"])),
+            ("sidepanel", was.get("sidepanel") == "edge",
+             lambda m: m.set_mode("edge")),
+            ("viewportbar", was.get("viewportbar"),
+             lambda m: m.set_enabled(True)),
+            ("mainbar", was.get("mainbar"), lambda m: m.set_enabled(True))):
+        if not wanted:
+            continue
+        try:
+            turn(__import__("maya_" + name))
+            done.append(name)
+        except Exception:                                    # noqa: BLE001
+            print(traceback.format_exc())
+    return done
+
+
 def reload_live():
     """What the OLD modules built (the Time Bar, the side panel, our Channel Box)
     dropped and the chosen interface stood up again from these modules (an

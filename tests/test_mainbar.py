@@ -44,7 +44,7 @@ class Caption(unittest.TestCase):
     def test_on_gives_the_hubs_colours_and_off_windows_own(self):
         on = mb.caption_values(True)
         self.assertEqual(on[mb.DWMWA_CAPTION_COLOR], mb.colorref(hubstyle.TOKENS["panel"]))
-        self.assertEqual(on[mb.DWMWA_TEXT_COLOR], mb.colorref(mb.CAPTION_TEXT))
+        self.assertEqual(on[mb.DWMWA_TEXT_COLOR], mb.colorref(hubstyle.TOKENS["text2"]))
         off = mb.caption_values(False)
         self.assertEqual(set(off), set(on))
         self.assertTrue(all(v == mb.DWMWA_COLOR_DEFAULT for v in off.values()))

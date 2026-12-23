@@ -33,9 +33,6 @@ MARK = "skeldarMainBar"                 # a Qt property on the skinned menu bar
 WATCH_MS = 2000
 T = hubstyle.TOKENS
 
-CAPTION = T["panel"]                    # the title bar: the hub's background
-CAPTION_TEXT = T["text2"]
-BORDER = T["line"]
 
 DWMWA_BORDER_COLOR = 34
 DWMWA_CAPTION_COLOR = 35
@@ -89,9 +86,9 @@ def caption_values(on):
         return {DWMWA_CAPTION_COLOR: DWMWA_COLOR_DEFAULT,
                 DWMWA_TEXT_COLOR: DWMWA_COLOR_DEFAULT,
                 DWMWA_BORDER_COLOR: DWMWA_COLOR_DEFAULT}
-    return {DWMWA_CAPTION_COLOR: colorref(CAPTION),
-            DWMWA_TEXT_COLOR: colorref(CAPTION_TEXT),
-            DWMWA_BORDER_COLOR: colorref(BORDER)}
+    return {DWMWA_CAPTION_COLOR: colorref(T["panel"]),   # the hub's background
+            DWMWA_TEXT_COLOR: colorref(T["text2"]),
+            DWMWA_BORDER_COLOR: colorref(T["line"])}
 
 
 # ------------------------------------------------------------------- maya

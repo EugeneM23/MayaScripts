@@ -890,6 +890,17 @@ def _named(widget, name, role=None):
 
 # ------------------------------------------------------------------- cards
 
+def tick_file():
+    """The check boxes' tick in Maya's look as a file; None in Skeldar's,
+    whose boxes fill with the accent."""
+    if not hubstyle.maya_look():
+        return None
+    try:
+        return icon_file("check", hubstyle.TOKENS["text"])
+    except Exception:                                        # noqa: BLE001
+        return None
+
+
 _CLASSES = {}
 
 
@@ -1048,6 +1059,9 @@ class Card(object):
                                   w.QSizePolicy.Fixed)
         row = w.QHBoxLayout(self.header)
         row.setObjectName("skeldarHubCardHeadLayout_" + key)
+        #  a plain QWidget paints no stylesheet background unless asked to:
+        #  the header strip of Maya's look (2026-12-23)
+        self.header.setAttribute(q.QtCore.Qt.WA_StyledBackground, True)
         if self.windowed:
             self.header.setFixedHeight(s(hubwindow.TITLE_H))
             self.header.setCursor(q.QtCore.Qt.ArrowCursor)
@@ -1064,9 +1078,14 @@ class Card(object):
                                 "cardicon")
             chip_label.setFixedSize(s(18), s(18))
             chip_label.setAlignment(q.QtCore.Qt.AlignCenter)
-            chip_label.setPixmap(pixmap(icon_name, colour, s(12)))
-            chip_label.setStyleSheet("background: {0}; border-radius: {1}px;"
-                                     .format(chip, s(5)))
+            if hubstyle.maya_look():
+                #  the tool's icon on the strip, no chip behind it
+                chip_label.setPixmap(pixmap(icon_name, colour, s(16)))
+                row.setContentsMargins(s(5), s(3), s(3), s(3))
+            else:
+                chip_label.setPixmap(pixmap(icon_name, colour, s(12)))
+                chip_label.setStyleSheet("background: {0}; border-radius: {1}px;"
+                                         .format(chip, s(5)))
             title = _named(w.QLabel(label), "skeldarHubCardTitle_" + key,
                            "cardtitle")
         #  Where a moved subtitle goes: takes what the title leaves and never
@@ -1162,7 +1181,8 @@ class Card(object):
             rule = _named(w.QFrame(self.body), "skeldarHubCardRule_" + key)
             rule.setFixedHeight(max(1, s(1)))
             rule.setStyleSheet("background: {0}; border: none;".format(
-                hubstyle.TOKENS["hover"]))
+                "transparent" if hubstyle.maya_look()
+                else hubstyle.TOKENS["hover"]))
             self.body_layout.addWidget(rule)
             self.body_layout.addSpacing(s(4))
             column.addWidget(self.body)
@@ -1269,6 +1289,7 @@ class Skin(object):
         self._jump_group = {}
         self._last_group = None
         self.layout_actions = {}
+        self.look_actions = {}
         #  a widget (the workspaceControl's) or a layout; the widget wrapper
         #  is kept, or its layout's wrapper dies with it (see host_widget)
         self.host = parent
@@ -1475,6 +1496,7 @@ class Skin(object):
                           ("Time bar", "timebar"),
                           ("Side panel", "sidepanel"),
                           ("Layout", "layout"),
+                          ("Look", "look"),
                           ("Edge panel", "edge"),
                           (None, None),
                           ("Classic look", "classic")):
@@ -1488,6 +1510,9 @@ class Skin(object):
                 continue
             if key == "layout":
                 self._build_layout_menu(text)
+                continue
+            if key == "look":
+                self._build_look_menu(text)
                 continue
             if key == "timebar":
                 self._build_timebar_menu(text)
@@ -1534,6 +1559,27 @@ class Skin(object):
         action = self.layout_actions.get(choice)
         if action is not None:
             action.setChecked(True)
+
+    def _build_look_menu(self, text):
+        """The menu's Look > Skeldar / Maya (2026-12-23): two exclusive rows,
+        the standing look's checked (a switch builds the hub again, so the
+        menu never repaints it)."""
+        q = qt()
+        sub = self.menu.addMenu(text)
+        sub.setObjectName("skeldarHubLookMenu")
+        group_class = (getattr(q.QtGui, "QActionGroup", None)
+                       or q.QtWidgets.QActionGroup)       # Qt6 / Qt5
+        self._look_group = group_class(sub)
+        self._look_group.setExclusive(True)
+        for label, choice in (("Skeldar", hubstyle.SKELDAR_LOOK),
+                              ("Maya", hubstyle.MAYA_LOOK)):
+            action = sub.addAction(label)
+            action.setCheckable(True)
+            self._look_group.addAction(action)
+            action.setChecked(choice == hubstyle.look())
+            action.triggered.connect(
+                lambda checked=False, c=choice: self._call("look", c))
+            self.look_actions[choice] = action
 
     def _build_edge_menu(self, text):
         """⋮ -> Edge panel ▸ Off / Left edge / Right edge (2026-10-09, «Можем
@@ -1705,6 +1751,8 @@ class Skin(object):
             button.setProperty("skCurrent", current)
             button.setStyleSheet(self._current_sheet(other) if current
                                  else "")
+            if hubstyle.maya_look():
+                button.setIcon(self._jump_face(other))   # white on the blue
         self.scroll.verticalScrollBar().setValue(0)
         return card
 
@@ -1712,7 +1760,9 @@ class Skin(object):
         #  no bar on the icon (2026-10-18); `key` kept for the callers
         return ("QToolButton {{ background: {0}; border: none; "
                 "border-radius: {1}px; }}").format(
-                    hubstyle.TOKENS["card_active"], self.px(5))
+                    hubstyle.TOKENS["accent" if hubstyle.maya_look()
+                                    else "card_active"],
+                    self.px(hubstyle.corner(5)))
 
     def set_floating(self, key, on):
         """The jump icon of section `key` with a dot while its window stands
@@ -1748,6 +1798,9 @@ class Skin(object):
         floating dot while its window stands - every repaint of a jump goes
         through here, so none drops the dot (2026-10-18)."""
         size = self.px(16)
+        if colour is None and hubstyle.maya_look() and key == self.shown \
+                and self.layout == "rail":
+            colour = hubstyle.TOKENS["on_accent"]
         if colour is None:
             colour = self._jump_colour.get(key, hubstyle.TOKENS["muted"])
         name = self._jump_icon.get(key, fallback)
@@ -3029,6 +3082,8 @@ def _apply_mark(mark, card, scale, size):
         #  its whole pill takes the press, not just its label: see
         #  _chip_class. No return - a chip may carry an icon too.
         _chip_click(widget)
+    if mark.role == "heading" and hubstyle.maya_look():
+        return True                         # the name as written, the sheet's bold
     if mark.role == "heading":
         #  a section's caption (2026-10-16, the card rules): capitals with a
         #  little room between the letters - a stylesheet can do neither

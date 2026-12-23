@@ -27,6 +27,7 @@ import traceback
 
 import maya_charlook as look
 import maya_hubcopy as hubcopy
+import maya_hubstyle as hubstyle
 
 OBJECT_NAME = "skeldarArmorGrid"
 GHOST_NAME = "skeldarArmorGhost"
@@ -407,7 +408,7 @@ def _classes():
             p = QtGui.QPainter(self)
             p.setRenderHint(QtGui.QPainter.Antialiasing)
             p.setRenderHint(QtGui.QPainter.SmoothPixmapTransform)
-            radius = look.RADIUS * k
+            radius = hubstyle.corner(look.RADIUS) * k
             for index, rect in enumerate(self.rects()):
                 row = self.rows[index]
                 chosen = row.key == self.selected
@@ -458,7 +459,7 @@ def _classes():
             square), cut to the tile's rounded shape - the portraits' own."""
             k = self.k
             nx, ny, nw, nh = look.name_rect(rect, k)
-            radius = look.RADIUS * k
+            radius = hubstyle.corner(look.RADIUS) * k
             shape = QtGui.QPainterPath()
             shape.addRoundedRect(QtCore.QRectF(*rect), radius, radius)
             shade = QtGui.QLinearGradient(nx, ny, nx, ny + nh)

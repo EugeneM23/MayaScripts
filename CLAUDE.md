@@ -19228,3 +19228,21 @@ else clothing; **weapon bones as in UE5's skeleton**. Then «Делай все �
   left as it is. Called in `save_walk`, `capture_source`, `save_walk_card`; `restore_source` maps the names back
   (`his_names`). Measured in mayapy: his own keys captured and Picked (54 bones x1.00), Restore puts every joint
   back to 9.4e-8. `tests/test_walk_ue_named.py`; the walk suite 1399 OK. Not seen in a GUI Maya.
+
+## The hub in Maya's own look (2026-12-23)
+
+The animator: «сделаем версию интерфейса в стиле стандартной маи а потом интегрируем». Three clickable mockups
+(https://claude.ai/artifact/3KfPNHz5dpPUhZn4T82jRz); chosen **B, the Tool Box**. Spec
+`docs/superpowers/specs/2026-12-23-hub-maya-look-design.md`.
+- ⋮ -> **Look ▸ Skeldar / Maya** (`skeldarAnimHub_look`, Skeldar by default): the SAME skin and builders.
+  `maya_hubstyle.TOKENS` is read by reference by every painted panel, so `set_look` changes it IN PLACE
+  (`MAYA_TOKENS`); **never copy a token at import** (maya_mainbar and the side panel's `FILLS` did). It is applied
+  at the module's import from a `maya.cmds` already loaded. `stylesheet()` adds `_MAYA_SHEET` over the rules;
+  `corner(n)` caps a painted radius at 2; `maya_look()` for what is drawn otherwise (the window frame flat with a
+  title strip, no wells; section names as written; the rail's current icon white on blue).
+- **`maya_hub.set_look`** (deferred): to Maya - `maya_interface.snapshot()` kept, Use Maya interface (the mockup has
+  Maya's own time slider and Channel Box), THEN the tokens, the hub, its windows and an open Pose Library built
+  again; back - the tokens, then `restore` stands up exactly what stood.
+- Not built: the AT bar's colours (its own literals), the chat's bubbles, a light title on frameless windows.
+- Proof: `tests/test_hub_maya_look.py`, `render_hub_maya_look.py` -> `hub_maya_look.png`. **Not seen in a GUI
+  Maya**: the live switch, an open Pose Library and section windows rebuilt.

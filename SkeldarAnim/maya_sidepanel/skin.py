@@ -76,10 +76,20 @@ FILLS = {"#444444": T["panel"], "#2b2b2b": T["track"], "#5d5d5d": T["card"]}
 BACK = dict((ours, maya) for maya, ours in FILLS.items())
 
 
+def _follow_look():
+    """The two tables in the look standing now (maya_hubstyle.set_look)."""
+    FILLS.update({"#444444": T["panel"], "#2b2b2b": T["track"],
+                  "#5d5d5d": T["card"]})
+    BACK.clear()
+    BACK.update((ours, maya) for maya, ours in FILLS.items())
+    CHANNEL_COLOURS.update(backgroundColor=T["panel"], attrBgColor=T["card"])
+
+
 def recolor(widget, QtGui, back=False):           # noqa: N803
     """Maya's own filled backgrounds under `widget` swapped for ours. Run again
     whenever Maya builds new widgets there (the Attribute Editor on a new node).
     Returns how many were swapped."""
+    _follow_look()
     import maya_hubqt as hubqt
     QWidget = hubqt.qt().QtWidgets.QWidget
     swapped = 0
@@ -118,6 +128,7 @@ def _rgb(hex_colour):
 
 def channel_box(on):
     """The Channel Box's own colour flags: ours (`on`), or Maya's again."""
+    _follow_look()
     try:
         import maya.cmds as cmds
         if not cmds.channelBox(CHANNEL_BOX, exists=True):

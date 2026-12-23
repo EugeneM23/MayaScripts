@@ -160,7 +160,25 @@ def frame_class():
                     self._failed = True
                     traceback.print_exc()
 
+            def _paint_maya(self):
+                """Maya's look (2026-12-23): a flat window, the title a strip
+                over it, no bevel, no grip bar, no wells."""
+                painter = QtGui.QPainter(self)
+                try:
+                    painter.fillRect(self.rect(), QtGui.QColor(tokens["panel"]))
+                    strip = QtCore.QRect(0, 0, self.width(),
+                                         hubstyle.px(TITLE_H, self.scale))
+                    painter.fillRect(strip,
+                                     QtGui.QColor(hubstyle.MAYA_FACES["header"]))
+                    painter.setPen(QtGui.QPen(QtGui.QColor(tokens["field"]), 1))
+                    painter.setBrush(QtCore.Qt.NoBrush)
+                    painter.drawRect(self.rect().adjusted(0, 0, -1, -1))
+                finally:
+                    painter.end()
+
             def _paint(self):
+                if hubstyle.maya_look():
+                    return self._paint_maya()
                 s = self.scale
                 painter = QtGui.QPainter(self)
                 try:
@@ -265,6 +283,8 @@ def recessed_sheet(name, scale):
     check boxes and segment tracks with a 1 px `track_edge` edge, on `panel` inside the
     `track` wells (so they stand up from the well) - every rule under the widget `name` (set
     on the frame), so nothing outside the window changes. Pixels are physical (trap 98)."""
+    if hubstyle.maya_look():
+        return ""           # no wells to stand up from: the hub's own fields
     t = hubstyle.TOKENS
     b = max(1, hubstyle.px(1, scale))
     f = "#" + name
@@ -339,7 +359,10 @@ def title_icon(icon_name, colour, scale, name):
     q = hubqt.qt()
     icon = hubqt._named(q.QtWidgets.QLabel(), name)
     icon.setProperty("skIconName", icon_name or "")
-    icon.setPixmap(dot_pixmap(colour, scale))
+    if icon_name and hubstyle.maya_look():
+        icon.setPixmap(hubqt.pixmap(icon_name, colour, hubstyle.px(16, scale)))
+    else:
+        icon.setPixmap(dot_pixmap(colour, scale))
     icon.setStyleSheet("background: transparent;")
     return icon
 
@@ -427,9 +450,13 @@ def pill_class():
                     painter.translate(w / 2.0, h / 2.0)
                     rect = QtCore.QRectF(-face_w / 2.0 + 0.5, -face_h / 2.0 + 0.5,
                                          face_w - 1.0, face_h - 1.0)
-                    r = float(hubstyle.px(PILL_RADIUS, sc))
+                    r = float(hubstyle.px(hubstyle.corner(PILL_RADIUS), sc))
                     face = tokens["hover"] if self.hovered else tokens["field"]
-                    painter.setPen(QtGui.QPen(QtGui.QColor(tokens["track_edge"]), 1.0))
+                    edge = tokens["track_edge"]
+                    if hubstyle.maya_look():
+                        face = edge = hubstyle.MAYA_FACES[
+                            "button_hover" if self.hovered else "button"]
+                    painter.setPen(QtGui.QPen(QtGui.QColor(edge), 1.0))
                     painter.setBrush(QtGui.QColor(face))
                     painter.drawRoundedRect(rect, r, r)
                     colour = tokens["accent_text"] if self.lit else tokens["muted"]

@@ -50,6 +50,7 @@ import traceback
 
 import maya_charlook as charlook
 import maya_hubcopy as hubcopy
+import maya_hubstyle as hubstyle
 import maya_invlook as look
 
 PLACEHOLDER = "mayaSceneSetupInventory"         # window._INVENTORY
@@ -855,7 +856,7 @@ def _classes():
             fill = "card_active" if lit in ("target", "picked", "hover") else "card"
             edge = {"target": "accent", "picked": "accent",
                     "refused": "danger"}.get(lit)
-            rounded(p, box, look.RADIUS["card"] * self.k, fill, edge,
+            rounded(p, box, hubstyle.corner(look.RADIUS["card"]) * self.k, fill, edge,
                     max(1.0, 2 * self.k) if edge else 1.0)
             return box
 
@@ -892,7 +893,7 @@ def _classes():
                            Qt.AlignRight | Qt.AlignVCenter, names[channel])
 
             well = rect_of(rects["well_" + side])
-            rounded(p, well, look.RADIUS["well"] * k, "field")
+            rounded(p, well, hubstyle.corner(look.RADIUS["well"]) * k, "field")
             held = self.holding.get(side)
             if held and held.where in ("hand", "floor") and held.key in self.pixmaps \
                     and dragging != ("slot", side):
@@ -903,7 +904,7 @@ def _classes():
                 if held.where == "floor":
                     tag = QtCore.QRect(well.left() + int(2 * k), well.top() + int(4 * k),
                                        well.width() - int(4 * k), int(18 * k))
-                    rounded(p, tag, look.RADIUS["item"] * k, "status")
+                    rounded(p, tag, hubstyle.corner(look.RADIUS["item"]) * k, "status")
                     p.setFont(font(9.5 * k))
                     p.setPen(colour("status_text"))
                     p.drawText(tag, Qt.AlignCenter, "floor")
@@ -992,7 +993,7 @@ def _classes():
                 self._card(p, rect_of(rects["tilesarea"]).adjusted(
                     -int(2 * k), -int(2 * k), int(2 * k), int(2 * k)), "target")
             worn = look.worn(self.holding)
-            radius = look.RADIUS["well"] * k
+            radius = hubstyle.corner(look.RADIUS["well"]) * k
             for key, rect in zip(self.keys, rects["tiles"]):
                 self._paint_tile(p, key, rect, dragging, key in worn, radius)
             p.end()
