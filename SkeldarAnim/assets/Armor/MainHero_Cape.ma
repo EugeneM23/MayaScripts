@@ -1,6 +1,6 @@
 //Maya ASCII 2027 scene
 //Name: MainHero_Cape.ma
-//Last modified: Thu, Dec 10, 2026 11:11:41 AM
+//Last modified: Fri, Dec 25, 2026 02:43:10 PM
 //Codeset: 1252
 requires maya "2027";
 currentUnit -l centimeter -a degree -t ntsc;
@@ -9,14 +9,14 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26300)";
-fileInfo "UUID" "36B80963-425E-9264-AAB8-DC8E0FD6580B";
+fileInfo "UUID" "F2F0445C-4EDE-7734-41ED-88A3F6767375";
 createNode transform -s -n "persp";
-	rename -uid "10CD3A6C-4C23-6E6A-0980-EDBE857D9CE2";
+	rename -uid "CD995F3C-4CE1-003B-53D6-4683E07B27BE";
 	setAttr ".v" no;
 	setAttr ".t" -type "double3" 28 21 28 ;
 	setAttr ".r" -type "double3" -27.938352729602379 44.999999999999972 -5.172681101354183e-14 ;
 createNode camera -s -n "perspShape" -p "persp";
-	rename -uid "5D580F4C-42FD-D35A-2F2C-D894B8BB72E7";
+	rename -uid "D329EEBA-42A7-37B6-F91D-7D87A1286E7E";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999993;
 	setAttr ".coi" 44.82186966202994;
@@ -25,12 +25,12 @@ createNode camera -s -n "perspShape" -p "persp";
 	setAttr ".man" -type "string" "persp_mask";
 	setAttr ".hc" -type "string" "viewSet -p %camera";
 createNode transform -s -n "top";
-	rename -uid "A0242A53-4AD4-2DB9-D2C9-72A7E35FD2D0";
+	rename -uid "055F7A78-4884-5118-2217-0A91EDF8F530";
 	setAttr ".v" no;
 	setAttr ".t" -type "double3" 0 1000.1 0 ;
 	setAttr ".r" -type "double3" -90 0 0 ;
 createNode camera -s -n "topShape" -p "top";
-	rename -uid "81FE5D7A-4AED-B88F-F410-3EBB358B3816";
+	rename -uid "8AC27ED5-4B53-7F43-9FAF-3D99159937AE";
 	setAttr -k off ".v" no;
 	setAttr ".rnd" no;
 	setAttr ".coi" 1000.1;
@@ -41,11 +41,11 @@ createNode camera -s -n "topShape" -p "top";
 	setAttr ".hc" -type "string" "viewSet -t %camera";
 	setAttr ".o" yes;
 createNode transform -s -n "front";
-	rename -uid "56E2599D-4083-11D8-79FC-5A8672B6078D";
+	rename -uid "ADBD343B-4FD4-DE81-0019-2B88BA2C404D";
 	setAttr ".v" no;
 	setAttr ".t" -type "double3" 0 0 1000.1 ;
 createNode camera -s -n "frontShape" -p "front";
-	rename -uid "377321B9-4D5A-0F86-965D-87BA059688CC";
+	rename -uid "A26F2A02-4A6A-2A68-289D-C6BCFF180623";
 	setAttr -k off ".v" no;
 	setAttr ".rnd" no;
 	setAttr ".coi" 1000.1;
@@ -56,12 +56,12 @@ createNode camera -s -n "frontShape" -p "front";
 	setAttr ".hc" -type "string" "viewSet -f %camera";
 	setAttr ".o" yes;
 createNode transform -s -n "side";
-	rename -uid "905B3C1F-420C-A880-1FB7-4788011F742B";
+	rename -uid "C3155BF1-4FE3-5C23-F2D3-21B224C99661";
 	setAttr ".v" no;
 	setAttr ".t" -type "double3" 1000.1 0 0 ;
 	setAttr ".r" -type "double3" 0 90 0 ;
 createNode camera -s -n "sideShape" -p "side";
-	rename -uid "393D95D5-429C-4221-BB1C-65A1961867E0";
+	rename -uid "CFE1F032-4AC4-2910-BDBD-0983A03495AA";
 	setAttr -k off ".v" no;
 	setAttr ".rnd" no;
 	setAttr ".coi" 1000.1;
@@ -72,7 +72,7 @@ createNode camera -s -n "sideShape" -p "side";
 	setAttr ".hc" -type "string" "viewSet -s %camera";
 	setAttr ".o" yes;
 createNode joint -n "root";
-	rename -uid "8C4C9A68-45A2-0E71-D836-41AE63FEAD22";
+	rename -uid "50D9EE6F-4C85-8C4B-A06D-548E29E7F7B4";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".jo" -type "double3" -90 0 0 ;
 	setAttr ".ssc" no;
@@ -80,7 +80,7 @@ createNode joint -n "root";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 2;
 createNode joint -n "pelvis" -p "root";
-	rename -uid "0D0DD5BB-4CB8-ABEF-F349-AC8B36630923";
+	rename -uid "188237A0-401E-74A7-8AE7-EB9443ED7EDD";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -3.4314998759166215e-17 -2.2808661460876465 95.896781921386719 ;
@@ -91,7 +91,7 @@ createNode joint -n "pelvis" -p "root";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "spine_01" -p "pelvis";
-	rename -uid "4A96D4B9-4980-1EC3-EDC8-7685E4EC58E0";
+	rename -uid "8D149172-41B0-3A0F-66B4-CFBB7DC473F2";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 3.6770534515381001 7.1054273576010019e-15 -4.6633694517662434e-16 ;
@@ -103,7 +103,7 @@ createNode joint -n "spine_01" -p "pelvis";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "spine_02" -p "spine_01";
-	rename -uid "D5E246C1-496F-429B-7CFC-DDA26E26404A";
+	rename -uid "CB6CB34A-4A71-D32C-6267-5793E5D5E6F9";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 6.7950572967529155 1.7763568394002505e-14 1.8559423937125809e-16 ;
@@ -115,7 +115,7 @@ createNode joint -n "spine_02" -p "spine_01";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "spine_03" -p "spine_02";
-	rename -uid "5A7D0FD3-474E-579B-8CA4-7C9AF0DC68EE";
+	rename -uid "0D6351D7-4660-79C3-2ED6-9888A37B9F0F";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 7.2382278442382812 -1.9539925233402755e-14 1.2292061026364971e-16 ;
@@ -127,7 +127,7 @@ createNode joint -n "spine_03" -p "spine_02";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "spine_04" -p "spine_03";
-	rename -uid "023505B5-4564-ABF3-E15A-FC8195B3E742";
+	rename -uid "37F3F5FF-408E-62E5-E068-74955E50DCA7";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 8.5238933563232422 -7.1054273576010019e-15 2.5229931328786502e-16 ;
@@ -140,7 +140,7 @@ createNode joint -n "spine_04" -p "spine_03";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "spine_05" -p "spine_04";
-	rename -uid "C040C243-4679-6CFC-C56B-AC84A91CDD4C";
+	rename -uid "95E5A9E9-4863-CBCC-B5A9-73A9763C9968";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 19.439800262451158 -1.7817309228007616e-07 8.1130192624775943e-13 ;
@@ -153,7 +153,7 @@ createNode joint -n "spine_05" -p "spine_04";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "neck_01" -p "spine_05";
-	rename -uid "77F58B62-485F-0991-47D3-D29BB9E79B37";
+	rename -uid "ADAE57AE-4867-AE08-7172-3983538122AE";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 11.887765884399442 1.0658141036401503e-14 1.5994409772213136e-15 ;
@@ -165,7 +165,7 @@ createNode joint -n "neck_01" -p "spine_05";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "neck_02" -p "neck_01";
-	rename -uid "B37839A4-4AB5-42C0-6F7F-14977AA1195F";
+	rename -uid "BFC1FECE-4E41-65AA-F577-309E5089CCBA";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 5.1102595329284384 -6.3948846218409017e-14 -4.1190754660973504e-14 ;
@@ -178,7 +178,7 @@ createNode joint -n "neck_02" -p "neck_01";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "head" -p "neck_02";
-	rename -uid "3BF92F72-4686-BCF0-B5F1-DA8F718F76C5";
+	rename -uid "68EF222E-4586-58B8-A839-45AE3F6523E1";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 4.9129710197448446 -4.9737991503207013e-14 2.0180004314720307e-14 ;
@@ -190,8 +190,1119 @@ createNode joint -n "head" -p "neck_02";
 		 -6.5500340026078519e-11 162.57510097379762 0.66312269552376124 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_01_01" -p "head";
+	rename -uid "B0730D77-4178-6B90-4BD2-2793FD50B36C";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 0.056088574230670929 -7.7651424407958984 8.5086374282836914 ;
+	setAttr ".r" -type "double3" 59.611463121351584 -10.569815039992625 -177.12302049854409 ;
+	setAttr ".s" -type "double3" 1.0000000136636242 1.0000004608136666 0.99999993036315427 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" -0.18343349079651949 -0.9817931255419805 0.049340048844330742 0
+		 -0.84797854129433392 0.18342313821534681 0.49728187931907719 0 -0.49727776659490763 0.049378821519228115 -0.86618497768205782 0
+		 -8.5086374283450947 162.63118976267964 8.4282651347736959 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_01_02" -p "dread_front_01_01";
+	rename -uid "669AADE2-4339-9377-BAA0-739C6BC5058C";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 8.063633918762207 -0.00010087896953336895 2.3223071821121266e-06 ;
+	setAttr ".r" -type "double3" -12.585128075233831 7.4233029366966115 5.8542341632883561 ;
+	setAttr ".s" -type "double3" 0.99999958505380826 0.99999980151271572 1.0000005199860165 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" -0.20246676359198287 -0.95631420844404713 0.21087804098885299 0
+		 -0.69001226465537946 0.29211605831713461 0.66223239400887968 0 -0.69490372903286124 -0.011428364003509599 -0.71901262734367632 0
+		 -9.9876935581991617 154.71435102548739 8.8260730493570776 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_01_03" -p "dread_front_01_02";
+	rename -uid "F34A26B7-46DD-87BE-ABFC-E8B5A9097ED7";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.9704608917236328 4.8094818339450285e-05 -7.4182394200761337e-06 ;
+	setAttr ".r" -type "double3" -10.066413192215514 6.8922982757527835 -0.74750476897044693 ;
+	setAttr ".s" -type "double3" 1.0000003991821611 0.99999983449276975 0.99999925864865846 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999958505380826 0.99999980151271572 1.0000005199860165 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.10865888595319254 -0.9517349470406038 0.28704329536318252 0
+		 -0.55729109046836922 0.29743094987211799 0.77521708827813729 0 -0.82317658935258042 -0.075732227701764993 -0.56271170248844982 0
+		 -11.6014750103352 147.09210016093158 10.506905411736527 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_01_04" -p "dread_front_01_03";
+	rename -uid "601AEAC3-4DAB-60D7-5293-3EA5699E06CC";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.8967013359069824 -4.2354731704108417e-06 -2.8776928502338706e-06 ;
+	setAttr ".r" -type "double3" -7.0230211784034333 -1.578520318136502 -2.1778591266367315 ;
+	setAttr ".s" -type "double3" 1.0000002881431016 0.99999953782604278 1.0000007445472827 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000003991821611 0.99999983449276975 0.99999925864865835 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.11004523252259313 -0.96407162111370626 0.24177786109564281 0
+		 -0.45649260535910757 0.26510468303455098 0.84931331773891539 0 -0.88289599242237071 -0.016906719108145937 -0.46926527308295923 0
+		 -12.459517050959093 139.57653249137996 12.773598921594377 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_01_05" -p "dread_front_01_04";
+	rename -uid "0A5E86B6-433D-FD42-1ACD-42B33B7EBA21";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.8157947063446045 -3.3458149118814617e-05 -9.7407728389953263e-06 ;
+	setAttr ".r" -type "double3" -5.2886686836995755 -3.1813100807591703 2.0808844187485525 ;
+	setAttr ".s" -type "double3" 0.99999964467575486 1.0000000942569844 0.99999911415453835 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000002881431016 0.99999953782604289 1.0000007445472827 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.17534999385748479 -0.9532778625155276 0.24599502385838284 0
+		 -0.36966379598576043 0.29533575494518949 0.88097941937891822 0 -0.91246938127971988 0.063544417049876456 -0.40417949858290964 0
+		 -12.879403193190301 135.89782439776971 13.696149758629245 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_01_06" -p "dread_front_01_05";
+	rename -uid "FAD3EABD-4C9B-4C4A-F4BF-F79894216110";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.2940549850463867 9.2470172603498213e-06 7.0834298639965709e-06 ;
+	setAttr ".r" -type "double3" -6.5715110226908333 1.3211141352648639 -14.453903989734622 ;
+	setAttr ".s" -type "double3" 0.99999980683837986 1.0000000633689805 1.0000002455934951 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999964467575475 1.0000000942569844 0.99999911415453835 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.056473203931753799 -0.99802144382171587 0.027629400791528452 0
+		 -0.29448884569099021 0.04309308974141747 0.95468254873298197 0 -0.95398473151537511 0.045777549153712307 -0.29633994316459489 0
+		 -13.457025596284769 132.75767788370331 14.506476176721321 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_02_01" -p "head";
+	rename -uid "1CE331BB-4331-405D-D4F9-31B08E23CA43";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" -1.626895546913147 -10.453054428100586 7.5823135375976562 ;
+	setAttr ".r" -type "double3" 49.729179163325675 -6.2453677713805904 -178.27236756857212 ;
+	setAttr ".s" -type "double3" 1.0000002089691349 1.0000002789493001 0.99999984774004602 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" -0.10878653011920422 -0.99361347771287334 0.029969412911599765 0
+		 -0.75846954791954402 0.10245406580398148 0.64360521065140064 0 -0.64256488847576121 0.047284660300305183 -0.76477069797327668 0
+		 -7.5823135376576776 160.94820571583753 11.116177168600482 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_02_02" -p "dread_front_02_01";
+	rename -uid "95CA6B21-4EAF-7BC3-78AC-37B8CEDB1F43";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.8768229484558105 -5.217882790020667e-05 2.989423464327956e-08 ;
+	setAttr ".r" -type "double3" 1.399287593262027 5.3127899335958908 5.1282329471230836 ;
+	setAttr ".s" -type "double3" 1.0000000853686615 0.99999977959627095 0.99999963560984673 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" -0.11589331729653116 -0.98064454040216908 0.15781510693162831 0
+		 -0.76150921257059201 0.18973399808954081 0.61976192578947087 0 -0.63770848248269774 -0.048351419420535703 -0.76875809261881201 0
+		 -8.4391662177404818 153.12168292817427 11.352207322546562 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_02_03" -p "dread_front_02_02";
+	rename -uid "7CECD602-47B8-5BB3-9186-5598A254856C";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.9874024391174316 4.3432225993456086e-07 -3.4611461160238832e-05 ;
+	setAttr ".r" -type "double3" -1.4466697242610764 4.3814860589397711 0.84134595861949102 ;
+	setAttr ".s" -type "double3" 0.99999972968543871 0.99999998376449262 0.99999999868625478 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000000853686615 0.99999977959627095 0.99999963560984684 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.077972337528513402 -0.97120116211538265 0.2251413802250484 0
+		 -0.74318529143719159 0.20715097489784728 0.63621079779107326 0 -0.66452657226354828 -0.11771503450147791 -0.73793400471029491 0
+		 -9.3648310417102341 145.28888209017776 12.612766969599093 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_02_04" -p "dread_front_02_03";
+	rename -uid "8672D989-4478-C0AD-FB2B-CE94D807E930";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.9964981079101562 -6.2620216340292245e-05 2.1725551050622016e-05 ;
+	setAttr ".r" -type "double3" -3.19902582367 0.25177194696347971 -1.5825311502816379 ;
+	setAttr ".s" -type "double3" 0.99999988155606456 0.99999975296240451 1.0000008863483389 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.9999997296854386 0.99999998376449262 0.99999999868625467 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.054497500897167081 -0.97602477762315532 0.21072598542340004 0
+		 -0.70679668002495977 0.18677793888846514 0.68231373933418527 0 -0.70531463752685519 -0.11175628524528936 -0.7000304021721242 0
+		 -9.9883045900085623 137.52265830565912 14.413053718900287 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_02_05" -p "dread_front_02_04";
+	rename -uid "E771D006-45BF-6592-CDAB-99B03C689EB5";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.9977571964263916 4.8557652917224914e-05 2.2929029000806622e-05 ;
+	setAttr ".r" -type "double3" -3.4433918363102838 -1.4501861031562184 -0.94390770368799959 ;
+	setAttr ".s" -type "double3" 1.000000213024886 1.0000002117910964 0.99999969342286921 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999988155606445 0.99999975296240451 1.0000008863483389 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.060682919007564479 -0.98148418784312319 0.18167716970882503 0
+		 -0.66403703803362868 0.17558802159741357 0.72678997057704808 0 -0.74523318879691269 -0.076536839842876056 -0.66239697858019764 0
+		 -10.206222858975115 133.62075473406091 15.255502124137069 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_02_06" -p "dread_front_02_05";
+	rename -uid "FD8B93CE-49AA-40CB-B289-B3ACF41C792F";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.904865026473999 -1.7536332279632916e-06 -6.5503363657626323e-06 ;
+	setAttr ".r" -type "double3" -4.3283002902256689 -1.5655070131626323 -0.94179474301214283 ;
+	setAttr ".s" -type "double3" 1.0000000129847288 1.0000002067777423 0.99999972107751112 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.000000213024886 1.0000002117910964 0.99999969342286932 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.070101245849673963 -0.98596129630201257 0.15154668353087783 0
+		 -0.60692834990615607 0.16272210256910191 0.77792024672409665 0 -0.79165883212755872 -0.037444987798336757 -0.60981451968614231 0
+		 -10.443175421106636 129.7881916483401 15.964930014641816 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_02_07" -p "dread_front_02_06";
+	rename -uid "EA1F3558-4995-A455-4E2A-B9916B0C4BBA";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.8179202079772949 -5.1512070058379322e-05 -7.1929125624592416e-06 ;
+	setAttr ".r" -type "double3" -5.4981688649754066 -0.46032881637481904 2.7320125124172483 ;
+	setAttr ".s" -type "double3" 0.99999963305299555 0.99999951633173412 1.0000000672388516 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000000129847288 1.0000002067777423 0.99999972107751123 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.10530762058343555 -0.97735352277233589 0.18354815021260065 0
+		 -0.52434981131758507 0.21140393488404269 0.82484246722818333 0 -0.84496586641414073 -0.0093814269026860631 -0.53473768557002699 0
+		 -10.710779425772051 126.02386197809133 16.543487474206565 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_02_08" -p "dread_front_02_07";
+	rename -uid "4308E21D-4496-8651-52BE-2C88C1D5334E";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.259160041809082 5.3730229410575703e-05 1.3024488907831255e-05 ;
+	setAttr ".r" -type "double3" -7.6006127602711517 -0.80508393115283727 -8.3459544890698876 ;
+	setAttr ".s" -type "double3" 1.0000000861384413 1.0000005189582999 1.0000000918540259 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999963305299555 0.99999951633173401 1.0000000672388516 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.039952868775212251 -0.99772169888535478 0.054358938979784478 0
+		 -0.41769213481179229 0.066097702504145817 0.90618145270431061 0 -0.90770981954606422 0.01349906250327562 -0.41938118365718802 0
+		 -11.054032993559783 122.83852166654403 17.141737625417381 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_03_01" -p "head";
+	rename -uid "5285FDE2-4CC0-F94A-8703-FB8A31B16090";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" -1.8284416198730469 -12.733335494995117 5.7649660110473633 ;
+	setAttr ".r" -type "double3" 37.916022681782991 -3.4271238779955855 -179.88626381470283 ;
+	setAttr ".s" -type "double3" 0.99999967639587672 0.99999976690346493 1.0000004765217656 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" -0.059778915277841592 -0.99820935056398075 0.0019815465422723284 0
+		 -0.61340674187572541 0.038300490844636222 0.78883761017680454 0 -0.78750178642428792 0.045940410124999685 -0.61459854225328325 0
+		 -5.7649660111061864 160.74665970591121 13.396458241065377 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_03_02" -p "dread_front_03_01";
+	rename -uid "1C337582-4984-728F-97CA-AFB49F50011A";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.8899955749511719 3.8230373320402578e-05 -3.9594565350853372e-06 ;
+	setAttr ".r" -type "double3" -2.0010649946181975 4.5374862188278913 7.4382222731985888 ;
+	setAttr ".s" -type "double3" 1.0000004758979857 1.0000004378477123 0.99999951517785768 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" -0.075950804643479558 -0.9853993123181215 0.15238106238783247 0
+		 -0.57234521250308301 0.16822305086482067 0.80257234623721763 0 -0.8164879008559327 -0.026258430886772766 -0.57676509462001546 0
+		 -6.236641720813382 152.87079362942953 13.412125225548007 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_03_03" -p "dread_front_03_02";
+	rename -uid "7F1D1F95-4E85-2D53-B3A0-AD9086C77C30";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.9601383209228516 -0.00010057457984657958 -1.0651987395249307e-05 ;
+	setAttr ".r" -type "double3" -2.3954488351171199 2.7115785497314744 0.86596082004361741 ;
+	setAttr ".s" -type "double3" 0.99999960978914959 0.9999992944887891 0.99999989622629437 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000004758979857 1.0000004378477123 0.99999951517785768 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.045870755654785225 -0.98040139458248532 0.19159469835279871 0
+		 -0.53637729603487727 0.1859758041299796 0.82323228536613291 0 -0.84273054669072156 -0.065004697670299386 -0.53439626233605264 0
+		 -6.8411543707627658 145.02686216277684 14.625024984962327 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_03_04" -p "dread_front_03_03";
+	rename -uid "2DED983B-46CF-589E-34ED-A6949129B7A0";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.966033935546875 0.00011457497021183372 8.6721729530836456e-06 ;
+	setAttr ".r" -type "double3" -2.3814381820896688 -0.093176570220083632 -2.477656776899861 ;
+	setAttr ".s" -type "double3" 1.0000004517183361 1.0000004706656143 1.0000002211961432 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999960978914959 0.9999992944887891 0.99999989622629448 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.024010855162743545 -0.98762942055328229 0.15495823516503818 0
+		 -0.50237902238727405 0.1459299399445271 0.85224393151277633 0 -0.8643141035142371 -0.057384561955778166 -0.49966822163370178 0
+		 -7.2066311306757331 137.2169721275155 16.151364541349349 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_03_05" -p "dread_front_03_04";
+	rename -uid "A5BAE452-4925-A416-EBF9-EEBD60D3643D";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.8977425098419189 -9.9935903563164175e-05 7.5752927841676865e-06 ;
+	setAttr ".r" -type "double3" -1.9816009103692325 -0.91406412041919027 -1.8367083560204047 ;
+	setAttr ".s" -type "double3" 1.000000132412397 1.0000003663556953 0.99999932352182386 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000004517183361 1.0000004706656143 1.0000002211961432 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.021683896064376811 -0.99258858828864271 0.11957595138999343 0
+		 -0.47271134331083986 0.11556901079023767 0.87360659341830571 0 -0.88095004469609361 -0.037581572596069396 -0.47171334396375891 0
+		 -7.3001756032720744 133.36743193270917 16.755262886901772 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_03_06" -p "dread_front_03_05";
+	rename -uid "E1FA616F-4F53-872E-BFAC-D2AB8E335BB0";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.8001785278320312 9.4749317213427275e-05 -3.3255398648179835e-06 ;
+	setAttr ".r" -type "double3" -2.4712091264526119 -0.9967646471755871 0.37189345465274509 ;
+	setAttr ".s" -type "double3" 0.9999995153462814 0.99999964354677284 1.0000010026703099 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.000000132412397 1.0000003663556953 0.99999932352182386 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.040072871926301046 -0.99232075677718967 0.11701885877095794 0
+		 -0.43416108100298612 0.12277192315479163 0.89242993564748585 0 -0.89994388467037312 -0.01504268056757161 -0.43574713246403418 0
+		 -7.3826201389381856 129.59542916758744 17.209757192148881 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_03_07" -p "dread_front_03_06";
+	rename -uid "4CE1FC76-4FEC-A44D-8AEE-489EFD99B74E";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.2524940967559814 -3.8756097637815401e-05 6.6203961068822537e-06 ;
+	setAttr ".r" -type "double3" -3.3124329002843962 -2.2212000227557369 -8.110544258445314 ;
+	setAttr ".s" -type "double3" 1.000000509816666 0.99999970176864683 0.99999922381349093 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999951534628151 0.99999964354677284 1.0000010026703099 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.013314955236671693 -0.99954874506996316 -0.026939614875791516 0
+		 -0.38273582641432613 -0.01979552671092322 0.92364540328678224 0 -0.92376147469700376 0.022609129156276719 -0.38229943491586516 0
+		 -7.5129460499142828 126.36790690633205 17.590322867590203 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_04_01" -p "head";
+	rename -uid "F71DC9B1-4DBB-CADF-1167-CE82DEF906EF";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" -2.6397631168365479 -14.457218170166016 3.3344323635101318 ;
+	setAttr ".r" -type "double3" 17.480339506239343 -0.54504866636181615 179.08856637487432 ;
+	setAttr ".s" -type "double3" 1.0000002366126879 0.99999983879954502 0.99999998113744559 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" -0.0095127525846768739 -0.99982847361220561 -0.015906103167706097 0
+		 -0.3003648833237953 -0.012315177135665706 0.95374469900341607 0 -0.95377690318128594 0.013850370866930651 -0.30019618328629005 0
+		 -3.3344323635680628 159.9353382566008 15.120340938662284 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_04_02" -p "dread_front_04_01";
+	rename -uid "BD8F8271-41EE-0B7D-8361-A79170725373";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.5831394195556641 8.0279160101781599e-06 9.0241519501432776e-06 ;
+	setAttr ".r" -type "double3" 0.052678010423966776 0.8998993532574745 7.6530493995176982 ;
+	setAttr ".s" -type "double3" 0.99999933725312096 1.0000002082540969 0.99999963288931493 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" -0.034443117663385224 -0.99265717224104721 0.1159506082014439 0
+		 -0.29730002841930619 0.12094413638294535 0.94709308792303293 0 -0.95416228607750408 -0.0018512884455769187 -0.29928269702320442 0
+		 -3.4065799110131625 152.35349957168057 14.999727688286098 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_04_03" -p "dread_front_04_02";
+	rename -uid "C739393D-4239-E393-43CD-A4B5AF9A5E69";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.508265495300293 5.3563911933451891e-05 -9.1907886599074118e-06 ;
+	setAttr ".r" -type "double3" -0.011624117582055777 1.7855165227830228 3.7797053809296965 ;
+	setAttr ".s" -type "double3" 1.000000438864868 0.99999997866173773 1.0000000046860582 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999933725312085 1.0000002082540969 0.99999963288931504 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.024210282315764005 -0.98199103166376378 0.18736989413722588 0
+		 -0.29418901981457146 0.18612407132279771 0.93744905238162546 0 -0.95544020830834786 -0.032426250683045971 -0.29339697433372969 0
+		 -3.6651951379643473 144.90037247193663 15.870369119658855 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_04_04" -p "dread_front_04_03";
+	rename -uid "091ED1E6-4295-D1E7-195F-C1B49F1AC978";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.4320716857910156 -5.6038734328467399e-05 6.6959573814528994e-06 ;
+	setAttr ".r" -type "double3" -0.027055698063973503 -0.40197910904936185 -1.9206294313866823 ;
+	setAttr ".s" -type "double3" 0.99999946332192391 1.0000000113062715 0.99999993975579071 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.000000438864868 0.99999997866173773 1.0000000046860582 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.021039742180680537 -0.98787997443653075 0.1537836663936186 0
+		 -0.29438401643965917 0.15312007487890872 0.94334107750589036 0 -0.95545516922912743 -0.025423801041218386 -0.29403769715838496 0
+		 -3.8451176032749355 137.60213408252548 17.262861106613762 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_04_05" -p "dread_front_04_04";
+	rename -uid "04DEBCE7-4DB7-4454-4252-5C8143BF8854";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.5872504711151123 -3.751937038032338e-05 -8.4412722571869381e-06 ;
+	setAttr ".r" -type "double3" -0.02464600690214222 -0.9984383411237161 1.1026654015770163 ;
+	setAttr ".s" -type "double3" 1.000000972127137 0.99999953045168122 1.0000001381091332 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.9999994633219238 1.0000000113062715 0.99999993975579071 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.043345900500485153 -0.98504485822634069 0.16675920955168227 0
+		 -0.29351371869039045 0.1721058929780275 0.94033420421670311 0 -0.95497131098029642 -0.008186482902939763 -0.29658417069475401 0
+		 -3.9205733179645623 134.05835564846328 17.814488724823054 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_04_06" -p "dread_front_04_05";
+	rename -uid "FECC8A69-4BDD-DDD3-0D6A-FABA01B8CC0D";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.0781605243682861 3.509807720547542e-05 5.927326583332615e-06 ;
+	setAttr ".r" -type "double3" 0.018695585453697261 -0.92584999335210216 -7.1498365265254265 ;
+	setAttr ".s" -type "double3" 0.99999931372086326 1.0000005619515235 1.000000771964596 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.000000972127137 0.99999953045168133 1.0000001381091332 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.021906759913671768 -0.9988074825535217 0.043625518990860285 0
+		 -0.29693808328730698 0.048167040126814241 0.9536812956101437 0 -0.95464587623023245 0.0079380145835936649 -0.29763934006441489 0
+		 -4.0540149199723485 131.02623544320096 18.327831586711159 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_05_01" -p "head";
+	rename -uid "D7716BAE-42B8-27FB-1104-6CA24643B167";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" -3.2649507522583008 -15.080120086669922 0.04471781849861145 ;
+	setAttr ".r" -type "double3" -0.018127152425540763 0.57671690199573467 -179.6212276518813 ;
+	setAttr ".s" -type "double3" 1.0000004912322458 1.0000000774821109 1.0000002923980276 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 0.01006544376836304 -0.99992798288707474 0.0066104724388494117 0
+		 0.00031636248655634485 0.006613988680798385 0.99997815477776097 0 -0.99994958452559479 -0.010063129800402262 0.00038291232838967912 0
+		 -0.044717818556226682 159.3101506383978 15.743242872446466 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_05_02" -p "dread_front_05_01";
+	rename -uid "58D259B8-4EBB-1F26-9F7E-A68C4C76F72F";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.1878533363342285 -6.5408603404648602e-05 6.0375023167580366e-06 ;
+	setAttr ".r" -type "double3" -0.070714249310545735 -0.75306947782793987 6.0866160704242667 ;
+	setAttr ".s" -type "double3" 0.99999929986874558 0.99999954129372837 0.99999978308004711 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" -0.0031011193433066898 -0.99363557963332838 0.11259791639478856 0
+		 0.00048151256851927822 0.11259702935615049 0.99364023870752438 0 -0.99999515108391046 0.0031356216128323212 0.00012927131723213756 0
+		 0.027625057125124544 152.12281445714106 15.79069257395809 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_05_03" -p "dread_front_05_02";
+	rename -uid "A5C878C8-4CF8-A23B-2DD4-3EA0A846DAF2";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.1769146919250488 8.690755203133449e-05 3.4712326169028529e-07 ;
+	setAttr ".r" -type "double3" -0.0072331242778640959 -0.2506851087999617 3.8280954298881826 ;
+	setAttr ".s" -type "double3" 1.0000006122946239 1.0000007291133415 0.99999993635802931 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999929986874558 0.99999954129372826 0.99999978308004711 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.0074372735805639748 -0.98387876097677529 0.17868423257741731 0
+		 0.00081371771595220978 0.17868326131384871 0.9839066765416874 0 -0.99997202391062112 0.0074629789205010793 -0.00052831547829602856 0
+		 0.0053682828742338852 144.9915864538718 16.598884569297617 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_05_04" -p "dread_front_05_03";
+	rename -uid "F0CE9AED-45DB-DBD1-DAA1-53B6A707F079";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.1821079254150391 -5.6060049246298149e-05 4.4236230678507127e-07 ;
+	setAttr ".r" -type "double3" 0.0043558213807685002 0.035716618902149617 -1.5363151542285567 ;
+	setAttr ".s" -type "double3" 0.99999938431201751 0.9999998981096786 0.99999949762359208 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000006122946239 1.0000007291133415 0.9999999363580292 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.0068330555660533528 -0.98831953604882039 0.15224113341612011 0
+		 0.00053800616137668789 0.15224120948089473 0.98834347941790757 0 -0.99997601917086087 0.0068353112815959655 -0.00050854956911279081 0
+		 -0.048047506619200972 137.92525299332189 17.882158854148141 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_05_05" -p "dread_front_05_04";
+	rename -uid "31A3D802-4D31-9E36-D7C6-F0A06A73B032";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.5947635173797607 5.2269097068347037e-05 5.5388909458997659e-08 ;
+	setAttr ".r" -type "double3" 0.0019812395956911081 0.36235640339518005 -1.9632723821958769 ;
+	setAttr ".s" -type "double3" 0.99999981615442102 0.99999944881175862 1.0000003174218124 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.9999993843120174 0.99999989810967871 0.99999949762359208 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.00052322047315084361 -0.99297818436659879 0.11829307251319372 0
+		 0.00026901835944314554 0.11829309393866627 0.99297838315434772 0 -0.99999965386392087 0.00055136864612262849 0.00020523640019580545 0
+		 -0.072610752746763194 134.37248593950906 18.429481386190048 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_05_06" -p "dread_front_05_05";
+	rename -uid "2671386E-4C38-68D3-3E0A-399CD698734B";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.5913500785827637 -3.4510801924625412e-05 -1.4929982583566925e-08 ;
+	setAttr ".r" -type "double3" -0.0032844523846873828 0.58898359015845225 -1.9423421985908198 ;
+	setAttr ".s" -type "double3" 1.0000008720957649 0.99999981197730925 1.0000006176538117 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999981615442102 0.99999944881175851 1.0000003174218124 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.0097475169965198123 -0.99637094953039695 0.084562817243299421 0
+		 0.00030845159087393003 0.084569889168965809 0.9964170065302187 0 -0.99995288888241951 -0.009686509480682351 0.0011316775704971001 0
+		 -0.074489814988191488 130.80634957665535 18.854278952972741 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_05_07" -p "dread_front_05_06";
+	rename -uid "6D083655-4505-67F9-F033-50BAB270464C";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.5071897506713867 1.2338877240836155e-05 5.4095767154649366e-06 ;
+	setAttr ".r" -type "double3" -0.0078192293543926615 0.40991513125987639 -1.626560513829334 ;
+	setAttr ".s" -type "double3" 0.99999919844786744 1.0000006041441398 0.99999967388745148 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000008720957649 0.99999981197730925 1.0000006176538117 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.016888541905377783 -0.99827434302274742 0.056235842911228323 0
+		 0.00072146310328002243 0.05625613034231329 0.99841621637342248 0 -0.999857236490172 -0.016821225006594422 0.0016703002189789786 0
+		 -0.040308828799420007 127.31188858569318 19.150869099685359 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_05_08" -p "dread_front_05_07";
+	rename -uid "DFE371B2-45B1-69FF-347F-928577C23B51";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.4312288761138916 -7.8123339335434139e-06 -6.8073818511038553e-06 ;
+	setAttr ".r" -type "double3" -0.0032906734764325224 0.32143576348686326 0.84675549623830926 ;
+	setAttr ".s" -type "double3" 1.0000005616685672 0.99999978851823934 0.99999944120668194 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999919844786744 1.0000006041441398 0.99999967388745148 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.022506388307790878 -0.99722446524985475 0.070973982139694788 0
+		 0.00052922161891259757 0.071003890739315123 0.99747579456809288 0 -0.99974611911074529 -0.022411996156123624 0.0021257894173006648 0
+		 0.017646424635466458 123.88658050864673 19.34381933642371 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_05_09" -p "dread_front_05_08";
+	rename -uid "9DC10062-4A8D-C84F-822B-0F8A96E4CEBA";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 2.9122483730316162 -4.4026514842698816e-06 1.7287777609453769e-06 ;
+	setAttr ".r" -type "double3" 0.001508253231333226 -1.5397000900198992 -3.9252236322899687 ;
+	setAttr ".s" -type "double3" 0.99999952105123846 0.999999698176257 1.0000004372974778 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000005616685672 0.99999978851823934 0.99999944120668194 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.0044535057506056332 -0.99998651258394566 0.0025819932959639776 0
+		 0.0020423194777802445 0.002572947022033866 0.99999419561263614 0 -0.99998799494630231 0.0044588002333164588 0.0020308320429549866 0
+		 0.083188886698812581 120.98241483082477 19.550508812574343 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_06_01" -p "head";
+	rename -uid "201291FC-4871-3F92-04BE-7490812542B2";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" -2.6397628784179688 -14.457218170166016 -3.3344326019287109 ;
+	setAttr ".r" -type "double3" -17.480339549853785 0.54505140775547878 179.08856637445945 ;
+	setAttr ".s" -type "double3" 1.0000002366126877 0.99999983879954513 0.99999998113744581 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 0.0095128004288105358 -0.99982847315699674 -0.015906103167715745 0
+		 0.30036488391411287 -0.012315162762497259 0.95374469900309888 0 -0.95377690251819514 -0.013850416507404749 0.30019618328729786 0
+		 3.3344326018707799 159.93533849501924 15.120340938658762 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_06_02" -p "dread_front_06_01";
+	rename -uid "0848505E-49D7-3E5B-D72D-8181880D2B15";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.5831394195556641 8.0279160101781599e-06 -9.0241519501432776e-06 ;
+	setAttr ".r" -type "double3" -0.05267801042396323 -0.89989935325747894 7.6530493995177009 ;
+	setAttr ".s" -type "double3" 0.99999933725312096 1.0000002082540966 0.99999963288931504 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 0.034443165164494416 -0.99265717059286152 0.11595060820140801 0
+		 0.29730002263284416 0.12094415060945309 0.94709308792271873 0 -0.9541622861657757 0.0018512427866613865 0.29928269702421262 0
+		 3.4065805121246147 152.35349981355142 14.999727688282503 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_06_03" -p "dread_front_06_02";
+	rename -uid "0EBF2753-465F-CEA7-C31B-758BBDEEC9D0";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.508265495300293 5.3563911933451891e-05 9.1907886599074118e-06 ;
+	setAttr ".r" -type "double3" 0.011624117582111215 -1.7855165227830252 3.7797053809296961 ;
+	setAttr ".s" -type "double3" 1.0000004388648682 0.99999997866173784 1.0000000046860582 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999933725312085 1.0000002082540966 0.99999963288931504 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.024210329306548626 -0.98199103050524361 0.18736989413720084 0
+		 0.29418901090908484 0.18612408540043629 0.93744905238131493 0 -0.95544020985971001 0.032426204962978669 0.29339697433473827 0
+		 3.6651960957264276 144.90037272618284 15.87036911965499 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_06_04" -p "dread_front_06_03";
+	rename -uid "A4FB7796-4613-4B80-7EA4-03A66818FEBA";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.4320716857910156 -5.6038734328467399e-05 -6.6959573814528994e-06 ;
+	setAttr ".r" -type "double3" 0.027055698063928872 0.40197910904936029 -1.9206294313866836 ;
+	setAttr ".s" -type "double3" 0.99999946332192413 1.0000000113062715 0.99999993975579082 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000004388648682 0.99999997866173773 1.0000000046860582 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.021039789453229485 -0.98787997342972866 0.15378366639359692 0
+		 0.2943840091134986 0.15312008896587831 0.94334107750557938 0 -0.95545517044540496 0.025423755320435323 0.29403769715939432 0
+		 3.8451189102764052 137.60213434538142 17.262861106609712 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_06_05" -p "dread_front_06_04";
+	rename -uid "8DB189BC-4EA2-86CD-88BD-66B43E1FE2BD";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.5872504711151123 -3.751937038032338e-05 8.4412722571869381e-06 ;
+	setAttr ".r" -type "double3" 0.024646006902143466 0.99843834112371788 1.1026654015770181 ;
+	setAttr ".s" -type "double3" 1.000000972127137 0.999999530451681 1.000000138109133 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999946332192402 1.0000000113062715 0.99999993975579093 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.043345947637380831 -0.98504485615213633 0.16675920955163703 0
+		 0.2935137104557104 0.1721059070233513 0.94033420421639291 0 -0.95497131137172486 0.0081864372053104366 0.29658417069576282 0
+		 3.9205747945447702 134.05835591492993 17.814488724818926 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_06_06" -p "dread_front_06_05";
+	rename -uid "2879CAAF-44BE-C021-C95E-A0894D36327F";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.0781605243682861 3.509807720547542e-05 -5.927326583332615e-06 ;
+	setAttr ".r" -type "double3" -0.018695585453700161 0.92584999335210372 -7.1498365265254273 ;
+	setAttr ".s" -type "double3" 0.99999931372086337 1.0000005619515235 1.0000007719645962 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.000000972127137 0.99999953045168111 1.000000138109133 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.021906807709011489 -0.99880748150523091 0.043625518990837699 0
+		 0.29693808098340746 0.048167054336002033 0.95368129560982995 0 -0.95464587585006477 -0.0079380602656501844 0.29763934006542347 0
+		 4.0540165416472016 131.02623571605312 18.327831586706893 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_07_01" -p "head";
+	rename -uid "03E22C7A-4DB3-13B6-46A8-FD91F0AF0729";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" -1.8284412622451782 -12.733335494995117 -5.7649664878845215 ;
+	setAttr ".r" -type "double3" -37.916022676330677 3.4271266197307262 -179.88626381437692 ;
+	setAttr ".s" -type "double3" 0.9999996763958765 0.99999976690346493 1.0000004765217654 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 0.059778963044515042 -0.99820934770341696 0.0019815465422089338 0
+		 0.61340674004378848 0.038300520197595105 0.78883761017615672 0 -0.78750178422528105 -0.045940447808817383 0.61459854225411414 0
+		 5.7649664878256983 160.74666006353885 13.396458241059285 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_07_02" -p "dread_front_07_01";
+	rename -uid "886B7150-4C22-8B84-8701-46BA6F198665";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.8899955749511719 3.8230373320402578e-05 3.9594565350853372e-06 ;
+	setAttr ".r" -type "double3" 2.0010649946181784 -4.5374862188278682 7.438222273198595 ;
+	setAttr ".s" -type "double3" 1.0000004758979857 1.0000004378477123 0.99999951517785757 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 0.075950851797321584 -0.98539930868369474 0.15238106238775176 0
+		 0.57234520445406001 0.16822307825288843 0.802572346236613 0 -0.81648790211185029 0.026258391815900672 0.57676509462087711 0
+		 6.2366425744116745 152.87079400962799 13.412125225541415 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_07_03" -p "dread_front_07_02";
+	rename -uid "FF8067CA-4C4D-D8B1-8073-FABE2D28F5EB";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.9601383209228516 -0.00010057457984657958 1.0651987395249307e-05 ;
+	setAttr ".r" -type "double3" 2.3954488351171368 -2.7115785497314819 0.86596082004360286 ;
+	setAttr ".s" -type "double3" 0.99999960978914937 0.99999929448878921 0.99999989622629448 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000004758979857 1.0000004378477123 0.99999951517785746 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.045870802569506312 -0.9804013923874596 0.19159469835274956 0
+		 0.5363772871363649 0.18597582979689747 0.8232322853655667 0 -0.84273054980078432 0.065004657343654848 0.53439626233694182 0
+		 6.8411555997129589 145.02686257190265 14.625024984955092 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_07_04" -p "dread_front_07_03";
+	rename -uid "AB35FB6F-4181-B644-067B-A1A54CF19CAE";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.966033935546875 0.00011457497021183372 -8.6721729530836456e-06 ;
+	setAttr ".r" -type "double3" 2.3814381820896888 0.093176570220093194 -2.4776567768998423 ;
+	setAttr ".s" -type "double3" 1.0000004517183361 1.000000470665614 1.000000221196143 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999960978914937 0.9999992944887891 0.99999989622629448 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.024010902423304392 -0.98762941940430438 0.15495823516501228 0
+		 0.50237901540508101 0.14592996398454774 0.85224393151224598 0 -0.86431410625969507 0.057384520596309316 0.49966822163461333 0
+		 7.2066327333491937 137.21697255413028 16.151364541341721 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_07_05" -p "dread_front_07_04";
+	rename -uid "91109178-473C-B2F5-6DC2-C38E9B0E7A80";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.8977425098419189 -9.9935903563164175e-05 -7.5752927841676865e-06 ;
+	setAttr ".r" -type "double3" 1.9816009103692183 0.91406412041917617 -1.8367083560204107 ;
+	setAttr ".s" -type "double3" 1.0000001324123968 1.0000003663556951 0.99999932352182375 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000004517183361 1.000000470665614 1.000000221196143 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.021683943562207916 -0.99258858725101506 0.11957595138997003 0
+		 0.47271133778151159 0.11556903341058979 0.87360659341780633 0 -0.88095004649396103 0.037581530440531835 0.47171334396468811 0
+		 7.3001773901557501 133.36743236380028 16.755262886894045 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_07_06" -p "dread_front_07_05";
+	rename -uid "0B0CD8EC-4E0B-0845-A0DC-39871BFE07D6";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.8001785278320312 9.4749317213427275e-05 3.3255398648179835e-06 ;
+	setAttr ".r" -type "double3" 2.4712091264525933 0.99676464717558866 0.37189345465274748 ;
+	setAttr ".s" -type "double3" 0.99999951534628151 0.99999964354677306 1.0000010026703101 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000001324123968 1.0000003663556951 0.99999932352182386 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.040072919411313093 -0.99232075485960614 0.11701885877091517 0
+		 0.43416107512900182 0.12277194393042282 0.89242993564702711 0 -0.89994388538973935 0.015042637503134088 0.43574713246498387 0
+		 7.3826221063215698 129.59542960262371 17.209757192141065 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_07_07" -p "dread_front_07_06";
+	rename -uid "BDDAEF00-4B51-803F-27A8-6985B406D64B";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.2524940967559814 -3.8756097637815401e-05 -6.6203961068822537e-06 ;
+	setAttr ".r" -type "double3" 3.3124329002844006 2.221200022755716 -8.1105442584453282 ;
+	setAttr ".s" -type "double3" 1.0000005098166658 0.99999970176864617 0.99999922381349071 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999951534628151 0.99999964354677306 1.0000010026703101 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.013315003067407599 -0.99954874443280883 -0.026939614875806053 0
+		 0.38273582736256323 -0.019795508396111695 0.92364540328637701 0 -0.92376147361469818 -0.02260917336044161 0.38229943491683982 0
+		 7.5129481717426208 126.36790734760474 17.590322867582248 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_08_01" -p "head";
+	rename -uid "FC1D51BE-4150-E96B-0B3A-97B765F73130";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" -1.6268950700759888 -10.453054428100586 -7.5823135375976562 ;
+	setAttr ".r" -type "double3" -49.72917908017331 6.2453705118748513 -178.27236755952626 ;
+	setAttr ".s" -type "double3" 1.0000002089691351 1.0000002789493001 0.99999984774004569 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 0.1087865776659841 -0.99361347250718046 0.029969412911484881 0
+		 0.75846954301755387 0.10245410209853806 0.64360521065060028 0 -0.64256488621227048 -0.047284691048550563 0.7647706979739548 0
+		 7.5823135375376349 160.94820619267438 11.116177168592472 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_08_02" -p "dread_front_08_01";
+	rename -uid "09D5DD76-4254-C5C7-8F6F-BBAFD5786522";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.8768229484558105 -5.217882790020667e-05 -2.989423464327956e-08 ;
+	setAttr ".r" -type "double3" -1.399287593262041 -5.3127899335958864 5.1282329471230987 ;
+	setAttr ".s" -type "double3" 1.0000000853686617 0.99999977959627107 0.99999963560984695 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 0.11589336422285204 -0.98064453485639991 0.15781510693150608 0
+		 0.76150920349202633 0.18973403452955273 0.61976192578866729 0 -0.63770848479561459 0.048351388904680694 0.76875809261948547 0
+		 8.4391665921382621 153.12168344601352 11.352207322537646 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_08_03" -p "dread_front_08_02";
+	rename -uid "BD19C6F4-46E4-CB24-E10F-7D88FBC7D2B6";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.9874024391174316 4.3432225993456086e-07 3.4611461160238832e-05 ;
+	setAttr ".r" -type "double3" 1.4466697242610724 -4.3814860589397764 0.84134595861947636 ;
+	setAttr ".s" -type "double3" 0.99999972968543882 0.9999999837644924 0.99999999868625478 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000000853686617 0.99999977959627118 0.99999963560984706 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.077972384003017245 -0.97120115838422194 0.22514138022496616 0
+		 0.7431852815251998 0.20715101046101603 0.63621079779028888 0 -0.66452657789571012 0.11771500270231412 0.73793400471099668 0
+		 9.3648317909273402 145.28888265231225 12.612766969589201 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_08_04" -p "dread_front_08_03";
+	rename -uid "CE486675-4203-6865-5457-F5AC726D07AE";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.9964981079101562 -6.2620216340292245e-05 -2.1725551050622016e-05 ;
+	setAttr ".r" -type "double3" 3.1990258236699933 -0.25177194696347888 -1.5825311502816428 ;
+	setAttr ".s" -type "double3" 0.99999988155606467 0.99999975296240451 1.0000008863483389 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999972968543882 0.9999999837644924 0.99999999868625467 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.054497547602477069 -0.97602477501532114 0.2107259854233425 0
+		 0.70679667108791455 0.1867779727103529 0.6823137393334392 0 -0.70531464287391676 0.11175625149432046 0.70003040217286916 0
+		 9.9883057108596951 137.52265889762828 14.413053718889737 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_08_05" -p "dread_front_08_04";
+	rename -uid "429592A0-41ED-C7D0-26CD-9282DF91229F";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.9977571964263916 4.8557652917224914e-05 -2.2929029000806622e-05 ;
+	setAttr ".r" -type "double3" 3.4433918363102451 1.4501861031562144 -0.94390770368802823 ;
+	setAttr ".s" -type "double3" 1.000000213024886 1.0000002117910964 0.99999969342286932 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999988155606467 0.99999975296240451 1.0000008863483389 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.060682965974089023 -0.98148418493930223 0.18167716970876066 0
+		 0.6640370296320951 0.17558805337315109 0.72678997057634676 0 -0.74523319245868003 0.076536804181710591 0.66239697858098523 0
+		 10.206224166542427 133.62075533645796 15.25550212412629 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_08_06" -p "dread_front_08_05";
+	rename -uid "FC3D2EB1-4E64-0795-2444-3685E98FC0C5";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.904865026473999 -1.7536332279632916e-06 6.5503363657626323e-06 ;
+	setAttr ".r" -type "double3" 4.3283002902257213 1.5655070131626374 -0.94179474301211508 ;
+	setAttr ".s" -type "double3" 1.0000000129847293 1.0000002067777425 0.99999972107751134 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.000000213024886 1.0000002117910964 0.99999969342286932 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.070101293030407269 -0.9859612929475029 0.15154668353080392 0
+		 0.60692834212034052 0.16272213161205457 0.77792024672345639 0 -0.79165883391874503 0.037444949915594564 0.60981451968697842 0
+		 10.443176912071877 129.78819226207591 15.964930014630786 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_08_07" -p "dread_front_08_06";
+	rename -uid "84CEF4E0-4A7D-DB3A-42A6-B49CE2565E47";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.8179202079772949 -5.1512070058379322e-05 7.1929125624592416e-06 ;
+	setAttr ".r" -type "double3" 5.4981688649754039 0.46032881637482664 2.7320125124172505 ;
+	setAttr ".s" -type "double3" 0.99999963305299544 0.99999951633173434 1.0000000672388514 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000000129847293 1.0000002067777425 0.99999972107751145 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.10530766735230045 -0.97735351773311818 0.18354815021248949 0
+		 0.52434980120227881 0.21140395997541758 0.82484246722763044 0 -0.84496586686249853 0.0093813864690764637 0.53473768557091939 0
+		 10.710781096869955 126.02386260463263 16.543487474195253 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_08_08" -p "dread_front_08_07";
+	rename -uid "CCA33FA6-4FEB-F2F5-2A83-AC9280492E3C";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.259160041809082 5.3730229410575703e-05 -1.3024488907831255e-05 ;
+	setAttr ".r" -type "double3" 7.6006127602711659 0.80508393115280397 -8.3459544890699036 ;
+	setAttr ".s" -type "double3" 1.0000000861384413 1.0000005189582999 1.0000000918540259 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999963305299555 0.99999951633173423 1.0000000672388514 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.039952916518605365 -0.99772169697351587 0.054358938979742241 0
+		 0.41769213164981761 0.066097722491699082 0.90618145270387029 0 -0.90770981889965863 -0.013499105939330729 0.41938118365814631 0
+		 11.054034817084366 122.83852230951081 17.141737625405707 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_09_01" -p "head";
+	rename -uid "AFFC5F3C-4DC7-9F9C-46EE-32BBDAC59AEC";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 0.056088980287313461 -7.7651424407958984 -8.5086374282836914 ;
+	setAttr ".r" -type "double3" -59.611462981363694 10.569817778277489 -177.12302047286565 ;
+	setAttr ".s" -type "double3" 1.0000000136636245 1.0000004608136668 0.9999999303631546 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 0.18343353777768778 -0.98179311676425463 0.049340048844136911 0
+		 0.847978532517628 0.18342317879311945 0.49728187931818268 0 -0.49727776423110021 -0.049378845315142222 0.86618497768258274 0
+		 8.5086374282222881 162.63119016873594 8.4282651347647093 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_09_02" -p "dread_front_09_01";
+	rename -uid "923DC867-4F92-8050-5985-7F9598DDC5B1";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 8.063633918762207 -0.00010087896953336895 -2.3223071821121266e-06 ;
+	setAttr ".r" -type "double3" 12.585128075233769 -7.4233029366966017 5.854234163288357 ;
+	setAttr ".s" -type "double3" 0.99999958505380804 0.99999980151271539 1.0000005199860162 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 0.20246680935409531 -0.95631419875553414 0.21087804098863894 0
+		 0.69001225067763561 0.29211609133584804 0.66223239400815093 0 -0.69490372957897506 0.011428330750727293 0.71901262734441029 0
+		 9.9876939369161768 154.71435150232003 8.8260730493465278 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_09_03" -p "dread_front_09_02";
+	rename -uid "2E5F2218-4D45-1274-C059-D8BB18515029";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.9704608917236328 4.8094818339450285e-05 7.4182394200761337e-06 ;
+	setAttr ".r" -type "double3" 10.066413192215576 -6.8922982757527835 -0.74750476897043749 ;
+	setAttr ".s" -type "double3" 1.0000003991821607 0.99999983449276997 0.99999925864865891 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999958505380804 0.9999998015127155 1.0000005199860162 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.10865893149625715 -0.95173494184101837 0.28704329536306755 0
+		 0.55729107623641405 0.29743097653981054 0.77521708827754976 0 -0.82317659297595147 0.075732188310823484 0.56271170248931868 0
+		 11.601475753796667 147.09210071498745 10.506905411724272 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_09_04" -p "dread_front_09_03";
+	rename -uid "4712574F-4D6E-9FC1-4962-C39C991C6371";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.8967013359069824 -4.2354731704108417e-06 2.8776928502338706e-06 ;
+	setAttr ".r" -type "double3" 7.0230211784034031 1.5785203181364991 -2.1778591266367422 ;
+	setAttr ".s" -type "double3" 1.0000002881431018 0.99999953782604256 1.0000007445472823 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000003991821607 0.99999983449276997 0.9999992586486588 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.11004527865594881 -0.964071615847781 0.24177786109552626 0
+		 0.45649259267411924 0.26510470487879806 0.84931331773843388 0 -0.8828959932309004 0.016906676859490433 0.46926527308389132 0
+		 12.459518154060587 139.57653308649517 12.773598921581215 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_09_05" -p "dread_front_09_04";
+	rename -uid "9E11F6A6-4805-1E59-C868-40B8DE332A44";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.8157947063446045 -3.3458149118814617e-05 9.7407728389953263e-06 ;
+	setAttr ".r" -type "double3" 5.2886686836995986 3.1813100807591663 2.0808844187485684 ;
+	setAttr ".s" -type "double3" 0.99999964467575497 1.0000000942569844 0.99999911415453835 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000002881431018 0.99999953782604267 1.0000007445472823 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.17535003947433805 -0.95327785412461552 0.24599502385819766 0
+		 0.3696637818541772 0.29533577263447341 0.88097941937852853 0 -0.91246937823854168 -0.0635444607136883 0.40417949858387248 0
+		 12.879404472327625 135.89782501297748 13.696149758615638 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_front_09_06" -p "dread_front_09_05";
+	rename -uid "D283BF0B-4EB0-F2CB-9C8E-15A67F66EACB";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.2940549850463867 9.2470172603498213e-06 -7.0834298639965709e-06 ;
+	setAttr ".r" -type "double3" 6.5715110226908173 -1.3211141352648594 -14.453903989734625 ;
+	setAttr ".s" -type "double3" 0.99999980683837975 1.0000000633689805 1.0000002455934951 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999964467575497 1.0000000942569844 0.99999911415453835 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.056473251689462697 -0.99802144111933822 0.027629400791468459 0
+		 0.29448884362989158 0.043093103833402945 0.95468254873267144 0 -0.95398472932449718 -0.045777594804131648 0.29633994316560186 0
+		 13.457027025686365 132.75767852655167 14.506476176707105 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_r_01" -p "head";
+	rename -uid "79AAC2EA-4214-25BA-2851-03AD6DDAFE5E";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 0.40133312344551086 -5.0486783981323242 9.3080930709838867 ;
+	setAttr ".r" -type "double3" 64.921454886551729 -14.991996808095926 -177.09287272505199 ;
+	setAttr ".s" -type "double3" 0.99999987524831024 0.99999938806361166 0.99999986916744499 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" -0.25868408780777408 -0.96471870855408048 0.04899088259506465 0
+		 -0.87489786193093 0.25549266635057744 0.41143165259537118 0 -0.40943287182832638 0.063568841823881464 -0.91012277421812027 0
+		 -9.3080930710467147 162.97643423680353 5.7118010825669767 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_r_02" -p "dread_transition_r_01";
+	rename -uid "8EA13EC5-47F9-D1DB-1F98-948CA839131C";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.980076789855957 2.5219926101271994e-05 2.0608582417480648e-05 ;
+	setAttr ".r" -type "double3" -13.464294386400988 14.137969852011285 6.7654402341320745 ;
+	setAttr ".s" -type "double3" 1.0000005465041311 1.0000004567197771 1.0000001547249162 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" -0.24904040177978815 -0.91532464769552468 0.31648143336726275 0
+		 -0.70237451628387571 0.39568503976467984 0.59169515403363981 0 -0.66681974760719709 -0.074932542767910962 -0.74144219053277993 0
+		 -11.372442458757101 155.27791261550118 6.1027437076140822 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_r_03" -p "dread_transition_r_02";
+	rename -uid "79369E5B-4F5B-5987-D666-3DBACF0C15E0";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.9556937217712402 7.5323558121453971e-05 -5.3387439038488083e-06 ;
+	setAttr ".r" -type "double3" -11.435693493298819 4.1192510492331511 -1.4429682306880411 ;
+	setAttr ".s" -type "double3" 0.9999993725856493 1.0000002394943539 0.99999975026523991 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000005465041311 1.0000004567197771 1.0000001547249162 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.1827773697155963 -0.91722576253248977 0.3539617382013367 0
+		 -0.5591982011395783 0.39310719851834069 0.72990715013587626 0 -0.80863418482461635 -0.064524372184762729 -0.58476212439324549 0
+		 -13.353780965031786 147.99590026689816 8.620621587065477 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_r_04" -p "dread_transition_r_03";
+	rename -uid "2294B6C4-4A81-9671-8726-30ACEE65ACB1";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.970792293548584 -0.00010024957009591162 -2.6810180315806065e-06 ;
+	setAttr ".r" -type "double3" -8.3565833176394033 -0.022715577690713945 -8.5778008492664153 ;
+	setAttr ".s" -type "double3" 1.0000006882382815 0.99999930257938208 1.0000002525251399 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.9999993725856493 1.0000002394943539 0.99999975026524002 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.097647854171647272 -0.96562488845175365 0.24090343305447887 0
+		 -0.45652840099248126 0.25855091937099933 0.85131205204575777 0 -0.8843338017709037 -0.02685053203526365 -0.46608218883369984 0
+		 -14.810603187653848 140.68484499162332 11.441905477011542 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_r_05" -p "dread_transition_r_04";
+	rename -uid "8C70F206-46EE-3833-C0DA-C984F0B12FFB";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.8969640731811523 7.3300863732583821e-05 1.1964578334300313e-05 ;
+	setAttr ".r" -type "double3" -5.9002536661057094 -0.16265587527544215 -4.0600865148495071 ;
+	setAttr ".s" -type "double3" 0.9999998357664408 1.0000004035362571 1.0000001691293925 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000006882382815 0.99999930257938197 1.0000002525251399 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.067589640990416894 -0.98157968890673752 0.17869984792360397 0
+		 -0.36896001310701715 0.1910030136022445 0.90960768998094177 0 -0.92698441490869388 -0.0044531190145149675 -0.37507359317977385 0
+		 -15.191177411791147 136.9218581239077 12.380754326162709 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_r_06" -p "dread_transition_r_05";
+	rename -uid "427E24F9-49C1-B24D-9DA7-4B90460E6A96";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.8156657218933105 -5.6635195505805314e-05 -5.892708486499032e-06 ;
+	setAttr ".r" -type "double3" -6.8503010061555161 -0.24777661184096378 1.4159427861193168 ;
+	setAttr ".s" -type "double3" 0.99999971159214096 0.99999989489715324 1.0000002761135318 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999983576644091 1.0000004035362571 1.0000001691293925 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.08069414075173123 -0.97657005958952647 0.19949805970125742 0
+		 -0.25402985539602713 0.2136909970463042 0.94329456058811212 0 -0.96382453808521573 0.025439817187049338 -0.26532190003255235 0
+		 -15.449050529501951 133.17646736038748 13.062563904782342 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_r_07" -p "dread_transition_r_06";
+	rename -uid "B993296E-4EB9-0E3C-C8CE-0DABE11D7B0C";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.2756633758544922 4.7921792429406196e-05 7.7031527325743809e-06 ;
+	setAttr ".r" -type "double3" -9.2023960137357808 -0.28935584965628697 -11.802275757021233 ;
+	setAttr ".s" -type "double3" 0.99999963414018889 1.0000005062492905 0.99999986407075203 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999971159214096 0.99999989489715324 1.0000002761135318 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" -0.03189736967608834 -0.99949033554915234 0.0010038791339577809 0
+		 -0.10763812450372559 0.0044336586232432097 0.99418062451684419 0 -0.99367841201993301 0.031603613605474395 -0.10772506742105467 0
+		 -15.713396969062071 129.97756301865644 13.716095553050797 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_l_01" -p "head";
+	rename -uid "21C25F1F-49AC-476F-4119-E3A7F3C34E92";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 0.40133357048034668 -5.0486783981323242 -9.3080930709838867 ;
+	setAttr ".r" -type "double3" -64.921454742598513 14.99199954630801 -177.09287268781353 ;
+	setAttr ".s" -type "double3" 0.99999987524831047 0.99999938806361177 0.9999998691674451 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 0.25868413397189088 -0.9647186961754356 0.048990882594791896 0
+		 0.87489784970543683 0.25549270821650338 0.41143165259444681 0 -0.40943286878544566 -0.063568861416209391 0.91012277421855292 0
+		 9.3080930709210588 162.97643468383797 5.7118010825571464 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_l_02" -p "dread_transition_l_01";
+	rename -uid "FE2EAF27-4202-8307-496C-B9B163DDDCCA";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.980076789855957 2.5219926101271994e-05 -2.0608582417480648e-05 ;
+	setAttr ".r" -type "double3" 13.464294386401018 -14.137969852011297 6.7654402341320541 ;
+	setAttr ".s" -type "double3" 1.0000005465041311 1.0000004567197773 1.0000001547249162 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 0.24904044558056476 -0.91532463577835288 0.31648143336700019 0
+		 0.70237449735003754 0.39568507337495656 0.59169515403289819 0 -0.66681975119211256 0.074932510859013784 0.74144219053348404 0
+		 11.372442827024271 155.27791316131962 6.102743707602075 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_l_03" -p "dread_transition_l_02";
+	rename -uid "C16460B7-4E84-9A55-6EFF-3BB142DED0F1";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.9556937217712402 7.5323558121453971e-05 5.3387439038488083e-06 ;
+	setAttr ".r" -type "double3" 11.435693493298794 -4.1192510492331333 -1.4429682306880187 ;
+	setAttr ".s" -type "double3" 0.99999937258564964 1.0000002394943535 0.99999975026524002 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000005465041311 1.0000004567197773 1.0000001547249162 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.18277741360738592 -0.91722575378616034 0.35396173820114418 0
+		 0.55919818232924201 0.39310722527729319 0.72990715013528518 0 -0.80863418791164132 0.064524333489710053 0.5847621243940998 0
+		 13.353781681763074 147.99590090752832 8.6206215870513816 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_l_04" -p "dread_transition_l_03";
+	rename -uid "361F003E-4DB9-06DE-C85C-3B977AE811E6";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 7.970792293548584 -0.00010024957009591162 2.6810180315806065e-06 ;
+	setAttr ".r" -type "double3" 8.3565833176394033 0.022715577690703606 -8.5778008492664171 ;
+	setAttr ".s" -type "double3" 1.0000006882382815 0.99999930257938219 1.0000002525251399 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999937258564975 1.0000002394943535 0.99999975026524002 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.097647900379329744 -0.96562488377907219 0.24090343305437642 0
+		 0.45652838862110867 0.2585509412169601 0.85131205204527527 0 -0.88433380305527187 0.026850489717805945 0.46608218883463409 0
+		 14.810604254239353 140.68484570196588 11.441905476995911 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_l_05" -p "dread_transition_l_04";
+	rename -uid "7AF1AB4E-40DA-9378-55C7-47BA2F2E642A";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.8969640731811523 7.3300863732583821e-05 -1.1964578334300313e-05 ;
+	setAttr ".r" -type "double3" 5.9002536661057041 0.16265587527544387 -4.0600865148495062 ;
+	setAttr ".s" -type "double3" 0.99999983576644091 1.0000004035362569 1.0000001691293923 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 1.0000006882382815 0.99999930257938219 1.0000002525251399 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.067589687961508563 -0.98157968567241261 0.17869984792353333 0
+		 0.36896000396803275 0.19100303125785148 0.90960768998055175 0 -0.92698441512138885 0.0044530746561248086 0.37507359318075317 0
+		 15.191178658445438 136.92185885246164 12.380754326146679 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_l_06" -p "dread_transition_l_05";
+	rename -uid "62F79C1C-406D-5328-9C19-A6B28DD9AE73";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.8156657218933105 -5.6635195505805314e-05 5.892708486499032e-06 ;
+	setAttr ".r" -type "double3" 6.850301006155517 0.24777661184097638 1.4159427861193294 ;
+	setAttr ".s" -type "double3" 0.99999971159214096 0.99999989489715357 1.0000002761135318 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999983576644091 1.0000004035362569 1.0000001691293923 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.080694187483122543 -0.97657005572812039 0.19949805970117307 0
+		 0.25402984517140492 0.21369100920223238 0.94329456058784378 0 -0.96382453686757907 -0.025439863308326528 0.2653219000335707 0
+		 15.449051955382743 133.17646810128124 13.062563904766042 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "dread_transition_l_07" -p "dread_transition_l_06";
+	rename -uid "938DAD44-444E-EE5B-B6D6-83B16D444FCE";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 3.2756633758544922 4.7921792429406196e-05 -7.7031527325743809e-06 ;
+	setAttr ".r" -type "double3" 9.202396013735795 0.28935584965627908 -11.802275757021246 ;
+	setAttr ".s" -type "double3" 0.999999634140189 1.0000005062492909 0.99999986407075248 ;
+	setAttr ".ssc" no;
+	setAttr -av ".is" -type "double3" 0.99999971159214096 0.99999989489715346 1.0000002761135318 ;
+	setAttr -av ".is";
+	setAttr ".bps" -type "matrix" 0.031897417504059125 -0.99949033402278697 0.0010038791339247524 0
+		 0.10763812429261435 0.0044336637739817988 0.99418062451673106 0 -0.99367841050751116 -0.031603661155329817 0.10772506742210433 0
+		 15.713398548018668 129.9775637721998 13.71609555303422 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
 createNode joint -n "clavicle_l" -p "spine_05";
-	rename -uid "ABABFD2C-4E02-B549-9292-019D2DBBE143";
+	rename -uid "373F01B2-4658-A2F6-8205-7BB3A7BD0BAE";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 5.5162687301636311 1.3147660493850672 -1.4279042482376099 ;
@@ -204,7 +1315,7 @@ createNode joint -n "clavicle_l" -p "spine_05";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "upperarm_l" -p "clavicle_l";
-	rename -uid "8C223C7D-40F3-F7A8-15C2-DDB91DCA7002";
+	rename -uid "3D66E0D0-4FB9-4CB2-65FC-638D91D244E6";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 17.809522628784187 1.6431300764452317e-14 5.6843418860808015e-14 ;
@@ -217,7 +1328,7 @@ createNode joint -n "upperarm_l" -p "clavicle_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_l" -p "upperarm_l";
-	rename -uid "AC40A82F-44A0-DC98-D14A-89B1EE4EAD1D";
+	rename -uid "7674DBA4-42BC-3900-1850-4BB1428AACF0";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 27.771139144897504 1.3322676295501878e-14 -1.1368683772161603e-13 ;
@@ -230,7 +1341,7 @@ createNode joint -n "lowerarm_l" -p "upperarm_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_twist_02_l" -p "lowerarm_l";
-	rename -uid "D45B5D9C-49B8-BD64-903C-8E8BB46E4FFE";
+	rename -uid "4584E41C-4D84-C4E3-F821-7FAC18A22F24";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 9.0836915969848633 -7.1054273576010019e-14 9.9475983006414026e-14 ;
@@ -243,7 +1354,7 @@ createNode joint -n "lowerarm_twist_02_l" -p "lowerarm_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_twist_01_l" -p "lowerarm_l";
-	rename -uid "99126F95-4CD2-BB42-6D71-B686158E5915";
+	rename -uid "DBD60A93-4227-1E5E-9B09-0F938700EEAD";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 18.167383193969734 -2.8421709430404007e-14 7.1054273576010019e-14 ;
@@ -256,7 +1367,7 @@ createNode joint -n "lowerarm_twist_01_l" -p "lowerarm_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "hand_l" -p "lowerarm_l";
-	rename -uid "C920DF36-433C-351D-97DD-4DA6A134BB87";
+	rename -uid "B875C633-464D-C6A8-385C-7A8270860526";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 27.251073837280284 -2.1316282072803006e-14 9.9475983006414026e-14 ;
@@ -269,7 +1380,7 @@ createNode joint -n "hand_l" -p "lowerarm_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_metacarpal_l" -p "hand_l";
-	rename -uid "DE2E2698-41FC-3948-0D5D-8CB27FE90358";
+	rename -uid "DE8510F7-4053-2879-CD36-669A4F4DFB78";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 3.3758335113525533 -0.75357073545451669 -0.18286436796188354 ;
@@ -282,7 +1393,7 @@ createNode joint -n "middle_metacarpal_l" -p "hand_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_01_l" -p "middle_metacarpal_l";
-	rename -uid "6976A468-4C9F-BED4-4EAA-AE85A0CF315D";
+	rename -uid "207EA7D7-4B03-D935-4A32-CE9782B87F03";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 6.0982089042663432 5.6843418860808015e-14 1.4210854715202004e-14 ;
@@ -295,7 +1406,7 @@ createNode joint -n "middle_01_l" -p "middle_metacarpal_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_02_l" -p "middle_01_l";
-	rename -uid "1EF570A5-4E67-4D96-4155-A5948A72ABE5";
+	rename -uid "A2BBFF98-4F36-B3B9-E423-CD8A961DC06F";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 5.1690001487731934 -1.4210854715202004e-14 4.2632564145606011e-14 ;
@@ -308,7 +1419,7 @@ createNode joint -n "middle_02_l" -p "middle_01_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_03_l" -p "middle_02_l";
-	rename -uid "BE1BDD73-465C-B814-53E4-FCB60C165A52";
+	rename -uid "778B0A9E-4999-B05C-113C-E39A0E95DF50";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 2.4739999771118164 4.2632564145606011e-14 0 ;
@@ -321,7 +1432,7 @@ createNode joint -n "middle_03_l" -p "middle_02_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_03_half_l" -p "middle_03_l";
-	rename -uid "DA6BFF73-48F5-5F42-7BD8-E181A9ADEF45";
+	rename -uid "B8C21E8E-4625-9624-7F57-1A8FAB6AFFA4";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0 7.1054273576010019e-15 0 ;
@@ -334,7 +1445,7 @@ createNode joint -n "middle_03_half_l" -p "middle_03_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_03_in_l" -p "middle_03_half_l";
-	rename -uid "8191BA9A-4CDA-9B04-0E9D-1BB9CA1FDF29";
+	rename -uid "78893B2D-425F-6C9E-2304-BF8E391D543D";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.026051871478557587 0.8372567892074585 -0.13588717579841614 ;
@@ -347,7 +1458,7 @@ createNode joint -n "middle_03_in_l" -p "middle_03_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_02_dip_l" -p "middle_03_half_l";
-	rename -uid "AA69CAE9-4DF7-1058-3371-AEB85D92A093";
+	rename -uid "4396C7BC-443F-BCE4-AEC7-F191CD67B671";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.02307400107383728 -1.2556303739547729 0.20771951973438263 ;
@@ -360,7 +1471,7 @@ createNode joint -n "middle_02_dip_l" -p "middle_03_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_02_half_l" -p "middle_02_l";
-	rename -uid "A94B224D-4FF9-A17D-5680-5DA66F43F781";
+	rename -uid "3DBD8EE9-4D0B-67FB-F5BF-F88EFA53AB4E";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0 7.1054273576010019e-15 0 ;
@@ -373,7 +1484,7 @@ createNode joint -n "middle_02_half_l" -p "middle_02_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_02_pip_l" -p "middle_02_half_l";
-	rename -uid "0941C7A8-43D8-186A-F94E-1B80F8A79895";
+	rename -uid "FD26E7D4-46C8-8D71-37B0-81A251644FAA";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.11467906087636948 -1.0599122047424316 0.078904859721660614 ;
@@ -386,7 +1497,7 @@ createNode joint -n "middle_02_pip_l" -p "middle_02_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_02_in_l" -p "middle_02_half_l";
-	rename -uid "E00335A2-4831-1B46-4EED-5B8C99C584D5";
+	rename -uid "EEBAD2A5-4122-3CFC-97EC-4E881640C5D8";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.22618305683135986 1.0043277740478516 -0.17148947715759277 ;
@@ -399,7 +1510,7 @@ createNode joint -n "middle_02_in_l" -p "middle_02_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_01_half_l" -p "middle_01_l";
-	rename -uid "2ED2A435-423D-771B-0919-BD9007B57E34";
+	rename -uid "8E3A774F-47B4-8DDE-7F33-91B9B7C2E37C";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0 -1.4210854715202004e-14 0 ;
@@ -412,7 +1523,7 @@ createNode joint -n "middle_01_half_l" -p "middle_01_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_01_mcp_l" -p "middle_01_half_l";
-	rename -uid "E7BAC7EF-4E64-32C0-8B2E-46B08FFC90FD";
+	rename -uid "795AEB35-41AE-6976-A8FB-97B38F3A3474";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.024000829085707664 -0.95245260000228882 0.17066174745559692 ;
@@ -425,7 +1536,7 @@ createNode joint -n "middle_01_mcp_l" -p "middle_01_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_01_palm_l" -p "middle_01_half_l";
-	rename -uid "20EAB6CC-4B8B-3B41-16E1-3497343254EC";
+	rename -uid "CCD3D7F3-4168-0036-21ED-0CACB987CC90";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.7936587929725647 2.2543637752532959 -0.40005671977996826 ;
@@ -438,7 +1549,7 @@ createNode joint -n "middle_01_palm_l" -p "middle_01_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_metacarpal_slide_l" -p "middle_metacarpal_l";
-	rename -uid "607AA2DD-4CFC-5823-1C89-8CB59365BE89";
+	rename -uid "4A8503C2-4696-FE0D-BE64-79A6BC514CE4";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 3.0127959251403809 -1.1746264696121216 -0.25765565037727356 ;
@@ -451,7 +1562,7 @@ createNode joint -n "middle_metacarpal_slide_l" -p "middle_metacarpal_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_metacarpal_l" -p "hand_l";
-	rename -uid "82E27046-490E-AC62-BCCB-6A8C2C08DE52";
+	rename -uid "3D298DE0-4F10-C0C1-4235-C89E8502A82C";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 3.3143784999847554 -0.30591726303099165 2.3911108970642037 ;
@@ -464,7 +1575,7 @@ createNode joint -n "pinky_metacarpal_l" -p "hand_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_01_l" -p "pinky_metacarpal_l";
-	rename -uid "F711A781-49F1-7E44-1CD5-96A6E4FE72B4";
+	rename -uid "249355A0-4F52-97C0-FFB2-98AD070755E5";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 4.9575676918029927 -0.14312039315700531 -0.19884027540683746 ;
@@ -477,7 +1588,7 @@ createNode joint -n "pinky_01_l" -p "pinky_metacarpal_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_02_l" -p "pinky_01_l";
-	rename -uid "734F01BD-45D2-6F7A-B0DD-39A8F2616CA8";
+	rename -uid "13AC3794-4743-9C35-CF24-87A3820F1610";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 3.8159999847411825 1.8474111129762605e-13 6.3948846218409017e-14 ;
@@ -490,7 +1601,7 @@ createNode joint -n "pinky_02_l" -p "pinky_01_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_03_l" -p "pinky_02_l";
-	rename -uid "7EDF35A5-4439-E4A0-5458-7F9B29F7BB2A";
+	rename -uid "7903E486-4C8B-2F88-9AB3-6292E9440953";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 2.0399999618530416 7.1054273576010019e-15 1.7763568394002505e-14 ;
@@ -502,7 +1613,7 @@ createNode joint -n "pinky_03_l" -p "pinky_02_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_03_half_l" -p "pinky_03_l";
-	rename -uid "F7447E21-4AF2-366A-8690-218F6C369C91";
+	rename -uid "D11C5B8E-4D31-1D3D-8500-E18FC8155F78";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -1.4210854715202004e-14 -7.1054273576010019e-15 0 ;
@@ -515,7 +1626,7 @@ createNode joint -n "pinky_03_half_l" -p "pinky_03_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_03_in_l" -p "pinky_03_half_l";
-	rename -uid "4F29BDA3-4AF3-1965-7C2F-E080342BBE7C";
+	rename -uid "2E5CA3DA-4BF6-4B7E-6CF4-4E8FC28A5E2F";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.054713461548089981 0.71343755722045898 -0.014652246609330177 ;
@@ -528,7 +1639,7 @@ createNode joint -n "pinky_03_in_l" -p "pinky_03_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_02_dip_l" -p "pinky_03_half_l";
-	rename -uid "F1619D38-4BF0-DBDF-9A63-00BBD63E3B1E";
+	rename -uid "F7E51548-463C-C459-0049-0D93F16D3072";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.0004720540891867131 -0.8191680908203125 0.026693591848015785 ;
@@ -541,7 +1652,7 @@ createNode joint -n "pinky_02_dip_l" -p "pinky_03_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_02_half_l" -p "pinky_02_l";
-	rename -uid "13369A01-46FC-6145-E087-5A9BD9B146A6";
+	rename -uid "0A61CB6A-4575-F8EB-CD4F-7885945921E8";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0 0 -7.1054273576010019e-15 ;
@@ -554,7 +1665,7 @@ createNode joint -n "pinky_02_half_l" -p "pinky_02_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_02_in_l" -p "pinky_02_half_l";
-	rename -uid "28B77670-447A-FCAA-8F02-47B31ECA2A14";
+	rename -uid "4A5407B2-4354-65EB-70B4-2D8B1E27CAB3";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.20186616480350494 0.80776137113571167 0.1402687132358551 ;
@@ -567,7 +1678,7 @@ createNode joint -n "pinky_02_in_l" -p "pinky_02_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_02_pip_l" -p "pinky_02_half_l";
-	rename -uid "12751BCF-4545-5E0A-0C49-9C8B1E888F58";
+	rename -uid "0E5BD43D-49EC-7333-A9A9-2798DAA98720";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.18117344379425049 -0.95169156789779663 0.05974341556429863 ;
@@ -580,7 +1691,7 @@ createNode joint -n "pinky_02_pip_l" -p "pinky_02_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_01_half_l" -p "pinky_01_l";
-	rename -uid "996F9A75-4AA8-7A0C-5487-628447E218D7";
+	rename -uid "3BD3E041-49A0-51A0-E0FC-64A48B4EA688";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -2.8421709430404007e-14 1.4210854715202004e-14 7.1054273576010019e-15 ;
@@ -593,7 +1704,7 @@ createNode joint -n "pinky_01_half_l" -p "pinky_01_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_01_mcp_l" -p "pinky_01_half_l";
-	rename -uid "83ECDF6B-4D93-1F21-D4F9-69A17FFBFC9E";
+	rename -uid "A34021D9-4B71-1F63-CBF5-BCB3BB3434F4";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.31624341011047363 -1.1258573532104492 -0.041761618107557297 ;
@@ -606,7 +1717,7 @@ createNode joint -n "pinky_01_mcp_l" -p "pinky_01_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_01_palm_l" -p "pinky_01_half_l";
-	rename -uid "27915EFF-45B0-DE41-41B7-A687D701C74E";
+	rename -uid "8A869234-4014-52C5-3AB8-D996F1B20312";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.66327989101409912 1.2714208364486694 0.66612738370895386 ;
@@ -619,7 +1730,7 @@ createNode joint -n "pinky_01_palm_l" -p "pinky_01_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_metacarpal_slide_l" -p "pinky_metacarpal_l";
-	rename -uid "27C179F8-4FA0-830F-1C0F-BBA2FE87B10E";
+	rename -uid "5BEBEC7C-45FE-5FE1-CB61-5EB638552FB1";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 2.1307656764984131 -0.93637555837631226 -0.042818330228328705 ;
@@ -632,7 +1743,7 @@ createNode joint -n "pinky_metacarpal_slide_l" -p "pinky_metacarpal_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_metacarpal_l" -p "hand_l";
-	rename -uid "1C41B16E-4DE4-DD99-2BA8-709FF0EF1A94";
+	rename -uid "C8FF31B2-4477-D766-C96A-1EB66BC8D30D";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 3.3743038177490234 -0.54251688718794355 1.0917565822601283 ;
@@ -645,7 +1756,7 @@ createNode joint -n "ring_metacarpal_l" -p "hand_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_01_l" -p "ring_metacarpal_l";
-	rename -uid "22016421-4771-5915-DA6E-D2BC77EFDAD2";
+	rename -uid "A93A6676-44FD-58F8-FEC2-438DC08840CB";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 5.6455168724060023 -0.041624534875168706 -0.020689174532893873 ;
@@ -658,7 +1769,7 @@ createNode joint -n "ring_01_l" -p "ring_metacarpal_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_02_l" -p "ring_01_l";
-	rename -uid "D36F25CB-4344-AB2C-DD53-038059E8922D";
+	rename -uid "2347115B-4D3E-358E-7D67-55BC711F9B34";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 4.9770002365112447 -7.1054273576010019e-14 -9.5923269327613525e-14 ;
@@ -671,7 +1782,7 @@ createNode joint -n "ring_02_l" -p "ring_01_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_03_l" -p "ring_02_l";
-	rename -uid "CD55B4AE-491B-ED72-BC95-1DA997AF582C";
+	rename -uid "18745338-4C24-54AF-2153-BDABBF3A873F";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 2.265000104904189 3.5527136788005009e-14 1.5987211554602254e-13 ;
@@ -684,7 +1795,7 @@ createNode joint -n "ring_03_l" -p "ring_02_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_03_half_l" -p "ring_03_l";
-	rename -uid "3DA597D9-4E8B-9B72-AFCA-DE9FFFC6035F";
+	rename -uid "64DD683D-4CA5-CECD-00F2-1BB7EC6BAB6F";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0 7.1054273576010019e-15 -3.5527136788005009e-15 ;
@@ -697,7 +1808,7 @@ createNode joint -n "ring_03_half_l" -p "ring_03_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_02_dip_l" -p "ring_03_half_l";
-	rename -uid "0F22E022-4896-7603-67DE-15B56471CFEB";
+	rename -uid "D2D1A3C5-438B-7409-1F5A-B69E991DCF2F";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.29134967923164368 -0.83934855461120605 0.10798317939043045 ;
@@ -710,7 +1821,7 @@ createNode joint -n "ring_02_dip_l" -p "ring_03_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_03_in_l" -p "ring_03_half_l";
-	rename -uid "6C832DD9-4631-9428-B829-FD808EF87FE5";
+	rename -uid "769429C0-435C-F716-2C52-8B864CDBF40E";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.28514593839645386 0.95045852661132812 0.12603393197059631 ;
@@ -723,7 +1834,7 @@ createNode joint -n "ring_03_in_l" -p "ring_03_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_02_half_l" -p "ring_02_l";
-	rename -uid "3B1C5402-476B-9E4B-2E23-5AB548E125F4";
+	rename -uid "ED4C6BCF-437E-ACFA-2BDB-A99E03929EA5";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".r" -type "double3" -6.3611093629270327e-15 7.9513867036587919e-15 5.5659706925611536e-15 ;
@@ -735,7 +1846,7 @@ createNode joint -n "ring_02_half_l" -p "ring_02_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_02_in_l" -p "ring_02_half_l";
-	rename -uid "F1612CF8-4580-2269-14E3-11845962C08A";
+	rename -uid "6857BF96-45CA-1616-D91C-A3B2FFB01752";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.32797184586524963 0.9215092658996582 -0.085949592292308807 ;
@@ -748,7 +1859,7 @@ createNode joint -n "ring_02_in_l" -p "ring_02_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_02_pip_l" -p "ring_02_half_l";
-	rename -uid "A4DCBD6F-45C4-46E6-07C7-5A9629774046";
+	rename -uid "D8600C5B-4A99-032C-E608-F9BC8234F3A2";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.024140262976288795 -1.0388995409011841 -0.060721941292285919 ;
@@ -761,7 +1872,7 @@ createNode joint -n "ring_02_pip_l" -p "ring_02_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_01_half_l" -p "ring_01_l";
-	rename -uid "A4D2187D-40C4-BA43-09A8-3486B8CFC3B8";
+	rename -uid "5911B54C-4DC2-9E3B-DDD9-A6AD81B25C42";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 1.4210854715202004e-14 1.4210854715202004e-14 -3.5527136788005009e-15 ;
@@ -774,7 +1885,7 @@ createNode joint -n "ring_01_half_l" -p "ring_01_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_01_mcp_l" -p "ring_01_half_l";
-	rename -uid "65937DEE-4627-11D8-3086-1195B9ED1503";
+	rename -uid "974430DA-4259-6CF9-B365-11B58A2DF7BF";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.2205377072095871 -0.85365182161331177 0.17308798432350159 ;
@@ -787,7 +1898,7 @@ createNode joint -n "ring_01_mcp_l" -p "ring_01_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_01_palm_l" -p "ring_01_half_l";
-	rename -uid "B3491DFE-4381-6BDC-F76D-67A03FD57754";
+	rename -uid "DD7F884A-459A-C192-FEC4-7CB09319523D";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.84601008892059326 2.2463278770446777 -0.36374911665916443 ;
@@ -800,7 +1911,7 @@ createNode joint -n "ring_01_palm_l" -p "ring_01_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_metacarpal_slide_l" -p "ring_metacarpal_l";
-	rename -uid "71DE4100-4C18-D221-4375-759FEFAB7DC1";
+	rename -uid "E7CD503A-4EF0-CE3D-096F-CA886B28C885";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 2.9306397438049316 -1.0530205965042114 0.10622538626194 ;
@@ -813,7 +1924,7 @@ createNode joint -n "ring_metacarpal_slide_l" -p "ring_metacarpal_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_01_l" -p "hand_l";
-	rename -uid "A755C569-46C0-149A-880B-E7A6D7954863";
+	rename -uid "606B6B88-45B4-5626-6A6F-EC9E8331ACDA";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 1.992446541786201 1.3566048145294474 -2.5815360546112114 ;
@@ -826,7 +1937,7 @@ createNode joint -n "thumb_01_l" -p "hand_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_02_l" -p "thumb_01_l";
-	rename -uid "5A11D783-4CDB-ABA0-7368-9DB33186520F";
+	rename -uid "66177CE8-4572-EF09-E4E1-C79A898DEC70";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 4.3779997825622416 9.9475983006414026e-14 -7.1054273576010019e-14 ;
@@ -839,7 +1950,7 @@ createNode joint -n "thumb_02_l" -p "thumb_01_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_03_l" -p "thumb_02_l";
-	rename -uid "AC856278-4799-EE21-D1CB-7EA42CE74AAE";
+	rename -uid "A6E75631-4332-7C8D-5005-1D8B9C7A50C0";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 3.0859999656677246 4.2632564145606011e-14 7.1054273576010019e-14 ;
@@ -852,7 +1963,7 @@ createNode joint -n "thumb_03_l" -p "thumb_02_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_03_half_l" -p "thumb_03_l";
-	rename -uid "59F13760-41EB-262D-49B8-CCA5FDBD9104";
+	rename -uid "FE96AE36-4161-B4D5-10FE-C79DA915C22B";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -1.4210854715202004e-14 0 0 ;
@@ -865,7 +1976,7 @@ createNode joint -n "thumb_03_half_l" -p "thumb_03_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_03_pip_l" -p "thumb_03_half_l";
-	rename -uid "FADDCF64-4752-A467-7C5C-999A09CCD104";
+	rename -uid "A549FFF6-4D1E-EAEA-9454-6DB8B467223A";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.032609831541776657 -1.2505120038986206 0.23255948722362518 ;
@@ -878,7 +1989,7 @@ createNode joint -n "thumb_03_pip_l" -p "thumb_03_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_03_in_l" -p "thumb_03_half_l";
-	rename -uid "7F72882F-4B36-03EE-D736-4BA91C44CE68";
+	rename -uid "D59DAF0F-407D-34B5-7985-A2868A5C511A";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.025126185268163681 1.0055598020553589 -0.1642291396856308 ;
@@ -891,7 +2002,7 @@ createNode joint -n "thumb_03_in_l" -p "thumb_03_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_02_half_l" -p "thumb_02_l";
-	rename -uid "A75F036E-4FF4-0ACA-58CE-CBBD06639F64";
+	rename -uid "AC282F16-4B28-A34C-08F1-7C9FFE45F671";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -1.4210854715202004e-14 -1.4210854715202004e-14 -1.4210854715202004e-14 ;
@@ -904,7 +2015,7 @@ createNode joint -n "thumb_02_half_l" -p "thumb_02_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_02_in_l" -p "thumb_02_half_l";
-	rename -uid "117CBD00-4A42-5130-A41F-AE9EB36F82C8";
+	rename -uid "4C5DF660-4F66-16F5-2623-56B97EE801F2";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.9717247486114502 1.4014512300491333 -0.14114634692668915 ;
@@ -917,7 +2028,7 @@ createNode joint -n "thumb_02_in_l" -p "thumb_02_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_02_mcp_l" -p "thumb_02_half_l";
-	rename -uid "73002AB6-432D-263E-5C92-A299D34029F3";
+	rename -uid "9D6A2880-4863-8FC0-D447-A48F1517C533";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.667408287525177 -1.0775562524795532 -0.12794335186481476 ;
@@ -930,7 +2041,7 @@ createNode joint -n "thumb_02_mcp_l" -p "thumb_02_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_01_side_out_l" -p "thumb_01_l";
-	rename -uid "264E98F2-4288-EF08-1A11-6D8AD2BEEC5C";
+	rename -uid "39E1BE17-4318-6C66-E33E-22A9728F4FE5";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.64729577302932739 -0.96654504537582397 -1.6289659738540649 ;
@@ -943,7 +2054,7 @@ createNode joint -n "thumb_01_side_out_l" -p "thumb_01_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_01_side_inn_l" -p "thumb_01_l";
-	rename -uid "1B2D7068-4B0A-A23C-8636-0F8D89FFE72D";
+	rename -uid "759D6E8D-49E7-12FA-FC18-FFAA908B628A";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 4.4936628341674805 1.3014988899230957 1.6121578216552734 ;
@@ -956,7 +2067,7 @@ createNode joint -n "thumb_01_side_inn_l" -p "thumb_01_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_metacarpal_l" -p "hand_l";
-	rename -uid "5D93D0A4-47F4-2883-1C3D-13BA979ABB5A";
+	rename -uid "626F63C6-4761-C351-9E1E-CA8197537C58";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 3.4445061683654821 -0.3846808075904562 -2.3793244361877459 ;
@@ -969,7 +2080,7 @@ createNode joint -n "index_metacarpal_l" -p "hand_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_01_l" -p "index_metacarpal_l";
-	rename -uid "67A4D1D0-47C3-CDF0-129A-AAA81CB30EA7";
+	rename -uid "208E3AA5-4374-D092-4A49-C3B4522A6746";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 5.8770980834960902 0.043181736022219752 0.24087569117545549 ;
@@ -982,7 +2093,7 @@ createNode joint -n "index_01_l" -p "index_metacarpal_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_02_l" -p "index_01_l";
-	rename -uid "FE683172-45CA-DDB7-F775-C1A06F083531";
+	rename -uid "2B65A61B-4B46-E8EF-7CE2-00A7B3C768E2";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 4.0799999237060547 0 -9.0594198809412774e-14 ;
@@ -995,7 +2106,7 @@ createNode joint -n "index_02_l" -p "index_01_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_03_l" -p "index_02_l";
-	rename -uid "2BD115ED-4890-58A3-7A37-05A1220E5E8A";
+	rename -uid "4A33D3C2-437B-EDBA-5C1A-82B2AFB880E4";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 2.5950000286102437 7.1054273576010019e-14 -2.1316282072803006e-14 ;
@@ -1008,7 +2119,7 @@ createNode joint -n "index_03_l" -p "index_02_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_03_half_l" -p "index_03_l";
-	rename -uid "63D47378-4A87-AF67-5ACC-CCA72FD6E485";
+	rename -uid "7FB459C7-45C9-EC76-EC4B-07988EBB0306";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0 -7.1054273576010019e-15 -3.5527136788005009e-15 ;
@@ -1021,7 +2132,7 @@ createNode joint -n "index_03_half_l" -p "index_03_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_02_dip_l" -p "index_03_half_l";
-	rename -uid "16963079-462E-FC4C-70C4-0F9AF7770E9F";
+	rename -uid "718890D1-4DBC-835E-CF22-A0B93945361C";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.063993111252784729 -0.85745382308959961 0.10691250860691071 ;
@@ -1034,7 +2145,7 @@ createNode joint -n "index_02_dip_l" -p "index_03_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_03_in_l" -p "index_03_half_l";
-	rename -uid "415CB232-4A43-B477-7A57-178FBBEBBC73";
+	rename -uid "EF6E5C79-4AF1-E8D5-0A90-589D919771F4";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.010526166297495365 0.81960934400558472 -0.13341586291790009 ;
@@ -1047,7 +2158,7 @@ createNode joint -n "index_03_in_l" -p "index_03_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_02_half_l" -p "index_02_l";
-	rename -uid "B3840A3B-4F79-8398-B831-CDAFD4EAB396";
+	rename -uid "C035E15E-41B2-B8DB-00F2-088939DEACCA";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".r" -type "double3" 3.1805546814635168e-15 9.5416640443905503e-15 3.1805546814635168e-15 ;
@@ -1059,7 +2170,7 @@ createNode joint -n "index_02_half_l" -p "index_02_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_02_in_l" -p "index_02_half_l";
-	rename -uid "5577563E-411A-51C4-5849-0191951FB53F";
+	rename -uid "0C450B1E-483B-2507-8A20-DBA287EF1861";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.26480457186698914 0.85484915971755981 -0.19481898844242096 ;
@@ -1072,7 +2183,7 @@ createNode joint -n "index_02_in_l" -p "index_02_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_02_pip_l" -p "index_02_half_l";
-	rename -uid "1B0127FE-4A81-7857-B9DC-DDAAC60E8E35";
+	rename -uid "C3194092-4540-AC7E-5E83-71A684FADDFE";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.069226585328578949 -1.0913615226745605 0.043683923780918121 ;
@@ -1085,7 +2196,7 @@ createNode joint -n "index_02_pip_l" -p "index_02_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_01_half_l" -p "index_01_l";
-	rename -uid "0E4085FC-4E83-D9CF-F3B8-89A66DA93F8F";
+	rename -uid "F62A1AE3-4016-E93B-9DD8-D9988EB0906E";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0 -1.4210854715202004e-14 3.5527136788005009e-15 ;
@@ -1098,7 +2209,7 @@ createNode joint -n "index_01_half_l" -p "index_01_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_01_mcp_l" -p "index_01_half_l";
-	rename -uid "8FB88030-4782-177C-1EC3-6F9E70C2FCEB";
+	rename -uid "DBF6B846-4EA9-3297-F8FE-D3958CCEF139";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.29782053828239441 -1.2285306453704834 0.24912306666374207 ;
@@ -1111,7 +2222,7 @@ createNode joint -n "index_01_mcp_l" -p "index_01_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_01_palm_l" -p "index_01_half_l";
-	rename -uid "13DFE940-48D1-B238-7C95-498AA61326E3";
+	rename -uid "76AE2E8E-408C-FBD2-59F4-27AB26A215EB";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.50059968233108521 1.8029537200927734 -0.63873136043548584 ;
@@ -1124,7 +2235,7 @@ createNode joint -n "index_01_palm_l" -p "index_01_half_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_metacarpal_slide_l" -p "index_metacarpal_l";
-	rename -uid "D661FC88-4DC8-41CD-81DE-56AAEE87B44E";
+	rename -uid "5D262E3F-4A57-39E8-1C67-DAAC781FE7CA";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 2.7877869606018066 -1.1705151796340942 -0.049520816653966904 ;
@@ -1137,7 +2248,7 @@ createNode joint -n "index_metacarpal_slide_l" -p "index_metacarpal_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "weapon_l" -p "hand_l";
-	rename -uid "0AC27AB1-4F4D-DED6-3782-F0BCE052E738";
+	rename -uid "D74A120E-4B8C-C9A2-5182-F79EAB30C19A";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".t" -type "double3" 1.1633778810501099 1.317058801651001 0.5195159912109375 ;
 	setAttr ".r" -type "double3" -11.617611580307567 -15.808370734790147 8.5170863439819264 ;
@@ -1148,7 +2259,7 @@ createNode joint -n "weapon_l" -p "hand_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "wrist_inner_l" -p "hand_l";
-	rename -uid "04A779F8-43C5-FB4F-42D7-6BA1DE80BBFB";
+	rename -uid "084FF02E-4661-1711-18B4-9A9E18B473FD";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.30493038892745972 2.553955078125 -0.31007954478263855 ;
@@ -1161,7 +2272,7 @@ createNode joint -n "wrist_inner_l" -p "hand_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "wrist_outer_l" -p "hand_l";
-	rename -uid "6CFD85B1-4EC4-0207-3033-548527511207";
+	rename -uid "6A3083C2-4886-05DB-D409-3E9F7F15FFC8";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.1662900298833847 -2.3569538593292236 -0.57057946920394897 ;
@@ -1174,7 +2285,7 @@ createNode joint -n "wrist_outer_l" -p "hand_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_correctiveRoot_l" -p "lowerarm_l";
-	rename -uid "161B8BEA-4A20-49B7-0782-FEBA0A975437";
+	rename -uid "6464E932-48E2-D678-607E-5495B7D08833";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".t" -type "double3" 0.00014082015612615351 9.9294510008007819e-05 -7.3835904501606819e-05 ;
 	setAttr ".r" -type "double3" 2.7026913155402752e-05 1.3228021433838634e-05 5.2136717219265407e-05 ;
@@ -1186,7 +2297,7 @@ createNode joint -n "lowerarm_correctiveRoot_l" -p "lowerarm_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_in_l" -p "lowerarm_correctiveRoot_l";
-	rename -uid "BB21107F-49AD-AF17-307E-A5BA4D538B90";
+	rename -uid "61E29746-435B-5CCE-CD21-359F1A2E09D5";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.90345364809036255 0.045634780079126358 -5.8869633674621582 ;
@@ -1199,7 +2310,7 @@ createNode joint -n "lowerarm_in_l" -p "lowerarm_correctiveRoot_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_out_l" -p "lowerarm_correctiveRoot_l";
-	rename -uid "FB683A50-4CF6-06AF-8BDD-1E906A007865";
+	rename -uid "8982CFDD-4C23-6E02-EA5E-E492B28C298E";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.52354937791824341 2.2767336368560791 3.3924446105957031 ;
@@ -1212,7 +2323,7 @@ createNode joint -n "lowerarm_out_l" -p "lowerarm_correctiveRoot_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_fwd_l" -p "lowerarm_correctiveRoot_l";
-	rename -uid "AEE81247-4EC0-0555-9808-92BED8F77D51";
+	rename -uid "0A7C942C-4BC1-0117-D967-218194FA761E";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 1.7487338781356812 -6.5995640754699707 1.441718578338623 ;
@@ -1225,7 +2336,7 @@ createNode joint -n "lowerarm_fwd_l" -p "lowerarm_correctiveRoot_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_bck_l" -p "lowerarm_correctiveRoot_l";
-	rename -uid "9E3A5786-4318-BB18-AECA-7D9C2302287A";
+	rename -uid "A3017630-4E6E-A0BE-7AEA-EC88031C4424";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 1.4017719030380249 5.5079383850097656 -1.5861266851425171 ;
@@ -1238,7 +2349,7 @@ createNode joint -n "lowerarm_bck_l" -p "lowerarm_correctiveRoot_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "upperarm_twist_01_l" -p "upperarm_l";
-	rename -uid "62414FE4-480A-1250-704E-A597EBDF23B8";
+	rename -uid "D58BF41D-43C3-3446-93FB-D795FFAD7058";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 9.2570457458496378 1.1546319456101628e-14 -9.9475983006414026e-14 ;
@@ -1251,7 +2362,7 @@ createNode joint -n "upperarm_twist_01_l" -p "upperarm_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "upperarm_twist_02_l" -p "upperarm_l";
-	rename -uid "6D2DBBCD-4257-9DC0-0ABB-1E9C9883E192";
+	rename -uid "B9ABA99E-4F24-26DE-03BB-85A4C07BF119";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 18.514091491699276 8.8817841970012523e-15 -9.9475983006414026e-14 ;
@@ -1264,7 +2375,7 @@ createNode joint -n "upperarm_twist_02_l" -p "upperarm_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "upperarm_tricep_l" -p "upperarm_twist_02_l";
-	rename -uid "0D1ED08A-417B-300F-4F3F-6CB82BB0A099";
+	rename -uid "FFF2F35D-4A62-F8F9-C45D-85B4427F2544";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.33336412906646729 6.2225546836853027 -0.11083313822746277 ;
@@ -1277,7 +2388,7 @@ createNode joint -n "upperarm_tricep_l" -p "upperarm_twist_02_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "upperarm_bicep_l" -p "upperarm_twist_02_l";
-	rename -uid "1EE1FF27-4DB9-FDC3-E970-8EAB8ABBAB26";
+	rename -uid "80440A63-46E7-A4B3-995F-DDA10D07B757";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.67768645286560059 -6.1670284271240234 -0.695564866065979 ;
@@ -1290,7 +2401,7 @@ createNode joint -n "upperarm_bicep_l" -p "upperarm_twist_02_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "clavicle_r" -p "spine_05";
-	rename -uid "D9231B20-483A-FEDD-2F4C-EFA424925088";
+	rename -uid "E7FFA53E-4995-6E0E-646A-DAB7BB25705A";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 5.5162200927734375 1.314811229705807 1.4278726577758791 ;
@@ -1303,7 +2414,7 @@ createNode joint -n "clavicle_r" -p "spine_05";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "upperarm_r" -p "clavicle_r";
-	rename -uid "9CFDDD40-482B-BA38-A99C-38B4BD4C4E3B";
+	rename -uid "56CADE54-4DF2-CB53-369F-C4A09B0083D9";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -17.809625625610355 2.8716144648832653e-06 0.00043809693306684494 ;
@@ -1316,7 +2427,7 @@ createNode joint -n "upperarm_r" -p "clavicle_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_r" -p "upperarm_r";
-	rename -uid "E18ED85E-41CB-CAE0-D76D-B094800F6ECE";
+	rename -uid "282E5B50-4B18-DF2C-0252-A591D8754234";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -27.770694732666016 -3.4638958368304884e-14 5.6843418860808015e-14 ;
@@ -1329,7 +2440,7 @@ createNode joint -n "lowerarm_r" -p "upperarm_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_twist_02_r" -p "lowerarm_r";
-	rename -uid "25F8BB7B-46F0-5CF5-0EED-CF90F6D5EEAB";
+	rename -uid "3196D4D1-45E8-A244-75A2-8CB1A5BCF5C1";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -9.0836620330810547 -1.4210854715202004e-14 -1.4210854715202004e-14 ;
@@ -1342,7 +2453,7 @@ createNode joint -n "lowerarm_twist_02_r" -p "lowerarm_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_twist_01_r" -p "lowerarm_r";
-	rename -uid "B9049641-492C-68B7-6E76-F2B96AA77AB9";
+	rename -uid "C7D5A788-44F1-A23F-51E9-489E59054E88";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -18.167304992675781 -7.1054273576010019e-15 -1.4210854715202004e-14 ;
@@ -1355,7 +2466,7 @@ createNode joint -n "lowerarm_twist_01_r" -p "lowerarm_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "hand_r" -p "lowerarm_r";
-	rename -uid "F9A399B8-44F5-072B-6DF4-B09246291B8C";
+	rename -uid "FA2BD53D-414E-19F6-B16B-35B0990EBFC7";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -27.251010894775412 -7.1054273576010019e-15 0 ;
@@ -1368,7 +2479,7 @@ createNode joint -n "hand_r" -p "lowerarm_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_metacarpal_r" -p "hand_r";
-	rename -uid "58556EE6-41D7-7E1A-2C6D-97AE7FE7730B";
+	rename -uid "9C6175A1-4EEC-34DA-B780-00B2CE334925";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -3.3758001327514471 0.75400394201277265 0.18280552327632194 ;
@@ -1381,7 +2492,7 @@ createNode joint -n "middle_metacarpal_r" -p "hand_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_01_r" -p "middle_metacarpal_r";
-	rename -uid "C305AC03-4597-D1FA-66A9-C6A56AF65908";
+	rename -uid "B54BDBD9-4B9C-0A7B-2E8A-9984BF387743";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -6.0983657836914205 -0.0001238507247620646 1.430381864508945e-06 ;
@@ -1394,7 +2505,7 @@ createNode joint -n "middle_01_r" -p "middle_metacarpal_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_02_r" -p "middle_01_r";
-	rename -uid "ED2A9841-4FF5-CD98-1A0D-F58E8089396D";
+	rename -uid "08FC5B55-4FC4-FBFA-D424-469E6C148106";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -5.1689915657043315 -7.7438591688405722e-05 -3.7045669152746541e-05 ;
@@ -1407,7 +2518,7 @@ createNode joint -n "middle_02_r" -p "middle_01_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_03_r" -p "middle_02_r";
-	rename -uid "C594B7E7-4698-475C-27B6-07B4A03EE5DE";
+	rename -uid "26677F66-4B97-CC5F-08B8-378A560F8502";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -2.4740469455719136 4.577730578603223e-05 3.4385015172944122e-05 ;
@@ -1420,7 +2531,7 @@ createNode joint -n "middle_03_r" -p "middle_02_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_03_half_r" -p "middle_03_r";
-	rename -uid "D452DA78-4098-03B4-AC18-64BFDE49F5E4";
+	rename -uid "F3A26FEB-4CB0-B437-7EE9-DFBBCFAB2989";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 9.9999705582831666e-07 -7.9999998021662577e-06 -9.0000005350532319e-06 ;
@@ -1433,7 +2544,7 @@ createNode joint -n "middle_03_half_r" -p "middle_03_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_03_in_r" -p "middle_03_half_r";
-	rename -uid "12D7FB29-43DB-6CD3-3B5A-C59F6294D0E3";
+	rename -uid "AEED4708-499E-ECFF-7E2C-B782F99670B1";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.02605208195745945 -0.83725690841674805 0.13588663935661316 ;
@@ -1446,7 +2557,7 @@ createNode joint -n "middle_03_in_r" -p "middle_03_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_02_dip_r" -p "middle_03_half_r";
-	rename -uid "B836258A-48CB-D982-F6A3-43AFC3D30F99";
+	rename -uid "81073BEA-4BDD-2C53-1798-02A05DE153EF";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.02307378314435482 1.2556301355361938 -0.20772004127502441 ;
@@ -1459,7 +2570,7 @@ createNode joint -n "middle_02_dip_r" -p "middle_03_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_02_half_r" -p "middle_02_r";
-	rename -uid "A104122A-4FE8-BEEF-0145-BDB1CDDB5626";
+	rename -uid "8A9EABC9-4E6A-2E43-067A-D5AAE0C307A4";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 2.9999952460002532e-06 2.4602740396062472e-06 -8.9999997854306457e-06 ;
@@ -1472,7 +2583,7 @@ createNode joint -n "middle_02_half_r" -p "middle_02_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_02_pip_r" -p "middle_02_half_r";
-	rename -uid "90AC8BD4-4568-41FB-683D-8FBCB883E4D8";
+	rename -uid "7AC758D4-4447-DB54-6FFA-689CA7A4EC08";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.11467871814966202 1.0599030256271362 -0.078905835747718811 ;
@@ -1485,7 +2596,7 @@ createNode joint -n "middle_02_pip_r" -p "middle_02_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_02_in_r" -p "middle_02_half_r";
-	rename -uid "235EE99C-47A0-97EA-C7FE-878C0E72DA1E";
+	rename -uid "E0A2F396-4F17-ED0F-2AA6-09A9AC5A4E1E";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.22618307173252106 -1.0043362379074097 0.17148871719837189 ;
@@ -1498,7 +2609,7 @@ createNode joint -n "middle_02_in_r" -p "middle_02_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_01_half_r" -p "middle_01_r";
-	rename -uid "F2F7C455-4B62-5744-6234-7AAADBFE348C";
+	rename -uid "F262D8A8-4921-1FBE-09A2-E2BAB55B9720";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 5.0000018916307454e-06 -5.0000028153363019e-06 -9.0000008050594715e-06 ;
@@ -1511,7 +2622,7 @@ createNode joint -n "middle_01_half_r" -p "middle_01_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_01_mcp_r" -p "middle_01_half_r";
-	rename -uid "2DACAA0B-4DF2-FBBF-71D6-7684E3F085AA";
+	rename -uid "F2C90645-4248-2624-367F-CCAFBB4CF49A";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.023995624855160713 0.95242995023727417 -0.17066290974617004 ;
@@ -1524,7 +2635,7 @@ createNode joint -n "middle_01_mcp_r" -p "middle_01_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_01_palm_r" -p "middle_01_half_r";
-	rename -uid "D49B1CA4-46BB-0295-5872-8C8B5E5955B6";
+	rename -uid "5888F801-4C3B-8664-9F03-C8BCDA629E2A";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.79365825653076172 -2.2543647289276123 0.40005683898925781 ;
@@ -1537,7 +2648,7 @@ createNode joint -n "middle_01_palm_r" -p "middle_01_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "middle_metacarpal_slide_r" -p "middle_metacarpal_r";
-	rename -uid "644C7C67-4153-D0B4-D6D2-A4B0FEB94917";
+	rename -uid "BA245294-477E-99AC-76BB-CF8E88B432D1";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -3.0127890110015869 1.1746246814727783 0.25764673948287964 ;
@@ -1550,7 +2661,7 @@ createNode joint -n "middle_metacarpal_slide_r" -p "middle_metacarpal_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_metacarpal_r" -p "hand_r";
-	rename -uid "BF26D597-4E3F-DC9A-5123-6CAF439FA229";
+	rename -uid "2AF8C32E-4A6F-C5A2-23FD-2FAC80FBFAE6";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -3.3146772384643484 0.30593535304068098 -2.3912868499755913 ;
@@ -1563,7 +2674,7 @@ createNode joint -n "pinky_metacarpal_r" -p "hand_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_01_r" -p "pinky_metacarpal_r";
-	rename -uid "49EB8E0F-40F2-10A5-81C3-AA8CAAC83E10";
+	rename -uid "A19677B4-498C-DE14-FBD1-0B8D14C6F7D7";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -4.9573006629943919 0.14326146245002747 0.19892024993895774 ;
@@ -1576,7 +2687,7 @@ createNode joint -n "pinky_01_r" -p "pinky_metacarpal_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_02_r" -p "pinky_01_r";
-	rename -uid "72FF1DA2-4502-61B0-758B-73BF8410415B";
+	rename -uid "74B9457D-47B0-FA4F-E426-9490831C01E7";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -3.8160362243652344 3.0366025399075625e-05 3.2629206547341028e-05 ;
@@ -1589,7 +2700,7 @@ createNode joint -n "pinky_02_r" -p "pinky_01_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_03_r" -p "pinky_02_r";
-	rename -uid "A5824F4B-4298-BBA6-4AA9-EE9A6BB3635F";
+	rename -uid "D83111BC-4343-4B3A-6FA6-E0A11F85B12B";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -2.0399997234344625 -1.7523876529423887e-05 -3.1002964529847077e-05 ;
@@ -1602,7 +2713,7 @@ createNode joint -n "pinky_03_r" -p "pinky_02_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_03_half_r" -p "pinky_03_r";
-	rename -uid "3C2C3F56-4511-DD3D-459E-8C97A448DB4E";
+	rename -uid "3EC6D8C5-4B8E-806A-F842-EDADA4FA625D";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 1.9999988012386893e-06 -3.0000027422261155e-06 -1.1000000224470341e-05 ;
@@ -1615,7 +2726,7 @@ createNode joint -n "pinky_03_half_r" -p "pinky_03_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_03_in_r" -p "pinky_03_half_r";
-	rename -uid "99CA7907-4A3B-BAEF-77C5-7E8659384C50";
+	rename -uid "9571F227-4408-0B21-6577-E4864A8E576D";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.054713848978281021 -0.71341860294342041 0.01463453471660614 ;
@@ -1628,7 +2739,7 @@ createNode joint -n "pinky_03_in_r" -p "pinky_03_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_02_dip_r" -p "pinky_03_half_r";
-	rename -uid "B3B24278-4CD5-DF51-3409-638BEC727801";
+	rename -uid "8EE164C6-48C0-B168-976B-F694AB4A250E";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.0004728590720333159 0.81917691230773926 -0.026694096624851227 ;
@@ -1641,7 +2752,7 @@ createNode joint -n "pinky_02_dip_r" -p "pinky_03_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_02_half_r" -p "pinky_02_r";
-	rename -uid "584E4D27-4818-904F-9394-64B3E5121005";
+	rename -uid "9CD32B72-42E4-3625-E92E-18B3218D2B51";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 2.9999965960314512e-06 -2.9999976831618369e-06 -1.1999999916412207e-05 ;
@@ -1654,7 +2765,7 @@ createNode joint -n "pinky_02_half_r" -p "pinky_02_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_02_in_r" -p "pinky_02_half_r";
-	rename -uid "B127A259-4E7B-09C0-2A99-BDBE3E6E6F18";
+	rename -uid "9CE77720-400D-8DC7-1C21-C78CE1CE3D08";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.20186634361743927 -0.80776065587997437 -0.14026825129985809 ;
@@ -1667,7 +2778,7 @@ createNode joint -n "pinky_02_in_r" -p "pinky_02_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_02_pip_r" -p "pinky_02_half_r";
-	rename -uid "3BB739AD-461D-C3AD-86AB-2A900636DD3C";
+	rename -uid "EEBB1018-4214-F4B7-E398-07AD32050C55";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.18117275834083557 0.95169192552566528 -0.059742990881204605 ;
@@ -1680,7 +2791,7 @@ createNode joint -n "pinky_02_pip_r" -p "pinky_02_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_01_half_r" -p "pinky_01_r";
-	rename -uid "7018E167-4ED9-A0D1-A803-AF8B34A7CBA1";
+	rename -uid "AAC75CB8-45D6-CA2E-31C8-6086A5377BDD";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 3.9999972187843014e-06 -1.9999929747882561e-06 -1.1000000061045512e-05 ;
@@ -1693,7 +2804,7 @@ createNode joint -n "pinky_01_half_r" -p "pinky_01_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_01_mcp_r" -p "pinky_01_half_r";
-	rename -uid "4F837F03-4837-AA94-265D-FEBA6E36F585";
+	rename -uid "A572E651-4D48-A8C3-A2AA-D083E386F855";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.31624287366867065 1.1258581876754761 0.041762605309486389 ;
@@ -1706,7 +2817,7 @@ createNode joint -n "pinky_01_mcp_r" -p "pinky_01_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_01_palm_r" -p "pinky_01_half_r";
-	rename -uid "809E6CD1-4945-59FD-EDE2-5DB45D076DB3";
+	rename -uid "BB2077D0-435D-0710-C8C7-E9A4BAD49745";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.66329741477966309 -1.2714176177978516 -0.66612523794174194 ;
@@ -1719,7 +2830,7 @@ createNode joint -n "pinky_01_palm_r" -p "pinky_01_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "pinky_metacarpal_slide_r" -p "pinky_metacarpal_r";
-	rename -uid "2837589C-4ABD-3DE7-5C90-2AA3BD1DD542";
+	rename -uid "EB71E849-45C5-1C60-3250-59974FEA17F0";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -2.130779504776001 0.93637526035308838 0.042808365076780319 ;
@@ -1732,7 +2843,7 @@ createNode joint -n "pinky_metacarpal_slide_r" -p "pinky_metacarpal_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_metacarpal_r" -p "hand_r";
-	rename -uid "D513D07A-4B2C-263C-C56C-128326D97A0A";
+	rename -uid "C2C23B40-4D59-DB53-8779-10A09DF362DC";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -3.3742079734802175 0.54299175739286909 -1.0917816162109411 ;
@@ -1745,7 +2856,7 @@ createNode joint -n "ring_metacarpal_r" -p "hand_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_01_r" -p "ring_metacarpal_r";
-	rename -uid "61D8EFB8-4467-7C36-CD37-6E9BFAFB42F3";
+	rename -uid "D221457C-443F-041F-C9AE-ADB5E0256114";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -5.6457118988037216 0.041443493217229843 0.02067497372626903 ;
@@ -1758,7 +2869,7 @@ createNode joint -n "ring_01_r" -p "ring_metacarpal_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_02_r" -p "ring_01_r";
-	rename -uid "80E0EAC9-4AFE-1DBA-418E-8FBD3D53E8E3";
+	rename -uid "B54CC8CB-4438-C304-BDF9-ED88DE521C89";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -4.9770674705505371 -2.0846833649557084e-05 -2.3612021323060617e-05 ;
@@ -1771,7 +2882,7 @@ createNode joint -n "ring_02_r" -p "ring_01_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_03_r" -p "ring_02_r";
-	rename -uid "EE21B080-46F7-F070-496C-8A832CBB6466";
+	rename -uid "FD12919B-4222-6E77-3313-4FA974C887E5";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -2.2649745941161967 5.0017570174532011e-05 -1.1221488421142567e-05 ;
@@ -1784,7 +2895,7 @@ createNode joint -n "ring_03_r" -p "ring_02_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_03_half_r" -p "ring_03_r";
-	rename -uid "61B47193-4BDA-29A1-6DE4-E4905DE04FE5";
+	rename -uid "50BC98DD-4D09-1DEF-BC35-31BDD1810B23";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 9.999349259715018e-07 -6.0000003898608156e-06 8.2014721346723718e-05 ;
@@ -1797,7 +2908,7 @@ createNode joint -n "ring_03_half_r" -p "ring_03_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_02_dip_r" -p "ring_03_half_r";
-	rename -uid "02E232E5-46FA-1443-7734-BCB312CEF15F";
+	rename -uid "371EAA69-433E-B521-A4EB-F59DBAE1E88E";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.29135161638259888 0.83935868740081787 -0.1080755740404129 ;
@@ -1810,7 +2921,7 @@ createNode joint -n "ring_02_dip_r" -p "ring_03_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_03_in_r" -p "ring_03_half_r";
-	rename -uid "C660978D-452A-E34B-17F7-EAB8BCB08A84";
+	rename -uid "39C6E5B2-422C-8E20-50F7-C483E5202592";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.28514567017555237 -0.95045763254165649 -0.12612688541412354 ;
@@ -1823,7 +2934,7 @@ createNode joint -n "ring_03_in_r" -p "ring_03_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_02_half_r" -p "ring_02_r";
-	rename -uid "A6A6CF7A-46AE-B089-6B14-0BA2153C3C40";
+	rename -uid "71A2CCAA-43E8-2138-7297-8493601BDDDD";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 2.0000070435344242e-06 -1.2906600943551894e-06 -1.0000000244758667e-05 ;
@@ -1836,7 +2947,7 @@ createNode joint -n "ring_02_half_r" -p "ring_02_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_02_in_r" -p "ring_02_half_r";
-	rename -uid "13356326-42B2-BB04-2949-AC96258EED49";
+	rename -uid "E91372AD-41E5-F4F6-1BF1-75A76D11C05C";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.32797035574913025 -0.92150378227233887 0.085948221385478973 ;
@@ -1849,7 +2960,7 @@ createNode joint -n "ring_02_in_r" -p "ring_02_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_02_pip_r" -p "ring_02_half_r";
-	rename -uid "0B4302AA-4D1B-E5DC-FC07-7D91D9E35751";
+	rename -uid "81E2614B-4023-A812-4260-488B16545F34";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.024140559136867523 1.0388948917388916 0.060721345245838165 ;
@@ -1862,7 +2973,7 @@ createNode joint -n "ring_02_pip_r" -p "ring_02_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_01_half_r" -p "ring_01_r";
-	rename -uid "262BD9D6-4854-139B-2678-5389F48C559B";
+	rename -uid "880FE75D-49A0-EBDC-932E-88936ACEF577";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 3.9999250560640576e-06 -4.0000226562142416e-06 8.8715654836590829e-05 ;
@@ -1875,7 +2986,7 @@ createNode joint -n "ring_01_half_r" -p "ring_01_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_01_mcp_r" -p "ring_01_half_r";
-	rename -uid "4332D717-4ED2-48E9-D81E-C4A6927937B2";
+	rename -uid "5373A73B-4816-4560-FB22-A5B0EB75D062";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.22055414319038391 0.85359638929367065 -0.17318330705165863 ;
@@ -1888,7 +2999,7 @@ createNode joint -n "ring_01_mcp_r" -p "ring_01_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_01_palm_r" -p "ring_01_half_r";
-	rename -uid "6D193F29-4E52-A359-9D0C-E4A2538A41A7";
+	rename -uid "683F8223-4A31-608A-C228-63AACFD8E299";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.84600949287414551 -2.2463269233703613 0.36365097761154175 ;
@@ -1901,7 +3012,7 @@ createNode joint -n "ring_01_palm_r" -p "ring_01_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ring_metacarpal_slide_r" -p "ring_metacarpal_r";
-	rename -uid "2234B39A-40F8-9989-BB8A-9B927AF24E01";
+	rename -uid "1FBE9DFD-4234-77FA-6341-5995DB57C2C0";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -2.9306347370147705 1.0530189275741577 -0.10623572766780853 ;
@@ -1914,7 +3025,7 @@ createNode joint -n "ring_metacarpal_slide_r" -p "ring_metacarpal_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_01_r" -p "hand_r";
-	rename -uid "46F8A4D7-4E54-5C9C-0005-D59B292981DF";
+	rename -uid "A8C22396-44C4-DACE-9543-CE93C39FF912";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -1.9928325414657593 -1.3566571474075317 2.5813255310058487 ;
@@ -1927,7 +3038,7 @@ createNode joint -n "thumb_01_r" -p "hand_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_02_r" -p "thumb_01_r";
-	rename -uid "987D4A15-470E-8502-079C-D68BB51147AF";
+	rename -uid "036B0B83-4B4E-068B-85AA-2CB219D31554";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -4.3778247833251811 0.00042712956201285124 -0.00013574546028394252 ;
@@ -1940,7 +3051,7 @@ createNode joint -n "thumb_02_r" -p "thumb_01_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_03_r" -p "thumb_02_r";
-	rename -uid "B96B00DD-4094-C0E9-5B5E-4E975980D4D8";
+	rename -uid "4374AE04-4CA8-053E-322A-5AA3386CAB23";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -3.0859522819519114 -1.4851160820228415e-05 4.5825581779013191e-05 ;
@@ -1953,7 +3064,7 @@ createNode joint -n "thumb_03_r" -p "thumb_02_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_03_half_r" -p "thumb_03_r";
-	rename -uid "445A4375-4D03-E6A6-3E6B-D6B85912CF30";
+	rename -uid "FA0D0351-4B33-8544-8B02-778923799EAE";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 6.0000064507903517e-06 -9.0000008796664588e-06 5.0000038385178414e-06 ;
@@ -1966,7 +3077,7 @@ createNode joint -n "thumb_03_half_r" -p "thumb_03_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_03_pip_r" -p "thumb_03_half_r";
-	rename -uid "049BC508-4AB7-4277-0CFA-D991E5765FF8";
+	rename -uid "60A23C23-4D86-E499-AAE4-6B8B614831C7";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.032630737870931625 1.2506107091903687 -0.23257267475128174 ;
@@ -1979,7 +3090,7 @@ createNode joint -n "thumb_03_pip_r" -p "thumb_03_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_03_in_r" -p "thumb_03_half_r";
-	rename -uid "BBB2F115-42C7-342D-F768-6E9A31F8F241";
+	rename -uid "26EE4C9D-45CC-E324-805A-9AA24C69BB57";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.025225698947906494 -1.0055721998214722 0.16423569619655609 ;
@@ -1992,7 +3103,7 @@ createNode joint -n "thumb_03_in_r" -p "thumb_03_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_02_half_r" -p "thumb_02_r";
-	rename -uid "8CD545A5-4B2D-0739-D913-43BB02F8A3D9";
+	rename -uid "50104FF7-4F60-5A9F-E487-2D8815F0DD1C";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 7.0000018297378119e-06 -8.0000006335012586e-06 4.0000047931698646e-06 ;
@@ -2005,7 +3116,7 @@ createNode joint -n "thumb_02_half_r" -p "thumb_02_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_02_in_r" -p "thumb_02_half_r";
-	rename -uid "66A024A8-4ABE-0A68-F67F-6798F2C58F65";
+	rename -uid "5B896DA2-4298-D354-15DA-96AD7F7BADA0";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.97174865007400513 -1.4014673233032227 0.14115473628044128 ;
@@ -2018,7 +3129,7 @@ createNode joint -n "thumb_02_in_r" -p "thumb_02_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_02_mcp_r" -p "thumb_02_half_r";
-	rename -uid "6DF2444A-46DD-DFD6-1BE4-CE9A0F978714";
+	rename -uid "FB21BC07-45EE-1514-B11C-45B9D52645D7";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.6674225926399231 1.0775580406188965 0.12784288823604584 ;
@@ -2031,7 +3142,7 @@ createNode joint -n "thumb_02_mcp_r" -p "thumb_02_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_01_side_out_r" -p "thumb_01_r";
-	rename -uid "34503621-46CF-A3A7-5BF1-3B8C14C396FC";
+	rename -uid "35D3DBBC-430E-94E7-261E-BB8CE75E1F57";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.64728617668151855 0.96654099225997925 1.6289684772491455 ;
@@ -2044,7 +3155,7 @@ createNode joint -n "thumb_01_side_out_r" -p "thumb_01_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thumb_01_side_inn_r" -p "thumb_01_r";
-	rename -uid "426580E3-430D-8B9D-FB23-F8A28750258B";
+	rename -uid "527FD4B6-4330-4A59-49B7-DB9E0B1D8925";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -4.4936518669128418 -1.3015028238296509 -1.6121538877487183 ;
@@ -2057,7 +3168,7 @@ createNode joint -n "thumb_01_side_inn_r" -p "thumb_01_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_metacarpal_r" -p "hand_r";
-	rename -uid "4EB2E4BB-4FF7-CAF2-9BE0-F89B76D8FF09";
+	rename -uid "E5948078-4663-A8DC-E39E-0D9DCDA26C64";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -3.4445140361785747 0.38516682386398315 2.3793087005615163 ;
@@ -2070,7 +3181,7 @@ createNode joint -n "index_metacarpal_r" -p "hand_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_01_r" -p "index_metacarpal_r";
-	rename -uid "691F9D66-41AC-E139-1973-339E7353FC21";
+	rename -uid "DB911DAB-4D2A-1325-F172-FC8F433053DA";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -5.8772053718566966 -0.043412361294045354 -0.24095164239406408 ;
@@ -2083,7 +3194,7 @@ createNode joint -n "index_01_r" -p "index_metacarpal_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_02_r" -p "index_01_r";
-	rename -uid "BFF15B63-4AB6-AE04-6FDB-9893725CD7BD";
+	rename -uid "A4C118AC-478C-1EB0-9668-AC83FE6F57CD";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -4.079932689666748 5.0402059201815064e-06 3.2106661814523818e-05 ;
@@ -2096,7 +3207,7 @@ createNode joint -n "index_02_r" -p "index_01_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_03_r" -p "index_02_r";
-	rename -uid "4350BDB7-47C8-C3F5-11C5-DF8566E633C7";
+	rename -uid "38FD26EF-4B3A-6ACB-07C2-AFB5B3CA5E5A";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -2.5950763225555562 3.9602185992748673e-05 -3.5606819821509816e-06 ;
@@ -2109,7 +3220,7 @@ createNode joint -n "index_03_r" -p "index_02_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_03_half_r" -p "index_03_r";
-	rename -uid "94A1641F-43AF-5E67-F839-EB8FC0E7A73C";
+	rename -uid "2B2A7A5B-4092-6AB7-522C-54A0F7063D1C";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 1.9999999523179213e-06 1.3886830885212476e-06 -7.0000006644477253e-06 ;
@@ -2122,7 +3233,7 @@ createNode joint -n "index_03_half_r" -p "index_03_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_02_dip_r" -p "index_03_half_r";
-	rename -uid "98EE5269-4828-8A54-6411-44A6801A2C09";
+	rename -uid "700A3B8D-4CA7-04D2-CB26-388D10707420";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.063992768526077271 0.85744428634643555 -0.10691262781620026 ;
@@ -2135,7 +3246,7 @@ createNode joint -n "index_02_dip_r" -p "index_03_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_03_in_r" -p "index_03_half_r";
-	rename -uid "9DB3BCDB-4C32-9383-64A0-EAAEBFC83845";
+	rename -uid "8109BFA2-4342-B489-5434-ECB8E525A3BF";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.010552272200584412 -0.81961327791213989 0.13341408967971802 ;
@@ -2148,7 +3259,7 @@ createNode joint -n "index_03_in_r" -p "index_03_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_02_half_r" -p "index_02_r";
-	rename -uid "1BDE42F8-4A30-824E-0516-BD9DF5BC7954";
+	rename -uid "7AE79A61-4D2C-AFC5-E33C-99907A916CF4";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 3.9999519998445976e-06 -8.0000317552730849e-06 8.8277698022665163e-05 ;
@@ -2161,7 +3272,7 @@ createNode joint -n "index_02_half_r" -p "index_02_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_02_in_r" -p "index_02_half_r";
-	rename -uid "CA580134-49A7-B3FC-394A-6E8B46ED9B6E";
+	rename -uid "18D66935-431E-455D-94A6-708041CFC63D";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.26480862498283386 -0.85484540462493896 0.19481898844242096 ;
@@ -2174,7 +3285,7 @@ createNode joint -n "index_02_in_r" -p "index_02_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_02_pip_r" -p "index_02_half_r";
-	rename -uid "049912A3-40C9-7863-3A75-7DAA618656DD";
+	rename -uid "22AC2CFC-4AC3-2A32-42C5-AD87BC784E8D";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.069248147308826447 1.0913618803024292 -0.043780222535133362 ;
@@ -2187,7 +3298,7 @@ createNode joint -n "index_02_pip_r" -p "index_02_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_01_half_r" -p "index_01_r";
-	rename -uid "4DB47807-461D-58AE-C008-E98F80D4F11C";
+	rename -uid "F1B47BAD-498E-D6B4-4392-90987E52B054";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 6.0000013633043636e-06 -6.0000007096050467e-06 -8.0000022997239739e-06 ;
@@ -2200,7 +3311,7 @@ createNode joint -n "index_01_half_r" -p "index_01_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_01_mcp_r" -p "index_01_half_r";
-	rename -uid "B0E1DB86-4F17-2CF1-A6E4-83A9EAF44C90";
+	rename -uid "792D0EB4-4665-D5CD-60FA-06B7E3A04310";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.29781818389892578 1.2285317182540894 -0.24917475879192352 ;
@@ -2213,7 +3324,7 @@ createNode joint -n "index_01_mcp_r" -p "index_01_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_01_palm_r" -p "index_01_half_r";
-	rename -uid "004E3DDF-431E-CF38-CC31-9FA616C29628";
+	rename -uid "CD22EF36-40AA-376B-BA54-F0A66E4C5B7F";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.50060009956359863 -1.8029539585113525 0.63873130083084106 ;
@@ -2226,7 +3337,7 @@ createNode joint -n "index_01_palm_r" -p "index_01_half_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "index_metacarpal_slide_r" -p "index_metacarpal_r";
-	rename -uid "390ECB66-4361-47E3-A593-998EBF658286";
+	rename -uid "A4A08735-47C6-6757-8F4E-B493FE92AFA3";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -2.7878012657165527 1.1705087423324585 0.049513500183820724 ;
@@ -2239,7 +3350,7 @@ createNode joint -n "index_metacarpal_slide_r" -p "index_metacarpal_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "weapon_r" -p "hand_r";
-	rename -uid "612CB458-45B1-5628-3FE0-F4876DEA3F0B";
+	rename -uid "9378FB37-4A94-2B82-0ECC-41A4B007ECBF";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".t" -type "double3" -1.1633833646774292 -1.3170545101165771 -0.51951736211776733 ;
 	setAttr ".r" -type "double3" -11.617611866448334 -15.808370499724774 8.5170885216315746 ;
@@ -2250,7 +3361,7 @@ createNode joint -n "weapon_r" -p "hand_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "wrist_inner_r" -p "hand_r";
-	rename -uid "7C447D16-4EE7-AAAA-FD2B-55A8C4544C70";
+	rename -uid "9769BE62-4DDF-4BBF-0452-1C83883E77BF";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.30493739247322083 -2.5539579391479492 0.31007054448127747 ;
@@ -2263,7 +3374,7 @@ createNode joint -n "wrist_inner_r" -p "hand_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "wrist_outer_r" -p "hand_r";
-	rename -uid "E0B49824-4793-5011-65EB-5D9442CF3DCB";
+	rename -uid "CDB923EE-4B43-8871-3859-EC81F52B676D";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.1662830263376236 2.3569519519805908 0.57057046890258789 ;
@@ -2276,7 +3387,7 @@ createNode joint -n "wrist_outer_r" -p "hand_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_correctiveRoot_r" -p "lowerarm_r";
-	rename -uid "5EC9AF7A-49D8-6EA3-38A4-9C8B4BFE139B";
+	rename -uid "5ED4E539-4F24-B697-EC59-13906D67EFE3";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".t" -type "double3" -0.00013793800727768257 -0.00010195004278301667 7.257988907838353e-05 ;
 	setAttr ".r" -type "double3" 2.9705236782145141e-05 1.5155660414102206e-05 5.6811388451912986e-05 ;
@@ -2288,7 +3399,7 @@ createNode joint -n "lowerarm_correctiveRoot_r" -p "lowerarm_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_in_r" -p "lowerarm_correctiveRoot_r";
-	rename -uid "35285A6B-4A8E-8631-0993-9F9EF2D674A1";
+	rename -uid "19887069-4B28-3067-73AB-14BD61602981";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.90344977378845215 -0.045640774071216583 5.8869633674621582 ;
@@ -2301,7 +3412,7 @@ createNode joint -n "lowerarm_in_r" -p "lowerarm_correctiveRoot_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_out_r" -p "lowerarm_correctiveRoot_r";
-	rename -uid "D44BAC63-4C2C-E8E7-3ED8-698F77AC552F";
+	rename -uid "2BBB637B-4C9A-B3C1-4839-2FAC4A9231C5";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.5235443115234375 -2.2767400741577148 -3.3924446105957031 ;
@@ -2314,7 +3425,7 @@ createNode joint -n "lowerarm_out_r" -p "lowerarm_correctiveRoot_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_fwd_r" -p "lowerarm_correctiveRoot_r";
-	rename -uid "80F76844-43AE-E609-2691-5BABB140C086";
+	rename -uid "51AE93BA-4BFA-7B92-BF20-9C9AE8DCA83A";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -1.7487281560897827 6.5995578765869141 -1.4417183399200439 ;
@@ -2327,7 +3438,7 @@ createNode joint -n "lowerarm_fwd_r" -p "lowerarm_correctiveRoot_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "lowerarm_bck_r" -p "lowerarm_correctiveRoot_r";
-	rename -uid "67638F18-4660-2BB0-5E6E-7C8A2FBB4252";
+	rename -uid "A237F34E-454D-3C45-6525-03B1C1AEF29E";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -1.401767373085022 -5.5079455375671387 1.5861266851425171 ;
@@ -2340,7 +3451,7 @@ createNode joint -n "lowerarm_bck_r" -p "lowerarm_correctiveRoot_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "upperarm_twist_01_r" -p "upperarm_r";
-	rename -uid "1B3F3AC7-4E37-1F0D-B766-CE82B3FCB2F3";
+	rename -uid "E44ED1B6-44E3-6191-DD28-4F8F92E66ABA";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -9.2568979263305522 1.0202637897194222e-05 -0.00010078256310919187 ;
@@ -2353,7 +3464,7 @@ createNode joint -n "upperarm_twist_01_r" -p "upperarm_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "upperarm_twist_02_r" -p "upperarm_r";
-	rename -uid "652448CE-492F-4E46-3568-B59C83C06714";
+	rename -uid "D4D6DE69-4D30-E5B2-E24E-DABA94A0900B";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -18.513795852661133 2.0405275791723909e-05 -0.00020156512620417288 ;
@@ -2366,7 +3477,7 @@ createNode joint -n "upperarm_twist_02_r" -p "upperarm_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "upperarm_tricep_r" -p "upperarm_twist_02_r";
-	rename -uid "4F447574-47B2-BD4C-BB9E-ED9B38D04C64";
+	rename -uid "0C3E6CDD-43E4-D14D-C6B3-CE9A2F2BC8B4";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 0.33336472511291504 -6.2225637435913086 0.11083412170410156 ;
@@ -2379,7 +3490,7 @@ createNode joint -n "upperarm_tricep_r" -p "upperarm_twist_02_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "upperarm_bicep_r" -p "upperarm_twist_02_r";
-	rename -uid "1A249A31-4CC5-B940-FA44-948914FB60E6";
+	rename -uid "C15A0794-4FFF-F983-45C2-978A9722A8FE";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -0.67768669128417969 6.1670198440551758 0.69556653499603271 ;
@@ -2391,8 +3502,56 @@ createNode joint -n "upperarm_bicep_r" -p "upperarm_twist_02_r";
 		 -29.697860036733832 127.82062455004315 4.0868044894613043 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
+createNode joint -n "belt_pouch_l" -p "spine_02";
+	rename -uid "7585B3D2-4AF8-809F-AEE4-78A1980B3680";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 5.2845702171325684 -8.2873802185058594 -13.100000381469727 ;
+	setAttr ".r" -type "double3" 82.640247583389282 90 0 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1.0000003443502778 1.0000003443502776 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 1.0000000000000002 0 0 0 0 1.0000003443502703 -1.2298812596123199e-07 0
+		 0 1.2298812596123199e-07 1.0000003443502701 0 13.100000381469727 110.42003395133672 12.220000343070598 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "belt_flask_l" -p "spine_02";
+	rename -uid "9F9BB21A-4F34-6A21-2A70-8F83DEA422BD";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" -3.4642915725708008 2.4604427814483643 -19.420000076293945 ;
+	setAttr ".r" -type "double3" 82.640247583389282 90 0 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1.0000003443502778 1.0000003443502776 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 1.0000000000000002 0 0 0 0 1.0000003443502703 -1.2298812596123199e-07 0
+		 0 1.2298812596123199e-07 1.0000003443502701 0 19.420000076293945 103.12003414510801 0.44000523769227273 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "belt_bottleUpper_l" -p "spine_02";
+	rename -uid "1D6CB05D-4D6C-B9D1-3868-5DAEFC6A658B";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" 4.265192985534668 -0.16101375222206116 -16.729999542236328 ;
+	setAttr ".r" -type "double3" 82.640247583389282 90 0 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1.0000003443502778 1.0000003443502776 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 1.0000000000000002 0 0 0 0 1.0000003443502703 -1.2298812596123199e-07 0
+		 0 1.2298812596123199e-07 1.0000003443502701 0 16.729999542236328 110.45003307763199 4.0300026668155233 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
+createNode joint -n "belt_bottleLower_l" -p "spine_02";
+	rename -uid "FEE4DEF9-41E7-DA09-FE2D-8DA73F1E9866";
+	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
+	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
+	setAttr ".t" -type "double3" -3.3590171337127686 -2.6481573581695557 -19.299999237060547 ;
+	setAttr ".r" -type "double3" 82.640247583389282 90 0 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 1.0000003443502778 1.0000003443502776 ;
+	setAttr ".ssc" no;
+	setAttr ".bps" -type "matrix" 1.0000000000000002 0 0 0 0 1.0000003443502703 -1.2298812596123199e-07 0
+		 0 1.2298812596123199e-07 1.0000003443502701 0 19.299999237060547 102.5700355153916 5.520003229944944 1;
+	setAttr ".radi" 3;
+	setAttr ".fbxID" 5;
 createNode joint -n "thigh_r" -p "pelvis";
-	rename -uid "A1C3B5CE-4B7F-97AE-7CAF-6CA407CAC369";
+	rename -uid "4DB70833-47A7-3983-314D-71AE23A8E479";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -2.3657262325286723 -0.11948779225349782 9.9690914154052734 ;
@@ -2405,7 +3564,7 @@ createNode joint -n "thigh_r" -p "pelvis";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "calf_r" -p "thigh_r";
-	rename -uid "262A24F7-436F-5C60-26C4-17ABB65D2946";
+	rename -uid "07B58B24-48DA-FCD9-6EE0-DDADD297F58A";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 43.341262817382777 -2.5757174171303632e-14 1.0658141036401503e-14 ;
@@ -2418,7 +3577,7 @@ createNode joint -n "calf_r" -p "thigh_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "foot_r" -p "calf_r";
-	rename -uid "5F3F1D8E-4A2F-AA8B-E122-4F968D78C98E";
+	rename -uid "C4B29AC9-444F-DA75-7DA7-3E99097C2C33";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 42.217948913574233 1.1102230246251565e-16 1.0658141036401503e-14 ;
@@ -2431,7 +3590,7 @@ createNode joint -n "foot_r" -p "calf_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ball_r" -p "foot_r";
-	rename -uid "2E1C073A-4EA5-BA6C-1A4B-0780E34A7C15";
+	rename -uid "EC68BCA5-4027-C66D-F5DE-DF822CEBE46C";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" 7.0094366073608354 15.237594604492184 -0.53894561529159546 ;
@@ -2444,59 +3603,51 @@ createNode joint -n "ball_r" -p "foot_r";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "calf_twist_02_r" -p "calf_r";
-	rename -uid "3F86A21C-4D48-1658-4E36-ECA1090CBF84";
+	rename -uid "835CAF30-4BB9-6E7D-4424-DEB1C36094CE";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
-	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
-	setAttr ".t" -type "double3" 14.072649955749519 6.8833827526759706e-15 0.037728950381282544 ;
-	setAttr ".r" -type "double3" -0.0046559128746518717 0.25816272471228668 2.6643342814062057 ;
-	setAttr ".s" -type "double3" 0.99999999999999989 0.99999999999999967 1 ;
+	setAttr ".t" -type "double3" 14.072649955749512 5.773159728050814e-15 0.037728950381278992 ;
+	setAttr ".r" -type "double3" -0.0046559128746443803 0.25816272471228918 2.6643342814062052 ;
 	setAttr ".ssc" no;
-	setAttr ".bps" -type "matrix" -0.044064310719183021 -0.99828778764580239 -0.038468552846355794 0
-		 -0.14803750057573373 -0.031556185440510864 0.98847817658445691 0 -0.98799961282590232 0.049251397926289076 -0.14639352737800071 0
-		 -12.954605151152517 36.259187911723764 1.4029634704098872 1;
+	setAttr ".bps" -type "matrix" -0.044064310719182986 -0.9982877876458025 -0.038468552846355808 0
+		 -0.14803750057573389 -0.031556185440510885 0.98847817658445725 0 -0.98799961282590232 0.049251397926289034 -0.14639352737800082 0
+		 -12.954605151152514 36.259187911723771 1.4029634704098874 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "calf_twist_01_r" -p "calf_r";
-	rename -uid "64F3B674-4C77-C42C-2DCA-939BC8958260";
+	rename -uid "7C30BDB0-445C-97A1-2D1F-0AAE592AAD68";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
-	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
-	setAttr ".t" -type "double3" 28.145299911499034 8.4376949871511897e-15 0.075457900762563312 ;
-	setAttr ".r" -type "double3" -0.0046559128746518717 0.25816272471228668 2.6643342814062057 ;
-	setAttr ".s" -type "double3" 0.99999999999999989 0.99999999999999967 1 ;
+	setAttr ".t" -type "double3" 28.145299911499023 7.1054273576010019e-15 0.075457900762557983 ;
+	setAttr ".r" -type "double3" -0.0046559128746443803 0.25816272471228918 2.6643342814062052 ;
 	setAttr ".ssc" no;
-	setAttr ".bps" -type "matrix" -0.044064310719183021 -0.99828778764580239 -0.038468552846355794 0
-		 -0.14803750057573373 -0.031556185440510864 0.98847817658445691 0 -0.98799961282590232 0.049251397926289076 -0.14639352737800071 0
-		 -13.576983745264235 22.251750161301715 0.20078511242941532 1;
+	setAttr ".bps" -type "matrix" -0.044064310719182986 -0.9982877876458025 -0.038468552846355808 0
+		 -0.14803750057573389 -0.031556185440510885 0.98847817658445725 0 -0.98799961282590232 0.049251397926289034 -0.14639352737800082 0
+		 -13.576983745264229 22.251750161301725 0.20078511242941577 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thigh_twist_01_r" -p "thigh_r";
-	rename -uid "2634B46D-46FC-472D-CDB5-05B32A817356";
+	rename -uid "1C9C72AB-4D19-46F7-E3C5-48A35A7EF188";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
-	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
-	setAttr ".t" -type "double3" 14.447087287902804 -3.5527136788005009e-15 -3.5527136788005009e-15 ;
-	setAttr ".r" -type "double3" -2.065027893746282e-10 0.25820470285918773 -1.3073006136480809 ;
-	setAttr ".s" -type "double3" 0.99999999999999956 1 0.99999999999999989 ;
+	setAttr ".t" -type "double3" 14.447087287902832 6.2172489379008766e-15 -3.5527136788005009e-15 ;
+	setAttr ".r" -type "double3" -2.0648993424342083e-10 0.25820470285919306 -1.3073006136480441 ;
 	setAttr ".ssc" no;
-	setAttr ".bps" -type "matrix" -0.046726521766803475 -0.99869449405102062 -0.02063830699820695 0
-		 -0.14721887520437615 -0.013550178981221524 0.98901111997445978 0 -0.98799961282742133 0.049251397967495933 -0.14639352735388469 0
-		 -10.75680311195109 79.117796699877033 2.568396098834052 1;
+	setAttr ".bps" -type "matrix" -0.046726521766803503 -0.99869449405102118 -0.020638306998206308 0
+		 -0.14721887520437613 -0.013550178981220882 0.98901111997445978 0 -0.98799961282742144 0.04925139796749585 -0.14639352735388472 0
+		 -10.756803111951093 79.117796699877005 2.5683960988340617 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thigh_twist_02_r" -p "thigh_r";
-	rename -uid "E99A350A-40A0-D2A5-7223-E8BF3A1EFD3E";
+	rename -uid "82C47BDF-4609-ACE9-21CF-15A1022ACC1E";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
-	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
-	setAttr ".t" -type "double3" 28.894174575805629 -1.2434497875801753e-14 -3.3750779948604759e-14 ;
-	setAttr ".r" -type "double3" -2.065027893746282e-10 0.25820470285918773 -1.3073006136480809 ;
-	setAttr ".s" -type "double3" 0.99999999999999956 1 0.99999999999999989 ;
+	setAttr ".t" -type "double3" 28.894174575805664 7.9936057773011271e-15 -3.5527136788005009e-14 ;
+	setAttr ".r" -type "double3" -2.0648993424342083e-10 0.25820470285919306 -1.3073006136480441 ;
 	setAttr ".ssc" no;
-	setAttr ".bps" -type "matrix" -0.046726521766803475 -0.99869449405102062 -0.02063830699820695 0
-		 -0.14721887520437615 -0.013550178981221524 0.98901111997445978 0 -0.98799961282742133 0.049251397967495933 -0.14639352735388469 0
-		 -11.544514808496881 64.692211657138884 2.5867689630058006 1;
+	setAttr ".bps" -type "matrix" -0.046726521766803503 -0.99869449405102118 -0.020638306998206308 0
+		 -0.14721887520437613 -0.013550178981220882 0.98901111997445978 0 -0.98799961282742144 0.04925139796749585 -0.14639352735388472 0
+		 -11.544514808496883 64.692211657138856 2.586768963005821 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thigh_l" -p "pelvis";
-	rename -uid "AA154FCA-40C5-4448-D9C0-CB87A72814F9";
+	rename -uid "0EDC2E2F-4C6C-3E92-8AF0-009005699BCA";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -2.3657112121582031 -0.11004376411438344 -9.969202995300293 ;
@@ -2508,7 +3659,7 @@ createNode joint -n "thigh_l" -p "pelvis";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "calf_l" -p "thigh_l";
-	rename -uid "F58BD72D-4C30-BC72-3306-07A49576C4A4";
+	rename -uid "0F0ADDB5-4C5E-A930-61B2-FAB0A404E5B8";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -43.341308593749993 6.2172489379008766e-15 5.3290705182007514e-15 ;
@@ -2521,7 +3672,7 @@ createNode joint -n "calf_l" -p "thigh_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "foot_l" -p "calf_l";
-	rename -uid "754D78C8-43C5-F0A1-024C-22A0B75FF9D5";
+	rename -uid "B35DCCE2-4B54-9002-A823-A6ABD50EE52C";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -42.217914581298842 -3.5527136788005009e-15 5.3290705182007514e-15 ;
@@ -2534,7 +3685,7 @@ createNode joint -n "foot_l" -p "calf_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ball_l" -p "foot_l";
-	rename -uid "E338BA0D-411A-5339-8371-6C94C475EFDB";
+	rename -uid "4B59709F-4B7E-F397-D03E-94AC18B2BEFE";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
 	setAttr ".t" -type "double3" -7.0094366073608327 -15.237588882446284 0.53888744115829468 ;
@@ -2547,66 +3698,58 @@ createNode joint -n "ball_l" -p "foot_l";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "calf_twist_02_l" -p "calf_l";
-	rename -uid "72FE2FB4-487A-B5F8-8D8D-43B22903EF21";
+	rename -uid "D7E4F1B5-4947-3EFD-3E31-2A8E8293F00D";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
-	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
-	setAttr ".t" -type "double3" -14.072638511657715 1.7763568394002505e-15 1.9539925233402755e-14 ;
-	setAttr ".r" -type "double3" -0.0046559128746502809 0.2581627247122899 2.6643342814062074 ;
-	setAttr ".s" -type "double3" 1.0000000000000004 1.0000000000000004 1.0000000000000004 ;
+	setAttr ".t" -type "double3" -14.072638511657715 2.2204460492503131e-15 1.9539925233402755e-14 ;
+	setAttr ".r" -type "double3" -0.0046559128746443803 0.25816272471228918 2.6643342814062052 ;
 	setAttr ".ssc" no;
-	setAttr ".bps" -type "matrix" -0.04406431071918307 0.99828778764580262 0.03846855284635569 0
-		 -0.14803750057573373 0.031556185440510726 -0.98847817658445736 0 -0.98799961282590276 -0.049251397926289082 0.14639352737800065 0
-		 12.917450885992871 36.256542156327747 1.3990582106820248 1;
+	setAttr ".bps" -type "matrix" -0.044064310719183056 0.99828778764580217 0.038468552846355711 0
+		 -0.14803750057573375 0.031556185440510753 -0.98847817658445691 0 -0.98799961282590232 -0.049251397926289076 0.14639352737800068 0
+		 12.917450885992871 36.256542156327747 1.3990582106820244 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "calf_twist_01_l" -p "calf_l";
-	rename -uid "EA413F29-485A-98FC-5C87-A19574110E8B";
+	rename -uid "CE481281-4438-BA8D-5CB7-C797E5D62970";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
-	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
-	setAttr ".t" -type "double3" -28.145277023315437 5.0670109880135428e-06 -0.075448110699655402 ;
-	setAttr ".r" -type "double3" -0.0046559128746502809 0.2581627247122899 2.6643342814062074 ;
-	setAttr ".s" -type "double3" 1.0000000000000004 1.0000000000000004 1.0000000000000004 ;
+	setAttr ".t" -type "double3" -28.14527702331543 5.0670109885686543e-06 -0.075448110699653625 ;
+	setAttr ".r" -type "double3" -0.0046559128746443803 0.25816272471228918 2.6643342814062052 ;
 	setAttr ".ssc" no;
-	setAttr ".bps" -type "matrix" -0.04406431071918307 0.99828778764580262 0.03846855284635569 0
-		 -0.14803750057573373 0.031556185440510726 -0.98847817658445736 0 -0.98799961282590276 -0.049251397926289082 0.14639352737800065 0
-		 13.577086437874987 22.251143655655984 0.19135755517993358 1;
+	setAttr ".bps" -type "matrix" -0.044064310719183056 0.99828778764580217 0.038468552846355711 0
+		 -0.14803750057573375 0.031556185440510753 -0.98847817658445691 0 -0.98799961282590232 -0.049251397926289076 0.14639352737800068 0
+		 13.577086437874986 22.251143655655994 0.19135755517993314 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thigh_twist_01_l" -p "thigh_l";
-	rename -uid "9A52189F-4D51-5432-7D22-878028175A35";
+	rename -uid "C060D832-4172-437E-7448-79B48A09D85B";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
-	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
-	setAttr ".t" -type "double3" -14.447102546691895 8.8817841970012523e-16 3.5527136788005009e-15 ;
-	setAttr ".r" -type "double3" -2.0649642897718216e-10 0.25820470285919295 -1.3073006136480436 ;
-	setAttr ".s" -type "double3" 0.99999999999999978 1 0.99999999999999978 ;
+	setAttr ".t" -type "double3" -14.447102546691895 -1.7763568394002505e-15 3.5527136788005009e-15 ;
+	setAttr ".r" -type "double3" -2.0648993424342083e-10 0.25820470285919306 -1.3073006136480441 ;
 	setAttr ".ssc" no;
-	setAttr ".bps" -type "matrix" -0.046726521766803475 0.99869449405102062 0.020638306998206814 0
-		 -0.14721887520437604 0.013550178981221378 -0.98901111997445978 0 -0.98799961282742133 -0.049251397967495884 0.14639352735388458 0
-		 10.756915523814962 79.117198012417944 2.5589701181548041 1;
+	setAttr ".bps" -type "matrix" -0.046726521766803482 0.99869449405102084 0.020638306998206825 0
+		 -0.14721887520437604 0.013550178981221385 -0.98901111997445978 0 -0.98799961282742155 -0.049251397967495898 0.14639352735388461 0
+		 10.756915523814962 79.117198012417944 2.5589701181548068 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "thigh_twist_02_l" -p "thigh_l";
-	rename -uid "FB37A11E-4AA9-620C-2D92-B09F824CC239";
+	rename -uid "349CC11D-48DE-A54B-D66D-A09A84DF58F5";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
-	addAttr -ci true -sn "liw" -ln "lockInfluenceWeights" -min 0 -max 1 -at "bool";
-	setAttr ".t" -type "double3" -28.894205093383796 -2.2688980125806779e-06 -8.0748641266836785e-06 ;
-	setAttr ".r" -type "double3" -2.0649642897718216e-10 0.25820470285919295 -1.3073006136480436 ;
-	setAttr ".s" -type "double3" 0.99999999999999978 1 0.99999999999999978 ;
+	setAttr ".t" -type "double3" -28.894205093383789 -2.2688980152452132e-06 -8.0748641266836785e-06 ;
+	setAttr ".r" -type "double3" -2.0648993424342083e-10 0.25820470285919306 -1.3073006136480441 ;
 	setAttr ".ssc" no;
-	setAttr ".bps" -type "matrix" -0.046726521766803475 0.99869449405102062 0.020638306998206814 0
-		 -0.14721887520437604 0.013550178981221378 -0.98901111997445978 0 -0.98799961282742133 -0.049251397967495884 0.14639352735388458 0
-		 11.544636359799362 64.691598188585999 2.5773440648706107 1;
+	setAttr ".bps" -type "matrix" -0.046726521766803482 0.99869449405102084 0.020638306998206825 0
+		 -0.14721887520437604 0.013550178981221385 -0.98901111997445978 0 -0.98799961282742155 -0.049251397967495898 0.14639352735388461 0
+		 11.544636359799362 64.691598188585999 2.5773440648706134 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ik_hand_root" -p "root";
-	rename -uid "255859E3-4072-55ED-C170-4A9993543A7D";
+	rename -uid "C06D8973-47AD-3E2B-8C4A-21A427CDA380";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".ssc" no;
 	setAttr ".bps" -type "matrix" 1 0 0 0 0 0 -1 0 0 1 0 0 0 0 0 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ik_hand_gun" -p "ik_hand_root";
-	rename -uid "2EB3DD6C-404E-1BF8-4493-9A9826864DE7";
+	rename -uid "9302943E-46DD-910F-8116-87A8EB47B58A";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".t" -type "double3" -47.768318176269531 -15.69880485534668 104.4664306640625 ;
 	setAttr ".r" -type "double3" 68.473107478131155 -39.410111911239156 53.666512015145315 ;
@@ -2617,7 +3760,7 @@ createNode joint -n "ik_hand_gun" -p "ik_hand_root";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ik_hand_r" -p "ik_hand_gun";
-	rename -uid "F905CDB8-4085-C16A-478A-81B3D08CF49E";
+	rename -uid "7DB3ED67-4711-1683-7647-3A8B30DC4B57";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".t" -type "double3" -7.1054273576010019e-15 0 7.1054273576010019e-15 ;
 	setAttr ".r" -type "double3" 2.2263882770244617e-14 -1.7493050748049341e-14 -3.1805546814635203e-15 ;
@@ -2628,7 +3771,7 @@ createNode joint -n "ik_hand_r" -p "ik_hand_gun";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ik_hand_l" -p "ik_hand_gun";
-	rename -uid "E16931AD-40C2-F467-E0E3-E2B0BD775040";
+	rename -uid "41AC6A99-471F-B132-2AC5-AB8DF44E028E";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".t" -type "double3" 43.733570098876953 -61.669849395751953 58.408111572265625 ;
 	setAttr ".r" -type "double3" -107.73758596138391 -34.036790747396616 -134.50699481505313 ;
@@ -2639,14 +3782,14 @@ createNode joint -n "ik_hand_l" -p "ik_hand_gun";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ik_foot_root" -p "root";
-	rename -uid "C9080EF9-4A76-D62C-0ED6-619DB65288B0";
+	rename -uid "A04C8527-4734-FFBF-3DA0-40B49711F3B0";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".ssc" no;
 	setAttr ".bps" -type "matrix" 1 0 0 0 0 0 -1 0 0 1 0 0 0 0 0 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ik_foot_l" -p "ik_foot_root";
-	rename -uid "E1868875-44DB-9A39-9703-319E59FE40A8";
+	rename -uid "E831B50A-4198-4B21-9A89-B88AAD58BA64";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".t" -type "double3" 14.087671279907227 0.99425750970840454 8.2376375198364258 ;
 	setAttr ".r" -type "double3" 90.044595639783225 -88.191663071784689 -81.527131053351198 ;
@@ -2657,7 +3800,7 @@ createNode joint -n "ik_foot_l" -p "ik_foot_root";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "ik_foot_r" -p "ik_foot_root";
-	rename -uid "24A27ED3-4F28-05DE-81D2-CEB6B3048B0C";
+	rename -uid "7D4F1448-46C1-D321-54AD-6B99FADE0D67";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".t" -type "double3" -14.087558746337891 0.98483455181121826 8.2382316589355469 ;
 	setAttr ".r" -type "double3" -89.955404360215965 88.191663071784689 81.527131053351198 ;
@@ -2668,21 +3811,21 @@ createNode joint -n "ik_foot_r" -p "ik_foot_root";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "interaction" -p "root";
-	rename -uid "02082F7B-4350-A501-15D7-E0BA5D106675";
+	rename -uid "54E8D3F9-456A-1699-549F-79B14799331D";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".ssc" no;
 	setAttr ".bps" -type "matrix" 1 0 0 0 0 0 -1 0 0 1 0 0 0 0 0 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "center_of_mass" -p "root";
-	rename -uid "D9880660-4651-EF54-1168-A4BDBF49F1E6";
+	rename -uid "AB577853-4F05-DD18-D1B0-66A0177D4335";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".ssc" no;
 	setAttr ".bps" -type "matrix" 1 0 0 0 0 0 -1 0 0 1 0 0 0 0 0 1;
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "camera_root" -p "root";
-	rename -uid "5EFAEF07-4B2F-67D2-ADAA-CDA8BF0B88BF";
+	rename -uid "3EE36FA3-4ACB-47C8-4007-21AF370173A5";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".t" -type "double3" 2.8421709430404007e-14 0 168 ;
 	setAttr ".ssc" no;
@@ -2690,7 +3833,7 @@ createNode joint -n "camera_root" -p "root";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode joint -n "camera_bone" -p "camera_root";
-	rename -uid "E3534A14-4905-DD1E-755B-3592A08164ED";
+	rename -uid "C86BED50-4FA4-EA6E-CE61-749D3D660ACD";
 	addAttr -ci true -h true -sn "fbxID" -ln "filmboxTypeID" -at "short";
 	setAttr ".t" -type "double3" 0 0 -3 ;
 	setAttr ".ssc" no;
@@ -2698,9 +3841,9 @@ createNode joint -n "camera_bone" -p "camera_root";
 	setAttr ".radi" 3;
 	setAttr ".fbxID" 5;
 createNode transform -n "MainHero_Cape";
-	rename -uid "69F2E361-439B-99B0-FC26-86833225732A";
+	rename -uid "CCD6BFBF-4BC4-63F7-48A4-04BFA01F5F33";
 createNode transform -n "Cape" -p "MainHero_Cape";
-	rename -uid "507E686E-40D0-8E1D-1179-11B4E273B5BF";
+	rename -uid "3A683EA7-4615-6AF9-345E-5AA1809905FE";
 	setAttr -l on ".tx";
 	setAttr -l on ".ty";
 	setAttr -l on ".tz";
@@ -2712,7 +3855,7 @@ createNode transform -n "Cape" -p "MainHero_Cape";
 	setAttr -l on ".sz";
 	setAttr ".it" no;
 createNode mesh -n "CapeShape" -p "Cape";
-	rename -uid "D562B43F-486E-4EDD-1E9A-D19130F3C570";
+	rename -uid "980831BF-41C4-84EE-EE83-5E89FD77A4F9";
 	setAttr -k off ".v";
 	setAttr ".vir" yes;
 	setAttr ".vif" yes;
@@ -2724,715 +3867,709 @@ createNode mesh -n "CapeShape" -p "Cape";
 	setAttr ".ndt" 0;
 	setAttr ".vcs" 2;
 createNode mesh -n "CapeShapeOrig" -p "Cape";
-	rename -uid "8D05A4AA-4DD2-5761-1ADE-89859184CFD2";
+	rename -uid "78C9504C-4C4E-9157-AB44-B182DEA8E852";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
 	setAttr ".vir" yes;
 	setAttr ".vif" yes;
 	setAttr ".uvst[0].uvsn" -type "string" "map1";
 	setAttr -s 1174 ".uvst[0].uvsp";
-	setAttr ".uvst[0].uvsp[0:249]" -type "float2" 0.072004013 0.036654592 0.082303159
-		 0.041666567 0.074147403 0.045339108 0.081382729 0.030141711 0.067124307 0.027127206
-		 0.073041789 0.020577252 0.08667174 0.016727507 0.078324348 0.010404408 0.091892727
-		 0.031489015 0.090677708 0.041035891 0.095287032 0.019043922 0.068068936 0.3901211
-		 0.076565392 0.38581407 0.074238405 0.39726633 0.081290819 0.39659745 0.087421432
-		 0.38913798 0.087402232 0.39658952 0.086410336 0.37918884 0.078178473 0.3766582 0.1315705
-		 0.038637936 0.12623583 0.037640929 0.1302361 0.028991997 0.13633685 0.036333859 0.13188837
-		 0.043996036 0.12455469 0.044364274 0.13934763 0.041858077 0.14343628 0.39220524 0.14582905
-		 0.40259588 0.1419351 0.40101469 0.15070558 0.39288306 0.16041534 0.40125465 0.15962088
-		 0.41201544 0.15479174 0.40828449 0.16400379 0.40878856 0.16351631 0.41619557 0.16812451
-		 0.41477096 0.16583365 0.42060709 0.17113221 0.42061484 0.10572375 0.48760837 0.10652365
-		 0.48254097 0.11225711 0.4806695 0.11214804 0.48595452 0.099693567 0.48324615 0.098642148
-		 0.48823255 0.090773933 0.48851645 0.090934001 0.48399305 0.083216541 0.48845053 0.083657339
-		 0.48363245 0.076370671 0.48763585 0.077625893 0.48285115 0.070168942 0.48593521 0.072650194
-		 0.48081911 0.06461896 0.48339057 0.067980431 0.47780037 0.059482165 0.4803707 0.063302495
-		 0.47479808 0.054819115 0.47674906 0.059093632 0.47203934 0.056429807 0.46901214 0.050928686
-		 0.47248757 0.054365482 0.4643532 0.047896434 0.46721888 0.05221856 0.45907331 0.045596261
-		 0.46156442 0.050014272 0.45372021 0.043686096 0.4556576 0.048184197 0.4483856 0.042404626
-		 0.44943458 0.048083544 0.4429782 0.042185932 0.44275039 0.048184197 0.43715179 0.042977653
-		 0.43647587 0.048989549 0.4326607 0.044714116 0.4309777 0.050530724 0.42772424 0.046794459
-		 0.42527366 0.052076556 0.4219259 0.049283784 0.41956544 0.055264782 0.41625154 0.051772203
-		 0.41405594 0.058110949 0.40979373 0.055385549 0.40795368 0.060978238 0.40411031 0.058199897
-		 0.40178442 0.066254199 0.4000231 0.061911963 0.39550138 0.053379837 0.39886844 0.056530122
-		 0.39243829 0.060950179 0.38614678 0.05557913 0.38296193 0.051122725 0.38937104 0.058964577
-		 0.3762536 0.066570014 0.38021755 0.061499007 0.36942124 0.069740415 0.37307727 0.07147529
-		 0.36568952 0.063035861 0.36222589 0.079225011 0.36857873 0.086598136 0.37067366 0.079516523
-		 0.36060822 0.072166122 0.3579222 0.086335927 0.3623485 0.093265533 0.36347312 0.093169875
-		 0.37206089 0.086013287 0.35382748 0.079590142 0.35231179 0.093045026 0.35482055 0.099957131
-		 0.35555482 0.099766731 0.36428761 0.092819855 0.34608406 0.085871398 0.34516191 0.099945322
-		 0.34682548 0.10658011 0.34738863 0.10650093 0.35612792 0.099867158 0.33801961 0.092870072
-		 0.33706701 0.10661749 0.33874142 0.11346632 0.33939767 0.11339191 0.34786844 0.10639653
-		 0.33032775 0.09955395 0.32946849 0.1134711 0.33105409 0.12053759 0.33164644 0.12038434
-		 0.339984 0.11333158 0.32275671 0.10595892 0.32201517 0.12059814 0.32332963 0.1277937
-		 0.3236506 0.12751706 0.33201993 0.12051475 0.31509233 0.11297759 0.31457609 0.12801522
-		 0.31533873 0.13547298 0.31550992 0.13493779 0.3237769 0.12028823 0.30698812 0.12815654
-		 0.30720878 0.13598625 0.30744267 0.14381175 0.30771661 0.14290041 0.3157059 0.12824142
-		 0.29935873 0.13649145 0.29964459 0.14474662 0.29995 0.15293109 0.30031401 0.15156546
-		 0.30801976 0.13701144 0.29215956 0.14568193 0.29241514 0.15427391 0.2926904 0.16268028
-		 0.29302084 0.16096973 0.30070174 0.14659475 0.2850526 0.15545747 0.28513753 0.16391779
-		 0.28525579 0.17186463 0.28527367 0.17057486 0.29331219 0.15640527 0.27753109 0.1647879
-		 0.27730906 0.17279448 0.27706647 0.18073507 0.27705145 0.17961663 0.28542978 0.16552962
-		 0.26919824 0.17361233 0.268682 0.18170355 0.2684716 0.18877289 0.27744126 0.18989235
-		 0.26873446 0.17448835 0.26017898 0.18271191 0.25976354 0.19102409 0.25985008 0.19838449
-		 0.26946616 0.19951567 0.26046133 0.18375732 0.25105882 0.19221605 0.25091988 0.20065752
-		 0.25132036 0.20840804 0.26150477 0.20924099 0.25238711 0.19318862 0.24206239 0.20159657
-		 0.24208724 0.20942548 0.2423287 0.22020474 0.24698031 0.21932858 0.2539717 0.20206054
-		 0.23352325 0.20996852 0.23398173 0.20250702 0.22472072 0.21065322 0.22537404 0.21145052
-		 0.21681476 0.20306891 0.21575105 0.21273755 0.20813704 0.20394537 0.20667857 0.2142819
-		 0.19921046 0.20511915 0.19746763 0.21607074 0.18992215 0.20641302 0.18815255 0.20757803
-		 0.17874008 0.21788481 0.18015856 0.21897461 0.17047507 0.20840077 0.16922104 0.21995218
-		 0.16106761 0.20904252 0.15966642 0.22113515 0.15181714 0.20964475 0.15015644 0.22242945
-		 0.14243537 0.21011645 0.14063686 0.22369084 0.13286543 0.21022287 0.13113523 0.22462837
-		 0.12314397 0.20996343 0.12132585 0.22487874 0.11224389 0.20953828 0.10841912 0.19701748
-		 0.10177422 0.20472005 0.10238481 0.20410568 0.109375 0.19714062 0.11044312 0.2053441
-		 0.093518019 0.1972422 0.092723906 0.2058526 0.084138155 0.19736068 0.083319545 0.20640288
-		 0.074219823 0.19738193 0.07369113 0.19755971 0.064004958 0.20745976 0.063451827 0.19771422
-		 0.054481626 0.20835817 0.052048802 0.19726321 0.04522419 0.20663589 0.042434216 0.19692795
-		 0.036366761 0.20555164 0.03381753 0.19629109 0.027972996 0.20407262 0.025942206 0.19519094
-		 0.020083547 0.20283636 0.019214213 0.19412269 0.0096465349 0.20394969 0.0078312755
-		 0.18424401 0.0099084973 0.18554661 0.020848215 0.17276199 0.010167897 0.17417069
-		 0.02178055 0.1600904 0.011483729 0.16295078 0.023487449 0.15033577 0.016149163 0.15371941
-		 0.026864886 0.14159553 0.021685779 0.14534406 0.031066716 0.14772332 0.038341582
-		 0.15605232 0.035192192 0.15779366 0.043520451 0.14918758 0.046177626 0.14061692 0.048975408
-		 0.15022729 0.054150105 0.14130765 0.056567788 0.13209276 0.051030755 0.1322501 0.058448613;
-	setAttr ".uvst[0].uvsp[250:499]" 0.12376308 0.051667273 0.12336309 0.059348762
-		 0.11534024 0.051556885 0.11474075 0.059623063 0.11624251 0.043780386 0.10769879 0.042844176
-		 0.10674495 0.051139474 0.10933687 0.034795165 0.11779264 0.036396146 0.12001853 0.025259495
-		 0.11181824 0.02357769 0.10068557 0.033042789 0.10355502 0.021450043 0.099136218 0.041833639
-		 0.098336659 0.050720155 0.090231009 0.050676465 0.097926199 0.059726417 0.090199545
-		 0.060211897 0.082799725 0.051742136 0.082920715 0.061415434 0.074999444 0.05438143
-		 0.075190991 0.063462138 0.066599101 0.057561159 0.066701353 0.065956354 0.065983593
-		 0.049454987 0.057038628 0.052510977 0.05740568 0.060239017 0.056455035 0.045195937
-		 0.064504564 0.041900277 0.055933919 0.035482109 0.061266907 0.033695698 0.04815625
-		 0.033737957 0.04757902 0.045753717 0.038185876 0.032968819 0.038057502 0.045591652
-		 0.047516085 0.053944945 0.037489701 0.054611266 0.04765809 0.062051296 0.037352011
-		 0.063299716 0.047697283 0.070247054 0.037242386 0.071826398 0.047652863 0.078480601
-		 0.037142184 0.080179334 0.047599357 0.086760283 0.037058797 0.088488936 0.04744985
-		 0.095051289 0.036973707 0.096830189 0.047171291 0.10340393 0.036770351 0.105196 0.046806503
-		 0.11167878 0.036522124 0.1133855 0.046328224 0.11979729 0.036164835 0.12133849 0.045853805
-		 0.12781066 0.035856731 0.12907207 0.045413129 0.13572013 0.035511713 0.13682562 0.045031302
-		 0.14365935 0.035281435 0.14456725 0.044800114 0.15144736 0.035213839 0.15221143 0.044498377
-		 0.15919787 0.035107393 0.15978467 0.044147447 0.1668551 0.03487166 0.16700518 0.043816514
-		 0.17450416 0.034618661 0.17438817 0.043474674 0.18217826 0.034278866 0.18198639 0.043298017
-		 0.18962306 0.033843983 0.18958467 0.024398584 0.18256485 0.024281457 0.18978906 0.033816148
-		 0.19670987 0.02435655 0.19682986 0.024685325 0.20415503 0.033952024 0.20393473 0.025021825
-		 0.21152067 0.034146968 0.21132469 0.025346056 0.21895206 0.034340557 0.21880269 0.025566904
-		 0.2265268 0.03445223 0.22642267 0.025657561 0.23441589 0.034524936 0.23422325 0.026039731
-		 0.24262315 0.034696255 0.24220586 0.026563 0.25092649 0.035045817 0.25038093 0.027315862
-		 0.25922382 0.035469342 0.25859851 0.028036689 0.26723319 0.035898201 0.26683068 0.028528377
-		 0.27533221 0.036410224 0.27507424 0.029179791 0.28335178 0.037171949 0.28312278 0.030145893
-		 0.29117137 0.038212463 0.29092491 0.031237872 0.29861856 0.039425202 0.2984817 0.032098431
-		 0.30578172 0.040733144 0.30570138 0.032694295 0.3125965 0.041928049 0.31257915 0.03330788
-		 0.31920815 0.043101937 0.31935412 0.034084145 0.32592565 0.044013847 0.32629561 0.03490949
-		 0.33302474 0.044652425 0.33347404 0.035481267 0.34015679 0.045015171 0.34076369 0.035667695
-		 0.34695369 0.04481386 0.34774995 0.035616457 0.35331011 0.043858323 0.3547349 0.04220479
-		 0.36178994 0.034380998 0.35973275 0.039185833 0.36838567 0.03188213 0.36602354 0.03532631
-		 0.37486053 0.027509674 0.3716411 0.032368358 0.3812623 0.023980515 0.37763846 0.021104133
-		 0.38359243 0.029914705 0.38764322 0.018727504 0.38991481 0.027648956 0.39391851 0.017157132
-		 0.39714396 0.025909424 0.4005267 0.016283505 0.40505707 0.024902537 0.40826952 0.015766941
-		 0.41401434 0.023368748 0.41635096 0.013995487 0.42259121 0.020940656 0.42435479 0.011452879
-		 0.43125182 0.01823434 0.43242639 0.0097285733 0.44011688 0.015966432 0.44081724 0.008553436
-		 0.44941175 0.014959317 0.44985569 0.0078125 0.45953405 0.015070992 0.45942658 0.0081689944
-		 0.47107899 0.016428806 0.4695946 0.011328141 0.48322403 0.019550348 0.48013872 0.017654158
-		 0.49583673 0.024999216 0.48992944 0.032906279 0.4980334 0.027712461 0.50470209 0.042344414
-		 0.50390875 0.038972031 0.51135087 0.052116431 0.50776547 0.050194904 0.51479143 0.061584666
-		 0.51029497 0.060584482 0.51685256 0.070698336 0.51124918 0.070316851 0.5170663 0.079835296
-		 0.51067913 0.079637848 0.51610005 0.088812187 0.51486385 0.088345498 0.51000726 0.097133011
-		 0.51425868 0.096517146 0.50955373 0.10616954 0.51349002 0.10502893 0.50906885 0.11389349
-		 0.50760496 0.11515393 0.51188022 0.19263299 0.41761458 0.19029123 0.40971625 0.19693467
-		 0.41644466 0.19532816 0.40888214 0.19350161 0.40107691 0.18784361 0.40177387 0.19075859
-		 0.38952899 0.18465661 0.39011669 0.18904123 0.37894917 0.18272442 0.37941122 0.18976456
-		 0.37327945 0.18301968 0.37347221 0.18404336 0.36769056 0.19089629 0.36772907 0.18522555
-		 0.36145878 0.19200803 0.36186969 0.18645374 0.35473192 0.19352593 0.3556208 0.18791142
-		 0.34799242 0.19525614 0.34905958 0.18950519 0.34140861 0.1969517 0.34266365 0.19125324
-		 0.33482516 0.19873521 0.33629966 0.19317919 0.32799709 0.20067014 0.32966852 0.19517435
-		 0.32086289 0.20254566 0.32261652 0.19711995 0.313317 0.20434335 0.31510675 0.19915429
-		 0.30537939 0.20649117 0.30732894 0.20136142 0.29710352 0.20899913 0.29917932 0.20354004
-		 0.28853893 0.21157388 0.29058629 0.20556223 0.27972901 0.21411501 0.28158969 0.20719008
-		 0.27065873 0.21623079 0.2722038 0.21799988 0.26293814 0.1970669 0.27832854 0.19542712
-		 0.28699386 0.18743564 0.28597713 0.19361885 0.29549146 0.18590219 0.29435945 0.17824687
-		 0.29367083 0.18420731 0.3025322 0.17664266 0.30168533 0.16890974 0.30114055 0.17475203
-		 0.30947948 0.16703287 0.30879742 0.15925224 0.30832893 0.16520981 0.31636739 0.15768732
-		 0.31599081 0.150295 0.31584382 0.15631178 0.32375908 0.14921677 0.32383442 0.14208619
-		 0.32385588 0.14835028 0.33196723 0.1413949 0.33213079 0.13443792 0.33215964 0.14080949
-		 0.34046251 0.13402884 0.34055209 0.12723282 0.34038877 0.13360666 0.34888387 0.12690848
-		 0.34874701 0.12016814 0.34838569 0.11989072 0.35702276 0.12649734 0.35731578 0.11322991
-		 0.35657263 0.11301429 0.36545086 0.11953161 0.36589152 0.10640891 0.36491346 0.10618874
-		 0.37397921 0.11263813 0.37457848 0.099568829 0.37307668 0.099633135 0.38202834 0.10584542
-		 0.38266969;
-	setAttr ".uvst[0].uvsp[500:749]" 0.093265079 0.3807919 0.093215093 0.38991445
-		 0.099144056 0.39007568 0.093154311 0.39638793 0.098779954 0.39640033 0.10521628 0.39637423
-		 0.10539555 0.39004523 0.11178052 0.39601302 0.11174611 0.38991606 0.11780617 0.39525473
-		 0.1179158 0.38983357 0.12417445 0.39031094 0.12287128 0.39616036 0.12907881 0.39780664
-		 0.13037367 0.3912015 0.13578494 0.39926481 0.13680388 0.39204109 0.13738702 0.38359052
-		 0.14362998 0.38307369 0.15037771 0.3823365 0.15660965 0.38820106 0.15702558 0.3800782
-		 0.14458404 0.37413484 0.1511851 0.37339139 0.1577681 0.37206256 0.16364513 0.37787193
-		 0.16426292 0.37055868 0.15198158 0.36475116 0.15855606 0.36390072 0.16500387 0.36288965
-		 0.17063574 0.3690784 0.17155108 0.36203599 0.15926065 0.35554886 0.16575775 0.35490692
-		 0.17241265 0.35449147 0.17938247 0.35442007 0.17833413 0.36143196 0.16656174 0.34704185
-		 0.17339012 0.34700358 0.1806168 0.34736025 0.17470488 0.33977509 0.1820288 0.34048295
-		 0.1763425 0.33262908 0.18373527 0.33362627 0.17827085 0.32541418 0.18569712 0.3265785
-		 0.18034199 0.3180716 0.18778703 0.31932986 0.18232043 0.31044519 0.18975717 0.31172037
-		 0.19171935 0.30373931 0.17277688 0.3170718 0.17084898 0.32450455 0.16353506 0.32392704
-		 0.16911593 0.33188152 0.16206831 0.33154672 0.15518209 0.33168191 0.16090451 0.33938277
-		 0.15427417 0.33976185 0.14758641 0.34017199 0.15349209 0.34791911 0.14688183 0.34841603
-		 0.14026509 0.34876132 0.14618419 0.35680264 0.13963039 0.35719252 0.13307419 0.3573736
-		 0.13892841 0.36584842 0.13247913 0.36610055 0.12602009 0.3661108 0.12550625 0.37506533
-		 0.13183738 0.37500608 0.11908174 0.37489617 0.12492196 0.38346839 0.11850052 0.38317436
-		 0.112116 0.38302183 0.13118982 0.38370204 0.13815953 0.37463337 0.14541723 0.36540312
-		 0.15274626 0.35621744 0.16001759 0.34740126 0.16767405 0.33933008 0.17733303 0.3680321
-		 0.17640406 0.37434483 0.16994537 0.37591183 0.17640965 0.38064444 0.17025813 0.38271528
-		 0.16367082 0.3851186 0.17248195 0.39309782 0.16545169 0.39571041 0.1760736 0.40413058
-		 0.16977517 0.40606171 0.17374298 0.41327578 0.17954288 0.41195786 0.18255685 0.41961861
-		 0.17687315 0.42022645 0.10490988 0.49331468 0.11212908 0.49172282 0.10441183 0.49894321
-		 0.11228403 0.49745917 0.096698239 0.49934405 0.09751188 0.49379551 0.088978618 0.49948263
-		 0.089878269 0.49392712 0.081137784 0.49946302 0.082242489 0.49380422 0.073193796
-		 0.49892014 0.074807912 0.49309158 0.065432258 0.49733424 0.067784123 0.49144429 0.058070507
-		 0.49470305 0.06136461 0.48888826 0.050966516 0.49108809 0.055342715 0.48555768 0.049813192
-		 0.48139405 0.044244695 0.48637033 0.044994947 0.47636485 0.038600314 0.48039079 0.041413419
-		 0.470321 0.03453346 0.47337425 0.038753565 0.46373045 0.031675592 0.46565461 0.036887363
-		 0.45688045 0.029913457 0.45779586 0.035981245 0.44976676 0.029269427 0.44994438 0.036248107
-		 0.44263685 0.029852107 0.44225168 0.037681241 0.435866 0.031640261 0.43492627 0.039907228
-		 0.42950857 0.034150038 0.42795241 0.042515393 0.42326945 0.036930766 0.42119205 0.045416877
-		 0.41721284 0.039674792 0.41463315 0.048183855 0.41142273 0.042063579 0.4082619 0.050703857
-		 0.40517557 0.044371136 0.40187329 0.04714141 0.39553034 0.036610279 0.39813447 0.0391463
-		 0.39174104 0.042554129 0.38558102 0.046686534 0.37935209 0.05009675 0.37229627 0.052651741
-		 0.36565059 0.053982403 0.35856235 0.05458951 0.35098684 0.063691705 0.35452819 0.063550614
-		 0.34621888 0.054304019 0.34281337 0.07237538 0.34971964 0.071667962 0.34086657 0.063042559
-		 0.33790809 0.079425529 0.34358287 0.07847669 0.33414519 0.070616655 0.33209658 0.085800961
-		 0.33588499 0.085392207 0.32722223 0.077657707 0.3256532 0.092565149 0.32846427 0.091602571
-		 0.32020962 0.084205367 0.31904685 0.098723941 0.32118177 0.097687401 0.3130517 0.090066284
-		 0.31215411 0.105381 0.31387126 0.10453453 0.30593455 0.096571006 0.30518949 0.11241195
-		 0.30655688 0.11166635 0.2987321 0.1034388 0.29818606 0.11995264 0.29908216 0.11955103
-		 0.29148269 0.11081669 0.29108924 0.12832776 0.29185236 0.12850578 0.28472018 0.11927373
-		 0.284289 0.13757867 0.28492403 0.1289451 0.27776611 0.13822623 0.27781081 0.14746167
-		 0.27770209 0.13894795 0.27055651 0.14825293 0.27022016 0.15715122 0.26974487 0.14885846
-		 0.26250404 0.15774162 0.26174968 0.16624126 0.2609182 0.15818435 0.2535789 0.16685644
-		 0.25252467 0.17534664 0.25162232 0.1673037 0.24405968 0.17604826 0.24303365 0.18466468
-		 0.24234939 0.17639226 0.23442721 0.18516739 0.23368382 0.19372906 0.23338598 0.18537076
-		 0.22476614 0.19405352 0.22448927 0.18560851 0.21559536 0.19443977 0.21536291 0.18593445
-		 0.20629752 0.19503324 0.20610225 0.18637535 0.19692326 0.19579008 0.19675046 0.18690021
-		 0.18756145 0.19664815 0.18739271 0.1873626 0.17820376 0.19738488 0.17806661 0.18771477
-		 0.16877508 0.19793655 0.16862869 0.18794277 0.15925056 0.19830292 0.15911549 0.18805785
-		 0.14967442 0.198539 0.14956033 0.18807979 0.14009666 0.19860011 0.14005679 0.1880156
-		 0.1304853 0.19846572 0.13050151 0.18801196 0.12056369 0.19894741 0.11890489 0.17848805
-		 0.12114191 0.17826924 0.13085836 0.17881718 0.11154735 0.18802103 0.11102343 0.1792091
-		 0.10217273 0.18831755 0.10175592 0.17958866 0.092951775 0.18864702 0.092570662 0.17975715
-		 0.083811045 0.18867166 0.083302498 0.17950915 0.074775457 0.18838017 0.074020803
-		 0.17895396 0.065834045 0.18807831 0.064812124 0.1784182 0.05702281 0.18785645 0.055775762
-		 0.17766634 0.048280358 0.18737122 0.046928942 0.17686191 0.0395028 0.18719627 0.038054883
-		 0.17573097 0.030694604 0.18667926 0.029314101 0.16506976 0.032579243 0.16681236 0.041293919
-		 0.16822594 0.049844921 0.15914442 0.051813245 0.16924772 0.05841434 0.16016154 0.060140908
-		 0.15096755 0.062153995;
-	setAttr ".uvst[0].uvsp[750:999]" 0.16083157 0.068548203 0.15145412 0.070308924
-		 0.14170788 0.064275384 0.14195351 0.072150469 0.13236417 0.066082835 0.13244176 0.073839605
-		 0.12319335 0.067202866 0.12313564 0.075149119 0.11436721 0.067857802 0.11417284 0.076127291
-		 0.10570614 0.06827563 0.10546337 0.07693398 0.1061375 0.059648633 0.097636849 0.068738639
-		 0.097397707 0.077720582 0.090091504 0.069508493 0.0898652 0.078686595 0.08278393
-		 0.070751071 0.082515143 0.079930365 0.075114071 0.072495401 0.074848242 0.081471741
-		 0.06665352 0.074555516 0.066474706 0.083253145 0.057469871 0.076634169 0.057423972
-		 0.08511591 0.057505887 0.068304956 0.066154115 0.09199357 0.057208348 0.093599141
-		 0.065740131 0.10063958 0.056841742 0.10199028 0.065258443 0.10917032 0.056389138
-		 0.11034924 0.064716324 0.11765283 0.055837698 0.11865473 0.06419839 0.12606341 0.055305339
-		 0.12685412 0.063749768 0.13441896 0.054801956 0.13505113 0.063455865 0.14272118 0.054381385
-		 0.14309847 0.063226953 0.15097225 0.054114867 0.15108997 0.063003711 0.15917337 0.053815063
-		 0.15906429 0.05351685 0.16698039 0.062839329 0.16731262 0.053242717 0.17484343 0.062679827
-		 0.17535156 0.05300517 0.18259656 0.062582582 0.18326306 0.052902013 0.19018596 0.062597685
-		 0.1910193 0.05292803 0.19759464 0.062604733 0.19859588 0.043311425 0.19693333 0.043363117
-		 0.20423543 0.052914169 0.20494175 0.043426849 0.21157193 0.052518368 0.21265614 0.043447636
-		 0.21905327 0.052228671 0.22028852 0.043417647 0.22665519 0.052378748 0.22747767 0.043384701
-		 0.23440361 0.052348413 0.23496479 0.043421395 0.24227279 0.052172098 0.24279547 0.043531477
-		 0.25035179 0.052227199 0.2508539 0.043858211 0.25858384 0.052549042 0.25916392 0.044239014
-		 0.26687479 0.052772049 0.26755142 0.044528481 0.27524853 0.052954499 0.27593017 0.045152064
-		 0.28338885 0.053441413 0.28414136 0.046334356 0.29124409 0.054556906 0.29205787 0.047750905
-		 0.29881644 0.056108985 0.29967487 0.049325936 0.30607224 0.057939176 0.30705595 0.051080119
-		 0.31316 0.059798326 0.31443906 0.052553471 0.32035649 0.061212603 0.32202774 0.053489242
-		 0.32769072 0.062236879 0.32982445 0.054016031 0.33519626 0.069571711 0.32388067 0.068155155
-		 0.31602788 0.076330453 0.31760424 0.074519686 0.30979431 0.066340081 0.30839103 0.08243607
-		 0.31109917 0.080504663 0.30331922 0.07252989 0.30211377 0.08846695 0.30431581 0.086884983
-		 0.29667902 0.078714244 0.29563248 0.095203303 0.29752296 0.093701087 0.28993368 0.085281551
-		 0.28906369 0.10218789 0.29057044 0.10117396 0.28294826 0.092486314 0.28215647 0.11012757
-		 0.28368682 0.11031456 0.2766242 0.101297 0.27548492 0.11956115 0.27748668 0.12040876
-		 0.27027941 0.11132611 0.269256 0.12961674 0.27065521 0.12140372 0.26279116 0.13046445
-		 0.26319623 0.13965391 0.26302683 0.13131432 0.255647 0.14026758 0.25536448 0.14927176
-		 0.25460684 0.14070669 0.24740505 0.14952271 0.24647164 0.15841872 0.24528074 0.14970334
-		 0.23815799 0.1585281 0.23687798 0.16746081 0.23555076 0.15864058 0.22821605 0.16755977
-		 0.22678506 0.17651938 0.22556865 0.16765611 0.21774012 0.17664981 0.21643925 0.16774368
-		 0.20847702 0.17680749 0.20715272 0.16783707 0.19907701 0.17702425 0.19775993 0.16793771
-		 0.18958396 0.17728111 0.18837065 0.16806588 0.18002284 0.17756774 0.17893445 0.16822447
-		 0.17040998 0.17781436 0.16944045 0.16839033 0.16073442 0.1779941 0.15986204 0.16853632
-		 0.1509918 0.17810361 0.15021712 0.16869912 0.1412127 0.17817587 0.14053714 0.16891314
-		 0.13145131 0.159748 0.13219482 0.15955818 0.14199024 0.15999725 0.12251294 0.16919728
-		 0.12176126 0.16031854 0.1130175 0.16956602 0.11220866 0.16066174 0.10373724 0.16996695
-		 0.10285288 0.16096756 0.094673276 0.17031153 0.093689561 0.1611657 0.085802019 0.17051353
-		 0.084681332 0.16115536 0.077090263 0.17046477 0.075787008 0.17004658 0.067022204
-		 0.1516861 0.078623772 0.15168291 0.087138057 0.14206132 0.080273509 0.14205486 0.08861959
-		 0.13247129 0.081877887 0.13245562 0.09014982 0.12309282 0.083286226 0.12307657 0.09161514
-		 0.11404752 0.084491193 0.11400355 0.09297359 0.10536942 0.085579395 0.10532182 0.094242573
-		 0.097213209 0.086648285 0.09710937 0.095487535 0.089600272 0.087772429 0.089354202
-		 0.096750319 0.082168981 0.089017212 0.081800669 0.098011136 0.074486747 0.090421021
-		 0.074056059 0.099300563 0.081432141 0.10686135 0.073578812 0.10804623 0.081079617
-		 0.11562091 0.073086448 0.11666131 0.08087559 0.12438095 0.072661333 0.12525296 0.080827191
-		 0.1331408 0.072383225 0.13382018 0.080818899 0.14189345 0.072242014 0.14236927 0.080897398
-		 0.15063781 0.072126023 0.15087456 0.072093636 0.15933329 0.081116095 0.15934008 0.072112389
-		 0.16765225 0.081355117 0.16788566 0.072125904 0.17585802 0.081599712 0.17628372 0.072206676
-		 0.18395996 0.081807606 0.18460792 0.072286315 0.19191003 0.081903368 0.19277436 0.07227575
-		 0.19968861 0.081880428 0.20078087 0.072023436 0.2074371 0.081730813 0.20860398 0.062241193
-		 0.20634651 0.061244871 0.21465278 0.071223877 0.21553445 0.060854975 0.222247 0.070855342
-		 0.22305596 0.061218403 0.22900367 0.070922367 0.23001677 0.061402101 0.23599958 0.070516683
-		 0.23743421 0.060980625 0.24375963 0.069836639 0.24516487 0.060974039 0.25180614 0.069500141
-		 0.2531029 0.061093774 0.2600956 0.069346771 0.26130515 0.06111116 0.26851672 0.069128424
-		 0.26972818 0.061133083 0.27694696 0.068943128 0.27822733 0.061543763 0.28521484 0.069413461
-		 0.28648376 0.062713452 0.29317015 0.070750706 0.29441404 0.064396515 0.30083823 0.07717704
-		 0.28781962 0.076499954 0.27966022 0.084271826 0.28104401 0.084288411 0.27268159 0.07669206
-		 0.27117455 0.092509605 0.27414715 0.093588628 0.26626265 0.085100122 0.26451993 0.10233853
-		 0.26789498 0.10364386 0.26025188 0.094897822 0.25845081 0.11248965 0.26174939 0.11371795
-		 0.25417072 0.10497316 0.25257587 0.12245866 0.25526404 0.11485516 0.24643052 0.12345078
-		 0.24747205;
-	setAttr ".uvst[0].uvsp[1000:1173]" 0.13203868 0.24781597 0.12423488 0.23939562
-		 0.13262057 0.23959976 0.14105864 0.23915434 0.13305841 0.23117489 0.1413748 0.23064762
-		 0.1498867 0.22959507 0.14163609 0.22176778 0.15006858 0.22065443 0.15875305 0.21922755
-		 0.15018435 0.21142989 0.15884939 0.21000129 0.15022899 0.2019639 0.15888722 0.20056701
-		 0.1502099 0.19232017 0.15891142 0.19097686 0.15021537 0.18251258 0.15895732 0.18129122
-		 0.15027545 0.17261785 0.15905832 0.17152262 0.1503827 0.16267979 0.15921202 0.1617074
-		 0.1505121 0.15274996 0.15938447 0.15185052 0.1506207 0.14286959 0.14182535 0.14384222
-		 0.14183399 0.153687 0.14179981 0.13411522 0.15073238 0.13308156 0.14179036 0.12454385
-		 0.15087406 0.12344176 0.14182559 0.11518133 0.15106899 0.11400586 0.14189976 0.10607278
-		 0.15130939 0.10481346 0.14199248 0.097221911 0.15152977 0.095863879 0.13244073 0.098671854
-		 0.13248049 0.10745591 0.12309826 0.10015744 0.12319902 0.10891593 0.11403651 0.10159665
-		 0.11416546 0.11038977 0.10534113 0.10298228 0.10544883 0.11182761 0.097073697 0.10431683
-		 0.097130165 0.11319637 0.089144029 0.10561317 0.089025766 0.11446303 0.09725263 0.12214017
-		 0.089055538 0.12334621 0.09745644 0.13115329 0.089132331 0.13225865 0.097791009 0.14021802
-		 0.089287855 0.14118767 0.098306552 0.14932692 0.089597657 0.15012783 0.098916844
-		 0.15845704 0.090055145 0.15906191 0.090542406 0.16788417 0.099503048 0.1675716 0.090936273
-		 0.17656803 0.099963836 0.17658406 0.091184385 0.18512571 0.10029476 0.18548489 0.091286182
-		 0.19354737 0.10042155 0.19423044 0.091255397 0.20182931 0.10038815 0.20282561 0.091072485
-		 0.20991176 0.10020002 0.21120536 0.090718269 0.21776986 0.0998208 0.21935034 0.081430435
-		 0.21623111 0.080965221 0.22382152 0.090180002 0.22548598 0.080350496 0.23143768 0.089447245
-		 0.23320049 0.079586841 0.23910987 0.088541582 0.24093634 0.078679137 0.2468667 0.087467663
-		 0.24871671 0.077803008 0.25474453 0.086251065 0.25656009 0.077189431 0.26283562 0.096223138
-		 0.2506721 0.09742213 0.24288857 0.10619238 0.24481791 0.10723289 0.23695481 0.098434471
-		 0.2350952 0.11581331 0.2384885 0.11657888 0.23030829 0.10805018 0.22895932 0.12484687
-		 0.23105687 0.12528358 0.22242725 0.11708035 0.22190911 0.13341343 0.22238088 0.12554486
-		 0.21347696 0.1336295 0.21327573 0.14179628 0.21256083 0.13369994 0.20387512 0.14184785
-		 0.20310181 0.13366552 0.19424725 0.14182672 0.19343734 0.13359803 0.18440479 0.14179628
-		 0.18356687 0.13350216 0.17445046 0.14178583 0.17359924 0.13339002 0.16450441 0.14181206
-		 0.16361213 0.13326256 0.15464413 0.12473646 0.15562248 0.12503137 0.16535485 0.12441847
-		 0.14599562 0.13310385 0.14488822 0.12408368 0.13648432 0.13292298 0.1352607 0.12374137
-		 0.12710917 0.13274565 0.12578166 0.12342067 0.117908 0.13259229 0.11650568 0.11440982
-		 0.11935741 0.11479767 0.12849039 0.10564832 0.12079334 0.10598005 0.12987065 0.11527311
-		 0.13777208 0.10648355 0.13904846 0.11574741 0.14715338 0.10704999 0.14830863 0.1162049
-		 0.15662688 0.10761393 0.15760398 0.11664455 0.16618258 0.10817139 0.16696644 0.11705148
-		 0.17580211 0.10866307 0.17631221 0.11736719 0.18541491 0.10900242 0.18558025 0.10916965
-		 0.1947183 0.11752658 0.19487751 0.10915771 0.20364493 0.11752727 0.20415479 0.10897651
-		 0.21235794 0.11737391 0.21314704 0.10862003 0.22081834 0.099243008 0.22725314 0.12565188
-		 0.20423806 0.12561747 0.19472849 0.12550262 0.18501103 0.12529369 0.17517424 0.034633543
-		 0.40471786 0.032794721 0.41167337 0.030432293 0.41887105 0.02772825 0.42621684 0.025078172
-		 0.43375576 0.023033043 0.44164574 0.022210652 0.4500041 0.022621449 0.45870042 0.024214314
-		 0.46763206 0.027223274 0.47658014 0.031874519 0.48480278 0.038441945 0.49186689 0.046554636
-		 0.49714863 0.054905564 0.5009743 0.063290223 0.50361872 0.071781911 0.50501698 0.08026462
-		 0.50517148 0.088402636 0.50490487 0.096338451 0.50462788 0.10442774 0.50419754 0.11282514
-		 0.5027343 0.18778917 0.41879451 0.18511479 0.41081667 0.18219729 0.40282845 0.17878626
-		 0.39130545;
+	setAttr ".uvst[0].uvsp[0:249]" -type "float2" 0.28059486 0.078772523 0.35801876
+		 0.078333147 0.37702206 0.031447712 0.29199073 0.05099915 0.3177318 0.038685232 0.34071091
+		 0.019560287 0.4144986 0.035802573 0.33305946 0.72533047 0.35361508 0.7456032 0.32293707
+		 0.74686068 0.38028324 0.73157942 0.3801997 0.7455883 0.34007636 0.70811743 0.37588495
+		 0.71287501 0.65556926 0.73862016 0.63435638 0.75688022 0.62394786 0.73734587 0.61741769
+		 0.75390762 0.67334408 0.76757485 0.69780672 0.75435877 0.69435084 0.774589 0.71341646
+		 0.7685225 0.71129596 0.7824477 0.7313416 0.77976942 0.72137636 0.79074132 0.74442512
+		 0.79075587 0.48831841 0.90365863 0.48784396 0.91359448 0.46337786 0.90717703 0.433667
+		 0.90850276 0.36199194 0.91828698 0.39556292 0.90990692 0.36390942 0.90922898 0.33767262
+		 0.90776014 0.31602836 0.9039399 0.26693606 0.91910994 0.29571488 0.89826471 0.22170435
+		 0.92324561 0.25705731 0.88743395 0.23648985 0.87298405 0.16857801 0.87181324 0.22715074
+		 0.86305779 0.21756208 0.85299402 0.20960125 0.84296495 0.15767926 0.83215725 0.20916341
+		 0.83279902 0.20960125 0.82184535 0.17359644 0.8074761 0.21310455 0.81340212 0.21980865
+		 0.80412155 0.25278261 0.77041221 0.25316957 0.7553547 0.26525533 0.75972736 0.28820577
+		 0.75204343 0.26931703 0.74354261 0.24590603 0.73778397 0.22056177 0.76173007 0.26513329
+		 0.72595596 0.24176921 0.71996844 0.25649592 0.70735675 0.26752067 0.69451195 0.27420598
+		 0.68098468 0.34462881 0.69292802 0.40528896 0.69947445 0.31392264 0.6728937 0.40570506
+		 0.68332946 0.37354058 0.64890438 0.43476215 0.6520319 0.46327904 0.6695205 0.40398481
+		 0.63368595 0.43442214 0.63547689 0.49357849 0.6380676 0.58480495 0.6244601 0.46092132
+		 0.60538852 0.5559026 0.60846311 0.49145252 0.59140307 0.62161678 0.59352708 0.48574862
+		 0.56161636 0.64145827 0.52207994 0.47986835 0.52005351 0.70765924 0.55087918 0.68912143
+		 0.46112779 0.80130178 0.56876051 0.82116205 0.52158958 0.95407933 0.47746679 0.94829947
+		 0.4943237 0.8427214 0.43876565 0.91100085 0.45557797 0.95789063 0.46432298 0.9133631
+		 0.43988565 0.91634148 0.42370319 0.91980976 0.40761173 0.85168684 0.36989087 0.9254083
+		 0.39129764 0.93990773 0.35705364 0.94779891 0.33869809 0.86364466 0.28117344 0.9525395
+		 0.32049313 0.956792 0.30280709 0.9619379 0.28541622 0.91334093 0.2280926 0.9675681
+		 0.26777849 0.97305512 0.249787 0.97713345 0.23151067 0.97822255 0.21101852 0.91149151
+		 0.20382795 0.8878597 0.205625 0.81789148 0.20872404 0.8905322 0.19248344 0.89785254
+		 0.13953327 0.86005688 0.10242546 0.90244997 0.11928944 0.906358 0.097851746 0.89886612
+		 0.079776324 0.8941496 0.063576959 0.84443367 0.018135486 0.88233817 0.036122721 0.88718116
+		 0.014722798 0.81205475 0.05511051 0.75151467 0.019115645 0.76442975 0.057705857 0.69639325
+		 0.02158941 0.66867942 0.050505985 0.65396065 0.030360427 0.61594057 0.040769264 0.57233167
+		 0.072639316 0.56652707 0.054504953 0.61168361 0.092073768 0.73970264 0.12600175 0.5746035
+		 0.095937818 0.53836936 0.097134471 0.48640934 0.044326056 0.5220806 0.047487851 0.45046434
+		 0.040326081 0.46169811 0.11213943 0.42287746 0.16289878 0.3601101 0.13301201 0.28970608
+		 0.10821498 0.24811803 0.09872064 0.24557941 0.084968358 0.24331255 0.066706367 0.26651105
+		 0.063347913 0.20696874 0.08601699 0.20947969 0.063427359 0.16555014 0.085712306 0.16610856
+		 0.06198138 0.1630802 0.10266918 0.20748319 0.13206446 0.16248125 0.11900347 0.16200438
+		 0.13503362 0.16156849 0.15073715 0.24979427 0.16001791 0.16083562 0.18204075 0.24726158
+		 0.19174173 0.15887123 0.21316473 0.23838851 0.25389612 0.15447596 0.25723216 0.23655903
+		 0.26902512 0.15347424 0.27178642 0.1531802 0.28615749 0.1920414 0.31368759 0.15271716
+		 0.30039519 0.15169172 0.31396973 0.15059118 0.32784975 0.14911307 0.34213442 0.18840469
+		 0.37023467 0.10562434 0.35680342 0.10613384 0.34322193 0.14710024 0.36981454 0.10595099
+		 0.37004012 0.10738117 0.38381144 0.11025534 0.41162989 0.15018347 0.44033971 0.11121603
+		 0.42587039 0.11161039 0.44070187 0.11554905 0.4717418 0.18936193 0.47066137 0.11882401
+		 0.48734078 0.12409844 0.51762456 0.20771644 0.56177491 0.13113463 0.5474022 0.13588475
+		 0.56140286 0.13962817 0.57486963 0.18238701 0.58764881 0.14222018 0.58768141 0.14826603
+		 0.61274022 0.19423805 0.62693119 0.15185629 0.62608653 0.15434352 0.63949478 0.1949403
+		 0.65376991 0.15515447 0.65227294 0.19078371 0.66690159 0.15493159 0.66422302 0.18359083
+		 0.68016511 0.14955734 0.67629755 0.17045838 0.69256508 0.13868727 0.68812424 0.15366945
+		 0.70473778 0.11966708 0.69868529 0.10431524 0.70996028 0.18511046 0.72489232 0.13012896
+		 0.72876924 0.091802977 0.72115374 0.081464641 0.73303986 0.12027296 0.74056679 0.074633524
+		 0.74663067 0.11270599 0.75299019 0.070833243 0.76150727 0.14265704 0.77394593 0.10165405
+		 0.78273982 0.068586193 0.77834696 0.091091856 0.79778701 0.06088037 0.7944715 0.07931938
+		 0.81296164 0.049820025 0.81075341 0.069453977 0.82873642 0.042319294 0.82741976 0.037207447
+		 0.84489411 0.065073028 0.8457287 0.033984374 0.86392403 0.1205492 0.9488399 0.1841982
+		 0.94734848 0.16952834 0.96133965 0.21834783 0.96780789 0.30753776 0.96114844 0.2635425
+		 0.97168279 0.30587831 0.97208464 0.34642464 0.97026807 0.34728354 0.96007675 0.38633302
+		 0.96794403 0.38430291 0.95881367 0.42252859 0.96680635 0.41984957 0.95796102 0.46183747
+		 0.96536124 0.45687583 0.95704943 0.49543667 0.9542973 0.50091958 0.96233481 0.85666579
+		 0.78291595 0.83795351 0.78511542 0.8496775 0.76869845 0.82776684 0.77026653 0.84173197
+		 0.75402462 0.81711966 0.75533485 0.82979983 0.73231453 0.80325621 0.73341936 0.82232934
+		 0.71242446 0.79485118 0.71329308 0.82547581 0.70176536 0.7961356 0.70212775 0.83039886
+		 0.69133067;
+	setAttr ".uvst[0].uvsp[250:499]" 0.80058861 0.69125825 0.80573112 0.67954248
+		 0.83523494 0.68031502 0.84183776 0.66856712 0.8174147 0.65422577 0.84936422 0.656232
+		 0.85673988 0.64420766 0.82434756 0.64184821 0.86449814 0.63224334 0.83195162 0.6294713
+		 0.88889354 0.59240067 0.82544369 0.5860343 0.89823657 0.5777784 0.842242 0.55552393
+		 0.90914619 0.56245708 0.92034638 0.54630226 0.74319309 0.61006856 0.64909297 0.6088087
+		 0.64200085 0.63952333 0.61252129 0.64006948 0.60739219 0.6715219 0.52152461 0.67120278
+		 0.48997587 0.70420754 0.43312439 0.70138413 0.43340415 0.71821326 0.4057031 0.7158888
+		 0.40548566 0.7330392 0.43127665 0.73334229 0.40522125 0.74520934 0.4296928 0.74523264
+		 0.45769081 0.74518353 0.51293373 0.73288709 0.48624524 0.74450445 0.51245683 0.74307889
+		 0.53449005 0.74478149 0.5614928 0.74787647 0.59066451 0.75061786 0.59763354 0.72115016
+		 0.62479043 0.72017854 0.65414304 0.71879262 0.681252 0.72981799 0.62894058 0.70337349
+		 0.7145437 0.69665033 0.71185631 0.71039921 0.68971884 0.68413335 0.71776682 0.68223256
+		 0.7757535 0.67949206 0.74999499 0.66644394 0.72454357 0.65243864 0.73565429 0.62393725
+		 0.80778247 0.6139676 0.69607651 0.65311438 0.63893598 0.65502214 0.57349259 0.70501143
+		 0.54341054 0.72092056 0.77139866 0.69190037 0.74062288 0.71950471 0.75029647 0.73902392
+		 0.76592016 0.75976551 0.79412234 0.78888297 0.48843551 0.93522322 0.45419148 0.93801326
+		 0.45635799 0.92743158 0.38705698 0.93902737 0.32541442 0.92701221 0.25260672 0.93004173
+		 0.19246443 0.9143762 0.16791137 0.9031347 0.24546966 0.88174284 0.15022054 0.8899436
+		 0.127322 0.84589541 0.10019374 0.83029401 0.13763514 0.8176614 0.14855267 0.80455053
+		 0.16064884 0.79184103 0.19756341 0.78436017 0.17258535 0.77951032 0.22653301 0.7932207
+		 0.18297657 0.76753235 0.2404018 0.7825529 0.19301444 0.75552177 0.20506513 0.74359703
+		 0.20308642 0.71318191 0.21792087 0.69991702 0.22903506 0.68742311 0.23482345 0.67409724
+		 0.23746437 0.65985525 0.27705893 0.66651297 0.27644518 0.65089148 0.23622248 0.64448917
+		 0.31175563 0.64082915 0.27423513 0.6352672 0.34137359 0.62819296 0.30718246 0.62434155
+		 0.42944914 0.60382175 0.40759972 0.5450753 0.44010672 0.53194273 0.80739701 0.40531927
+		 0.81655926 0.31729716 0.77642298 0.22774678 0.81814069 0.1218468 0.77611917 0.10720288
+		 0.89324683 0.17581387 0.57578415 0.12423573 0.57618195 0.16948166 0.35743508 0.16735236
+		 0.28916496 0.15651591 0.28596956 0.18920241 0.27603301 0.26831582 0.23409553 0.29904088
+		 0.27406615 0.29924592 0.23057249 0.34328154 0.31330195 0.38998175 0.30165845 0.49125367
+		 0.1219596 0.50239843 0.26592892 0.52066028 0.24407409 0.56338876 0.26627481 0.60541219
+		 0.22860759 0.60227019 0.27073044 0.62006998 0.23496974 0.63016897 0.30263695 0.60889566
+		 0.35019529 0.57024014 0.33277479 0.52576125 0.49467307 0.47784096 0.72968501 0.39193681
+		 0.69190371 0.32246253 0.73935622 0.19336341 0.65915453 0.18022409 0.45814991 0.17717604
+		 0.3558329 0.18426093 0.31486702 0.25158194 0.3515622 0.26675969 0.31360731 0.29954657
+		 0.31444547 0.36079085 0.26709914 0.44367921 0.37018552 0.49729747 0.42378625 0.4566305
+		 0.65349609 0.37969214 0.54612017 0.40133667 0.6534369 0.34312364 0.65472764 0.2871699
+		 0.5368799 0.22166704 0.45823392 0.19360669 0.4253909 0.26360989 0.3897498 0.28224033
+		 0.43028826 0.29789925 0.39709491 0.36386904 0.47404784 0.39923292 0.58144498 0.36518481
+		 0.54388642 0.3108671 0.51054728 0.34858003 0.13238047 0.78747755 0.12061789 0.80128765
+		 0.10909005 0.8154608 0.096616335 0.8460077 0.035535127 0.88562852 0.049277414 0.90846121
+		 0.076795585 0.93217307 0.3491511 0.94972235 0.38455147 0.94922113 0.41907227 0.94870043
+		 0.45426068 0.94789135 0.31321746 0.068910629 0.32254121 0.085237525 0.35401487 0.056666419
+		 0.39973336 0.059199348 0.39444804 0.077147476 0.29609987 0.73342764 0.54912585 0.070764944
+		 0.59306526 0.068307653 0.57371444 0.082712546 0.5418129 0.083404832 0.60616219 0.078693181
+		 0.45989832 0.91670376 0.42909333 0.9178772 0.39486662 0.9184109 0.33221242 0.91675538
+		 0.30523491 0.91355819 0.28109246 0.90877426 0.25874743 0.90309691 0.27536586 0.89262038
+		 0.23846315 0.89628822 0.22153978 0.88827664 0.20834948 0.87837148 0.19834374 0.86774111
+		 0.19003451 0.85663629 0.18446012 0.84493703 0.1835088 0.83237076 0.1869528 0.82057464
+		 0.19450641 0.81023806 0.2035559 0.79951447 0.21438447 0.78878301 0.22520909 0.77842516
+		 0.24092713 0.76695293 0.23220229 0.74987268 0.22238386 0.73201758 0.28957957 0.714809
+		 0.3033708 0.70138526 0.3109175 0.6874963 0.37670189 0.69686645 0.34589687 0.67794347
+		 0.3755613 0.68121517 0.37415779 0.66519564 0.34621713 0.66234618 0.40474588 0.66706264
+		 0.43481353 0.66844308 0.43398529 0.68486071 0.40376636 0.65063804 0.46362346 0.6530906
+		 0.46378607 0.63683385 0.49325481 0.65399265 0.46282491 0.62101614 0.43305969 0.61940074
+		 0.49359927 0.62238169 0.52433848 0.62349534 0.52367187 0.63916993 0.49299237 0.60678262
+		 0.52460188 0.60785967 0.55469918 0.62419748 0.52423918 0.59237355 0.55686623 0.5928368
+		 0.58930749 0.59315866 0.58697939 0.60870057 0.5232538 0.57713765 0.55748093 0.5775525
+		 0.59154022 0.5779922 0.62558109 0.57850724 0.55785018 0.56279439 0.59373778 0.56333184
+		 0.62964779 0.56390601 0.66525024 0.56459033 0.65930974 0.57907712 0.59599978 0.54925996
+		 0.6337164 0.54974049 0.6710915 0.55025792 0.70021832 0.56531924 0.63768715 0.53589886
+		 0.67623997 0.53605855 0.71304238 0.53628087 0.74761111 0.53631449 0.74200064 0.55142695
+		 0.71682739 0.52134103 0.68036294 0.52175844 0.751656 0.52088499 0.78619754 0.52085674
+		 0.78133231 0.53660798 0.75521362 0.50512218 0.72005385 0.50609267 0.79041046 0.50472659;
+	setAttr ".uvst[0].uvsp[500:749]" 0.82603174 0.50522077 0.79479682 0.48835546
+		 0.75902432 0.48913649 0.83095479 0.48851815 0.86789316 0.4896673 0.86297256 0.50659639
+		 0.83613986 0.47172937 0.79934436 0.47199059 0.87286019 0.47248229 0.90657496 0.49162897
+		 0.91019827 0.47448775 0.87694508 0.45512402 0.84037054 0.45507729 0.87896335 0.4390237
+		 0.88090551 0.42247495 0.88334978 0.40561199 0.88716233 0.38855571 0.93212628 0.37451568
+		 0.8922683 0.37123913 0.89789665 0.3537268 0.90296447 0.33603135 0.90654337 0.31813556
+		 0.90933496 0.30017287 0.91195464 0.28229409 0.91400653 0.26439729 0.91446948 0.24653423
+		 0.85702604 0.19133553 0.85756171 0.20763306 0.85800356 0.17432094 0.89545882 0.15817973
+		 0.85851896 0.15664074 0.8586114 0.13853933 0.85938478 0.12032932 0.85809499 0.085021473
+		 0.85663658 0.068369508 0.85386622 0.052589234 0.88771594 0.048771348 0.84908056 0.037757069
+		 0.80146146 0.018627975 0.80712771 0.039194643 0.75764251 0.040947434 0.7088359 0.044156402
+		 0.63224667 0.058405425 0.64259642 0.072082177 0.67882758 0.06616132 0.68640238 0.081818447
+		 0.64896595 0.086813934 0.65348876 0.1018022 0.61468828 0.10634744 0.57528794 0.10988339
+		 0.53662944 0.11157567 0.50173002 0.096926942 0.49912226 0.11209136 0.50565493 0.08230713
+		 0.46848974 0.08054705 0.46434054 0.09614221 0.47561538 0.065414913 0.512398 0.068424754
+		 0.4379822 0.062120441 0.43124256 0.078647241 0.42776448 0.095353894 0.3925049 0.095271751
+		 0.42597896 0.11228567 0.39236802 0.11319837 0.3601788 0.09727522 0.36070511 0.11546101
+		 0.32624757 0.10223709 0.32708082 0.11930882 0.29015088 0.12399795 0.28702864 0.092975378
+		 0.2497147 0.11324935 0.20669498 0.1014165 0.20731269 0.11665644 0.20728995 0.14754353
+		 0.20705721 0.16310933 0.16120577 0.1663592 0.20640685 0.17869642 0.20519511 0.19439939
+		 0.15995103 0.19776848 0.20360829 0.20995611 0.20152777 0.22521891 0.15731703 0.22811635
+		 0.19946405 0.24028404 0.15597679 0.24265549 0.19754711 0.25515386 0.19588616 0.27007958
+		 0.1948805 0.28472102 0.19356793 0.299292 0.19060184 0.32806781 0.18911484 0.34249511
+		 0.14722133 0.35641918 0.18834637 0.35649136 0.14769131 0.38339728 0.10884494 0.39765885
+		 0.1485393 0.39729041 0.14938143 0.41134906 0.14986721 0.42567462 0.11327283 0.45613152
+		 0.15092871 0.455347 0.15244931 0.47071615 0.15429164 0.4861652 0.15615718 0.50164169
+		 0.15838447 0.51713955 0.12693208 0.53270137 0.16169798 0.53227085 0.16622421 0.54693884
+		 0.17149962 0.5611456 0.17718917 0.57471859 0.14488928 0.60011131 0.18749343 0.60038573
+		 0.19146024 0.61343575 0.195816 0.64063573 0.14080235 0.71677315 0.10832604 0.76754671
+		 0.065558814 0.86372197 0.071465306 0.88283783 0.085044011 0.90266079 0.10874659 0.92106736
+		 0.14314231 0.93630278 0.22670648 0.95459908 0.26789328 0.95935458 0.81107378 0.66689599
+		 0.87291509 0.61977684 0.84032947 0.61663455 0.88107359 0.60651904 0.84900844 0.60322225
+		 0.85747176 0.58903599 0.86632115 0.57411325 0.87592214 0.55855465 0.88539916 0.54245317
+		 0.9314003 0.52938861 0.89419574 0.52589053 0.94060397 0.51174313 0.90127683 0.50883842
+		 0.85724103 0.52325767 0.85010797 0.53954846 0.81534505 0.537637 0.80867451 0.55339575
+		 0.77537388 0.55210119 0.76839554 0.56716841 0.73475736 0.56614423 0.76017129 0.58182144
+		 0.72659296 0.58053917 0.69274724 0.57965839 0.71866268 0.59477067 0.68593985 0.59406269
+		 0.65378326 0.59378636 0.67995626 0.60866708 0.61807495 0.60884905 0.64532375 0.62409842
+		 0.61506778 0.62440586 0.58302546 0.64023793 0.55346274 0.6399309 0.58118898 0.65590167
+		 0.5520519 0.65564442 0.52273142 0.6549651 0.55026346 0.67175364 0.4925501 0.67035651
+		 0.51996249 0.68787605 0.49161217 0.6870476 0.46287876 0.6860373 0.46192101 0.70308089
+		 0.46042758 0.719419 0.45847064 0.73328501 0.48609558 0.73304218 0.54015887 0.73378456
+		 0.5671255 0.73545879 0.59509689 0.73703724 0.68306124 0.71454704 0.65765518 0.70197582
+		 0.68629122 0.69947761 0.66111988 0.68573219 0.74624717 0.68062764 0.74226546 0.69386739
+		 0.72104621 0.667225 0.69278383 0.66843188 0.78031373 0.66630971 0.75424701 0.65236676
+		 0.78568304 0.65303725 0.79182529 0.64010793 0.75996625 0.63877714 0.7992484 0.62721741
+		 0.7670899 0.62534267 0.77547818 0.61177868 0.81687355 0.60034013 0.78448766 0.5979746
+		 0.79309386 0.58363694 0.83397919 0.5710299 0.7515794 0.59609497 0.7113775 0.60898286
+		 0.70499712 0.62330782 0.67504209 0.62356198 0.6999346 0.63803959 0.67109263 0.63875228
+		 0.66769063 0.6540879 0.61015314 0.6556713 0.63590121 0.67078894 0.57887274 0.67186236
+		 0.60433859 0.68779504 0.57628423 0.68826902 0.54818738 0.68828833 0.5459522 0.70512283
+		 0.51800561 0.70480478 0.5154773 0.72036779 0.4877046 0.72008103 0.57067573 0.72135985
+		 0.60099393 0.70431072 0.63256496 0.68695784 0.66444623 0.66968882 0.7293821 0.63794053
+		 0.76735765 0.70376825 0.7392624 0.70671427 0.76738197 0.71561158 0.71196806 0.72402298
+		 0.71971488 0.74393559 0.73852199 0.76339602 0.75578195 0.77695847 0.78101152 0.77448076
+		 0.76939821 0.79002571 0.4877615 0.92443889 0.42063734 0.93876684 0.42417669 0.92833555
+		 0.39097047 0.92858297 0.35294935 0.93899047 0.35775483 0.92835194 0.31839302 0.93796986
+		 0.28463033 0.93498838 0.29486093 0.92391527 0.24074081 0.91284841 0.21668738 0.90502083
+		 0.19572802 0.89556593 0.18014838 0.88420349 0.13778883 0.87543064 0.16046003 0.85893524
+		 0.13012354 0.8606562 0.15651841 0.8455615 0.12985666 0.83143318 0.1639134 0.81942809
+		 0.18494196 0.79574656 0.20959976 0.77347475 0.15925471 0.74849278 0.1702864 0.73647314
+		 0.3148329 0.65747291 0.34550104 0.64593577 0.37323418 0.63146377 0.37145609 0.61517781
+		 0.33781102 0.61222804 0.4026584 0.61751282 0.39847118 0.6019941 0.36629334 0.5998081;
+	setAttr ".uvst[0].uvsp[750:999]" 0.4249402 0.58853722 0.39178833 0.58684975
+		 0.45840734 0.590078 0.45472521 0.57515693 0.42008388 0.57375622 0.48899201 0.57632691
+		 0.4499588 0.56058979 0.52179396 0.56227446 0.52004701 0.54798746 0.48205259 0.54724777
+		 0.55822575 0.54868245 0.55900013 0.53527397 0.51884073 0.53446335 0.59846717 0.53565717
+		 0.56091118 0.52220029 0.60128409 0.52228433 0.60442358 0.50864625 0.64490026 0.5080139
+		 0.68360782 0.50712037 0.64753431 0.49350759 0.68617606 0.49208942 0.72314948 0.49052623
+		 0.68810195 0.47672832 0.72582549 0.47474638 0.7627579 0.47304997 0.76580995 0.45690325
+		 0.7277711 0.4588322 0.80329138 0.45561683 0.80547816 0.4393256 0.76730633 0.44072315
+		 0.84413278 0.42203984 0.80636281 0.42256033 0.84581298 0.40488225 0.84839457 0.38747224
+		 0.80881488 0.38783932 0.81073278 0.37021571 0.81301594 0.35261554 0.85541946 0.35229829
+		 0.8150273 0.33502308 0.85862422 0.33476523 0.86102396 0.31702194 0.81755108 0.29939106
+		 0.86261773 0.29913712 0.8180517 0.2813879 0.81814706 0.26338172 0.8639105 0.26330677
+		 0.81786782 0.24531236 0.86332589 0.24534284 0.81785202 0.22665973 0.86542124 0.22354119
+		 0.77547121 0.24601372 0.77785474 0.20970902 0.77955955 0.19208473 0.81918132 0.19130112
+		 0.78121066 0.17474933 0.82061452 0.17403285 0.78194362 0.15756476 0.82072175 0.1566087
+		 0.78086478 0.14057785 0.81945372 0.13915911 0.77844971 0.123768 0.81717557 0.10485843
+		 0.77284855 0.090767071 0.81506485 0.088226408 0.76934934 0.074265264 0.81430376 0.071543179
+		 0.71805346 0.061248977 0.72563374 0.077632569 0.73178285 0.093708448 0.69227821 0.097408898
+		 0.73622757 0.10981896 0.69670272 0.11306491 0.65670884 0.11684951 0.69961733 0.12887062
+		 0.6588254 0.13218078 0.61642927 0.12083772 0.6174978 0.13564289 0.57612163 0.13881846
+		 0.53589112 0.12634139 0.53564006 0.14128034 0.49749735 0.12757267 0.49665186 0.14311931
+		 0.4598217 0.12835819 0.45876566 0.14463589 0.42472029 0.12922864 0.42368004 0.14611469
+		 0.39189804 0.13067597 0.39091364 0.1479308 0.35894087 0.15026909 0.32674623 0.13629135
+		 0.32558987 0.15316688 0.2899428 0.14016438 0.24999394 0.14407223 0.25015062 0.12841332
+		 0.28777039 0.17294791 0.24885632 0.17596638 0.28387421 0.20524019 0.24529275 0.20745657
+		 0.28151602 0.22118732 0.24289399 0.22307089 0.27926299 0.2369992 0.24057822 0.23848575
+		 0.2773115 0.25270766 0.23539968 0.28404912 0.27503726 0.28382781 0.23279829 0.31392312
+		 0.27335107 0.31454772 0.23160581 0.32870564 0.27265725 0.32966092 0.27223423 0.34453455
+		 0.23012376 0.35754961 0.27229992 0.35911629 0.23023693 0.37147793 0.27233058 0.37336025
+		 0.18862955 0.38396263 0.23017663 0.3852905 0.18890679 0.39775524 0.2284549 0.39979354
+		 0.18899722 0.41182014 0.22719471 0.4141424 0.18886676 0.42611176 0.22784755 0.42765802
+		 0.18872344 0.44067878 0.2277156 0.44173381 0.18888307 0.45547286 0.22694863 0.45645547
+		 0.22718832 0.47160533 0.19078322 0.48613763 0.22858833 0.48722816 0.19243971 0.5017246
+		 0.22955841 0.50299668 0.1936989 0.51746726 0.23035207 0.5187487 0.19641148 0.53277105
+		 0.23247014 0.53418577 0.20155445 0.54753888 0.23732254 0.54906881 0.21456783 0.57541579
+		 0.25203541 0.5772652 0.22219852 0.58874083 0.26012272 0.59114546 0.2326782 0.61605853
+		 0.29647493 0.59413242 0.33203748 0.59709597 0.32416064 0.58241332 0.28857934 0.57977515
+		 0.35859689 0.58486646 0.31550503 0.56797391 0.38483122 0.57211369 0.37794968 0.55775654
+		 0.34240696 0.55578905 0.41413435 0.55934316 0.37097475 0.54343975 0.44451731 0.5462724
+		 0.40231547 0.53045416 0.47905493 0.53333122 0.44064194 0.51791167 0.520091 0.52167499
+		 0.52377808 0.50812531 0.48426861 0.50620127 0.56383282 0.5088318 0.52810615 0.49404737
+		 0.56752038 0.49480891 0.60749447 0.49449044 0.5712173 0.48061636 0.61016399 0.48008522
+		 0.64933217 0.47866085 0.61207408 0.46512151 0.65042377 0.46336669 0.65120953 0.44773701
+		 0.68959725 0.44533059 0.72845453 0.44283542 0.69008654 0.42904618 0.72888499 0.42635593
+		 0.76785928 0.42406908 0.72930408 0.40935141 0.76842666 0.40690577 0.76911259 0.38944712
+		 0.73009127 0.37426478 0.77005547 0.37178865 0.73052907 0.35641783 0.77117282 0.35413682
+		 0.73108655 0.33844292 0.77241963 0.33639678 0.73177642 0.32037076 0.77349246 0.31854805
+		 0.73249793 0.30218071 0.77427435 0.30054063 0.73313302 0.28386459 0.77475071 0.28240818
+		 0.73384118 0.26547989 0.775065 0.26420984 0.73477215 0.24712846 0.69490379 0.24852626
+		 0.69407809 0.26694167 0.69598806 0.23032433 0.73600817 0.22891118 0.69738567 0.2124729
+		 0.73761219 0.21095228 0.69887859 0.195026 0.7002089 0.17798576 0.74085516 0.17613637
+		 0.70107079 0.1613078 0.74173385 0.15920091 0.70102578 0.14492969 0.74152172 0.14247957
+		 0.65983456 0.14781269 0.65982068 0.16381955 0.61796677 0.15091419 0.61793864 0.16660483
+		 0.57625014 0.15393043 0.5354538 0.15657811 0.53538311 0.17223646 0.49610671 0.15884344
+		 0.49591541 0.17479035 0.45835698 0.16088927 0.42242575 0.17951657 0.38976118 0.16501217
+		 0.38869077 0.18189061 0.32401735 0.16999152 0.32214385 0.18668506 0.35422981 0.20089935
+		 0.32006782 0.20312692 0.35269633 0.21736731 0.31792605 0.21932326 0.35180882 0.23383617
+		 0.31607679 0.23547557 0.35159829 0.2503047 0.31425276 0.26765424 0.31374821 0.28364417
+		 0.35190368 0.28319907 0.35285503 0.29955935 0.3136889 0.31518623 0.35389477 0.31562504
+		 0.31374767 0.33061308 0.35495874 0.33141339 0.31409904 0.34584472 0.35586309 0.34706289
+		 0.35627964 0.36241579 0.31439951 0.37541458 0.35617986 0.37746802 0.35552904 0.39217547
+		 0.27074918 0.38793144 0.26641518 0.40354723 0.30982387 0.40520477 0.26471913 0.41782436
+		 0.30822074 0.4193452 0.26630005 0.43052688 0.3085123 0.43243152 0.30674759 0.44637632;
+	setAttr ".uvst[0].uvsp[1000:1173]" 0.26526573 0.45826811 0.30378938 0.46090996
+		 0.26523706 0.47339556 0.30232561 0.47583345 0.26575792 0.48897973 0.26583356 0.50481141
+		 0.30070865 0.50708896 0.29990262 0.52306736 0.26771536 0.53620392 0.30194855 0.53858948
+		 0.27280352 0.55115992 0.30776557 0.55349839 0.28012484 0.5655759 0.33572012 0.54110092
+		 0.36658245 0.52836275 0.36665457 0.51264137 0.33361045 0.50980818 0.4024168 0.51539665
+		 0.40711054 0.50057375 0.44517261 0.50364256 0.45085078 0.48927355 0.41280553 0.48588753
+		 0.48932996 0.49208885 0.45663324 0.47484264 0.53269517 0.4798964 0.49961996 0.46328938
+		 0.53701091 0.46524745 0.5743683 0.46589401 0.54042172 0.45006377 0.57689947 0.45044756
+		 0.61360508 0.44961014 0.57880408 0.43460879 0.61498034 0.43361753 0.65200716 0.43163872
+		 0.616117 0.41692343 0.65279835 0.41483033 0.69057578 0.41214779 0.65330189 0.39748821
+		 0.69099486 0.39480242 0.69115943 0.37706599 0.65341306 0.36156192 0.69126469 0.35903651
+		 0.6914643 0.34082749 0.65369821 0.32452157 0.65416473 0.30583802 0.6925723 0.30400991
+		 0.69332248 0.28547898 0.65520006 0.26859483 0.61694026 0.27042338 0.61697787 0.28893155
+		 0.61682916 0.25213662 0.65568584 0.25019333 0.61678809 0.23414242 0.65630215 0.23207051
+		 0.61694127 0.21654089 0.65715009 0.21433103 0.61726397 0.19941683 0.65819585 0.1970493
+		 0.61766726 0.1827772 0.57611716 0.18550308 0.57629013 0.20201711 0.53547746 0.18829599
+		 0.53591573 0.20476194 0.49605882 0.19100171 0.49661976 0.20753276 0.45870239 0.21023591
+		 0.42227057 0.19611564 0.42251623 0.21280918 0.38777652 0.19855276 0.38726208 0.2151905
+		 0.42304894 0.22962351 0.3873916 0.23189087 0.4239355 0.24656817 0.38772565 0.24864627
+		 0.38840216 0.2654328 0.42763349 0.2807346 0.39173988 0.29903638 0.39385948 0.31562224
+		 0.43283826 0.31503463 0.39557278 0.33194789 0.43484268 0.33197805 0.39665207 0.34803632
+		 0.43628222 0.34871158 0.43683374 0.36515322 0.39696097 0.37943912 0.43668845 0.38131213
+		 0.39616531 0.39463413 0.43587008 0.39706609 0.39462447 0.40940735 0.43422049 0.41237864
+		 0.35422239 0.4065145 0.35219872 0.42078447 0.39228302 0.42391366 0.34952465 0.43510285
+		 0.38909552 0.43841693 0.34620276 0.44952655 0.38515589 0.45296031 0.34225425 0.46410939
+		 0.38048434 0.46758741 0.3384431 0.47891971 0.37519214 0.48233297 0.33577403 0.49413097
+		 0.41857064 0.47126356 0.46193686 0.46025768 0.46646309 0.44547504 0.42818993 0.44197899
+		 0.50378788 0.44835836 0.50711811 0.43297958 0.4700183 0.43044353 0.54308391 0.43438691
+		 0.54498357 0.41816324 0.50929952 0.41718912 0.58034843 0.41807604 0.58128834 0.40095836
+		 0.61681378 0.39961436 0.58159471 0.38328522 0.61703813 0.38183141 0.61694622 0.36366218
+		 0.58115143 0.346681 0.61681378 0.34510571 0.58073437 0.32796687 0.61676836 0.32636657
+		 0.58024663 0.3092683 0.61688244 0.30759081 0.57969213 0.29073095 0.54260361 0.29257026
+		 0.54122031 0.27447176 0.57900172 0.27238986 0.53976405 0.25659055 0.57821494 0.2542901
+		 0.538275 0.23896524 0.5774436 0.23646951 0.57677644 0.21903068 0.49768272 0.22439192
+		 0.49936986 0.24156193 0.45957017 0.22709149 0.46101323 0.24415682 0.50143802 0.25901151
+		 0.46320343 0.2614111 0.50350124 0.27664834 0.46566746 0.27882025 0.50549132 0.29445854
+		 0.46812057 0.29629549 0.50740379 0.31242326 0.47054553 0.31389689 0.50917393 0.33050796
+		 0.47268435 0.33146694 0.47416052 0.34889087 0.47488797 0.36607042 0.51124066 0.36636972
+		 0.47483605 0.38285246 0.51124364 0.383811 0.51057655 0.40071645 0.47249714 0.41513848
+		 0.43170708 0.4272359 0.54658568 0.38396755 0.54643601 0.36608958 0.54593641 0.34782073
+		 0.54502755 0.32932755 0.15065591 0.76086956 0.098403305 0.86235678 0.10533227 0.87914824
+		 0.11842124 0.89597064 0.13865416 0.91142923 0.16722246 0.92470974 0.20251267 0.93463945
+		 0.23883919 0.94183171 0.27531248 0.94680321 0.3122513 0.94943196 0.49078935 0.94514048
+		 0.80524933 0.77233535 0.81688291 0.78733367 0.79255819 0.75731748 0.77772027 0.73565423;
 	setAttr ".cuvs" -type "string" "map1";
 	setAttr ".dcc" -type "string" "Diffuse";
 	setAttr ".covm[0]"  0 1 1;
 	setAttr ".cdvm[0]"  0 1 1;
 	setAttr -s 1167 ".vt";
-	setAttr ".vt[0:165]"  15.041055679 55.83545685 -19.85570526 13.23254395 153.68455505 -4.42771912
-		 0.20586991 57.91226196 -20.93055725 -9.49294186 155.44749451 -3.98632813 14.6113739 59.18817139 -19.43362427
-		 16.92065239 60.30818176 -18.85387802 17.66855621 57.79172134 -19.084545135 19.24431038 55.067825317 -19.30479431
-		 17.62209702 53.12640381 -19.94741821 16.21347809 50.1089859 -20.53958893 13.68571663 51.88686752 -20.64921951
-		 11.94758987 56.14651489 -20.2052002 12.17701149 58.9439621 -19.79536057 11.11819077 52.48432541 -20.80170059
-		 10.88774586 155.36480713 -1.75621033 12.92203617 154.45274353 -1.10966492 15.20468903 152.85223389 -2.47903442
-		 9.66174126 155.41345215 -4.27313232 8.6774683 155.46511841 -2.32496643 13.11455727 152.35873413 -6.7587738
-		 10.3933754 153.77909851 -6.4942627 1.78777575 57.66812134 -20.88625336 0.70370525 55.087806702 -21.11582184
-		 -1.17390609 57.18622589 -20.99720383 0.052867055 59.48106384 -20.76409912 2.20723438 59.65493011 -20.65011597
-		 -2.12077427 58.770504 -20.78731155 -11.45892906 154.44091797 -4.98022461 -12.092823982 154.88105774 -1.014801025
-		 -9.52715588 155.53314209 0.60473633 -12.62298393 154.31378174 1.30760193 -10.9298563 154.92631531 1.96748352
-		 -13.41323853 153.2716217 2.93496704 -11.50811291 153.93330383 3.20915222 -13.65840721 152.49986267 4.66722107
-		 -11.68979645 153.36288452 4.52429199 -13.1926012 151.61097717 6.39784241 -11.67830563 152.67724609 6.11219788
-		 -12.48212528 150.35900879 7.92205811 -10.77170563 151.74220276 7.73080444 -11.19694042 149.20526123 9.61347961
-		 -9.57055187 150.50392151 9.70022583 -9.63122368 148.26863098 11.20031738 -8.24249172 149.61631775 11.26486206
-		 -8.050445557 147.38803101 12.44044495 -7.17390871 148.50183105 12.19598389 -6.44897127 146.60653687 13.32647705
-		 -5.68613958 147.97412109 12.83604431 -4.78610516 145.99008179 13.92205811 -4.063556194 147.56871033 13.21554565
-		 -3.10846615 145.49604797 14.39044189 -2.47644997 147.13941956 13.58531189 -1.38840318 145.16377258 14.71424866
-		 -1.055621386 146.74514771 13.88334656 0.8407886 145.018966675 14.81687927 0.77368855 146.65934753 13.94622803
-		 2.65610027 145.096939087 14.63426208 2.26073766 146.86778259 13.73867798 4.44581318 145.31524658 14.1975708
-		 3.92316294 147.070617676 13.32798767 6.22565031 145.57577515 13.55892944 5.62385941 147.22192383 12.83023071
-		 8.027434349 145.98271179 12.81700134 7.30775309 147.44624329 12.32489014 9.90691853 146.60736084 11.93862915
-		 8.78498363 147.9596405 11.54656982 11.76794815 147.26416016 10.95498657 10.57743263 148.34024048 10.56509399
-		 12.84126663 148.031234741 9.7273407 11.62242508 148.82884216 9.64425659 13.79561901 148.95140076 8.4551239
-		 12.43693829 149.36038208 8.3809967 14.67743492 150.037567139 7.1963501 13.55961418 150.26435852 7.23521423
-		 15.38958454 150.82310486 5.67170715 13.99155235 151.487854 5.84451294 15.59315395 151.58825684 3.74497986
-		 14.60975266 151.91416931 3.82844543 15.96758842 151.81842041 1.74363708 14.95166588 152.29212952 1.9954071
-		 16.12163353 152.29875183 -0.35224915 14.64096642 153.41203308 0.44065857 17.477211 150.89581299 1.50624084
-		 17.61889267 151.11405945 -0.60073853 17.25902367 151.35163879 -2.80903625 19.23580742 150.23286438 -0.76931763
-		 18.96526718 150.55218506 -3.073242188 18.56612015 150.10594177 -5.22479248 16.27888489 151.53167725 -4.96281433
-		 18.045171738 149.24980164 -6.9657135 15.61964798 150.80967712 -6.86357117 17.62002182 148.018432617 -8.35542297
-		 15.13727379 149.61505127 -8.36669922 12.80351543 150.90872192 -8.36166382 10.46583271 151.95500183 -8.17425537
-		 14.85901928 148.10620117 -9.50337219 12.67400742 149.24232483 -9.61152649 10.58481503 149.96214294 -9.63893127
-		 8.42614937 150.35713196 -9.50248718 8.3945322 152.41384888 -8.16986084 12.63082504 147.28045654 -10.66033936
-		 10.68263721 147.85861206 -10.72454834 8.52725315 148.20227051 -10.65525818 6.41212463 148.3296051 -10.55897522
-		 6.41988897 150.48242188 -9.38339233 10.76055336 145.62846375 -11.73747253 8.64022255 145.91418457 -11.74043274
-		 6.48523474 146.18017578 -11.63922119 4.47678661 146.22683716 -11.4382019 4.43083 148.53088379 -10.39768982
-		 8.66595173 143.44952393 -12.52052307 6.56719875 143.77716064 -12.46632385 4.52943373 143.90437317 -12.31829834
-		 2.47434545 144.0069732666 -12.19749451 2.4266603 146.23573303 -11.2414093 6.70564556 141.37051392 -12.94914246
-		 4.64878225 141.58854675 -12.97789001 2.53226233 141.7600708 -12.99911499 0.44978076 141.87055969 -13.00090026855
-		 0.42068556 144.10360718 -12.16532898 4.7542963 139.22259521 -13.43544006 2.63408637 139.44021606 -13.50177002
-		 0.50688875 139.55265808 -13.54647827 -1.50213194 139.54406738 -13.58175659 -1.58549881 141.90649414 -13.051300049
-		 2.65952754 137.089553833 -13.86280823 0.44619823 137.21266174 -13.89724731 -1.35216713 137.14707947 -13.9125061
-		 -3.55853319 137.068405151 -13.94085693 -3.60330725 139.46865845 -13.60791016 0.54803467 134.91371155 -14.114151
-		 -1.23509228 134.80949402 -14.11244202 -3.61529136 134.82815552 -14.14726257 -5.94185591 134.76130676 -14.18028259
-		 -5.78877115 137.020599365 -13.97608948 -1.53629386 132.83201599 -14.29066467 -3.66661692 132.68795776 -14.30807495
-		 -6.11471128 132.61035156 -14.34469604 -8.52569294 132.52676392 -14.34197998 -8.23539829 134.67893982 -14.16355896
-		 -3.7486341 130.6973114 -14.4443512 -6.3108325 130.58067322 -14.4747467 -8.83707047 130.45942688 -14.47792053
-		 -11.49653053 130.13894653 -14.33258057 -10.88304043 132.0076446533 -14.18115234 -6.53189039 128.63552856 -14.57914734
-		 -9.28106499 128.31581116 -14.53166199 -11.77721214 128.094345093 -14.51701355 -14.12329102 127.88394165 -14.44551086
-		 -13.83073521 130.011459351 -14.22679138 -9.48049927 126.34620667 -14.67776489 -11.94822979 126.056289673 -14.67015076
-		 -14.30642605 125.76763153 -14.60805511 -16.64504433 125.568367 -14.45079803 -16.4054451 127.73904419 -14.23077393
-		 -12.079944611 123.94723511 -14.79614258 -14.4552803 123.59952545 -14.73813629 -16.83528709 123.39067078 -14.61351013
-		 -19.23865128 123.6288681 -14.39582062 -19.0067539215 125.49625397 -14.16423798 -14.61965942 121.36023712 -14.83683014
-		 -17.032245636 121.30545807 -14.74250031 -19.4715519 121.22292328 -14.5256424 -21.95411301 121.27664948 -14.1609726
-		 -21.72266579 123.70079803 -14.0053634644 -17.24152374 118.9535141 -14.80452728;
-	setAttr ".vt[166:331]" -19.71975327 118.79608154 -14.59631348 -22.18637848 118.67157745 -14.23711395
-		 -24.68473625 118.81234741 -13.78063202 -24.55337334 121.18153381 -13.68128967 -19.90326309 116.36694336 -14.60289001
-		 -22.35444641 116.19339752 -14.25603485 -24.6137619 116.23565674 -13.89126587 -27.73740578 117.20483398 -13.059936523
-		 -27.58769798 119.20111847 -13.090660095 -22.39196205 113.94116211 -14.27088928 -24.6877327 113.99499512 -13.87496948
-		 -22.42736626 111.53507996 -14.29889679 -24.79323387 111.60211182 -13.85131836 -22.49628067 108.89505005 -14.31880188
-		 -24.9301033 109.078514099 -13.82706451 -22.65518761 106.21772003 -14.33982086 -25.2106514 106.51118469 -13.81001282
-		 -22.89952469 103.49355316 -14.37007904 -25.56445313 103.86416626 -13.80921173 -23.17856216 100.73613739 -14.42726135
-		 -25.98621941 101.10507965 -13.83022308 -23.42062378 97.9520874 -14.52558899 -26.40553665 98.20327759 -13.87002563
-		 -23.55926704 95.14131165 -14.65464783 -26.60222244 95.33340454 -13.91026306 -23.64038467 92.32209015 -14.795784
-		 -26.76582336 92.5451889 -13.9638443 -23.71159363 89.51779938 -14.96466064 -26.99210358 89.79946136 -14.034057617
-		 -23.74766922 86.71494293 -15.1750412 -27.24669647 87.012672424 -14.11880493 -23.67987633 83.92575836 -15.43408966
-		 -27.48357964 84.17036438 -14.2179718 -23.50535774 81.055641174 -15.75360107 -27.61196136 81.28817749 -14.3302536
-		 -23.23565865 77.28240967 -16.19236755 -27.49131393 78.071716309 -14.45414734 -21.77334976 77.68662262 -16.77458954
-		 -19.75268936 78.098739624 -17.024093628 -19.64515686 75.56537628 -17.37207031 -21.89682961 75.63124084 -17.037384033
-		 -19.62940216 72.91293335 -17.70906067 -22.00045585632 73.024543762 -17.35392761 -19.57198334 70.15489197 -18.034042358
-		 -22.054208755 70.26347351 -17.64151001 -19.47646141 67.33023071 -18.34368134 -22.10193634 67.33822632 -17.885849
-		 -19.4216938 64.48644257 -18.64130402 -22.26093864 64.14804077 -18.029502869 -19.3600502 61.69168091 -18.93276978
-		 -22.37099838 60.77783966 -18.24942017 -19.13837242 58.99217224 -19.30860901 -21.79236984 58.00046539307 -18.77257156
-		 -18.96347618 56.4149704 -19.71624756 -21.41381454 55.51078796 -19.25754166 -18.69964218 53.97571945 -20.10306168
-		 -20.91689682 53.23970413 -19.69472885 -18.30252457 51.69028473 -20.48010254 -20.47942543 51.28945541 -19.98091507
-		 -17.89015961 48.66184616 -20.96498489 -20.60100555 47.9193306 -20.077907562 -15.48724937 52.051914215 -20.76836777
-		 -14.99736786 48.87768555 -21.25992584 -12.15316582 52.46974945 -20.96395111 -11.6231041 49.099910736 -21.47880936
-		 -8.87152481 53.11014175 -21.1041069 -7.91069746 49.64891815 -21.68562317 -6.19211054 54.2134552 -21.14052582
-		 -5.084143162 51.12372971 -21.59588242 -3.77133417 55.54303741 -21.10707855 -2.56502914 52.83214951 -21.38159561
-		 -6.9646306 56.61761475 -20.78247452 -4.54825592 57.64167786 -20.80551147 -7.56656694 59.035747528 -20.48292923
-		 -5.063292027 59.91749573 -20.51090622 -2.57148743 60.83821106 -20.51232147 -5.45429897 62.23651123 -20.19968033
-		 -2.85607338 63.047119141 -20.1918869 -0.21233582 63.70306396 -20.19189835 -0.084952831 61.5394516 -20.51210022
-		 2.39241266 64.052940369 -20.095352173 2.35931587 61.80226517 -20.39343643 4.92024708 64.20319366 -19.91025543
-		 4.83401012 61.83838272 -20.21656418 4.65644741 59.55241394 -20.49205017 7.35919714 61.78371811 -20.010860443
-		 7.17474651 59.34619904 -20.30636215 6.79043102 56.97718048 -20.62971878 4.28595066 57.37567902 -20.76623535
-		 6.19393444 53.66820526 -21.041725159 3.75548124 54.082481384 -21.066242218 9.35131264 56.53315735 -20.44690323
-		 8.65593529 53.12041473 -20.9622345 9.6948185 59.11520767 -20.074306488 9.82354736 61.72293854 -19.75476837
-		 12.18896675 61.76712036 -19.45108414 9.84181213 64.36323547 -19.45026398 12.089092255 64.55867767 -19.14582062
-		 14.19119263 64.95774841 -18.79238129 14.33805275 62.12875366 -19.097248077 16.40162277 65.59836578 -18.31467438
-		 16.55992126 62.94446564 -18.58940887 18.81308365 66.36515045 -17.70980072 18.92946243 63.91103363 -17.94035721
-		 19.20489693 61.54811096 -18.17016983 21.4891758 64.71148682 -17.084960938 21.6700325 62.45484161 -17.27372742
-		 21.95154572 60.33255768 -17.53321457 19.74469948 59.361763 -18.3928299 22.26191902 57.50566483 -17.92437363
-		 20.85115433 57.030807495 -18.69300842 24.13737869 60.41372681 -16.095233917 23.95051575 56.88528061 -16.38908768
-		 26.41898918 60.27190399 -14.46398163 26.28283501 56.54558563 -14.60875702 24.12893486 62.8224411 -15.91991425
-		 26.64717865 62.9464035 -14.36800766 24.038093567 65.20648956 -15.7565155 26.69950867 65.52619934 -14.28382874
-		 23.98419952 67.6199646 -15.62481689 26.72940636 68.057106018 -14.21876526 23.95689964 70.047073364 -15.51719666
-		 26.75186539 70.53551483 -14.18068695 23.92658424 72.48883057 -15.422966 26.76292801 72.99972534 -14.16249847
-		 23.93401146 74.93579865 -15.37060547 26.77099609 75.47147369 -14.16540527 23.98060036 77.40159607 -15.33808136
-		 26.8111763 77.94786072 -14.17942047 24.052524567 79.84434509 -15.31842041 26.86162186 80.36895752 -14.19908905
-		 24.15975952 82.24053192 -15.30536652 26.94292068 82.71704102 -14.21471405 24.2608223 84.60527802 -15.27947235
-		 27.0054283142 84.99780273 -14.21941376 24.34832382 86.93850708 -15.23919678 27.073635101 87.28240204 -14.20276642
-		 24.40975571 89.27931213 -15.16820526 27.1011467 89.56167603 -14.16351318 24.4119091 91.572258 -15.048927307
-		 27.073059082 91.81084442 -14.10134888 24.43367577 93.85287476 -14.91368866 27.054439545 94.039054871 -14.025787354
-		 24.4662075 96.10450745 -14.76007843 27.078077316 96.16474152 -13.95489502 24.48556709 98.35144043 -14.58521271
-		 27.10293579 98.33901978 -13.88750458 24.5060997 100.60464478 -14.40979767 27.14710236 100.57715607 -13.83669281
-		 24.48725319 102.79203796 -14.280159 27.19573784 102.81096649 -13.66784668 29.85798645 102.88922119 -12.7599411
-		 29.839077 100.75811005 -12.75223541 27.15207481 104.90727234 -13.61306 29.80737114 104.96451569 -12.7713623
-		 27.055620193 107.031356812 -13.56614685 29.67038727 107.12109375 -12.78125763 26.94271278 109.20330048 -13.54412079
-		 29.52424622 109.28708649 -12.78974152 26.82701683 111.39977264 -13.52218628 29.37710762 111.46956635 -12.79532623
-		 26.73411751 113.53271484 -13.49449158 29.25937271 113.57155609 -12.79116821 26.65325356 115.59868622 -13.45156097
-		 29.17681313 115.66480255 -12.76291656 26.54162407 117.67823029 -13.3864975;
-	setAttr ".vt[332:497]" 29.008140564 117.78620911 -12.72219849 26.36384392 119.86540222 -13.29518127
-		 28.79838371 119.99229431 -12.66629028 26.16392899 122.024429321 -13.14271545 28.50367355 122.1704483 -12.57912445
-		 25.95948029 124.067985535 -12.92591095 28.22616005 124.14285278 -12.42341614 25.72795105 126.08997345 -12.66611481
-		 28.008392334 126.13584137 -12.19657135 25.41732979 128.086013794 -12.34855652 27.73724937 128.12664795 -11.90579224
-		 25.025571823 130.04788208 -12.0085144043 27.37313652 130.073242188 -11.58493042 24.6320343 131.26538086 -11.79406738
-		 27.035116196 131.19729614 -11.47364807 24.13364983 133.27616882 -11.34844971 26.70261955 133.062515259 -11.048278809
-		 23.71098137 135.069396973 -10.93696594 26.41744804 134.81483459 -10.54264832 23.32050133 136.83183289 -10.60844421
-		 26.1823101 136.42967224 -10.14533997 23.011356354 138.64541626 -10.23410034 25.91270828 138.032867432 -9.76940918
-		 22.78126717 140.38648987 -9.77709961 25.59643364 139.6499176 -9.20051575 22.58091736 142.056396484 -9.37442017
-		 25.38967133 141.22389221 -8.69508362 22.69343376 143.37840271 -8.87947083 25.37825012 142.092971802 -8.57211304
-		 23.05122757 144.42919922 -8.080307007 25.18617249 143.37008667 -7.35041809 23.34031677 145.76428223 -6.51298523
-		 25.27553749 144.46813965 -5.90757751 23.7548542 146.50317383 -4.60519409 25.62928772 145.27256775 -4.22322083
-		 24.12535858 146.73709106 -2.46464539 26.28602219 145.50866699 -2.2984314 24.21831703 146.95391846 -0.42834473
-		 26.56977654 145.66212463 -0.30618286 24.094806671 147.061660767 1.5643158 26.44234085 145.4364624 1.59843445
-		 23.7395134 146.86857605 3.48648071 26.15155411 145.29115295 3.53556824 22.95525742 146.30326843 5.25331116
-		 25.21954536 144.72003174 5.38824463 21.65519333 145.54554749 6.98924255 23.83443451 143.91558838 7.069412231
-		 20.24671745 144.43899536 8.60908508 22.062139511 142.92195129 8.72874451 18.87880516 142.96813965 10.040237427
-		 20.4793148 141.51530457 10.16505432 17.45967865 141.34490967 11.3441925 18.89705849 139.79899597 11.41700745
-		 15.81339359 139.7663269 12.57022095 17.046886444 138.25387573 12.60986328 13.10819817 138.91674805 13.93782043
-		 14.88295269 136.89376831 13.89403534 9.99358559 138.39512634 15.29460907 11.13373661 136.58540344 15.46063995
-		 7.29537106 137.57362366 16.52950287 8.29572964 135.44715881 16.97093964 4.22857428 136.91653442 17.45801544
-		 4.84337234 134.58076477 17.96403503 0.91290611 136.69017029 17.69085693 0.71908462 134.12347412 18.2919693
-		 -2.45386338 137.081970215 17.50322723 -3.10055828 134.84039307 17.95581055 -5.54031754 138.027770996 16.89608765
-		 -6.68468237 136.039352417 17.31912231 -8.23597431 139.23878479 15.93687439 -9.53812981 137.57669067 16.20165253
-		 -10.61857128 140.37956238 14.62379456 -12.58473301 138.59541321 14.72264862 -13.20431042 141.29957581 13.041046143
-		 -15.029950142 139.7074585 12.94288635 -15.082613945 142.74278259 11.44262695 -16.3878231 141.58322144 11.41891479
-		 -16.35766983 144.38095093 9.99684143 -17.62469673 143.51547241 9.93222046 -17.58408737 145.87646484 8.52175903
-		 -18.83736801 145.14353943 8.52467346 -18.74289513 147.32336426 6.8034668 -19.95538139 146.67953491 6.63813782
-		 -19.53119469 148.73291016 4.69883728 -20.78291512 148.30143738 4.66661072 -19.75374794 149.60281372 2.44833374
-		 -21.083961487 148.90800476 2.49653625 -19.72220993 150.09236145 0.066009521 -21.2367382 149.38800049 0.19854736
-		 -19.41960526 150.10310364 -3.41960144 -21.069917679 149.37005615 -3.25177002 -19.059257507 149.37854004 -6.38923645
-		 -20.85327148 148.79620361 -6.25376892 -19.078304291 148.58604431 -7.73286438 -20.99648476 147.91731262 -7.5537262
-		 -19.22428703 147.54386902 -8.87237549 -21.2166214 146.89294434 -8.71821594 -19.33169746 146.14527893 -9.76405334
-		 -21.37551308 145.668396 -9.86819458 -19.41446114 144.66500854 -10.30265808 -21.57942581 143.89329529 -10.37214661
-		 -19.59892082 143.089614868 -10.64823914 -21.77277374 142.83782959 -10.37588501 -19.8859272 141.57691956 -10.9309082
-		 -22.093816757 141.50614929 -10.60609436 -20.36626434 139.91293335 -11.15791321 -22.57450104 139.9621582 -10.75144958
-		 -20.8079052 138.020233154 -11.39060974 -23.009645462 138.20951843 -10.91592407 -21.28650093 135.99209595 -11.6787262
-		 -23.45502853 136.28852844 -11.21722412 -21.7706089 133.92539978 -12.041671753 -23.89716911 134.271698 -11.6000824
-		 -22.28211403 131.74464417 -12.37420654 -24.46185493 132.067428589 -11.88679504 -22.83683968 130.23193359 -12.59126282
-		 -25.06712532 130.62982178 -12.037536621 -23.3991642 128.036499023 -12.92170715 -25.7478981 128.43241882 -12.38354492
-		 -23.91945839 125.79447174 -13.27390289 -26.42269135 126.16122437 -12.75892639 -24.29193306 123.92405701 -13.52368164
-		 -26.94337082 123.79425049 -12.99223328 -27.34019089 121.40899658 -13.079528809 -21.43286514 125.56961823 -13.74167633
-		 -21.028333664 127.79468536 -13.41918182 -18.69663429 127.70516968 -13.88148499 -20.58031654 129.98908997 -13.12246704
-		 -18.3320713 129.90705872 -13.60801697 -16.092027664 129.92276001 -13.99523926 -17.91456604 131.36766052 -13.34591675
-		 -15.69885921 131.65306091 -13.70755005 -13.41836452 131.74790955 -13.9539032 -15.21944714 133.87242126 -13.33895874
-		 -12.94849682 133.9989624 -13.6399231 -10.49280739 134.27841187 -13.96742249 -12.39120865 136.41279602 -13.42060852
-		 -10.18453312 136.59899902 -13.71099854 -7.98607206 136.90104675 -13.93115234 -9.90747166 138.85610962 -13.42002869
-		 -7.79125214 139.16191101 -13.59823608 -5.66831017 139.3237915 -13.6413269 -7.70775986 141.50454712 -13.078460693
-		 -5.64674473 141.70072937 -13.12324524 -3.5893724 141.83995056 -13.12068176 -5.59320259 144.0043334961 -12.44761658
-		 -3.57512808 144.12799072 -12.37486267 -1.58767366 144.16072083 -12.24082947 -3.56687355 146.30036926 -11.39041138
-		 -1.58712137 146.33724976 -11.24769592 0.40443787 146.29512024 -11.18457031 -1.5686003 148.51486206 -10.18060303
-		 0.39761478 148.52601624 -10.13044739 2.3948493 148.51013184 -10.20201111 0.38525483 150.37385559 -8.94589233
-		 2.36271262 150.42581177 -9.012130737 4.38487577 150.4637146 -9.16801453 2.33563542 152.57920837 -7.79647827
-		 4.31913853 152.58329773 -7.8571167 6.37723207 152.576828 -8.061981201 4.13684273 154.25074768 -6.3503418
-		 6.00014925003 154.23965454 -6.44445801 8.18216515 154.42948914 -6.6083374 5.8581357 155.39674377 -4.70133972
-		 7.57977867 155.35429382 -4.52684021 5.686975 155.90130615 -3.095245361;
-	setAttr ".vt[498:663]" 7.23107815 155.83609009 -2.84579468 4.045072556 155.33131409 -4.80070496
-		 3.88361645 155.88468933 -3.27064514 2.21176004 155.34310913 -4.95687866 2.032498598 155.90368652 -3.51620483
-		 0.42239404 155.37127686 -5.097976685 0.35489798 155.98321533 -3.90281677 -1.40518665 155.33624268 -4.99211121
-		 -1.08671093 155.95996094 -3.61875916 -3.21848154 155.33853149 -4.77978516 -2.85611606 155.93818665 -3.14097595
-		 -5.10367489 155.4045105 -4.61257935 -4.75654125 155.98397827 -2.75914001 -7.062806606 155.36697388 -4.52435303
-		 -6.45693588 156.035583496 -2.20433044 -5.25621557 154.22080994 -6.55561829 -7.28460741 154.2902832 -6.61038208
-		 -9.36098671 153.74310303 -6.47270203 -11.43489742 152.84487915 -6.78440857 -7.40533161 152.157547 -8.15155029
-		 -9.4236784 151.72891235 -8.1736908 -11.44293022 150.93777466 -8.45391846 -13.35342693 150.020050049 -8.60284424
-		 -13.43481922 151.51821899 -7.26046753 -9.40042877 149.72915649 -9.49157715 -11.36712074 149.11218262 -9.63018799
-		 -13.29840946 148.43652344 -9.79814148 -15.23730278 147.57092285 -9.78683472 -15.21269798 149.049758911 -8.73486328
-		 -11.33133602 147.17504883 -10.62927246 -13.25235558 146.65470886 -10.59220886 -15.23513031 146.011779785 -10.57606506
-		 -17.31390762 145.3368988 -10.46632385 -17.24476051 146.72366333 -9.73440552 -13.31296444 144.72264099 -11.30422974
-		 -15.31855392 144.25350952 -11.093719482 -17.45141602 143.73707581 -10.86500549 -15.55514717 142.38899231 -11.56434631
-		 -17.70691872 142.032516479 -11.25454712 -15.91712666 140.44236755 -12.020812988 -18.079820633 140.17713928 -11.65678406
-		 -16.3519783 138.37358093 -12.34724426 -18.62108421 137.98985291 -11.89572144 -16.93946648 136.021530151 -12.57295227
-		 -19.12212372 135.85722351 -12.15797424 -17.43345451 133.69345093 -12.94029236 -19.61330986 133.67189026 -12.52078247
-		 -20.11529541 131.45643616 -12.91268921 -14.7296629 136.18019104 -13.0089111328 -14.18633652 138.50080872 -12.80168152
-		 -12.029509544 138.62652588 -13.15849304 -13.79823685 140.60040283 -12.42095947 -11.72833633 140.82164001 -12.729599
-		 -9.6978178 141.10609436 -12.96717834 -11.51007366 142.99159241 -12.16627502 -9.55471611 143.34857178 -12.35374451
-		 -7.60241127 143.78048706 -12.43159485 -9.46064854 145.54064941 -11.60791016 -7.51644564 145.98884583 -11.6177063
-		 -5.55139923 146.19769287 -11.53071594 -7.44971657 147.98524475 -10.55284119 -5.50470543 148.35726929 -10.48165894
-		 -3.54518938 148.46965027 -10.31452942 -5.48217487 150.2900238 -9.3625946 -3.53883862 150.36860657 -9.18577576
-		 -1.59423459 150.35623169 -9.0019226074 -3.51642132 152.50939941 -7.9828949 -1.60242665 152.50866699 -7.84750366
-		 0.37802804 152.52296448 -7.80157471 -1.5326668 154.27911377 -6.42695618 0.37609613 154.29833984 -6.44335938
-		 2.2688396 154.30271912 -6.38433838 -3.40135813 154.28564453 -6.46325684 -5.44054699 152.37771606 -8.069229126
-		 -7.43601274 150.084396362 -9.46035767 -9.40407944 147.64050293 -10.66145325 -11.38731861 145.13690186 -11.47946167
-		 -13.49386692 142.64837646 -11.91029358 -17.1837883 148.13664246 -8.79518127 -17.13764572 149.4336853 -7.72558594
-		 -15.23925591 150.41799927 -7.49871826 -17.25336075 150.22840881 -6.32197571 -15.50485039 151.40380859 -5.99559021
-		 -13.66533375 152.78555298 -5.67025757 -15.9454565 152.014297485 -3.096084595 -14.047626495 153.49502563 -2.67982483
-		 -16.38105392 151.74375916 0.16903687 -14.52673054 152.96998596 0.52059937 -16.7323761 151.20175171 2.57151794
-		 -15.1251049 152.23538208 2.70814514 -16.75960922 150.25273132 4.78077698 -15.19959164 151.42076111 4.80134583
-		 -16.087900162 149.1124115 6.77279663 -14.79825497 150.24597168 6.58418274 -14.98534393 147.92532349 8.43692017
-		 -13.72130871 149.14355469 8.24383545 -13.6952734 146.71142578 9.96711731 -12.44981003 147.98065186 9.80479431
-		 -12.2145195 145.51815796 11.44264221 -10.969347 146.8891449 11.30279541 -10.18371964 144.55683899 12.87348938
-		 -9.072896957 146.032241821 12.66859436 -8.25665951 143.6025238 14.091033936 -7.30801487 145.14616394 13.72984314
-		 -6.25240374 142.73872375 15.052482605 -5.48995113 144.41085815 14.51727295 -4.090477467 142.0050201416 15.81639862
-		 -3.58135438 143.82081604 15.1288147 -1.74541724 141.46450806 16.38114929 -1.5765152 143.41888428 15.57167816
-		 0.96568233 141.21563721 16.53205872 0.88204372 143.20141602 15.71836853 3.38574886 141.28585815 16.19661713
-		 2.98804116 143.25852966 15.48683929 5.76179886 141.63557434 15.53619385 5.081858635 143.54190063 15.011428833
-		 7.99002647 142.14854431 14.63140106 7.080875874 143.90368652 14.2038269 10.12354279 142.80105591 13.5838623
-		 9.056458473 144.43161011 13.24336243 12.53562069 143.45500183 12.39842224 11.26846218 145.013290405 12.17285156
-		 14.25370407 144.5188446 11.15202332 12.90410233 145.94877625 11.035675049 15.65450668 145.73654175 9.82318115
-		 14.12403679 147.034347534 9.78851318 16.72125053 147.035720825 8.42709351 15.12858105 148.19985962 8.45793152
-		 17.62805557 148.20661926 6.92156982 15.96109676 149.36177063 7.042114258 18.39774704 149.033935547 5.25154114
-		 16.61730957 150.24151611 5.44613647 18.97778702 149.51481628 3.3818512 17.14744186 150.67526245 3.521698
-		 19.28465271 149.81611633 1.37294006 21.16276932 148.19976807 3.37745667 21.50453568 148.46833801 1.40522766
-		 21.49411392 148.67472839 -0.66201782 21.26633072 148.8768158 -2.85740662 21.019439697 148.51872253 -5.13380432
-		 20.59690094 147.595047 -6.95443726 20.23485184 146.37420654 -8.28500366 19.99059677 144.95117188 -9.29705811
-		 17.35593987 146.60879517 -9.38781738 20.010644913 143.27905273 -10.023971558 17.33772469 144.84724426 -10.22979736
-		 14.77172565 146.24623108 -10.51269531 17.46345901 142.86605835 -10.85328674 14.96435452 144.033325195 -11.24954224
-		 12.69797039 145.059967041 -11.58529663 15.26185417 141.67430115 -11.73167419 12.97515965 142.44192505 -12.18069458
-		 10.80866814 143.089523315 -12.4768219 13.20601749 140.056472778 -12.47468567 10.92605495 140.62187195 -12.7848053
-		 8.77568245 141.0098114014 -12.90467834 11.26730061 138.2467041 -13.022338867 9.074199677 138.6486969 -13.21264648
-		 6.93373394 138.9956665 -13.34294128 9.53540039 136.3031311 -13.43649292 7.25501871 136.65751648 -13.60646057
-		 4.94511032 136.89173889 -13.75338745 7.59296751 134.40104675 -13.85067749 5.20189619 134.61347961 -13.99853516
-		 2.83745503 134.79864502 -14.092544556 5.52617693 132.4258728 -14.20729065;
-	setAttr ".vt[664:829]" 3.057047129 132.61209106 -14.27229309 0.66582841 132.73512268 -14.27058411
-		 3.3562336 130.58377075 -14.42427063 0.8512733 130.73985291 -14.41204834 -1.48361874 130.85844421 -14.43109131
-		 1.022372127 128.91844177 -14.52328491 -1.44905865 129.012588501 -14.53489685 -3.87337375 128.81439209 -14.54574585
-		 -1.43474829 127.20707703 -14.63139343 -4.037191868 126.95690155 -14.63964081 -6.75025415 126.70526886 -14.68671417
-		 -4.27602577 125.060317993 -14.75033569 -7.0078654289 124.77357483 -14.79737854 -9.61894035 124.31555176 -14.80891418
-		 -7.10636663 122.63962555 -14.89495087 -9.70964622 122.26520538 -14.92406464 -12.20069695 121.74847412 -14.89584351
-		 -9.75373459 120.0040283203 -14.98599243 -12.29092789 119.59379578 -14.97135925 -14.7766819 119.21736145 -14.91850281
-		 -12.33119202 117.3154068 -15.0089797974 -14.88767815 116.91619873 -14.93557739 -17.40975571 116.57387543 -14.80841827
-		 -14.89533043 114.58424377 -14.96995544 -17.46100807 114.26259613 -14.83545685 -19.96652603 114.031303406 -14.62595367
-		 -17.42617798 111.81099701 -14.88642883 -19.96709251 111.59874725 -14.68132019 -17.40130997 109.11174774 -14.95449829
-		 -19.98692322 108.91347504 -14.7416687 -17.40099907 106.3735199 -15.031852722 -20.065292358 106.18449402 -14.80345154
-		 -17.43324471 103.6111145 -15.12152863 -20.18806267 103.4253006 -14.86190033 -17.49057961 100.85157776 -15.23072815
-		 -20.34224892 100.66334534 -14.95291901 -17.53099251 98.09538269 -15.37447357 -20.4616642 97.91281128 -15.074134827
-		 -17.5409832 95.32220459 -15.56555939 -20.52797699 95.13363647 -15.24237823 -17.51570129 92.52500153 -15.79833984
-		 -20.53933144 92.33601379 -15.44065857 -17.45936012 89.71691895 -16.071266174 -20.51406479 89.52986145 -15.67649841
-		 -17.37654305 86.91091156 -16.36470795 -20.43820572 86.7424469 -15.93497467 -17.26994324 84.097335815 -16.68076324
-		 -20.30832672 83.94574738 -16.23688507 -17.18060303 81.1932373 -17.02444458 -20.34398842 80.54438019 -16.61290741
-		 -14.42750549 84.34272766 -16.98512268 -14.40352058 81.49403381 -17.30326843 -14.41394043 78.68070984 -17.6289978
-		 -17.10046387 78.40116119 -17.36717224 -14.44426346 75.93218994 -17.95854187 -17.10576057 75.68559265 -17.70088196
-		 -14.47110367 73.23028564 -18.29820251 -17.11959457 72.99454498 -18.044593811 -14.43467903 70.55552673 -18.65019989
-		 -17.037876129 70.28125 -18.38551331 -14.27394104 67.91591644 -19.0012359619 -16.86057663 67.56816864 -18.73334503
-		 -14.021043777 65.30652618 -19.34436798 -16.68039894 64.87820435 -19.088394165 -13.77345085 62.73445129 -19.67593765
-		 -16.52592278 62.23883057 -19.44334412 -13.46051598 60.18360138 -19.99065781 -16.29143715 59.65542221 -19.76906967
-		 -13.1294632 57.62091827 -20.28303909 -16.1476078 57.060180664 -20.085113525 -12.70267105 55.054481506 -20.58794403
-		 -15.90400124 54.50852966 -20.3989296 -10.1946907 58.27209473 -20.40829468 -9.58818817 55.73983765 -20.71327209
-		 -10.70259285 60.76078033 -20.11355591 -8.052722931 61.44742966 -20.17962265 -11.093309402 63.25730896 -19.79890442
-		 -8.43949318 63.87155151 -19.86074448 -5.75626373 64.565979 -19.87104797 -8.7231617 66.32200623 -19.53151703
-		 -5.9838419 66.94326782 -19.54191589 -3.20999908 67.58567047 -19.51272583 -3.055433273 65.289505 -19.84541321
-		 -0.43280911 68.18144989 -19.46234894 -0.32794166 65.91991425 -19.80237579 2.28630137 68.65644836 -19.35910034
-		 2.35454035 66.33811188 -19.70381927 4.90587521 69.025665283 -19.22008514 4.938241 66.60968018 -19.5602417
-		 7.45093298 69.33921051 -19.057846069 7.47335672 66.80661011 -19.38670349 7.44232941 64.28028107 -19.71138
-		 9.82811737 67.0035018921 -19.14521027 9.80238533 69.63307953 -18.83429718 11.99058533 69.96942902 -18.56243134
-		 12.019943237 67.28097534 -18.85175323 14.11706161 70.3808136 -18.24028015 14.13095856 67.69080353 -18.50531769
-		 16.31939507 70.87227631 -17.80786896 16.3302269 68.24201202 -18.053970337 18.71417809 71.43106842 -17.27779388
-		 18.74298859 68.88182068 -17.48640442 21.27272797 72.0031509399 -16.5668869 21.32577133 69.5133667 -16.71409607
-		 21.39291954 67.073326111 -16.90989685 18.73505974 73.9978714 -17.1075592 21.27450752 74.49728394 -16.44584656
-		 18.7944622 76.54178619 -16.99290466 21.32656097 76.96760559 -16.35384369 18.88178062 79.055107117 -16.91983795
-		 21.41331482 79.43123627 -16.30324554 18.98715782 81.55638123 -16.85431671 21.53040886 81.88129425 -16.26159668
-		 19.08036232 84.037368774 -16.77111816 21.63656807 84.30136871 -16.20536041 19.14823532 86.50241852 -16.67082977
-		 21.73004723 86.72145081 -16.13545227 19.16206169 88.94969177 -16.53535461 21.78658295 89.095718384 -16.016166687
-		 19.14777374 91.37859344 -16.35493469 21.78876495 91.45001221 -15.86139679 19.12409592 93.78851318 -16.12901306
-		 21.79399109 93.79628754 -15.67119598 19.075559616 96.1736145 -15.85367584 21.78905296 96.11901093 -15.43113708
-		 19.023897171 98.52571869 -15.5598526 21.77338028 98.42151642 -15.16867065 18.95740891 100.84039307 -15.27975464
-		 21.75156403 100.69231415 -14.92379761 18.86504745 103.11232758 -15.041702271 21.69937706 102.91790009 -14.72870636
-		 18.78369141 105.33665466 -14.86318207 21.61762047 105.093086243 -14.58589935 24.41823196 104.94051361 -14.18624878
-		 21.55567169 107.25383759 -14.50886536 24.34122276 107.087242126 -14.12387848 21.60402489 109.525177 -14.44010162
-		 24.26119423 109.243927 -14.07736969 21.62428284 111.77210999 -14.39665985 24.19273376 111.44300842 -14.038124084
-		 21.51755905 113.75829315 -14.34333038 24.13965988 113.56748962 -14.0018615723 21.46707535 115.74861908 -14.30718231
-		 24.088056564 115.63001251 -13.95511627 21.45060158 117.86801147 -14.24833679 24.016839981 117.69493866 -13.89838409
-		 21.36040115 119.98381805 -14.12569427 23.90782738 119.86063385 -13.79091644 21.18009186 122.20102692 -13.90903473
-		 23.72939301 122.043014526 -13.60038757 21.026004791 124.27098846 -13.62427521 23.53018951 124.090278625 -13.32991791
-		 20.88476181 126.31546783 -13.31856537 23.35809708 126.12727356 -13.030532837 20.65418625 128.4150238 -12.99864197
-		 23.086679459 128.15786743 -12.70323181 20.24093437 130.49009705 -12.66984558 22.65303993 130.17184448 -12.37217712
-		 19.7082653 131.95315552 -12.36660767 22.15904236 131.58357239 -12.071258545 19.098833084 134.16091919 -12.023574829
-		 21.60954094 133.58634949 -11.64710999 18.4008007 136.46908569 -11.82858276 21.038059235 135.55960083 -11.33943176
-		 17.98166466 138.62251282 -11.59680176 20.58205795 137.67921448 -11.092483521;
-	setAttr ".vt[830:995]" 17.68746185 140.76367188 -11.28401184 20.18631744 139.71511841 -10.86074829
-		 20.041097641 141.5459137 -10.48361206 15.56375885 139.3963623 -12.048187256 15.97285843 137.14587402 -12.28233337
-		 13.58892727 137.74716187 -12.69303894 16.50987244 134.91172791 -12.4947052 14.11449718 135.4627533 -12.88464355
-		 11.78739834 135.9299469 -13.21638489 14.69945812 133.18565369 -13.11044312 12.34496212 133.63580322 -13.42024231
-		 9.98821831 133.98933411 -13.66981506 12.88014317 131.6451416 -13.69139099 10.45449734 131.9724884 -13.9360199
-		 7.99956036 132.23309326 -14.093963623 10.97749424 129.91342163 -14.14245605 8.46690273 130.16282654 -14.30075073
-		 5.91024876 130.35934448 -14.38803101 9.028944969 128.29150391 -14.47036743 6.33396769 128.45735168 -14.53031921
-		 3.69240189 128.73149109 -14.54237366 6.37160254 126.57991791 -14.66202545 3.71676254 126.92634583 -14.63678741
-		 1.022646308 127.16175842 -14.61122131 3.84829974 125.10074615 -14.73978424 1.17242205 125.30516815 -14.72852325
-		 -1.53534102 125.27607727 -14.73027039 0.95165324 123.13505554 -14.82400513 -1.71134853 123.14112091 -14.83522797
-		 -4.40773439 122.94853973 -14.86142731 -1.88651752 120.92881775 -14.94535828 -4.51090765 120.73247528 -14.96292877
-		 -7.14657545 120.40821838 -14.9803009 -4.55982018 118.5655365 -15.070510864 -7.1368804 118.20515442 -15.068099976
-		 -9.73556519 117.76700592 -15.051750183 -7.10509729 115.94208527 -15.16339874 -9.68028641 115.48524475 -15.12557983
-		 -12.28695488 115.0091323853 -15.063575745 -9.62412071 113.1287384 -15.2170105 -12.22435951 112.6272583 -15.13605499
-		 -14.83901978 112.17713928 -15.029556274 -12.15965462 109.99725342 -15.22467804 -14.78287125 109.48853302 -15.10382843
-		 -12.090854645 107.26810455 -15.33150482 -14.73392677 106.75376129 -15.19832611 -12.022956848 104.49973297 -15.46110535
-		 -14.70121384 103.98730469 -15.30715179 -11.95662117 101.70513153 -15.6116333 -14.68062592 101.22207642 -15.4352951
-		 -11.89888382 98.89212036 -15.79329681 -14.66980362 98.44438171 -15.59790039 -11.85152245 96.066078186 -16.010391235
-		 -14.64911652 95.65287018 -15.80401611 -11.8086338 93.22521973 -16.27212524 -14.61104584 92.84098816 -16.058425903
-		 -11.7618103 90.36830139 -16.5712738 -14.55434799 90.013626099 -16.35140228 -11.71994591 87.50104523 -16.87847137
-		 -14.48781776 87.17826843 -16.66693115 -11.69320488 84.63812256 -17.18569946 -9.049795151 87.846138 -17.052467346
-		 -9.014303207 84.97181702 -17.34628296 -8.99741936 82.13014221 -17.63938141 -11.68748474 81.79501343 -17.49094391
-		 -9.0030632019 79.34254456 -17.93099213 -11.70804787 78.9919281 -17.80089569 -9.01672554 76.6191864 -18.23092651
-		 -11.73930931 76.24736786 -18.11711884 -9.020536423 73.96141815 -18.54192352 -11.75517464 73.56214142 -18.44915009
-		 -8.99333954 71.36372375 -18.86882782 -11.72883224 70.92530823 -18.78977966 -8.9044075 68.8157959 -19.19813538
-		 -11.62765312 68.32498932 -19.13243103 -11.41676331 65.76642609 -19.47080231 -6.22013998 71.86212158 -18.89800262
-		 -6.13654613 69.37171173 -19.21895599 -3.40642309 72.40117645 -18.88722229 -3.32479668 69.95877838 -19.19264984
-		 -0.6026417 72.95145416 -18.84735107 -0.52427936 70.53127289 -19.15260315 2.13602376 73.47387695 -18.7540741
-		 2.21468616 71.035865784 -19.048164368 4.78421593 73.95641327 -18.62018585 4.85591984 71.4728241 -18.91065979
-		 7.31799698 74.4076004 -18.48645782 7.38882017 71.86865234 -18.7504425 9.71198082 74.84112549 -18.30738068
-		 9.76550293 72.2480011 -18.54490662 11.96913528 75.27021027 -18.090538025 11.97815323 72.63301849 -18.29543304
-		 14.16242599 75.69029999 -17.81969452 14.13210869 73.046852112 -18.0032043457 16.40090179 76.1112442 -17.4547348
-		 16.34423828 73.49923706 -17.59925079 14.2003231 78.29516602 -17.68645477 16.47712708 78.68685913 -17.34505463
-		 14.23519516 80.87492371 -17.5684433 16.5606823 81.22602844 -17.25674438 14.2250309 83.4548645 -17.45462036
-		 16.62115479 83.75883484 -17.15972137 14.1639576 86.033294678 -17.31600952 16.63276863 86.28359985 -17.040328979
-		 14.085660934 88.60823822 -17.14774323 16.5971489 88.80096436 -16.88851929 13.97470284 91.17657471 -16.92858887
-		 16.54654884 91.3025589 -16.69242096 13.81661987 93.72722626 -16.66413879 16.46346474 93.78450012 -16.44033813
-		 13.64963531 96.22718811 -16.36148071 16.36114883 96.22031403 -16.15076447 13.48036003 98.68125916 -16.040908813
-		 16.25881958 98.61955261 -15.83919525 13.32285309 101.1144104 -15.72306061 16.13885307 100.98806763 -15.53505707
-		 13.20302582 103.50679016 -15.44235992 16.025033951 103.3162384 -15.26943207 13.12457657 105.85987854 -15.22528839
-		 15.94526672 105.60079193 -15.065116882 13.090433121 108.16572571 -15.080047607 15.94340134 107.88372803 -14.9338913
-		 18.81703568 107.61937714 -14.75461578 16.10356712 110.27555084 -14.85727692 19.036045074 110.071136475 -14.689888
-		 16.14300919 112.47407532 -14.79243469 19.08313179 112.30384827 -14.63262939 16.059698105 114.36584473 -14.72575378
-		 18.9156208 114.13626099 -14.57235718 16.11408234 116.36134338 -14.67621613 18.80199242 116.0091934204 -14.52579498
-		 16.24814415 118.41996765 -14.62374878 18.86193275 118.066940308 -14.47188568 16.27062035 120.54994202 -14.52986145
-		 18.78476334 120.22271729 -14.35133362 16.23633194 122.7845993 -14.35530853 18.66674042 122.45375824 -14.15206146
-		 16.21717262 124.9037323 -14.11097717 18.57519722 124.53839874 -13.87955475 15.95101261 127.039268494 -13.92615509
-		 18.29148102 126.719841 -13.66854095 15.70941734 129.15144348 -13.66268921 18.058759689 128.8167572 -13.38012695
-		 15.25421429 131.29193115 -13.39505005 17.64191437 130.94421387 -13.074493408 17.10515404 132.67236328 -12.76344299
-		 13.38949203 129.53031921 -13.9208374 13.68311405 127.43172455 -14.1548233 11.38510132 127.87985229 -14.34711456
-		 13.98989487 125.32875061 -14.30506897 11.56497192 125.8705368 -14.53710175 9.12693405 126.30448151 -14.63359833
-		 11.5871563 123.70157623 -14.6375351 9.08102417 124.33686066 -14.73070526 6.49857616 124.76186371 -14.74852753
-		 8.76761246 122.080665588 -14.79969025 6.18553543 122.5483017 -14.81737518 3.57674122 122.91832733 -14.8219986
-		 5.86725712 120.31442261 -14.89886475 3.2882812 120.68180847 -14.91874695 0.71471512 120.91359711 -14.93096161
-		 3.029171467 118.55917358 -15.032562256 0.49962771 118.7658844 -15.054031372 -2.021692753 118.77426147 -15.062904358
-		 0.3487978 116.55354309 -15.17562866 -2.11097956 116.52602386 -15.18631744;
-	setAttr ".vt[996:1161]" -4.58021355 116.31335449 -15.17927551 -2.15578866 114.22557831 -15.30820465
-		 -4.58772898 113.99316406 -15.2984314 -7.07197237 113.60947418 -15.26865387 -4.575387 111.52078247 -15.4251709
-		 -7.035019398 111.088951111 -15.38591003 -9.56537819 110.55574799 -15.31710815 -6.97615862 108.36721802 -15.51581573
-		 -9.50020409 107.83541107 -15.43636322 -6.89438677 105.57745361 -15.67521667 -9.41633034 105.056297302 -15.58224487
-		 -6.79279566 102.73869324 -15.86553192 -9.3275795 102.23350525 -15.75643158 -6.69746447 99.85396576 -16.083206177
-		 -9.24524879 99.38454437 -15.95809937 -6.61888599 96.94611359 -16.33242798 -9.17976761 96.51322174 -16.19017792
-		 -6.55479336 94.026977539 -16.59833527 -9.13179016 93.63109589 -16.46018219 -6.49835634 91.11186218 -16.87885284
-		 -9.090148926 90.73840332 -16.74914551 -6.43725538 88.21269226 -17.16861725 -3.96094704 91.48639679 -16.93838501
-		 -3.86472607 88.59816742 -17.22150421 -3.76541758 85.74469757 -17.49962616 -6.37874174 85.34166718 -17.46685028
-		 -3.67258453 82.93641663 -17.77046204 -6.32925987 82.51099396 -17.73352051 -3.59460688 80.18852997 -18.032859802
-		 -6.29775238 79.74131012 -18.01385498 -3.53003645 77.51631927 -18.30675507 -6.2812047 77.043174744 -18.29511261
-		 -3.4722333 74.92076111 -18.58742523 -6.26023769 74.41866302 -18.59202576 -0.77736735 78.022277832 -18.28419495
-		 -0.68159151 75.44769287 -18.55936432 1.93404269 78.54441833 -18.2207489 2.046553612 75.97597504 -18.47170258
-		 4.5727911 79.065704346 -18.1494751 4.69218731 76.48488617 -18.36812592 7.11962175 79.57144165 -18.087059021
-		 7.23106337 76.97281647 -18.26831818 9.54981995 80.045440674 -17.96444702 9.64378548 77.43535614 -18.12465668
-		 11.91691208 80.48072052 -17.79664612 11.95545769 77.87667847 -17.93018341 9.43561554 82.67494202 -17.81317139
-		 11.83306313 83.0938797 -17.65986633 9.29426956 85.32341003 -17.64103699 11.73194122 85.71528625 -17.50933075
-		 9.11058235 87.98487091 -17.44525146 11.60256958 88.33918762 -17.32259369 8.86901093 90.65422058 -17.20102692
-		 11.42242622 90.96235657 -17.095123291 8.59578705 93.32646179 -16.92427826 11.19368362 93.57816315 -16.81890106
-		 8.32655525 95.99124146 -16.61346436 10.95382309 96.15761566 -16.5111618 8.093732834 98.62692261 -16.29508972
-		 10.74081039 98.69526672 -16.18595886 7.89954042 101.23161316 -15.97723389 10.57180595 101.19802094 -15.86513519
-		 7.76846266 103.79807281 -15.7015686 10.44925308 103.66689301 -15.58071899 7.68929529 106.32861328 -15.49016571
-		 10.37120819 106.10322571 -15.36407471 7.66073895 108.80184174 -15.33626556 10.34395409 108.48739624 -15.21237183
-		 7.69246197 111.21003723 -15.21794891 10.37187576 110.80951691 -15.10591888 13.10589409 110.41752625 -14.98381042
-		 10.45649529 113.023513794 -15.018341064 13.17152596 112.62612152 -14.90881348 10.5990448 115.1300354 -14.93896484
-		 13.28173447 114.70278168 -14.84131622 10.79295731 117.244133 -14.87213898 13.43597031 116.79582214 -14.78781128
-		 11.036489487 119.3744812 -14.81428528 13.63223076 118.9150238 -14.74146271 11.32171249 121.57510376 -14.75235748
-		 13.81829643 120.99276733 -14.65574646 13.92314529 123.21846771 -14.51944733 8.45058632 119.85475159 -14.86616516
-		 8.17160225 117.72174072 -14.94267273 5.58325005 118.18719482 -14.99655151 7.94826555 115.58811951 -15.025405884
-		 5.35340643 116.032180786 -15.09602356 2.82523251 116.3818512 -15.14863586 5.19096231 113.8456192 -15.20265961
-		 2.68048716 114.14442444 -15.2649765 0.25134152 114.2744751 -15.30187988 2.61585259 111.82241821 -15.39203644
-		 0.20852995 111.89651489 -15.43687439 -2.17249799 111.79638672 -15.44442749 0.22080982 109.25186157 -15.58930206
-		 -2.1451838 109.10684967 -15.59356689 -4.53028059 108.80261993 -15.56800079 -2.072080851 106.33493042 -15.77724457
-		 -4.45095825 106.014083862 -15.7409668 -1.96585488 103.50032043 -15.99189758 -4.34860897 103.16882324 -15.94558716
-		 -1.84789133 100.60587311 -16.23406982 -4.24185944 100.26573181 -16.17713165 -1.72057629 97.68036652 -16.48446655
-		 -4.14065075 97.33596039 -16.42507935 -1.58870912 94.75750732 -16.72262573 -4.050696373 94.40143585 -16.67922974
-		 -1.45453572 91.86277008 -16.9800415 0.85551387 95.096717834 -16.74247742 1.038814664 92.24180603 -17.0053787231
-		 1.22592449 89.4206543 -17.28439331 -1.31408095 89.0016479492 -17.25693512 1.41543019 86.63206482 -17.53913116
-		 -1.16948318 86.17849731 -17.52681732 1.60462022 83.88232422 -17.77341461 -1.027842999 83.39749908 -17.77580261
-		 1.78493619 81.18252563 -17.99116516 -0.8956244 80.67660522 -18.028900146 4.21988297 84.37812042 -17.74414825
-		 4.4185524 81.69842529 -17.94999695 6.79931641 84.87034607 -17.72167206 6.98008776 82.20496368 -17.90567017
-		 3.99250269 87.099960327 -17.5243454 6.56462288 87.56144714 -17.50226593 3.76255488 89.84877014 -17.27019501
-		 6.30776691 90.27438354 -17.25485992 3.53451204 92.62365723 -16.99562836 6.048529625 92.99514771 -16.97389984
-		 3.30877733 95.42338562 -16.71555328 5.78806925 95.73525238 -16.67884827 3.090671539 98.24421692 -16.44346619
-		 5.54545784 98.47123718 -16.37732697 2.89896464 101.064910889 -16.16829681 5.34784985 101.18701172 -16.078330994
-		 2.75547576 103.84658813 -15.92333221 5.20324564 103.87123871 -15.81734467 2.6614449 106.57872772 -15.71067047
-		 5.11560631 106.50033569 -15.60917664 2.61653042 109.23236847 -15.53590393 5.081720829 109.07220459 -15.44649506
-		 5.10304165 111.57391357 -15.31587219 7.78588057 113.44486237 -15.11766815 0.28171492 106.52706146 -15.77485657
-		 0.38740194 103.72735596 -15.9983139 0.51904905 100.8699646 -16.24277496 0.67967737 97.98027802 -16.49697113
-		 20.4931469 147.71594238 5.21514893 19.53017426 146.93121338 6.92372131 18.42963791 145.76431274 8.48562622
-		 17.24649811 144.36244202 9.90766907 15.90759563 142.89945984 11.22763062 13.94698238 141.75671387 12.55299377
-		 11.26597691 141.051635742 13.83244324 8.9457407 140.30395508 14.99372101 6.49026632 139.63128662 16.014404297
-		 3.8050859 139.14990234 16.76576996 1.0046340227 139.018157959 17.093276978 -1.99262667 139.30754089 16.99324799
-		 -4.71340656 140.061691284 16.39273834 -7.14574194 140.9985199 15.52104187 -9.35612869 141.98791504 14.39531708
-		 -11.76262951 142.89059448 13.0021820068 -13.54281902 144.1328125 11.50611877 -14.97836113 145.49339294 10.040435791
-		 -16.31060028 146.79081726 8.50495911 -17.43570137 148.097824097 6.81315613;
-	setAttr ".vt[1162:1166]" -18.15166473 149.37759399 4.76098633 -18.32388687 150.30702209 2.46928406
-		 -18.14745331 150.80776978 0.04524231 -17.78578758 150.9119873 -3.39555359 -7.44788647 155.88012695 -1.58416748;
+	setAttr ".vt[0:165]"  15.041055679 55.8354187 -19.85570526 13.23272705 154.25657654 -4.52842712
+		 0.20587075 57.91222382 -20.9305687 -9.49300575 155.49443054 -4.022445679 14.6113739 59.18813324 -19.43362808
+		 16.9206543 60.30815125 -18.85388184 17.66855621 57.79168701 -19.084545135 19.24431038 55.06778717 -19.30480194
+		 17.62209702 53.12636566 -19.94742584 16.21348 50.10894775 -20.53959656 13.68571854 51.88682938 -20.64922714
+		 11.94759178 56.14647675 -20.20520782 12.17701149 58.94392395 -19.79536438 11.11819267 52.48428726 -20.80170822
+		 10.88788033 155.40817261 -1.75622559 12.92222309 154.85491943 -1.10969543 15.20490551 153.88703918 -2.47906494
+		 9.66181564 155.48883057 -4.33000183 8.67750549 155.46513367 -2.32498169 13.11474991 153.20544434 -7.22367859
+		 10.39348507 154.19160461 -6.7817688 1.78777659 57.66808319 -20.88626099 0.70370609 55.087768555 -21.11582947
+		 -1.17390537 57.18618393 -20.99721146 0.052867889 59.48102951 -20.76410294 2.20723534 59.65489578 -20.65011978
+		 -2.12077355 58.77046967 -20.787323 -11.4590435 154.71897888 -5.10449219 -12.092939377 155.10153198 -1.014816284
+		 -9.52720451 155.53315735 0.60472107 -12.62314129 154.64587402 1.30488586 -10.92996597 154.97377014 1.96328735
+		 -13.41342831 153.79806519 2.8117981 -11.50825787 154.052993774 3.16273499 -13.6586132 153.09185791 4.17173767
+		 -11.68996334 153.5111084 4.30857849 -13.19280624 152.080322266 5.43597412 -11.67850113 152.82357788 5.56439209
+		 -12.48233604 150.65975952 6.56794739 -10.77189732 151.77522278 6.90052795 -11.19714737 149.28172302 7.98527527
+		 -9.57073307 150.50389099 8.49304199 -9.6314106 148.26860046 9.53862 -8.24264908 149.61630249 10.027587891
+		 -8.050599098 147.38803101 10.86401367 -7.17405462 148.50183105 10.93121338 -6.44909811 146.60653687 11.95477295
+		 -5.68626785 147.97412109 11.72055054 -4.78621387 145.99008179 12.73361206 -4.063668251 147.56871033 12.17541504
+		 -3.10856223 145.49604797 13.21662903 -2.47654676 147.13941956 12.50628662 -1.38846529 145.16377258 13.53492737
+		 -1.05567944 146.74514771 12.77285767 0.84084964 145.018966675 13.63687134 0.77374637 146.65934753 12.82952881
+		 2.65619421 145.096939087 13.45448303 2.26083326 146.86778259 12.63748169 4.44591761 145.31524658 13.0091552734
+		 3.92327237 147.070617676 12.2431488 6.22577095 145.57577515 12.16413879 5.62398386 147.22192383 11.64181519
+		 8.027579308 145.98271179 11.096435547 7.307899 147.44624329 10.88897705 9.90709782 146.60734558 9.98429871
+		 8.78515816 147.95962524 9.93763733 11.76815033 147.41127014 8.84672546 10.5776329 148.35830688 8.82424927
+		 12.8414793 148.39596558 7.55369568 11.62263966 148.96374512 7.86773682 13.79583836 149.5721283 6.49113464
+		 12.4371624 149.64978027 6.75526428 14.67765903 150.9183197 5.70155334 13.5598402 150.82969666 5.84069824
+		 15.38980579 151.91178894 4.77418518 13.99177456 152.17185974 4.91773987 15.59337902 152.73590088 3.43118286
+		 14.60997963 152.77523804 3.49401855 15.96781254 153.072875977 1.7157135 14.95189381 153.25294495 1.94692993
+		 16.12185669 153.59629822 -0.3522644 14.64118767 154.28218079 0.44062805 17.47743416 152.53604126 1.49942017
+		 17.61911583 152.78495789 -0.60076904 17.25924683 152.94238281 -2.80905151 19.23601913 152.15032959 -0.76933289
+		 18.96546555 152.44393921 -3.074447632 18.53134918 152.051986694 -6.028594971 16.27910233 152.998703 -5.40315247
+		 17.74029922 151.16455078 -8.7481842 15.61678123 152.26477051 -7.92297363 16.49566269 149.70968628 -10.55615234
+		 14.92472076 150.89776611 -9.63162231 12.80293369 151.70271301 -8.95849609 10.46594715 152.48348999 -8.61154175
+		 13.93363285 149.11048889 -10.6925354 12.39636421 149.81723022 -10.20487976 10.51428986 150.30174255 -10.099609375
+		 8.40967083 150.72554016 -10.081100464 8.39461899 152.96690369 -8.72080994 11.55008888 147.63002014 -11.23800659
+		 10.10826588 147.97210693 -11.18528748 8.24442482 148.32292175 -11.22546387 6.28559637 148.46286011 -11.31375122
+		 6.41457129 150.86592102 -10.13752747 9.33987427 145.6539917 -12.19744873 7.83715773 145.91418457 -12.3014679
+		 6.12608767 146.18115234 -12.38801575 4.36270285 146.2283783 -12.30264282 4.3956418 148.68487549 -11.26313782
+		 7.2684207 143.44952393 -13.079483032 5.90449381 143.77716064 -13.20831299 4.31882954 143.90437317 -13.18147278
+		 2.46669555 144.0069732666 -13.067520142 2.42312837 146.23739624 -12.11143494 5.78332615 141.37051392 -13.677948
+		 4.34351921 141.58854675 -13.83700562 2.51941586 141.7600708 -13.86888123 0.44980431 141.87055969 -13.87083435
+		 0.42070913 144.10360718 -13.035354614 4.40546227 139.22259521 -14.26013184 2.61454916 139.44021606 -14.34420776
+		 0.50691164 139.55265808 -14.39120483 -1.50213265 139.54406738 -14.42631531 -1.58549047 141.90649414 -13.92129517
+		 2.63841534 137.089553833 -14.63845825 0.4462291 137.21266174 -14.67723083 -1.35217571 137.14709473 -14.69020081
+		 -3.44316626 137.06842041 -14.71575928 -3.48134947 139.46867371 -14.45094299 0.54807448 134.91372681 -14.80140686
+		 -1.23511291 134.80950928 -14.79496765 -3.49155235 134.82817078 -14.83062744 -5.25071764 134.76132202 -14.79881287
+		 -5.14748716 137.020614624 -14.68862915 -1.53627634 132.83203125 -14.8768158 -3.53508186 132.68797302 -14.88679504
+		 -5.36549377 132.61036682 -14.85873413 -6.77163553 132.52677917 -14.71589661 -6.61912632 134.67895508 -14.62608337
+		 -3.60513544 130.69732666 -14.91723633 -5.4992218 130.58068848 -14.88386536 -6.94562721 130.45944214 -14.7663269
+		 -8.1566534 130.13894653 -14.56149292 -7.87180662 132.0076446533 -14.46231079 -5.65552044 128.63555908 -14.88835144
+		 -7.2069149 128.31582642 -14.73474121 -8.34064388 128.094360352 -14.68887329 -9.27662754 127.88394928 -14.70771027
+		 -9.061905861 130.011459351 -14.55151367 -7.3645339 126.34622955 -14.81732941 -8.51562309 126.056304932 -14.78822327
+		 -9.50414944 125.76763916 -14.79343414 -10.46219349 125.56838226 -14.78592682 -10.15513325 127.73905182 -14.71703339
+		 -8.71339607 123.94726563 -14.86541748 -9.77390671 123.59955597 -14.84679413 -10.81840038 123.39070129 -14.80374146
+		 -11.88216114 123.62889862 -14.69029999 -11.4874239 125.49626923 -14.65319061 -10.10810661 121.36026764 -14.88103485
+		 -11.22519875 121.30548859 -14.8219986 -12.44179535 121.2229538 -14.63193512 -13.82968712 121.27667999 -14.27787018
+		 -13.17861462 123.70082855 -14.33301544 -11.74143791 118.95355225 -14.81190491;
+	setAttr ".vt[166:331]" -13.096920013 118.79611969 -14.60340118 -14.62033081 118.6716156 -14.24240112
+		 -16.35835075 118.81237793 -13.7883606 -15.6151228 121.18156433 -13.79182434 -13.78672791 116.36698914 -14.60288239
+		 -15.41674805 116.19343567 -14.25602722 -17.074901581 116.23569489 -13.89125824 -19.52137184 117.20487213 -13.059944153
+		 -18.76323318 119.20115662 -13.10736084 -16.10821533 113.94119263 -14.27090454 -17.85146904 113.99502563 -13.87497711
+		 -16.87385178 111.53509521 -14.29890442 -18.73693657 111.60212708 -13.85132599 -17.75532532 108.89505005 -14.31881714
+		 -19.71410561 109.078514099 -13.82707977 -18.72356033 106.21770477 -14.33983612 -20.83830452 106.51117706 -13.81002045
+		 -19.76502037 103.49353027 -14.37007141 -22.045566559 103.864151 -13.80921173 -20.81276512 100.73612976 -14.42724609
+		 -23.31781769 101.10507202 -13.83021545 -21.77174759 97.95207977 -14.52557373 -24.56101799 98.20326996 -13.87001038
+		 -22.54337692 95.14131165 -14.65462494 -25.46731567 95.33339691 -13.9102478 -23.13070488 92.32207489 -14.79577637
+		 -26.18120003 92.54517365 -13.96383667 -23.54648781 89.51777649 -14.96466064 -26.78619576 89.79943848 -14.034057617
+		 -23.74055481 86.71491241 -15.17504883 -27.23142815 87.012641907 -14.11880493 -23.67987633 83.92572784 -15.43408966
+		 -27.48357964 84.17033386 -14.2179718 -23.50535774 81.055610657 -15.75360107 -27.61196136 81.2881546 -14.3302536
+		 -23.23565865 77.28237915 -16.19236755 -27.49131393 78.071685791 -14.45414734 -21.77334976 77.6865921 -16.77458954
+		 -19.75268936 78.098709106 -17.024101257 -19.64515686 75.56533813 -17.37207031 -21.89682961 75.6312027 -17.037391663
+		 -19.62940216 72.9128952 -17.7090683 -22.00045585632 73.024505615 -17.35392761 -19.57198334 70.15486145 -18.034042358
+		 -22.054208755 70.26344299 -17.64151001 -19.47646141 67.3302002 -18.34368896 -22.10193634 67.3381958 -17.88585663
+		 -19.4216938 64.48641205 -18.64130402 -22.26093864 64.14801025 -18.029510498 -19.3600502 61.69164658 -18.93277359
+		 -22.37099838 60.77780914 -18.24942398 -19.13837242 58.99213791 -19.30861282 -21.79236984 58.0004196167 -18.77257919
+		 -18.96347618 56.41493225 -19.71624756 -21.41381454 55.51075363 -19.25754166 -18.69964218 53.97568512 -20.10306931
+		 -20.91689682 53.23966599 -19.69472885 -18.30252457 51.69024658 -20.48010254 -20.47942543 51.28941727 -19.98091507
+		 -17.89015961 48.66180801 -20.96498489 -20.60100555 47.91929245 -20.077907562 -15.48724937 52.051876068 -20.7683754
+		 -14.99736786 48.8776474 -21.25992584 -12.15316582 52.4697113 -20.96395874 -11.6231041 49.099872589 -21.47881699
+		 -8.8715229 53.11010742 -21.1041069 -7.91069651 49.64888 -21.6856308 -6.19210958 54.21341705 -21.14052582
+		 -5.084142208 51.12368774 -21.59588623 -3.77133322 55.54299927 -21.10708618 -2.56502843 52.83211136 -21.38160324
+		 -6.96462965 56.61758041 -20.78247452 -4.54825497 57.64163971 -20.8055191 -7.56656599 59.035713196 -20.48293304
+		 -5.063291073 59.91746521 -20.51091003 -2.57148671 60.83818054 -20.51232529 -5.45429802 62.23647308 -20.19968414
+		 -2.85607266 63.047084808 -20.19189835 -0.21233499 63.70302582 -20.19190216 -0.084951997 61.53941727 -20.51211166
+		 2.39241362 64.052909851 -20.095359802 2.35931683 61.80223083 -20.39344025 4.92024755 64.20316315 -19.91025543
+		 4.8340106 61.83834839 -20.21656799 4.65644789 59.55237579 -20.49206161 7.35919809 61.78368378 -20.010864258
+		 7.17474747 59.34616089 -20.30636597 6.79043198 56.97713852 -20.62972641 4.28595161 57.37564087 -20.76624298
+		 6.19393539 53.66816711 -21.041732788 3.75548196 54.082447052 -21.066249847 9.35131454 56.53311539 -20.44691086
+		 8.65593529 53.12037659 -20.9622345 9.6948185 59.11517334 -20.074317932 9.82354736 61.72290421 -19.75477219
+		 12.18896866 61.76708221 -19.45108795 9.84181404 64.36320496 -19.45027161 12.089094162 64.55864716 -19.14582062
+		 14.19119453 64.9577179 -18.79238892 14.33805275 62.12871552 -19.097251892 16.40162468 65.59833527 -18.31468201
+		 16.55992317 62.94442749 -18.58941269 18.81308365 66.36511993 -17.70980072 18.92946243 63.91098785 -17.94036484
+		 19.20489693 61.54808044 -18.17017365 21.4891758 64.7114563 -17.084968567 21.6700325 62.45480728 -17.27373886
+		 21.95154572 60.33251953 -17.53321838 19.74469948 59.36172867 -18.39283371 22.26191902 57.50563049 -17.92438126
+		 20.85115433 57.030769348 -18.69300842 24.13737869 60.41369629 -16.095237732 23.95051575 56.88524246 -16.38909531
+		 26.41898918 60.27186966 -14.46398544 26.28283501 56.54554749 -14.60876465 24.12893486 62.82240677 -15.91991806
+		 26.64717865 62.94637299 -14.36801147 24.038093567 65.20645905 -15.75652313 26.69950867 65.52616882 -14.28383636
+		 23.98419952 67.61993408 -15.62482452 26.72940636 68.0570755 -14.21877289 23.95689964 70.047042847 -15.51719666
+		 26.75186539 70.53547668 -14.18069458 23.92658424 72.48879242 -15.42297363 26.76292801 72.99968719 -14.1625061
+		 23.93401146 74.9357605 -15.37060547 26.77099609 75.47143555 -14.1654129 23.98060036 77.40156555 -15.33808136
+		 26.8111763 77.9478302 -14.1794281 24.052524567 79.84431458 -15.31842041 26.86162186 80.368927 -14.19908905
+		 24.15975952 82.24050903 -15.30536652 26.94292068 82.71701813 -14.21471405 24.2608223 84.60525513 -15.27947235
+		 27.0054283142 84.99777985 -14.21941376 24.33587074 86.93847656 -15.23920441 27.049276352 87.28237152 -14.20276642
+		 24.26255417 89.27928162 -15.16819763 26.91939735 89.56165314 -14.16351318 24.0013580322 91.57224274 -15.048919678
+		 26.60564613 91.81082916 -14.10134125 23.64643669 93.8528595 -14.9136734 26.19077492 94.039039612 -14.025772095
+		 23.20847702 96.10449219 -14.76006317 25.74402428 96.16473389 -13.95487213 22.6751976 98.35144043 -14.58518982
+		 25.20759964 98.33901215 -13.88748932 22.0716362 100.60463715 -14.40978241 24.60277557 100.57714844 -13.83667755
+		 21.39653969 102.79202271 -14.28015137 23.94591522 102.81095123 -13.66783905 26.57338333 102.88920593 -12.75993347
+		 27.23139381 100.75810242 -12.75222015 23.20295715 104.90725708 -13.61306763 25.82628632 104.96450043 -12.77136993
+		 22.37400627 107.031356812 -13.56615448 24.93902969 107.12108612 -12.78127289 21.49968338 109.20330048 -13.54413605
+		 24.025007248 109.28707886 -12.78975677 20.61446381 111.3997879 -13.52220154 23.10287285 111.4695816 -12.79533386
+		 19.78629303 113.53273773 -13.49449921 22.25 113.57158661 -12.79117584 19.016559601 115.59872437 -13.4515686
+		 21.45838165 115.6648407 -12.76292419 18.24990463 117.67826843 -13.38650513;
+	setAttr ".vt[332:497]" 20.60668373 117.78624725 -12.72220612 17.44222069 119.86544037 -13.33469391
+		 19.73778534 119.99233246 -12.71120453 16.69108009 122.024452209 -13.31502533 18.85679245 122.17047119 -12.76333618
+		 16.041296005 124.068000793 -13.29271698 18.114851 124.14286804 -12.79859924 15.4566164 126.089981079 -13.33204651
+		 17.50241089 126.13584137 -12.87084198 14.90630341 128.086013794 -13.42614746 16.92532539 128.12664795 -12.99263
+		 14.40183258 130.047866821 -13.55766296 16.36639404 130.073226929 -13.14039612 14.037273407 131.26533508 -13.6494751
+		 15.97784233 131.19725037 -13.31190491 13.65002155 133.27613831 -13.69941711 15.63317108 133.062454224 -13.34832764
+		 13.37114334 135.069473267 -13.68186951 15.38636112 134.81478882 -13.23852539 13.12404537 136.91192627 -13.71084595
+		 15.18819332 136.47938538 -13.1710968 12.93529129 138.93489075 -13.8416748 15.001619339 138.23971558 -13.23446655
+		 12.86431217 140.96018982 -13.89782715 15.10811806 140.095809937 -13.16529846 13.79316902 142.94487 -13.90827942
+		 15.88204765 141.95230103 -13.098190308 15.51479244 144.52375793 -13.59048462 16.63030815 142.98852539 -13.15885925
+		 17.74887276 145.77192688 -12.5316925 19.50624466 144.5138092 -11.45606995 20.95993233 147.33546448 -9.33357239
+		 22.69050026 145.81793213 -8.57582092 23.25028992 148.18582153 -5.39093018 25.16147614 146.76344299 -4.95674133
+		 24.12554741 148.45028687 -2.47097778 26.28620338 147.038742065 -2.30613708 24.21850204 148.69519043 -0.42835999
+		 26.56995392 147.21705627 -0.30619812 24.094991684 148.81636047 1.56430054 26.44251633 146.95466614 1.59841919
+		 23.7396946 148.59896851 3.48646545 26.15172577 146.78515625 3.53555298 22.9554348 147.95619202 5.2532959
+		 25.21971321 146.11517334 5.38822937 21.65537071 147.08164978 6.98924255 23.83460045 145.16322327 7.069412231
+		 20.24689293 145.78352356 8.60906982 22.06230545 143.97903442 8.72874451 18.87897873 143.99702454 10.033950806
+		 20.47947311 142.29928589 10.16503906 17.45985413 141.97549438 10.67092896 18.8972187 140.25405884 11.41372681
+		 15.81357861 140.055328369 10.90246582 17.047056198 138.43978882 11.86090851 13.10837555 138.99240112 11.75297546
+		 14.88313198 136.93492126 11.94908142 9.99370861 138.39512634 13.22728729 11.1338644 136.58757019 13.34062958
+		 7.29545403 137.57362366 14.92063904 8.29581261 135.44715881 15.16339111 4.2286377 136.91653442 16.27506256
+		 4.84343243 134.58078003 16.74636841 0.91295457 136.69018555 16.51084137 0.71912771 134.12347412 17.11196136
+		 -2.45391488 137.082000732 16.32321167 -3.10060596 134.84040833 16.77580261 -5.54039049 138.027770996 15.59954834
+		 -6.68475389 136.039352417 15.83035278 -8.23607349 139.23878479 14.14077759 -9.53823757 137.57669067 14.18749237
+		 -10.61871815 140.385849 12.50113678 -12.58489037 138.64222717 12.56676483 -13.2045002 141.47946167 10.66203308
+		 -15.030143738 139.9372406 10.88015747 -15.082810402 143.26654053 9.045837402 -16.38800812 142.14337158 9.9045105
+		 -16.35786438 145.31292725 8.22329712 -17.62488365 144.52024841 9.27676392 -17.58428001 147.23188782 7.85931396
+		 -18.83755493 146.55760193 8.51325989 -18.74309158 149.031570435 6.78157043 -19.95557213 148.38493347 6.63813782
+		 -19.53139496 150.63119507 4.69882202 -20.78311348 150.18196106 4.66659546 -19.75395393 151.54516602 2.44831848
+		 -21.084163666 150.82835388 2.496521 -19.72241783 152.037796021 0.065994263 -21.23694229 151.3283844 0.1985321
+		 -19.41819191 152.038757324 -3.4588623 -21.068054199 151.31115723 -3.26725769 -18.83262253 151.41946411 -8.024734497
+		 -20.42938042 150.81329346 -7.96934509 -18.32472038 150.58319092 -10.18092346 -19.73494148 149.84515381 -10.21844482
+		 -17.43867111 149.38623047 -11.72465515 -18.56218529 148.64878845 -12.10029602 -15.93721676 147.754776 -12.94000244
+		 -16.92105484 147.22431946 -13.82318115 -14.32323074 146.036651611 -13.83566284 -14.84570694 145.13673401 -14.85528564
+		 -12.80665588 144.17414856 -14.28643799 -13.81200981 143.87852478 -14.86419678 -11.79381371 142.37245178 -14.51202393
+		 -12.90351391 142.28839111 -14.92227173 -11.53538513 140.40341187 -14.56895447 -12.67844296 140.46109009 -14.71627808
+		 -11.74543095 138.22550964 -14.43641663 -12.93425941 138.43908691 -14.38897705 -11.98281193 136.016540527 -14.34860229
+		 -13.20805836 136.32919312 -14.19801331 -12.23408318 133.92538452 -14.39013672 -13.49249458 134.27166748 -14.17878723
+		 -12.53325558 131.74462891 -14.28175354 -13.88745975 132.067382813 -13.94332886 -12.93135071 130.23191833 -14.1628418
+		 -14.39006805 130.62980652 -13.73269653 -13.49109173 128.036499023 -13.98490906 -15.12357044 128.43241882 -13.54086304
+		 -14.16632271 125.79447937 -13.88755798 -16.023555756 126.16123199 -13.43784332 -14.78436089 123.92408752 -13.87490845
+		 -16.95745659 123.79425812 -13.32967377 -17.90809059 121.40901947 -13.20555878 -12.68643379 125.56963348 -14.30919647
+		 -12.16614151 127.79468536 -14.37662506 -11.085601807 127.70516968 -14.64202881 -11.74157047 129.98907471 -14.49978638
+		 -10.75588989 129.90704346 -14.62878418 -9.8934021 129.92276001 -14.61413574 -10.52235699 131.36764526 -14.4745636
+		 -9.68930054 131.65306091 -14.38893127 -8.86530685 131.74790955 -14.30278015 -9.50329876 133.87242126 -14.065856934
+		 -8.68221283 133.9989624 -14.015686035 -7.70098543 134.27841187 -14.31242371 -8.47184563 136.41981506 -13.81993103
+		 -7.56551027 136.59906006 -14.11665344 -6.48513746 136.90106201 -14.4760437 -7.44078588 138.85610962 -13.87510681
+		 -6.37813663 139.16192627 -14.20761108 -5.065097809 139.32380676 -14.42318726 -6.40183163 141.50456238 -13.71899414
+		 -5.08860445 141.70074463 -13.93409729 -3.47841597 141.83995056 -13.99058533 -5.18782902 144.0043487549 -13.26226807
+		 -3.49464536 144.12799072 -13.24488831 -1.58766484 144.16072083 -13.1108551 -3.52121902 146.30305481 -12.26043701
+		 -1.58711779 146.34062195 -12.11772156 0.40445879 146.29771423 -12.054595947 -1.56861162 148.66717529 -11.050628662
+		 0.39762998 148.67950439 -11.00047302246 2.39388871 148.66195679 -11.072036743 0.38529187 150.74423218 -9.81570435
+		 2.36271858 150.80253601 -9.88215637 4.38319016 150.84498596 -10.034362793 2.33566618 153.11271667 -8.57553101
+		 4.31918287 153.12275696 -8.64216614 6.37729216 153.13334656 -8.76982117 4.1368413 154.63244629 -6.8609314
+		 6.00016927719 154.63638306 -6.92462158 8.18222713 154.85198975 -6.99795532 5.85813284 155.52392578 -4.85725403
+		 7.57979774 155.45918274 -4.63215637 5.68697214 155.90184021 -3.095870972;
+	setAttr ".vt[498:663]" 7.23108101 155.83612061 -2.84580994 4.045070648 155.47184753 -4.98876953
+		 3.88361454 155.88856506 -3.27581787 2.21176028 155.50547791 -5.17416382 2.03249836 155.91734314 -3.53443909
+		 0.42239466 155.5541687 -5.34272766 0.35489848 156.022979736 -3.95599365 -1.40518546 155.50366211 -5.21617126
+		 -1.086709619 155.97932434 -3.6446228 -3.21847939 155.47621155 -4.96405029 -2.85611367 155.93927002 -3.14241028
+		 -5.10367346 155.52015686 -4.76235962 -4.75653601 155.98400879 -2.75917053 -7.062819004 155.47157288 -4.63682556
+		 -6.45693207 156.035598755 -2.2043457 -5.25622654 154.63510132 -7.087341309 -7.28464746 154.71313477 -7.052322388
+		 -9.36106682 154.14308167 -6.78643799 -11.43502045 153.37794495 -7.12078857 -7.40539169 152.68945313 -8.7837677
+		 -9.42376423 152.2244873 -8.65194702 -11.44277573 151.47483826 -8.92929077 -13.26278782 150.85414124 -9.32688904
+		 -13.4349823 152.44953918 -7.86070251 -9.3205719 150.021194458 -9.99736023 -11.11114788 149.42910767 -10.11299133
+		 -12.68256092 149.062103271 -10.51307678 -13.91818523 148.60731506 -11.10658264 -14.77877903 150.28509521 -10.058044434
+		 -10.41804981 147.29867554 -11.10786438 -11.71517944 147.090118408 -11.28077698 -12.77050018 146.87336731 -11.85997009
+		 -13.63332081 146.5717926 -12.7207489 -14.90189648 148.13194275 -11.88543701 -10.59162426 145.080688477 -11.98023987
+		 -11.46298695 144.97137451 -12.35719299 -12.2287035 144.75469971 -13.20025635 -10.34109783 142.94471741 -12.85113525
+		 -11.070596695 142.79830933 -13.62516785 -9.78225803 140.81367493 -13.34979248 -10.56653214 140.66188049 -14.0084838867
+		 -9.91043854 138.54910278 -13.6771698 -10.77699852 138.18092346 -14.13896179 -10.12612534 136.041625977 -13.89295959
+		 -10.98436069 135.87518311 -14.24468994 -10.31137562 133.69343567 -14.20697021 -11.1952877 133.671875 -14.43133545
+		 -11.44713402 131.4564209 -14.52581787 -9.32853794 136.19595337 -13.7447052 -9.13406849 138.60279846 -13.51846313
+		 -8.33209038 138.65718079 -13.59461975 -9.035474777 140.79837036 -13.12272644 -8.26937485 140.87342834 -13.19372559
+		 -7.41103458 141.10609436 -13.45339966 -8.74084663 143.0574646 -12.63824463 -7.78222466 143.34857178 -12.85006714
+		 -6.63573027 143.78050232 -13.082397461 -8.35933685 145.54064941 -12.10992432 -6.95601273 145.98884583 -12.27624512
+		 -5.32146454 146.1988678 -12.34799194 -7.21692944 148.085479736 -11.21737671 -5.42429399 148.49331665 -11.30178833
+		 -3.52996373 148.61721802 -11.18455505 -5.47584248 150.65031433 -10.18409729 -3.5378499 150.73843384 -10.055801392
+		 -1.59426737 150.7245636 -9.87194824 -3.51644635 153.054992676 -8.78639221 -1.6024431 153.04234314 -8.63356018
+		 0.3780466 153.053314209 -8.5813446 -1.53266859 154.67304993 -6.95422363 0.37609997 154.69488525 -6.97412109
+		 2.26883984 154.68986511 -6.9025116 -3.40136123 154.68534851 -6.99822998 -5.44058514 152.92080688 -8.83988953
+		 -7.41178799 150.41969299 -10.12612915 -8.91438198 147.71128845 -11.16700745 -9.56819057 145.21383667 -11.9551239
+		 -9.55644512 142.9303894 -12.59031677 -16.10555267 149.75683594 -10.89001465 -16.85061073 151.21591187 -9.57614136
+		 -15.20654678 151.77983093 -8.63311768 -17.20798874 152.022521973 -7.56159973 -15.50504398 152.76992798 -6.71766663
+		 -13.66550922 153.63417053 -6.010696411 -15.94566441 153.26292419 -3.097335815 -14.047814369 154.19480896 -2.67984009
+		 -16.38126945 153.1124115 0.16902161 -14.52693176 153.80696106 0.52058411 -16.73259544 152.66314697 2.47618103
+		 -15.12531757 153.24693298 2.57810974 -16.75982857 151.72111511 4.30749512 -15.19980907 152.45407104 4.18727112
+		 -16.088119507 150.38755798 5.57298279 -14.79847336 151.16195679 5.29573059 -14.98555756 148.84541321 6.36183167
+		 -13.7215271 149.74694824 6.37698364 -13.6954813 147.23928833 7.41903687 -12.45001888 148.25982666 7.69490051
+		 -12.214715 145.71020508 9.061019897 -10.96953487 146.93479919 9.2625885 -10.18388748 144.55819702 10.78623962
+		 -9.073056221 146.032226563 10.76559448 -8.25679111 143.6025238 12.29095459 -7.30814171 145.14616394 12.1191864
+		 -6.25250578 142.73872375 13.64311218 -5.49005604 144.41085815 13.22761536 -4.090560913 142.0050201416 14.63591766
+		 -3.58144403 143.82081604 13.94880676 -1.74546981 141.46450806 15.20113373 -1.57657301 143.41888428 14.3916626
+		 0.96573335 141.21563721 15.35204315 0.88210022 143.20141602 14.5383606 3.38582706 141.28585815 15.016601563
+		 2.98812747 143.25852966 14.30682373 5.76189137 141.63557434 14.20749664 5.081956863 143.54190063 13.77098083
+		 7.9901433 142.14854431 12.88330078 7.080993652 143.90368652 12.63780212 10.12369633 142.80151367 11.50338745
+		 9.056607246 144.43157959 11.30046082 12.5358057 143.64089966 9.97418213 11.26864338 145.077178955 9.94692993
+		 14.25391006 145.047348022 8.434021 12.9043026 146.27520752 8.54573059 15.65470791 146.6729126 7.60697937
+		 14.12424755 147.68226624 7.23652649 16.72145081 148.34585571 7.12478638 15.12879562 149.17214966 6.46284485
+		 17.62825775 149.81344604 6.44340515 15.96131325 150.60778809 5.76844788 18.39795303 150.82807922 5.18121338
+		 16.61753273 151.67303467 4.78286743 18.97799492 151.40194702 3.38180542 17.14766312 152.23971558 3.34619141
+		 19.28486061 151.7366333 1.3729248 21.16296577 150.072113037 3.37745667 21.50473595 150.36134338 1.4052124
+		 21.49431419 150.581604 -0.66203308 21.26653481 150.79550171 -2.85743713 20.75544739 150.45948792 -6.023345947
+		 19.37801933 149.45968628 -9.25144958 17.39412117 148.041305542 -11.57858276 15.17314911 146.38699341 -13.064224243
+		 14.92771244 148.022506714 -11.59597778 13.21728134 144.40533447 -13.89601135 13.18073845 146.017028809 -12.5133667
+		 12.60664749 147.014129639 -11.63642883 11.52442551 143.74455261 -13.14326477 11.10422325 144.66143799 -12.37886047
+		 10.39708614 145.32049561 -12.15382385 9.87711239 142.11357117 -12.88320923 9.23165512 142.64707947 -12.759552
+		 8.40811825 143.10975647 -12.93450928 8.7780695 140.181427 -13.047058105 7.91397715 140.63674927 -13.23564148
+		 6.94321156 141.0098114014 -13.45223999 8.027462006 138.25704956 -13.44622803 7.047093391 138.6486969 -13.71252441
+		 5.88165379 138.9956665 -14.022857666 7.26858759 136.3031311 -13.8631897 6.072705746 136.65751648 -14.20214844
+		 4.54836559 136.89173889 -14.503479 6.26710558 134.40104675 -14.34770203 4.73628426 134.61347961 -14.64657593
+		 2.80354452 134.79864502 -14.77458191 4.96683216 132.4258728 -14.739151;
+	setAttr ".vt[664:829]" 3.0033154488 132.61209106 -14.84709167 0.66587025 132.73513794 -14.85174561
+		 3.26909828 130.58378601 -14.89100647 0.85131222 130.73986816 -14.88723755 -1.48360205 130.85845947 -14.91270447
+		 1.022405028 128.91845703 -14.89964294 -1.44904566 129.012619019 -14.91633606 -3.71176577 128.81442261 -14.91648865
+		 -1.4347403 127.20709991 -14.91727448 -3.85139132 126.95692444 -14.91270447 -5.81774998 126.70529175 -14.90409851
+		 -4.052989006 125.060340881 -14.93151093 -6.01406765 124.77359772 -14.93395233 -7.51528692 124.31558228 -14.89329529
+		 -6.12448883 122.63965607 -14.96285248 -7.66297197 122.2652359 -14.96477509 -8.94793701 121.74850464 -14.92552185
+		 -7.81621122 120.0040664673 -14.99556732 -9.19588089 119.59383392 -14.97711945 -10.47258377 119.2173996 -14.92498016
+		 -9.45734787 117.31544495 -15.0089797974 -10.87710953 116.91623688 -14.93556976 -12.29996109 116.57391357 -14.80841064
+		 -11.26174545 114.58427429 -14.96995544 -12.82113457 114.26263428 -14.83545685 -14.42899513 114.031326294 -14.62596893
+		 -13.34412766 111.81101227 -14.88643646 -15.084255219 111.59876251 -14.68132782 -13.93824196 109.11174774 -14.95451355
+		 -15.83555984 108.91347504 -14.74167633 -14.55449104 106.37351227 -15.031860352 -16.64222145 106.18447876 -14.8034668
+		 -15.18277359 103.61109161 -15.12152863 -17.47628021 103.42527771 -14.86190033 -15.79820251 100.85157013 -15.23071289
+		 -18.30288124 100.66333771 -14.95290375 -16.34876442 98.09538269 -15.37445068 -19.039140701 97.91280365 -15.074111938
+		 -16.80474281 95.32219696 -15.56554413 -19.64863968 95.13362122 -15.24236298 -17.13933372 92.52498627 -15.79833221
+		 -20.096588135 92.33599854 -15.44065094 -17.33249092 89.71689606 -16.071258545 -20.37085342 89.52983093 -15.67649841
+		 -17.36865997 86.91088104 -16.36471558 -20.43163681 86.74241638 -15.93497467 -17.26994324 84.097305298 -16.68077087
+		 -20.30832672 83.94571686 -16.2368927 -17.18060303 81.19320679 -17.02444458 -20.34398842 80.54434967 -16.61290741
+		 -14.42750359 84.34269714 -16.98512268 -14.40351868 81.4940033 -17.30327606 -14.41394043 78.68067932 -17.62900543
+		 -17.10046387 78.40113068 -17.36717987 -14.44426155 75.93215179 -17.9585495 -17.10576057 75.6855545 -17.70088196
+		 -14.47110176 73.2302475 -18.29821014 -17.11959457 72.99450684 -18.044593811 -14.43467903 70.55548859 -18.65020752
+		 -17.037876129 70.28121948 -18.38552094 -14.27394104 67.91588593 -19.0012435913 -16.86057663 67.56813812 -18.73335266
+		 -14.021043777 65.30649567 -19.34436798 -16.68039894 64.87817383 -19.088394165 -13.77345085 62.73442078 -19.67594147
+		 -16.52592278 62.23879623 -19.44334793 -13.46051407 60.18357086 -19.99066162 -16.29143715 59.65538788 -19.76907349
+		 -13.12946129 57.62088394 -20.28304672 -16.1476078 57.060142517 -20.085121155 -12.70267105 55.054443359 -20.58795166
+		 -15.90400124 54.50849533 -20.3989296 -10.1946907 58.27205658 -20.40830612 -9.58818626 55.7397995 -20.71327972
+		 -10.70259285 60.760746 -20.11355972 -8.052722931 61.44739532 -20.17962646 -11.093309402 63.25727463 -19.79890823
+		 -8.43949318 63.87150574 -19.86075211 -5.75626278 64.56594849 -19.87104797 -8.72315979 66.32197571 -19.53152466
+		 -5.98384094 66.9432373 -19.54191589 -3.20999813 67.58563995 -19.51273346 -3.05543232 65.28947449 -19.84541321
+		 -0.43280828 68.18141937 -19.46235657 -0.32794082 65.91988373 -19.80238342 2.28630209 68.65641785 -19.35910034
+		 2.3545413 66.33808136 -19.70381927 4.90587616 69.025634766 -19.22009277 4.93824196 66.60964966 -19.5602417
+		 7.45093393 69.33917999 -19.057853699 7.47335768 66.80657959 -19.38671112 7.44233036 64.28025055 -19.71138763
+		 9.82811928 67.0034713745 -19.14521027 9.80238533 69.63304901 -18.83430481 11.99058533 69.9693985 -18.56243896
+		 12.019943237 67.28094482 -18.85176086 14.11706352 70.38078308 -18.24028015 14.13096046 67.69077301 -18.50531769
+		 16.31939697 70.87223816 -17.80786896 16.33022881 68.24198151 -18.053977966 18.71417809 71.43103027 -17.27780151
+		 18.74298859 68.88179016 -17.48641205 21.27272797 72.003112793 -16.56689453 21.32577133 69.51333618 -16.7141037
+		 21.39291954 67.073295593 -16.90990448 18.73505974 73.99783325 -17.1075592 21.27450752 74.49724579 -16.44585419
+		 18.7944622 76.54175568 -16.99290466 21.32656097 76.96757507 -16.35385132 18.88178062 79.055076599 -16.91983795
+		 21.41331482 79.43120575 -16.30325317 18.98715782 81.55635071 -16.85432434 21.53040886 81.8812561 -16.26160431
+		 19.08036232 84.037338257 -16.77111816 21.63656807 84.30134583 -16.20536041 19.14546013 86.502388 -16.67082977
+		 21.72338867 86.72142029 -16.13545227 19.069665909 88.94966125 -16.53535461 21.66782188 89.095687866 -16.016166687
+		 18.85190964 91.37858582 -16.35492706 21.43349648 91.44999695 -15.86138916 18.52766609 93.78849792 -16.1289978
+		 21.093029022 93.79627228 -15.67118073 18.099990845 96.17360687 -15.85366058 20.65221977 96.1190033 -15.4311142
+		 17.60800362 98.52571106 -15.55982971 20.12692261 98.42150879 -15.1686554 17.058368683 100.84038544 -15.27973938
+		 19.54053497 100.69230652 -14.92378235 16.45938873 103.11230469 -15.041702271 18.89193916 102.91788483 -14.72870636
+		 15.85758591 105.3366394 -14.8631897 18.20101357 105.093070984 -14.58590698 20.65078545 104.94049072 -14.18625641
+		 17.51264191 107.25382996 -14.50888062 19.8758564 107.087234497 -14.12388611 16.86755562 109.52518463 -14.44011688
+		 19.08489418 109.243927 -14.077377319 16.20620918 111.77211761 -14.39667511 18.29154778 111.44302368 -14.038131714
+		 15.54372597 113.75831604 -14.34334564 17.54928207 113.56752014 -14.0018692017 14.94229317 115.74865723 -14.30718994
+		 16.85206413 115.63005066 -13.9551239 14.35845375 117.86804962 -14.24832916 16.17319298 117.69497681 -13.89839172
+		 13.77266312 119.9838562 -14.17022705 15.4850502 119.860672 -13.83023071 13.16982174 122.2010498 -14.095787048
+		 14.80778217 122.043037415 -13.77420807 12.68405819 124.27101135 -14.014015198 14.22321892 124.090293884 -13.69919586
+		 12.28281021 126.31547546 -14.0020751953 13.73855209 126.12728119 -13.70215607 11.91115284 128.4150238 -14.061752319
+		 13.28042698 128.15786743 -13.78973389 11.5495615 130.49009705 -14.11010742 12.8273201 130.17182922 -13.92169189
+		 11.24943161 131.95314026 -13.99783325 12.47032833 131.58355713 -13.93154907 10.97455406 134.16091919 -13.86550903
+		 12.14918327 133.58633423 -13.904953 10.6880846 136.51792908 -13.73530579 11.85826874 135.56752014 -13.89187622
+		 10.52229881 138.878479 -13.65527344 11.6369772 137.84359741 -13.99212646;
+	setAttr ".vt[830:995]" 10.50871658 141.31893921 -13.50003052 11.4521389 140.17196655 -14.15312195
+		 11.85065269 142.33581543 -14.1337738 9.6263504 139.63258362 -13.18778992 9.7732296 137.21563721 -13.39250183
+		 8.91807652 137.79780579 -13.26249695 9.96799755 134.91172791 -13.59364319 9.10824776 135.46476746 -13.4646759
+		 8.23691463 135.9317627 -13.59521484 9.3177681 133.18565369 -13.7003479 8.45413685 133.63580322 -13.75010681
+		 7.47744465 133.98933411 -14.020507813 8.66703892 131.64515686 -13.99226379 7.68825388 131.97250366 -14.22052002
+		 6.49367285 132.23309326 -14.48652649 7.94546986 129.91343689 -14.36503601 6.75879145 130.1628418 -14.59420776
+		 5.23575926 130.35935974 -14.80247498 7.081160069 128.29151917 -14.67961121 5.52950239 128.45736694 -14.83787537
+		 3.56000996 128.73150635 -14.90866089 5.57469225 126.5799408 -14.88339233 3.58375263 126.92636871 -14.90831757
+		 1.022670269 127.16178131 -14.89476776 3.69938684 125.10077667 -14.92317963 1.17242289 125.30519867 -14.92127228
+		 -1.53534031 125.27610779 -14.92167664 0.95165408 123.13508606 -14.92643738 -1.71134782 123.14115143 -14.9378891
+		 -4.17024994 122.94857788 -14.9566803 -1.88651681 120.92884827 -14.98106384 -4.26829815 120.73249817 -14.99396515
+		 -6.21010637 120.4082489 -14.99980164 -4.32503414 118.56557465 -15.071922302 -6.26944208 118.20519257 -15.068244934
+		 -7.94829607 117.76704407 -15.051742554 -6.32003546 115.94212341 -15.16340637 -8.07021904 115.4852829 -15.1255722
+		 -9.69399261 115.0091629028 -15.063575745 -8.20127296 113.12876129 -15.21701813 -9.93735695 112.62728119 -15.13606262
+		 -11.63782883 112.17716217 -15.029563904 -10.21123886 109.99725342 -15.2246933 -12.067186356 109.48854065 -15.10384369
+		 -10.48865318 107.26809692 -15.33152008 -12.50346184 106.75375366 -15.19834137 -10.75675201 104.49971771 -15.46111298
+		 -12.93946266 103.98728943 -15.30715942 -11.0055427551 101.7051239 -15.61161804 -13.3557415 101.22206879 -15.43527985
+		 -11.23156166 98.89212036 -15.79327393 -13.74103737 98.44437408 -15.5978775 -11.42812729 96.066070557 -16.010375977
+		 -14.064876556 95.65286255 -15.80400085 -11.58189392 93.22520447 -16.27210999 -14.30545235 92.8409729 -16.058418274
+		 -11.67587471 90.36828613 -16.5712738 -14.44523621 90.01361084 -16.35139465 -11.7094326 87.50101471 -16.87847137
+		 -14.47809219 87.17823792 -16.66693878 -11.69320297 84.63809204 -17.18570709 -9.040712357 87.84610748 -17.052467346
+		 -9.014303207 84.9717865 -17.34629059 -8.99741936 82.13011169 -17.63938141 -11.68748283 81.79498291 -17.49095154
+		 -9.0030612946 79.34251404 -17.93099213 -11.70804596 78.99189758 -17.80090332 -9.016723633 76.61915588 -18.23093414
+		 -11.73930931 76.24733734 -18.11711884 -9.020534515 73.96138 -18.54192352 -11.75517464 73.56210327 -18.44915771
+		 -8.99333954 71.36368561 -18.86883545 -11.72883224 70.92527008 -18.78978729 -8.90440559 68.81576538 -19.19814301
+		 -11.62765312 68.3249588 -19.13243866 -11.41676331 65.76639557 -19.47080231 -6.22013903 71.86208344 -18.89801025
+		 -6.13654518 69.37168121 -19.21896362 -3.40642214 72.40113831 -18.88722992 -3.32479572 69.95874786 -19.19264984
+		 -0.60264087 72.95141602 -18.84735107 -0.52427852 70.53124237 -19.15261078 2.13602448 73.47383881 -18.75408173
+		 2.21468687 71.035827637 -19.048171997 4.78421688 73.95637512 -18.62019348 4.85592031 71.47278595 -18.91066742
+		 7.31799793 74.40756226 -18.48646545 7.38882113 71.8686142 -18.75045013 9.71198082 74.84108734 -18.30738831
+		 9.76550293 72.24796295 -18.54491425 11.96913528 75.27017212 -18.090545654 11.97815514 72.63298035 -18.29544067
+		 14.16242599 75.69026184 -17.81970215 14.1321106 73.046813965 -18.0032043457 16.4009037 76.11120605 -17.45474243
+		 16.34424019 73.49919891 -17.59925079 14.20032501 78.2951355 -17.68645477 16.47712898 78.68682861 -17.34505463
+		 14.23519516 80.87489319 -17.56845093 16.5606842 81.22599792 -17.25674438 14.2250309 83.45483398 -17.45462036
+		 16.62115669 83.75879669 -17.159729 14.16394997 86.03326416 -17.31601715 16.63204956 86.28356934 -17.040328979
+		 14.041286469 88.6082077 -17.14774323 16.52965164 88.80093384 -16.88851929 13.80890846 91.17655945 -16.92858124
+		 16.31471252 91.30254364 -16.69241333 13.46890068 93.727211 -16.66412354 15.98668861 93.78448486 -16.44032288
+		 13.077705383 96.22718048 -16.36145782 15.57912636 96.2203064 -16.15074158 12.65609169 98.68125916 -16.040893555
+		 15.12556267 98.61954498 -15.83917236 12.22553253 101.11440277 -15.72305298 14.62407875 100.98805237 -15.53504944
+		 11.81811333 103.50676727 -15.44235992 14.11024857 103.31621552 -15.26943207 11.44051552 105.85986328 -15.22529602
+		 13.61651611 105.60077667 -15.065124512 11.097969055 108.16571808 -15.080062866 13.17132568 107.88371277 -14.93390656
+		 15.3138504 107.61936951 -14.75462341 12.80651093 110.27555847 -14.85728455 14.84472656 110.071144104 -14.68990326
+		 12.3932476 112.47409821 -14.79244232 14.30279922 112.30387878 -14.63263702 11.974617 114.36587524 -14.72575378
+		 13.73586273 114.1362915 -14.57235718 11.63091469 116.3613739 -14.67622375 13.21700668 116.0092315674 -14.52580261
+		 11.33263969 118.4200058 -14.62493134 12.78204346 118.066970825 -14.47193909 10.98842621 120.54997253 -14.57089233
+		 12.28546715 120.2227478 -14.40007019 10.64013863 122.78462982 -14.48906708 11.80667019 122.45379639 -14.33234406
+		 10.36231136 124.90374756 -14.36940002 11.42722416 124.538414 -14.23944855 10.038598061 127.039291382 -14.31071472
+		 11.017539024 126.71986389 -14.25717163 9.79322624 129.15145874 -14.16955566 10.7202816 128.81677246 -14.20698547
+		 9.53790665 131.29194641 -13.97590637 10.43126392 130.94422913 -14.088882446 10.18882656 132.67236328 -13.83525085
+		 8.91583824 129.53033447 -14.18850708 9.13581181 127.43173981 -14.36678314 8.18480968 127.87987518 -14.51309967
+		 9.41424847 125.32876587 -14.4568634 8.36021233 125.87055969 -14.65054321 7.18606091 126.30450439 -14.77842712
+		 8.50673676 123.70160675 -14.70165253 7.23195267 124.33689117 -14.82158661 5.68481159 124.76189423 -14.89313507
+		 7.15088749 122.080703735 -14.84205627 5.50948572 122.54833984 -14.8901062 3.47266126 122.91836548 -14.91662598
+		 5.32008028 120.31445313 -14.91964722 3.22237563 120.68183899 -14.94889832 0.71471596 120.91362762 -14.96631622
+		 2.98963547 118.55921173 -15.033943176 0.49962854 118.76592255 -15.056632996 -2.021673918 118.77429199 -15.065567017
+		 0.34879863 116.55358887 -15.17562103 -2.11054277 116.52606201 -15.18630981;
+	setAttr ".vt[996:1161]" -4.36137629 116.31339264 -15.17928314 -2.15501189 114.22560883 -15.30820465
+		 -4.38922405 113.99319458 -15.2984314 -6.37452412 113.6095047 -15.26865387 -4.40240383 111.52079773 -15.42518616
+		 -6.43345499 111.08896637 -15.38592529 -8.3471508 110.55575562 -15.31712341 -6.480299 108.36721039 -15.51582336
+		 -8.49533081 107.83540344 -15.43637848 -6.50465345 105.57743835 -15.6752243 -8.62314987 105.056282043 -15.5822525
+		 -6.50350761 102.73867798 -15.86553192 -8.73317719 102.23348999 -15.75642395 -6.49632645 99.85395813 -16.083190918
+		 -8.82838058 99.38454437 -15.95808411 -6.49096298 96.94610596 -16.33240509 -8.91395569 96.51321411 -16.19015503
+		 -6.48448753 94.026977539 -16.59831238 -8.98674965 93.63108063 -16.46016693 -6.46919966 91.11183929 -16.87885284
+		 -9.032258987 90.73838806 -16.74913788 -6.43169355 88.21265411 -17.16862488 -3.95413399 91.48638153 -16.93837738
+		 -3.86327839 88.5981369 -17.22150421 -3.76541662 85.74467468 -17.49962616 -6.37874079 85.34164429 -17.46685028
+		 -3.67258358 82.93638611 -17.77046967 -6.32925892 82.51096344 -17.73352814 -3.59460592 80.18849945 -18.032859802
+		 -6.29775143 79.7412796 -18.01386261 -3.5300355 77.51628876 -18.3067627 -6.28120375 77.043144226 -18.29511261
+		 -3.47223234 74.92072296 -18.58743286 -6.26023674 74.41862488 -18.59203339 -0.77736652 78.022247314 -18.28420258
+		 -0.68159068 75.44765472 -18.55937195 1.93404353 78.54438782 -18.2207489 2.046554565 75.97593689 -18.47170258
+		 4.57279205 79.065673828 -18.14948273 4.69218826 76.48485565 -18.36812592 7.11962271 79.57141113 -18.087059021
+		 7.23106432 76.97278595 -18.26832581 9.54981995 80.045410156 -17.96445465 9.64378548 77.43532562 -18.12466431
+		 11.91691208 80.48069 -17.79664612 11.95545959 77.87664795 -17.93018341 9.43561554 82.6749115 -17.81317139
+		 11.83306503 83.093849182 -17.65987396 9.29427147 85.32337952 -17.64104462 11.73194313 85.71524811 -17.50933838
+		 9.099945068 87.98484039 -17.44525146 11.57785988 88.3391571 -17.32260132 8.8161602 90.65421295 -17.20101929
+		 11.31884575 90.96234131 -17.095115662 8.47895145 93.32644653 -16.92427063 10.97118187 93.57814789 -16.8188858
+		 8.13348961 95.99123383 -16.6134491 10.58727455 96.15760803 -16.51113892 7.81815958 98.62692261 -16.29507446
+		 10.21439362 98.69526672 -16.1859436 7.53849697 101.23160553 -15.97722626 9.87380409 101.19801331 -15.86512756
+		 7.31726789 103.79804993 -15.70157623 9.57021904 103.66687012 -15.58071899 7.14291716 106.32860565 -15.49017334
+		 9.3027401 106.10321045 -15.36408234 7.013201714 108.80184174 -15.33628082 9.07742691 108.48738861 -15.21238708
+		 6.93316317 111.21005249 -15.21796417 8.89634132 110.80952454 -15.10593414 10.79553223 110.41753387 -14.98382568
+		 8.7615366 113.023536682 -15.018348694 10.53120041 112.62614441 -14.90882111 8.67029381 115.13006592 -14.93896484
+		 10.31256866 114.70281219 -14.84133148 8.60549355 117.24416351 -14.87213898 10.11832619 116.79586029 -14.78781891
+		 8.56354141 119.37451935 -14.81853485 9.94678879 118.91506958 -14.74404907 8.53572655 121.57513428 -14.77933502
+		 9.78387642 120.99279785 -14.68336487 9.58582497 123.21850586 -14.60037231 7.060251236 119.8547821 -14.8759613
+		 6.97907257 117.72177887 -14.9426651 5.14209223 118.18723297 -14.99669647 6.92454767 115.58815765 -15.025398254
+		 4.99580908 116.032218933 -15.096031189 2.80170345 116.38188934 -15.14864349 4.89622593 113.84564972 -15.20265961
+		 2.66593742 114.14444733 -15.26499176 0.25134236 114.27450562 -15.30187988 2.60525322 111.82243347 -15.39204407
+		 0.20853078 111.89653015 -15.43688202 -2.17165732 111.79640198 -15.44443512 0.22081065 109.25186157 -15.58931732
+		 -2.14467669 109.10684967 -15.59358215 -4.38874769 108.80261993 -15.56801605 -2.071977615 106.33492279 -15.77725983
+		 -4.34243727 106.014068604 -15.74097443 -1.96585417 103.50029755 -15.99189758 -4.27093077 103.16880035 -15.94558716
+		 -1.84789062 100.60586548 -16.23405457 -4.19018364 100.26571655 -16.17712402 -1.72057557 97.68035889 -16.48444366
+		 -4.1092639 97.33595276 -16.42506409 -1.5887084 94.75749969 -16.72261047 -4.034049034 94.40142822 -16.67921448
+		 -1.45453501 91.86275482 -16.98003387 0.85551471 95.096710205 -16.74246216 1.038815498 92.24177551 -17.0053787231
+		 1.22592533 89.42062378 -17.28439331 -1.31408024 89.0016174316 -17.25693512 1.41543102 86.63204193 -17.53913116
+		 -1.16948247 86.1784668 -17.52682495 1.60462105 83.8822937 -17.77342224 -1.027842283 83.39746857 -17.77581024
+		 1.78493702 81.18249512 -17.99117279 -0.89562356 80.67657471 -18.028907776 4.21988344 84.37809753 -17.74414825
+		 4.41855335 81.69839478 -17.94999695 6.79931736 84.87030792 -17.72167969 6.98008871 82.20493317 -17.90567017
+		 3.99220181 87.09992981 -17.5243454 6.5616765 87.56141663 -17.50226593 3.75976419 89.84873962 -17.27019501
+		 6.28872967 90.27436066 -17.25485992 3.52847004 92.6236496 -16.9956131 6.0050215721 92.99512482 -16.97389221
+		 3.30021977 95.42337799 -16.7155304 5.71694994 95.73524475 -16.67883301 3.081046104 98.24421692 -16.4434433
+		 5.44714832 98.47122192 -16.37731171 2.88949728 101.064903259 -16.16828156 5.22325277 101.18701172 -16.078315735
+		 2.74652958 103.84657288 -15.92333984 5.052350044 103.87122345 -15.81735229 2.65277863 106.57870483 -15.71068573
+		 4.93671083 106.50032806 -15.60919189 2.6074338 109.23236847 -15.53591919 4.87123013 109.07220459 -15.44650269
+		 4.85481644 111.57392883 -15.31588745 6.9045682 113.44488525 -15.11767578 0.28171575 106.52705383 -15.77487183
+		 0.38740277 103.7273407 -15.99832153 0.51904988 100.8699646 -16.2427597 0.6796782 97.98027039 -16.49695587
+		 20.49334145 149.54393005 5.21513367 19.5303669 148.65847778 6.92370605 18.42982674 147.23147583 8.35676575
+		 17.24668503 145.44595337 8.90342712 15.90778732 143.56755066 9.25065613 13.94717789 142.042678833 10.058776855
+		 11.26613903 141.082275391 11.65864563 8.945858 140.30395508 13.069030762 6.49035311 139.63128662 14.56212616
+		 3.80515599 139.1499176 15.58575439 1.0046895742 139.018173218 15.91326141 -1.99268389 139.30754089 15.81323242
+		 -4.71348381 140.061691284 15.18541718 -7.14584112 140.9985199 13.94211578 -9.35626698 141.98791504 12.40644836
+		 -11.76280594 142.97702026 10.72625732 -13.54302025 144.50331116 8.87872314 -14.97856808 146.25222778 7.48223877
+		 -16.31080246 147.98144531 6.88752747 -17.43590736 149.65679932 6.22966003;
+	setAttr ".vt[1162:1166]" -18.15187454 151.14337158 4.65458679 -18.32410049 152.11096191 2.45640564
+		 -18.14767075 152.58171082 0.045211792 -17.78598785 152.62286377 -3.42460632 -7.44789219 155.88014221 -1.58418274;
 	setAttr -s 3323 ".ed";
 	setAttr ".ed[0:165]"  6 4 1 4 5 1 5 6 1 6 0 1 0 4 1 7 0 1 6 7 1 7 8 0 8 0 1
 		 10 8 1 8 9 0 9 10 0 10 0 1 11 4 1 0 11 1 11 12 1 12 4 1 11 10 1 10 13 0 13 11 1 16 1 1
@@ -3440,23 +4577,23 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 19 20 1 2 21 1 21 22 1 22 2 1 22 23 1 23 2 1 24 21 1 2 24 1 24 25 1 25 21 1 23 26 1
 		 26 2 1 26 24 1 511 1166 1 1166 512 0 512 511 1 511 3 1 3 1166 1 28 31 1 31 29 0 29 28 1
 		 28 30 1 30 31 1 33 30 1 30 32 1 32 33 1 33 31 0 35 32 1 32 34 1 34 35 1 35 33 0 36 37 1
-		 37 35 0 35 36 1 34 36 1 36 39 1 39 37 0 36 38 1 38 39 1 39 40 1 40 41 1 41 39 0 38 40 1
+		 37 35 0 35 36 1 34 36 1 38 37 1 36 38 1 38 39 1 39 37 0 40 39 1 38 40 1 40 41 1 41 39 0
 		 42 43 1 43 41 0 41 42 1 40 42 1 43 44 1 44 45 1 45 43 0 42 44 1 46 47 1 47 45 0 45 46 1
 		 44 46 1 48 49 1 49 47 0 47 48 1 46 48 1 50 51 1 51 49 0 49 50 1 48 50 1 52 53 1 53 51 0
 		 51 52 1 50 52 1 55 53 0 53 54 1 54 55 1 52 54 1 54 57 1 57 55 0 54 56 1 56 57 1 56 59 1
 		 59 57 0 56 58 1 58 59 1 58 61 1 61 59 0 58 60 1 60 61 1 60 63 1 63 61 0 60 62 1 62 63 1
 		 62 65 1 65 63 0 62 64 1 64 65 1 64 67 1 67 65 0 64 66 1 66 67 1 66 69 1 69 67 0 66 68 1
-		 68 69 1 68 71 1 71 69 0 68 70 1 70 71 1 73 70 1 70 72 1 72 73 1 73 71 0 72 75 1 75 73 0
-		 72 74 1 74 75 1 74 77 1 77 75 0 74 76 1 76 77 1 76 79 1 79 77 0 76 78 1 78 79 1 78 81 1
+		 68 69 1 68 71 1 71 69 0 68 70 1 70 71 1 73 70 1 70 72 1 72 73 1 73 71 0 75 72 1 72 74 1
+		 74 75 1 75 73 0 74 77 1 77 75 0 74 76 1 76 77 1 76 79 1 79 77 0 76 78 1 78 79 1 78 81 1
 		 81 79 0 78 80 1 80 81 1 16 81 1 80 16 1 15 81 0 82 80 1 78 82 1 82 83 1 83 80 1 84 80 1
 		 83 84 1 84 16 1 86 83 1;
 	setAttr ".ed[166:331]" 83 85 1 85 86 1 86 84 1 87 84 1 86 87 1 87 88 1 88 84 1
-		 88 16 1 88 1 1 89 88 1 87 89 1 89 90 1 90 88 1 1 90 1 90 19 1 92 89 1 89 91 1 91 92 1
-		 92 90 1 92 19 1 92 93 1 93 19 1 94 19 1 93 94 1 94 20 1 96 92 1 92 95 1 95 96 1 96 93 1
-		 97 93 1 96 97 1 97 94 1 98 94 1 97 98 1 98 99 1 99 94 1 101 96 1 96 100 1 100 101 1
-		 101 97 1 102 97 1 101 102 1 102 98 1 103 98 1 102 103 1 103 104 1 104 98 1 106 101 1
-		 101 105 1 105 106 1 106 102 1 107 102 1 106 107 1 107 103 1 108 103 1 107 108 1 108 109 1
-		 109 103 1 111 106 1 106 110 1 110 111 1 111 107 1 112 107 1 111 112 1 112 108 1 113 108 1
+		 88 16 1 88 1 1 87 90 1 90 88 1 87 89 1 89 90 1 88 19 1 90 19 1 91 90 1 89 91 1 91 92 1
+		 92 90 1 92 93 1 93 90 1 93 19 1 19 94 1 94 20 1 93 94 1 96 92 1 92 95 1 95 96 1 96 93 1
+		 93 97 1 97 94 1 96 97 1 98 94 1 97 98 1 98 99 1 99 94 1 101 97 1 97 100 1 100 101 1
+		 96 100 1 97 102 1 102 98 1 101 102 1 103 98 1 102 103 1 103 104 1 104 98 1 106 102 1
+		 102 105 1 105 106 1 101 105 1 103 106 1 106 107 1 107 103 1 108 103 1 107 108 1 108 109 1
+		 109 103 1 111 106 1 106 110 1 110 111 1 111 107 1 111 108 1 111 112 1 112 108 1 113 108 1
 		 112 113 1 113 114 1 114 108 1 116 111 1 111 115 1 115 116 1 116 112 1 117 112 1 116 117 1
 		 117 113 1 118 113 1 117 118 1 118 119 1 119 113 1 121 116 1 116 120 1 120 121 1 121 117 1
 		 122 117 1 121 122 1 122 118 1 123 118 1 122 123 1 123 124 1 124 118 1 126 121 1 121 125 1
@@ -3465,20 +4602,20 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 132 133 1 134 128 1 135 136 1 136 132 1 132 135 1 131 135 1 136 133 1 136 137 1 137 133 1
 		 138 139 1 139 137 1 137 138 1 139 133 1 140 141 1 141 137 1 137 140 1 136 140 1 141 138 1
 		 141 142 1 142 138 1 143 144 1 144 142 1 142 143 1 144 138 1 145 146 1 146 142 1 142 145 1
-		 141 145 1 143 146 1 146 147 1 147 143 1 148 149 1 149 147 1 147 148 1 149 143 1 150 151 1
-		 151 147 1 147 150 1 146 150 1 151 148 1 151 152 1 152 148 1 153 154 1 154 152 1 152 153 1
-		 154 148 1 155 156 1 156 152 1 152 155 1 151 155 1 156 153 1 156 157 1 157 153 1 159 157 1
+		 141 145 1 143 146 1 146 147 1 147 143 1 148 149 1 149 147 1 147 148 1 149 143 1 151 147 1
+		 147 150 1 150 151 1 146 150 1 151 148 1 151 152 1 152 148 1 153 154 1 154 152 1 152 153 1
+		 154 148 1 156 152 1 152 155 1 155 156 1 151 155 1 153 156 1 156 157 1 157 153 1 159 157 1
 		 157 158 1;
-	setAttr ".ed[332:497]" 158 159 1 159 153 1 160 161 1 161 157 1 157 160 1 156 160 1
-		 161 158 1 161 162 1 162 158 1 164 162 1 162 163 1 163 164 1 164 158 1 165 166 1 166 162 1
-		 162 165 1 161 165 1 166 163 1 166 167 1 167 163 1 169 167 1 167 168 1 168 169 1 169 163 1
-		 170 171 1 171 167 1 167 170 1 166 170 1 172 167 1 171 172 1 172 168 1 173 168 1 172 173 0
-		 173 174 0 174 168 1 175 176 1 176 172 0 172 175 1 171 175 1 177 178 1 178 176 0 176 177 1
-		 175 177 1 180 177 1 177 179 1 179 180 1 180 178 0 182 179 1 179 181 1 181 182 1 182 180 0
-		 184 181 1 181 183 1 183 184 1 184 182 0 186 183 1 183 185 1 185 186 1 186 184 0 187 188 1
-		 188 186 0 186 187 1 185 187 1 190 187 1 187 189 1 189 190 1 190 188 0 192 189 1 189 191 1
-		 191 192 1 192 190 0 194 191 1 191 193 1 193 194 1 194 192 0 196 193 1 193 195 1 195 196 1
-		 196 194 0 198 195 1 195 197 1 197 198 1 198 196 0 200 197 1 197 199 1 199 200 1 200 198 0
+	setAttr ".ed[332:497]" 158 159 1 159 153 1 161 157 1 157 160 1 160 161 1 156 160 1
+		 158 161 1 161 162 1 162 158 1 163 164 1 164 162 1 162 163 1 164 158 1 166 162 1 162 165 1
+		 165 166 1 161 165 1 163 166 1 166 167 1 167 163 1 169 167 1 167 168 1 168 169 1 169 163 1
+		 171 167 1 167 170 1 170 171 1 166 170 1 168 171 1 171 172 1 172 168 1 174 172 1 172 173 0
+		 173 174 0 174 168 1 176 172 0 172 175 1 175 176 1 171 175 1 178 176 0 176 177 1 177 178 1
+		 175 177 1 180 178 0 178 179 1 179 180 1 177 179 1 182 180 0 180 181 1 181 182 1 179 181 1
+		 184 182 0 182 183 1 183 184 1 181 183 1 186 184 0 184 185 1 185 186 1 183 185 1 188 186 0
+		 186 187 1 187 188 1 185 187 1 189 190 1 190 188 0 188 189 1 187 189 1 191 192 1 192 190 0
+		 190 191 1 189 191 1 193 194 1 194 192 0 192 193 1 191 193 1 195 196 1 196 194 0 194 195 1
+		 193 195 1 198 195 1 195 197 1 197 198 1 198 196 0 200 197 1 197 199 1 199 200 1 200 198 0
 		 202 199 1 199 201 1 201 202 0 202 200 0 205 206 1 206 203 0 203 205 1 203 204 1 204 205 1
 		 208 205 1 205 207 1 207 208 1 208 206 0 210 207 1 207 209 1 209 210 1 210 208 0 212 209 1
 		 209 211 1 211 212 1 212 210 0 213 214 1 214 212 0 212 213 1 211 213 1 215 216 1 216 214 0
@@ -3505,11 +4642,11 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 287 286 1 287 288 1 288 286 0 287 289 1 289 288 1 289 290 1 290 288 0 289 291 1 291 290 1
 		 291 292 1 292 290 0 291 293 1 293 292 1 293 294 1 294 292 0 293 295 1 295 294 1 295 296 1
 		 296 294 0 295 297 1 297 296 1 297 298 1 298 296 0 297 299 1 299 298 1 299 300 1 300 298 0
-		 299 301 1 301 300 1 301 302 1 302 300 0 301 303 1 303 302 1 303 304 1 304 302 0 303 305 1
-		 305 304 1 305 306 1 306 304 0 305 307 1 307 306 1 307 308 1 308 306 0;
-	setAttr ".ed[664:829]" 307 309 1 309 308 1 309 310 1 310 308 0 309 311 1 311 310 1
-		 311 312 1 312 310 0 313 312 1 311 313 1 313 314 1 314 312 0 315 314 1 313 315 1 315 316 1
-		 316 314 1 318 316 1 316 317 1 317 318 0 318 314 0 316 319 1 319 317 1 319 320 1 320 317 0
+		 299 301 1 301 300 1 301 302 1 302 300 0 301 303 1 303 302 1 303 304 1 304 302 0 303 306 1
+		 306 304 0 303 305 1 305 306 1 305 308 1 308 306 0 305 307 1 307 308 1;
+	setAttr ".ed[664:829]" 307 310 1 310 308 0 307 309 1 309 310 1 309 312 1 312 310 0
+		 309 311 1 311 312 1 311 314 1 314 312 0 311 313 1 313 314 1 313 316 1 316 314 1 313 315 1
+		 315 316 1 318 314 0 314 317 1 317 318 0 316 317 1 316 320 1 320 317 0 316 319 1 319 320 1
 		 319 322 1 322 320 0 319 321 1 321 322 1 321 324 1 324 322 0 321 323 1 323 324 1 323 326 1
 		 326 324 0 323 325 1 325 326 1 325 328 1 328 326 0 325 327 1 327 328 1 327 330 1 330 328 0
 		 327 329 1 329 330 1 329 332 1 332 330 0 329 331 1 331 332 1 331 334 1 334 332 0 331 333 1
@@ -3518,82 +4655,82 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 344 342 0 341 343 1 343 344 1 343 346 1 346 344 0 343 345 1 345 346 1 345 348 1 348 346 0
 		 345 347 1 347 348 1 347 350 1 350 348 0 347 349 1 349 350 1 349 352 1 352 350 0 349 351 1
 		 351 352 1 351 354 1 354 352 0 351 353 1 353 354 1 353 356 1 356 354 0 353 355 1 355 356 1
-		 355 358 1 358 356 0 355 357 1 357 358 1 357 360 1 360 358 0 357 359 1 359 360 1 359 362 1
-		 362 360 0 359 361 1 361 362 1 363 364 1 364 362 0 362 363 1 361 363 1 365 366 1 366 364 0
-		 364 365 1 363 365 1 367 368 1 368 366 0 366 367 1 365 367 1 369 370 1 370 368 0 368 369 1
+		 357 356 1 355 357 1 357 358 1 358 356 0 359 358 1 357 359 1 359 360 1 360 358 0 361 362 1
+		 362 360 0 360 361 1 359 361 1 363 362 1 361 363 1 363 364 1 364 362 0 365 364 1 363 365 1
+		 365 366 1 366 364 0 368 366 0 366 367 1 367 368 1 365 367 1 369 370 1 370 368 0 368 369 1
 		 367 369 1 372 369 1 369 371 1 371 372 1 372 370 0 374 371 1 371 373 1 373 374 1 374 372 0
 		 376 373 1 373 375 1 375 376 1 376 374 0 378 375 1 375 377 1 377 378 1 378 376 0 380 377 1
-		 377 379 1 379 380 1 380 378 0 382 379 1 379 381 1 381 382 1 382 380 0 384 382 0 382 383 1
+		 377 379 1 379 380 1 380 378 0 381 382 1 382 380 0 380 381 1 379 381 1 384 382 0 382 383 1
 		 383 384 1 381 383 1 386 384 0 384 385 1 385 386 1 383 385 1 388 385 1 385 387 1 387 388 1
 		 388 386 0 390 387 1 387 389 1 389 390 1 390 388 0 392 389 1 389 391 1;
 	setAttr ".ed[830:995]" 391 392 1 392 390 0 394 391 1 391 393 1 393 394 1 394 392 0
 		 396 393 1 393 395 1 395 396 1 396 394 0 397 396 1 395 397 1 397 398 1 398 396 0 399 398 1
 		 397 399 1 399 400 1 400 398 0 399 401 1 401 400 1 401 402 1 402 400 0 401 403 1 403 402 1
-		 403 404 1 404 402 0 403 405 1 405 404 1 405 406 1 406 404 0 405 407 1 407 406 1 407 408 1
-		 408 406 0 410 407 1 407 409 1 409 410 1 410 408 0 412 410 0 410 411 1 411 412 1 409 411 1
-		 414 412 0 412 413 1 413 414 1 411 413 1 413 415 1 415 414 1 415 416 1 416 414 0 415 417 1
+		 403 404 1 404 402 0 403 405 1 405 404 1 405 406 1 406 404 0 405 408 1 408 406 0 405 407 1
+		 407 408 1 410 407 1 407 409 1 409 410 1 410 408 0 412 410 0 410 411 1 411 412 1 409 411 1
+		 414 412 0 412 413 1 413 414 1 411 413 1 416 414 0 414 415 1 415 416 1 413 415 1 415 417 1
 		 417 416 1 417 418 1 418 416 0 417 420 1 420 418 0 417 419 1 419 420 1 419 422 1 422 420 0
 		 419 421 1 421 422 1 421 424 1 424 422 0 421 423 1 423 424 1 423 426 1 426 424 0 423 425 1
-		 425 426 1 427 426 1 425 427 1 427 428 1 428 426 0 429 430 1 430 428 0 428 429 1 427 429 1
-		 431 432 1 432 430 0 430 431 1 429 431 1 433 434 1 434 432 0 432 433 1 431 433 1 435 436 1
-		 436 434 0 434 435 1 433 435 1 437 438 1 438 436 0 436 437 1 435 437 1 439 440 1 440 438 0
-		 438 439 1 437 439 1 441 442 1 442 440 0 440 441 1 439 441 1 443 444 1 444 442 0 442 443 1
-		 441 443 1 445 446 1 446 444 0 444 445 1 443 445 1 447 448 1 448 446 0 446 447 1 445 447 1
-		 449 450 1 450 448 0 448 449 1 447 449 1 451 452 1 452 450 0 450 451 1 449 451 1 453 454 1
-		 454 452 0 452 453 1 451 453 1 169 455 1 455 454 0 454 169 1 453 169 1 174 169 1 174 455 0
-		 451 164 1 164 453 1 451 456 1 456 164 1 453 163 1 449 456 1 449 457 1 457 456 1 159 457 1
-		 457 458 1 458 159 1 159 456 1 456 158 1 459 458 1 457 459 1 459 460 1 460 458 1 154 460 1
-		 460 461 1 461 154 1 154 458 1 458 153 1 460 462 1 462 461 1 462 463 1 463 461 1 463 149 1
-		 149 461 1 463 464 1 464 149 1 461 148 1 463 465 1 465 464 1 465 466 1;
-	setAttr ".ed[996:1161]" 466 464 1 466 144 1 144 464 1 466 467 1 467 144 1 464 143 1
+		 425 426 1 425 428 1 428 426 0 425 427 1 427 428 1 427 430 1 430 428 0 427 429 1 429 430 1
+		 431 430 1 429 431 1 431 432 1 432 430 0 431 434 1 434 432 0 431 433 1 433 434 1 436 433 1
+		 433 435 1 435 436 1 436 434 0 438 435 1 435 437 1 437 438 1 438 436 0 440 437 1 437 439 1
+		 439 440 1 440 438 0 442 439 1 439 441 1 441 442 1 442 440 0 444 441 1 441 443 1 443 444 1
+		 444 442 0 446 443 1 443 445 1 445 446 1 446 444 0 448 446 0 446 447 1 447 448 1 445 447 1
+		 450 448 0 448 449 1 449 450 1 447 449 1 452 450 0 450 451 1 451 452 1 449 451 1 454 452 0
+		 452 453 1 453 454 1 451 453 1 455 454 0 454 169 1 169 455 1 453 169 1 174 455 0 455 168 1
+		 451 164 1 164 453 1 451 456 1 456 164 1 453 163 1 449 456 1 449 457 1 457 456 1 457 159 1
+		 159 456 1 457 458 1 458 159 1 456 158 1 459 458 1 457 459 1 459 460 1 460 458 1 154 460 1
+		 460 461 1 461 154 1 154 458 1 458 153 1 460 462 1 462 461 1 462 463 1 463 461 1 149 463 1
+		 463 464 1 464 149 1 149 461 1 461 148 1 463 465 1 465 464 1 465 466 1;
+	setAttr ".ed[996:1161]" 466 464 1 144 466 1 466 467 1 467 144 1 144 464 1 464 143 1
 		 466 468 1 468 467 1 468 469 1 469 467 1 139 469 1 469 470 1 470 139 1 139 467 1 467 138 1
 		 469 471 1 471 470 1 471 472 1 472 470 1 134 472 1 472 473 1 473 134 1 134 470 1 470 133 1
 		 472 474 1 474 473 1 474 475 1 475 473 1 129 475 1 475 476 1 476 129 1 129 473 1 473 128 1
 		 475 477 1 477 476 1 477 478 1 478 476 1 124 478 1 478 479 1 479 124 1 124 476 1 476 123 1
 		 478 480 1 480 479 1 480 481 1 481 479 1 119 479 1 479 482 1 482 119 1 481 482 1 124 119 1
 		 481 484 1 484 482 1 481 483 1 483 484 1 114 482 1 482 485 1 485 114 1 484 485 1 119 114 1
-		 484 487 1 487 485 1 484 486 1 486 487 1 109 485 1 485 488 1 488 109 1 487 488 1 114 109 1
+		 486 485 1 484 486 1 486 487 1 487 485 1 109 487 1 487 488 1 488 109 1 109 485 1 485 108 1
 		 487 490 1 490 488 1 487 489 1 489 490 1 104 488 1 488 491 1 491 104 1 490 491 1 109 104 1
-		 490 493 1 493 491 1 490 492 1 492 493 1 99 491 1 491 494 1 494 99 1 493 494 1 104 99 1
-		 496 493 1 493 495 1 495 496 1 496 494 1 17 494 1 496 17 1 20 494 1 99 20 1 498 495 1
-		 495 497 1 497 498 0 498 496 1 18 496 1 498 18 0 500 497 0 497 499 1 499 500 1 495 499 1
-		 502 500 0 500 501 1 501 502 1 499 501 1 504 501 1 501 503 1 503 504 1 504 502 0 503 505 1
-		 505 504 1 505 506 1 506 504 0 505 508 1 508 506 0 505 507 1 507 508 1 507 510 1 510 508 0
+		 493 490 1 490 492 1 492 493 1 493 491 1 494 491 1 493 494 1 494 99 1 99 491 1 104 99 1
+		 496 493 1 493 495 1 495 496 1 496 494 1 17 494 1 496 17 1 20 494 1 20 99 1 496 497 1
+		 497 498 0 498 496 1 495 497 1 18 496 1 498 18 0 500 497 0 497 499 1 499 500 1 495 499 1
+		 502 499 1 499 501 1 501 502 1 502 500 0 504 501 1 501 503 1 503 504 1 504 502 0 503 505 1
+		 505 504 1 505 506 1 506 504 0 505 507 1 507 506 1 507 508 1 508 506 0 507 510 1 510 508 0
 		 507 509 1 509 510 1 509 512 1 512 510 0 509 511 1 513 511 1 509 513 1 513 514 1 514 511 1
 		 511 515 1 515 3 1 514 515 1 27 3 1 515 27 1 515 516 1 516 27 1 517 518 1 518 515 1
 		 515 517 1 514 517 1 518 516 1 518 519 1 519 516 1 519 521 1 521 516 1 519 520 1 520 521 1
-		 522 523 1 523 519 1 519 522 1 518 522 1 523 520 1 523 524 1 524 520 1 524 526 1 526 520 1
-		 524 525 1 525 526 1 527 528 1 528 524 1 524 527 1 523 527 1 528 525 1;
-	setAttr ".ed[1162:1327]" 528 529 1 529 525 1 529 530 1 530 531 1 531 529 1 531 525 1
-		 532 533 1 533 529 1 529 532 1 528 532 1 533 530 1 533 534 1 534 530 1 534 433 1 431 534 1
-		 431 530 1 535 536 1 536 534 1 534 535 1 533 535 1 536 433 1 536 435 1 537 538 1 538 536 1
-		 536 537 1 535 537 1 435 538 1 538 437 1 539 540 1 540 538 1 538 539 1 537 539 1 437 540 1
-		 540 439 1 541 542 1 542 540 1 540 541 1 539 541 1 439 542 1 542 441 1 543 544 1 544 542 1
-		 542 543 1 541 543 1 441 544 1 544 443 1 462 545 1 545 544 1 544 462 1 543 462 1 443 545 1
-		 545 445 1 459 545 1 545 460 1 445 459 1 459 447 1 541 465 1 465 543 1 541 546 1 546 465 1
-		 543 463 1 539 546 1 539 547 1 547 546 1 547 468 1 468 546 1 547 548 1 548 468 1 546 466 1
+		 519 522 1 522 523 1 523 519 1 518 522 1 523 520 1 523 524 1 524 520 1 525 520 1 524 525 1
+		 525 526 1 526 520 1 528 523 1 523 527 1 527 528 1 528 524 1 529 524 1;
+	setAttr ".ed[1162:1327]" 528 529 1 529 525 1 525 530 1 530 531 1 531 525 1 529 530 1
+		 533 528 1 528 532 1 532 533 1 533 529 1 533 534 1 534 529 1 534 530 1 431 534 1 534 433 1
+		 431 530 1 536 533 1 533 535 1 535 536 1 536 534 1 536 433 1 536 435 1 538 535 1 535 537 1
+		 537 538 1 538 536 1 538 435 1 538 437 1 540 538 1 538 539 1 539 540 1 537 539 1 540 437 1
+		 540 439 1 542 540 1 540 541 1 541 542 1 539 541 1 542 439 1 542 441 1 544 542 1 542 543 1
+		 543 544 1 541 543 1 443 542 1 544 443 1 545 544 1 544 462 1 462 545 1 543 462 1 544 445 1
+		 545 445 1 459 545 1 545 460 1 545 447 1 459 447 1 465 541 1 541 546 1 546 465 1 465 543 1
+		 543 463 1 539 546 1 539 547 1 547 546 1 468 547 1 547 548 1 548 468 1 468 546 1 546 466 1
 		 547 549 1 549 548 1 549 550 1 550 548 1 471 550 1 550 551 1 551 471 1 471 548 1 548 469 1
 		 550 552 1 552 551 1 552 553 1 553 551 1 474 553 1 553 554 1 554 474 1 474 551 1 551 472 1
 		 553 555 1 555 554 1 555 556 1 556 554 1 477 556 1 556 557 1 557 477 1 477 554 1 554 475 1
 		 556 558 1 558 557 1 558 559 1 559 557 1 480 559 1 559 560 1 560 480 1 480 557 1 557 478 1
 		 559 561 1 561 560 1 561 562 1 562 560 1 483 562 1 562 563 1 563 483 1 483 560 1 560 481 1
 		 562 565 1 565 563 1 562 564 1 564 565 1 486 565 1 565 566 1 566 486 1 486 563 1 483 486 1
-		 565 567 1 567 566 1 567 568 1 568 566 1 489 566 1 566 569 1 569 489 1 568 569 1 566 487 1
-		 501 569 1 569 503 1 568 503 1 501 492 1 492 569 1 499 492 1 489 492 1 568 505 1 567 505 1
-		 567 507 1 567 570 1 570 507 1 565 570 1 564 570 1 570 509 1 570 513 1 564 513 1 564 571 1
+		 567 568 1 568 566 1 566 567 1 565 567 1 569 566 1 568 569 1 569 489 1 489 566 1 566 487 1
+		 501 569 1 569 503 1 568 503 1 501 492 1 492 569 1 499 492 1 492 489 1 568 505 1 567 505 1
+		 567 507 1 567 570 1 570 507 1 570 565 1 564 570 1 570 509 1 570 513 1 513 564 1 564 571 1
 		 571 513 1 514 571 1 571 517 1 561 571 1 571 562 1 561 517 1 561 572 1 572 517 1 518 572 1
 		 572 522 1 558 572 1 572 559 1 558 522 1 558 573 1 573 522 1 523 573 1;
-	setAttr ".ed[1328:1493]" 573 527 1 555 573 1 573 556 1 555 527 1 555 574 1 574 527 1
-		 528 574 1 574 532 1 552 574 1 574 553 1 552 532 1 552 575 1 575 532 1 533 575 1 575 535 1
-		 549 575 1 575 550 1 549 535 1 549 537 1 537 547 1 531 429 1 427 531 1 427 576 1 576 531 1
-		 525 576 1 576 526 1 530 429 1 425 576 1 425 577 1 577 576 1 526 577 1 577 578 1 578 526 1
-		 578 579 1 579 580 1 580 578 1 577 579 1 581 578 1 580 581 1 581 521 1 521 578 1 520 578 1
-		 581 582 1 582 583 1 583 581 1 580 582 1 581 27 1 516 581 1 583 584 1 584 585 1 585 583 1
+	setAttr ".ed[1328:1493]" 573 527 1 573 556 1 555 573 1 574 573 1 555 574 1 574 527 1
+		 532 527 1 574 532 1 552 555 1 552 574 1 575 574 1 552 575 1 575 532 1 535 532 1 575 535 1
+		 549 552 1 549 575 1 537 575 1 549 537 1 547 537 1 429 576 1 576 531 1 531 429 1 427 576 1
+		 531 526 1 576 526 1 431 531 1 427 577 1 577 576 1 425 577 1 577 526 1 577 578 1 578 526 1
+		 579 578 1 577 579 1 579 580 1 580 578 1 580 521 1 521 578 1 580 581 1 581 521 1 578 520 1
+		 582 581 1 580 582 1 582 583 1 583 581 1 581 27 1 516 581 1 583 584 1 584 585 1 585 583 1
 		 582 584 1 585 28 1 28 583 1 585 30 1 587 584 1 584 586 1 586 587 1 587 585 1 32 585 1
-		 587 32 1 588 589 1 589 587 1 587 588 1 586 588 1 34 587 1 589 34 1 591 589 1 589 590 1
-		 590 591 1 588 590 1 34 591 1 591 36 1 591 592 1 592 593 1 593 591 1 590 592 1 38 591 1
-		 593 38 1 593 594 1 594 595 1 595 593 1 592 594 1 595 38 1 595 40 1 596 597 1 597 595 1
-		 595 596 1 594 596 1 597 40 1 597 42 1 598 599 1 599 597 1 597 598 1 596 598 1 599 42 1
+		 587 32 1 589 586 1 586 588 1 588 589 1 589 587 1 34 587 1 589 34 1 588 591 1 591 589 1
+		 588 590 1 590 591 1 591 36 1 36 589 1 592 591 1 590 592 1 592 593 1 593 591 1 38 591 1
+		 593 38 1 594 593 1 592 594 1 594 595 1 595 593 1 595 38 1 595 40 1 595 596 1 596 597 1
+		 597 595 1 594 596 1 597 40 1 597 42 1 598 599 1 599 597 1 597 598 1 596 598 1 599 42 1
 		 599 44 1 600 601 1 601 599 1 599 600 1 598 600 1 601 44 1 601 46 1 602 603 1 603 601 1
 		 601 602 1 600 602 1 46 603 1 603 48 1 604 605 1 605 603 1 603 604 1 602 604 1 48 605 1
 		 605 50 1 607 604 1 604 606 1 606 607 1 607 605 1 605 52 1 607 52 1 609 606 1 606 608 1
@@ -3604,17 +4741,17 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 618 620 1 620 621 1 619 66 1 621 66 1 620 623 1 623 621 1 620 622 1;
 	setAttr ".ed[1494:1659]" 622 623 1 623 68 1 68 621 1 622 625 1 625 623 1 622 624 1
 		 624 625 1 625 70 1 70 623 1 624 627 1 627 625 1 624 626 1 626 627 1 627 72 1 72 625 1
-		 626 629 1 629 627 1 626 628 1 628 629 1 627 74 1 629 74 1 628 631 1 631 629 1 628 630 1
+		 626 629 1 629 627 1 626 628 1 628 629 1 629 74 1 74 627 1 628 631 1 631 629 1 628 630 1
 		 630 631 1 629 76 1 631 76 1 630 82 1 82 631 1 630 632 1 632 82 1 631 78 1 633 632 1
 		 630 633 1 633 634 1 634 632 1 634 635 1 635 632 1 635 85 1 85 632 1 632 83 1 634 369 1
 		 369 635 1 634 371 1 367 635 1 367 636 1 636 635 1 85 636 1 636 86 1 365 636 1 365 637 1
-		 637 636 1 637 86 1 637 87 1 363 637 1 363 638 1 638 637 1 638 87 1 638 89 1 639 363 1
-		 361 639 1 639 638 1 638 91 1 639 91 1 640 361 1 359 640 1 640 639 1 641 639 1 640 641 1
-		 641 91 1 95 91 1 641 95 1 643 640 1 640 642 1 642 643 1 643 641 1 644 641 1 643 644 1
-		 644 95 1 100 95 1 644 100 1 646 643 1 643 645 1 645 646 1 646 644 1 647 644 1 646 647 1
-		 647 100 1 105 100 1 647 105 1 649 646 1 646 648 1 648 649 1 649 647 1 650 647 1 649 650 1
-		 650 105 1 110 105 1 650 110 1 652 649 1 649 651 1 651 652 1 652 650 1 653 650 1 652 653 1
-		 653 110 1 115 110 1 653 115 1 655 652 1 652 654 1 654 655 1 655 653 1 656 653 1 655 656 1
+		 637 636 1 637 86 1 637 87 1 365 638 1 638 637 1 363 638 1 638 87 1 638 89 1 363 639 1
+		 639 638 1 361 639 1 638 91 1 639 91 1 361 640 1 640 639 1 359 640 1 641 91 1 639 641 1
+		 640 641 1 91 95 1 641 95 1 640 643 1 643 641 1 640 642 1 642 643 1 644 95 1 641 644 1
+		 643 644 1 100 95 1 644 100 1 643 646 1 646 644 1 643 645 1 645 646 1 647 100 1 644 647 1
+		 646 647 1 101 647 1 647 105 1 646 649 1 649 647 1 646 648 1 648 649 1 647 650 1 650 105 1
+		 649 650 1 106 650 1 650 110 1 652 649 1 649 651 1 651 652 1 652 650 1 650 653 1 653 110 1
+		 652 653 1 115 110 1 653 115 1 655 652 1 652 654 1 654 655 1 655 653 1 656 653 1 655 656 1
 		 656 115 1 120 115 1 656 120 1 658 655 1 655 657 1 657 658 1 658 656 1 659 656 1 658 659 1
 		 659 120 1 125 120 1 659 125 1 661 658 1 658 660 1 660 661 1 661 659 1 662 659 1 661 662 1
 		 662 125 1 130 125 1 662 130 1 664 661 1 661 663 1 663 664 1 664 662 1 665 662 1 664 665 1
@@ -3623,17 +4760,17 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 671 140 1 141 671 1 671 145 1 672 673 1 673 671 1 671 672 1 670 672 1;
 	setAttr ".ed[1660:1825]" 673 145 1 673 674 1 674 145 1 146 674 1 674 150 1 675 676 1
 		 676 674 1 674 675 1 673 675 1 676 150 1 676 677 1 677 150 1 151 677 1 677 155 1 678 679 1
-		 679 677 1 677 678 1 676 678 1 679 155 1 679 680 1 680 155 1 156 680 1 680 160 1 681 682 1
-		 682 680 1 680 681 1 679 681 1 682 160 1 682 683 1 683 160 1 161 683 1 683 165 1 684 685 1
-		 685 683 1 683 684 1 682 684 1 685 165 1 685 686 1 686 165 1 166 686 1 686 170 1 687 688 1
-		 688 686 1 686 687 1 685 687 1 688 170 1 688 689 1 689 170 1 171 689 1 689 175 1 690 691 1
-		 691 689 1 689 690 1 688 690 1 691 175 1 691 177 1 692 693 1 693 691 1 691 692 1 690 692 1
-		 693 177 1 693 179 1 694 695 1 695 693 1 693 694 1 692 694 1 695 179 1 695 181 1 696 697 1
-		 697 695 1 695 696 1 694 696 1 697 181 1 697 183 1 698 699 1 699 697 1 697 698 1 696 698 1
-		 699 183 1 699 185 1 700 701 1 701 699 1 699 700 1 698 700 1 701 185 1 701 187 1 702 703 1
-		 703 701 1 701 702 1 700 702 1 703 187 1 703 189 1 704 705 1 705 703 1 703 704 1 702 704 1
+		 679 677 1 677 678 1 676 678 1 679 155 1 679 680 1 680 155 1 156 680 1 680 160 1 681 680 1
+		 679 681 1 681 682 1 682 680 1 160 682 1 682 683 1 683 160 1 161 683 1 683 165 1 685 683 1
+		 683 684 1 684 685 1 682 684 1 165 685 1 685 686 1 686 165 1 166 686 1 686 170 1 688 686 1
+		 686 687 1 687 688 1 685 687 1 170 688 1 688 689 1 689 170 1 171 689 1 689 175 1 691 689 1
+		 689 690 1 690 691 1 688 690 1 175 691 1 691 177 1 693 691 1 691 692 1 692 693 1 690 692 1
+		 177 693 1 693 179 1 695 693 1 693 694 1 694 695 1 692 694 1 179 695 1 695 181 1 697 695 1
+		 695 696 1 696 697 1 694 696 1 181 697 1 697 183 1 698 699 1 699 697 1 697 698 1 696 698 1
+		 183 699 1 699 185 1 700 701 1 701 699 1 699 700 1 698 700 1 185 701 1 701 187 1 702 703 1
+		 703 701 1 701 702 1 700 702 1 187 703 1 703 189 1 704 705 1 705 703 1 703 704 1 702 704 1
 		 705 189 1 705 191 1 706 707 1 707 705 1 705 706 1 704 706 1 707 191 1 707 193 1 708 709 1
-		 709 707 1 707 708 1 706 708 1 195 707 1 709 195 1 710 711 1 711 709 1 709 710 1 708 710 1
+		 709 707 1 707 708 1 706 708 1 709 193 1 709 195 1 710 711 1 711 709 1 709 710 1 708 710 1
 		 197 709 1 711 197 1 712 713 1 713 711 1 711 712 1 710 712 1 199 711 1 713 199 1 715 710 1
 		 710 714 1 714 715 1 715 712 1 716 717 1 717 712 1 712 716 1 715 716 1 717 713 1 717 204 1
 		 204 713 1 718 719 1 719 717 1 717 718 1 716 718 1 719 204 1 719 205 1 720 721 1 721 719 1
@@ -3660,9 +4797,9 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 774 772 1 293 774 1 774 295 1 773 775 1 775 774 1 775 776 1 776 774 1 295 776 1 776 297 1
 		 775 777 1 777 776 1 777 778 1 778 776 1 297 778 1 778 299 1 777 779 1;
 	setAttr ".ed[1992:2157]" 779 778 1 779 780 1 780 778 1 299 780 1 780 301 1 779 781 1
-		 781 780 1 781 782 1 782 780 1 301 782 1 782 303 1 781 783 1 783 782 1 783 784 1 784 782 1
-		 303 784 1 784 305 1 783 785 1 785 784 1 785 786 1 786 784 1 305 786 1 786 307 1 785 788 1
-		 788 786 1 785 787 1 787 788 1 307 788 1 788 309 1 787 790 1 790 788 1 787 789 1 789 790 1
+		 781 780 1 781 782 1 782 780 1 301 782 1 782 303 1 781 784 1 784 782 1 781 783 1 783 784 1
+		 782 305 1 784 305 1 783 786 1 786 784 1 783 785 1 785 786 1 784 307 1 786 307 1 785 788 1
+		 788 786 1 785 787 1 787 788 1 786 309 1 788 309 1 787 790 1 790 788 1 787 789 1 789 790 1
 		 788 311 1 790 311 1 789 792 1 792 790 1 789 791 1 791 792 1 790 313 1 792 313 1 791 794 1
 		 794 792 1 791 793 1 793 794 1 792 315 1 794 315 1 793 796 1 796 794 1 793 795 1 795 796 1
 		 794 797 1 797 315 1 796 797 1 796 799 1 799 797 1 796 798 1 798 799 1 319 797 1 797 321 1
@@ -3674,12 +4811,12 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 815 813 1 812 814 1 814 815 1 813 337 1 815 337 1 814 817 1 817 815 1 814 816 1 816 817 1
 		 815 339 1 817 339 1 816 819 1 819 817 1 816 818 1 818 819 1 817 341 1 819 341 1 818 821 1
 		 821 819 1 818 820 1 820 821 1 819 343 1 821 343 1 820 823 1 823 821 1 820 822 1 822 823 1
-		 823 345 1 345 821 1 822 825 1 825 823 1 822 824 1 824 825 1 823 347 1 825 347 1 824 827 1
-		 827 825 1 824 826 1 826 827 1 825 349 1 827 349 1 826 829 1 829 827 1 826 828 1 828 829 1
-		 829 351 1 351 827 1 828 831 1 831 829 1 828 830 1 830 831 1 831 353 1 353 829 1 830 832 1
-		 832 831 1 830 645 1 645 832 1 832 355 1 355 831 1 645 642 1 642 832 1;
-	setAttr ".ed[2158:2323]" 642 357 1 357 832 1 648 645 1 830 648 1 833 830 1 828 833 1
-		 833 648 1 651 648 1 833 651 1 834 828 1 826 834 1 834 833 1 835 833 1 834 835 1 835 651 1
+		 821 345 1 823 345 1 822 825 1 825 823 1 822 824 1 824 825 1 823 347 1 825 347 1 824 827 1
+		 827 825 1 824 826 1 826 827 1 825 349 1 827 349 1 829 826 1 826 828 1 828 829 1 829 827 1
+		 827 351 1 829 351 1 831 828 1 828 830 1 830 831 1 831 829 1 829 353 1 831 353 1 832 830 1
+		 830 645 1 645 832 1 832 831 1 832 355 1 355 831 1 642 645 1 642 832 1;
+	setAttr ".ed[2158:2323]" 642 357 1 357 832 1 645 648 1 830 648 1 833 648 1 830 833 1
+		 828 833 1 651 648 1 833 651 1 834 828 1 826 834 1 834 833 1 835 833 1 834 835 1 835 651 1
 		 654 651 1 835 654 1 837 834 1 834 836 1 836 837 1 837 835 1 838 835 1 837 838 1 838 654 1
 		 657 654 1 838 657 1 840 837 1 837 839 1 839 840 1 840 838 1 841 838 1 840 841 1 841 657 1
 		 660 657 1 841 660 1 843 840 1 840 842 1 842 843 1 843 841 1 844 841 1 843 844 1 844 660 1
@@ -3692,9 +4829,9 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 679 862 1 862 681 1 863 864 1 864 862 1 862 863 1 861 863 1 864 681 1 864 865 1 865 681 1
 		 682 865 1 865 684 1 866 867 1 867 865 1 865 866 1 864 866 1 867 684 1 867 868 1 868 684 1
 		 685 868 1 868 687 1 869 870 1 870 868 1 868 869 1 867 869 1 870 687 1 870 871 1 871 687 1
-		 688 871 1 871 690 1 872 873 1 873 871 1 871 872 1 870 872 1 873 690 1 873 692 1 874 875 1
-		 875 873 1 873 874 1 872 874 1 875 692 1 875 694 1 876 877 1 877 875 1 875 876 1 874 876 1
-		 877 694 1 877 696 1 878 879 1 879 877 1 877 878 1 876 878 1 879 696 1 879 698 1 880 881 1
+		 688 871 1 871 690 1 872 873 1 873 871 1 871 872 1 870 872 1 690 873 1 873 692 1 874 875 1
+		 875 873 1 873 874 1 872 874 1 692 875 1 875 694 1 876 877 1 877 875 1 875 876 1 874 876 1
+		 694 877 1 877 696 1 878 879 1 879 877 1 877 878 1 876 878 1 696 879 1 879 698 1 880 881 1
 		 881 879 1 879 880 1 878 880 1 881 698 1 881 700 1 882 883 1 883 881 1 881 882 1 880 882 1
 		 883 700 1 883 702 1 884 885 1 885 883 1 883 884 1 882 884 1 885 702 1;
 	setAttr ".ed[2324:2489]" 885 704 1 886 887 1 887 885 1 885 886 1 884 886 1 887 704 1
@@ -3715,8 +4852,8 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 922 926 1 926 924 1 926 927 1 927 924 1 771 927 1 927 773 1 926 928 1 928 927 1 928 929 1
 		 929 927 1 773 929 1 929 775 1 928 930 1 930 929 1 930 931 1 931 929 1 775 931 1 931 777 1
 		 930 932 1 932 931 1 932 933 1 933 931 1 777 933 1 933 779 1 932 934 1 934 933 1 934 935 1
-		 935 933 1 779 935 1 935 781 1 934 936 1 936 935 1 936 937 1 937 935 1;
-	setAttr ".ed[2490:2655]" 781 937 1 937 783 1 936 939 1 939 937 1 936 938 1 938 939 1
+		 935 933 1 779 935 1 935 781 1 934 937 1 937 935 1 934 936 1 936 937 1;
+	setAttr ".ed[2490:2655]" 935 783 1 937 783 1 936 939 1 939 937 1 936 938 1 938 939 1
 		 937 785 1 939 785 1 938 941 1 941 939 1 938 940 1 940 941 1 939 787 1 941 787 1 940 943 1
 		 943 941 1 940 942 1 942 943 1 941 789 1 943 789 1 942 945 1 945 943 1 942 944 1 944 945 1
 		 943 791 1 945 791 1 944 947 1 947 945 1 944 946 1 946 947 1 945 793 1 947 793 1 946 949 1
@@ -3729,7 +4866,7 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 964 812 1 966 812 1 965 968 1 968 966 1 965 967 1 967 968 1 966 814 1 968 814 1 967 970 1
 		 970 968 1 967 969 1 969 970 1 968 816 1 970 816 1 969 972 1 972 970 1 969 971 1 971 972 1
 		 970 818 1 972 818 1 971 974 1 974 972 1 971 973 1 973 974 1 972 820 1 974 820 1 973 975 1
-		 975 974 1 973 839 1 839 975 1 975 822 1 822 974 1 839 836 1 836 975 1 975 824 1 836 824 1
+		 975 974 1 973 839 1 839 975 1 974 822 1 975 822 1 839 836 1 836 975 1 975 824 1 836 824 1
 		 842 839 1 973 842 1 976 973 1 971 976 1 976 842 1 845 842 1 976 845 1 977 971 1 969 977 1
 		 977 976 1 978 976 1 977 978 1 978 845 1 848 845 1 978 848 1 980 977 1 977 979 1 979 980 1
 		 980 978 1 981 978 1 980 981 1 981 848 1 851 848 1 981 851 1 983 980 1 980 982 1 982 983 1
@@ -3762,7 +4899,7 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 1042 1043 1 1043 1040 1 928 1043 1 1043 930 1 1042 1044 1 1044 1043 1 1044 1045 1
 		 1045 1043 1 930 1045 1 1045 932 1 1044 1046 1 1046 1045 1 1046 1047 1 1047 1045 1
 		 932 1047 1 1047 934 1 1046 1048 1 1048 1047 1 1048 1049 1 1049 1047 1 934 1049 1
-		 1049 936 1 1048 1050 1 1050 1049 1 1050 1051 1 1051 1049 1 1049 938 1 1051 938 1
+		 1049 936 1 1048 1051 1 1051 1049 1 1048 1050 1 1050 1051 1 1049 938 1 1051 938 1
 		 1050 1053 1 1053 1051 1 1050 1052 1 1052 1053 1 1051 940 1 1053 940 1 1052 1055 1
 		 1055 1053 1 1052 1054 1 1054 1055 1 1053 942 1 1055 942 1 1054 1057 1 1057 1055 1
 		 1054 1056 1 1056 1057 1 1055 944 1 1057 944 1 1056 1059 1 1059 1057 1 1056 1058 1
@@ -3772,7 +4909,7 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 1065 1066 1 1065 1068 1 1068 1066 1 1065 1067 1 1067 1068 1 953 1066 1 1066 955 1
 		 1068 955 1 950 953 1 1067 1070 1 1070 1068 1 1067 1069 1 1069 1070 1 1068 957 1 1070 957 1
 		 1069 1072 1 1072 1070 1 1069 1071 1 1071 1072 1 1070 959 1 1072 959 1 1071 1074 1
-		 1074 1072 1 1071 1073 1 1073 1074 1 1074 961 1 961 1072 1 1073 1076 1 1076 1074 1
+		 1074 1072 1 1071 1073 1 1073 1074 1 1072 961 1 1074 961 1 1073 1076 1 1076 1074 1
 		 1073 1075 1 1075 1076 1 1074 963 1 1076 963 1 1075 1077 1 1077 1076 1 1075 982 1
 		 982 1077 1 1076 965 1 1077 965 1 982 979 1 979 1077 1 1077 967 1 979 967 1 985 982 1
 		 1075 985 1 1078 1075 1 1073 1078 1 1078 985 1 988 985 1 1078 988 1 1079 1073 1 1071 1079 1
@@ -3798,37 +4935,37 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 		 1119 1116 1 1044 1119 1 1119 1046 1 1118 1120 1 1120 1119 1 1120 1121 1 1121 1119 1
 		 1046 1121 1 1121 1048 1 1120 1122 1 1122 1121 1 1122 1123 1 1123 1121 1 1048 1123 1
 		 1123 1050 1 1122 1124 1 1124 1123 1 1124 1125 1 1125 1123 1 1050 1125 1 1125 1052 1
-		 1124 1126 1 1126 1125 1 1126 1127 1 1127 1125 1 1125 1054 1 1127 1054 1 1126 1128 1
-		 1128 1127 1 1128 1129 1 1129 1127 1 1127 1056 1 1129 1056 1 1128 1131 1 1131 1129 1
+		 1124 1126 1 1126 1125 1 1126 1127 1 1127 1125 1 1125 1054 1 1127 1054 1 1126 1129 1
+		 1129 1127 1 1126 1128 1 1128 1129 1 1127 1056 1 1129 1056 1 1128 1131 1 1131 1129 1
 		 1128 1130 1 1130 1131 1 1129 1058 1 1131 1058 1 1130 1133 1 1133 1131 1 1130 1132 1
 		 1132 1133 1 1131 1060 1 1133 1060 1 1132 1135 1 1135 1133 1 1132 1134 1 1134 1135 1
 		 1133 1062 1 1135 1062 1 1134 1136 1 1136 1135 1 1134 1087 1 1087 1136 1 1135 1064 1
 		 1136 1064 1 1087 1084 1 1084 1136 1 1136 1137 1 1137 1064 1 1084 1137 1 1084 1081 1
 		 1081 1137 1 1067 1137 1 1137 1069 1 1081 1069 1 1064 1067 1 1090 1087 1 1134 1090 1
-		 1138 1134 1 1132 1138 1 1138 1090 1 1091 1138 1 1138 1093 1 1139 1132 1 1130 1139 1;
-	setAttr ".ed[3154:3319]" 1139 1138 1 1139 1093 1 1139 1095 1 1128 1140 1 1140 1139 1
+		 1138 1134 1 1132 1138 1 1138 1090 1 1091 1138 1 1138 1093 1 1130 1139 1 1139 1138 1;
+	setAttr ".ed[3154:3319]" 1138 1130 1 1139 1093 1 1139 1095 1 1128 1140 1 1140 1139 1
 		 1139 1128 1 1140 1095 1 1140 1097 1 1126 1141 1 1141 1140 1 1140 1126 1 1141 1097 1
 		 1141 1099 1 1124 1104 1 1104 1141 1 1141 1124 1 1104 1099 1 1122 1104 1 1122 1105 1
 		 1120 1105 1 1120 1106 1 1118 1106 1 1118 1108 1 1114 1108 1 1081 1071 1 979 969 1
 		 836 826 1 738 728 1 359 642 1 373 634 1 633 373 1 1142 630 1 628 1142 1 1142 633 1
 		 375 633 1 1142 375 1 1143 628 1 626 1143 1 1143 1142 1 1143 377 1 377 1142 1 1144 626 1
-		 624 1144 1 1144 1143 1 1143 379 1 1144 379 1 1145 624 1 622 1145 1 1145 1144 1 1144 381 1
-		 1145 381 1 1146 622 1 620 1146 1 1146 1145 1 381 1146 1 1146 383 1 1147 620 1 618 1147 1
-		 1147 1146 1 385 1146 1 1147 385 1 1148 618 1 616 1148 1 1148 1147 1 387 1147 1 1148 387 1
+		 624 1144 1 1144 1143 1 1143 379 1 1144 379 1 1145 1144 1 1144 622 1 622 1145 1 379 1145 1
+		 1145 381 1 1146 1145 1 1145 620 1 620 1146 1 381 1146 1 1146 383 1 1147 620 1 618 1147 1
+		 1147 1146 1 1146 385 1 1147 385 1 1148 618 1 616 1148 1 1148 1147 1 387 1147 1 1148 387 1
 		 1149 616 1 614 1149 1 1149 1148 1 389 1148 1 1149 389 1 1150 614 1 612 1150 1 1150 1149 1
 		 391 1149 1 1150 391 1 1151 612 1 610 1151 1 1151 1150 1 393 1150 1 1151 393 1 1152 610 1
 		 608 1152 1 1152 1151 1 395 1151 1 1152 395 1 608 1153 1 1153 1152 1 606 1153 1 1153 395 1
 		 1153 397 1 606 1154 1 1154 1153 1 604 1154 1 1154 397 1 1154 399 1 602 1154 1 602 1155 1
 		 1155 1154 1 399 1155 1 1155 401 1 600 1155 1 600 1156 1 1156 1155 1 401 1156 1 1156 403 1
 		 598 1156 1 598 1157 1 1157 1156 1 1157 403 1 1157 405 1 596 1157 1 596 1158 1 1158 1157 1
-		 405 1158 1 1158 407 1 594 1158 1 594 1159 1 1159 1158 1 407 1159 1 1159 409 1 592 1159 1
-		 592 1160 1 1160 1159 1 409 1160 1 1160 411 1 1161 1160 1 1160 590 1 590 1161 1 411 1161 1
-		 1161 413 1 588 1161 1 588 1162 1 1162 1161 1 1162 413 1 1162 415 1 586 1162 1 586 1163 1
-		 1163 1162 1 415 1163 1 1163 417 1 586 1164 1 1164 1163 1 584 1164 1 1163 419 1 1164 419 1
-		 584 1165 1 1165 1164 1 582 1165 1 1164 421 1 1165 421 1 580 1165 1 579 1165 1 1165 423 1
-		 579 423 1 579 425 1 495 492 1 447 457 1 281 271 1 281 272 1 277 272 1 199 203 1 203 201 0
+		 405 1158 1 1158 407 1 594 1158 1 1159 1158 1 594 1159 1 1158 409 1 1159 409 1 1160 1159 1
+		 1159 592 1 592 1160 1 409 1160 1 1160 411 1 1161 1160 1 1160 590 1 590 1161 1 411 1161 1
+		 1161 413 1 1162 1161 1 1161 588 1 588 1162 1 1162 413 1 1162 415 1 588 1163 1 1163 1162 1
+		 586 1163 1 415 1163 1 1163 417 1 586 1164 1 1164 1163 1 584 1164 1 1163 419 1 1164 419 1
+		 582 1164 1 582 1165 1 1165 1164 1 1164 421 1 1165 421 1 580 1165 1 579 1165 1 421 579 1
+		 579 423 1 423 577 1 495 492 1 447 457 1 281 271 1 281 272 1 277 272 1 199 203 1 203 201 0
 		 713 203 1 3 28 1 29 3 1;
-	setAttr ".ed[3320:3322]" 29 1166 0 27 583 1 28 27 1;
+	setAttr ".ed[3320:3322]" 29 1166 0 583 27 1 28 27 1;
 	setAttr -s 1167 ".n";
 	setAttr ".n[0:165]" -type "float3"  1e+20 1e+20 1e+20 1e+20 1e+20 1e+20 1e+20
 		 1e+20 1e+20 1e+20 1e+20 1e+20 1e+20 1e+20 1e+20 1e+20 1e+20 1e+20 1e+20 1e+20 1e+20
@@ -4094,4321 +5231,4321 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 	setAttr -s 2156 -ch 6468 ".fc";
 	setAttr ".fc[0:499]" -type "polyFaces" 
 		f 3 0 1 2
-		mu 0 3 0 1 2
+		mu 0 3 413 1 414
 		f 3 -1 3 4
-		mu 0 3 1 0 3
+		mu 0 3 1 413 415
 		f 3 5 -4 6
-		mu 0 3 4 3 0
+		mu 0 3 3 415 413
 		f 3 -6 7 8
-		mu 0 3 3 4 5
+		mu 0 3 415 3 4
 		f 3 9 10 11
-		mu 0 3 6 5 7
+		mu 0 3 2 4 5
 		f 3 -10 12 -9
-		mu 0 3 5 6 3
+		mu 0 3 4 2 415
 		f 3 13 -5 14
-		mu 0 3 8 1 3
+		mu 0 3 416 1 415
 		f 3 -14 15 16
-		mu 0 3 1 8 9
+		mu 0 3 1 416 417
 		f 3 17 18 19
-		mu 0 3 8 6 10
+		mu 0 3 416 2 6
 		f 3 -18 -15 -13
-		mu 0 3 6 8 3
+		mu 0 3 2 416 415
 		f 3 20 21 22
-		mu 0 3 11 12 13
+		mu 0 3 418 7 9
 		f 3 23 24 -22
-		mu 0 3 12 14 13
+		mu 0 3 7 8 9
 		f 3 25 26 27
-		mu 0 3 14 15 16
+		mu 0 3 8 10 11
 		f 3 -26 -24 28
-		mu 0 3 15 14 12
+		mu 0 3 10 8 7
 		f 3 -29 29 30
-		mu 0 3 15 12 17
+		mu 0 3 10 7 13
 		f 3 31 32 -30
-		mu 0 3 12 18 17
+		mu 0 3 7 12 13
 		f 3 33 34 35
-		mu 0 3 19 20 21
+		mu 0 3 125 419 126
 		f 3 -36 36 37
-		mu 0 3 19 21 22
+		mu 0 3 125 126 420
 		f 3 38 -34 39
-		mu 0 3 23 20 19
+		mu 0 3 421 419 125
 		f 3 -39 40 41
-		mu 0 3 20 23 24
+		mu 0 3 419 421 422
 		f 3 -38 42 43
-		mu 0 3 19 22 25
+		mu 0 3 125 420 423
 		f 3 -44 44 -40
-		mu 0 3 19 25 23
+		mu 0 3 125 423 421
 		f 3 45 46 47
-		mu 0 3 26 27 28
+		mu 0 3 16 15 17
 		f 3 -46 48 49
-		mu 0 3 27 26 29
+		mu 0 3 15 16 14
 		f 3 50 51 52
-		mu 0 3 30 31 32
+		mu 0 3 19 20 18
 		f 3 -51 53 54
-		mu 0 3 31 30 33
+		mu 0 3 20 19 21
 		f 3 55 56 57
-		mu 0 3 34 33 35
+		mu 0 3 22 21 23
 		f 3 -56 58 -55
-		mu 0 3 33 34 31
+		mu 0 3 21 22 20
 		f 3 59 60 61
-		mu 0 3 36 35 37
+		mu 0 3 24 23 25
 		f 3 -60 62 -58
-		mu 0 3 35 36 34
+		mu 0 3 23 24 22
 		f 3 63 64 65
-		mu 0 3 38 39 40
+		mu 0 3 424 28 26
 		f 3 -62 66 -66
-		mu 0 3 40 41 38
-		f 3 67 68 -64
-		mu 0 3 38 42 39
+		mu 0 3 26 27 424
+		f 3 67 -64 68
+		mu 0 3 425 28 424
 		f 3 -68 69 70
-		mu 0 3 42 38 43
-		f 3 71 72 73
-		mu 0 3 42 44 45
-		f 3 -72 -71 74
-		mu 0 3 44 42 43
+		mu 0 3 28 425 29
+		f 3 71 -70 72
+		mu 0 3 426 29 425
+		f 3 -72 73 74
+		mu 0 3 29 426 31
 		f 3 75 76 77
-		mu 0 3 46 47 45
-		f 3 -78 -73 78
-		mu 0 3 46 45 44
+		mu 0 3 30 32 31
+		f 3 -78 -74 78
+		mu 0 3 30 31 426
 		f 3 79 80 81
-		mu 0 3 47 48 49
+		mu 0 3 32 427 33
 		f 3 -80 -76 82
-		mu 0 3 48 47 46
+		mu 0 3 427 32 30
 		f 3 83 84 85
-		mu 0 3 50 51 49
+		mu 0 3 428 34 33
 		f 3 -86 -81 86
-		mu 0 3 50 49 48
+		mu 0 3 428 33 427
 		f 3 87 88 89
-		mu 0 3 52 53 51
+		mu 0 3 429 36 34
 		f 3 -84 90 -90
-		mu 0 3 51 50 52
+		mu 0 3 34 428 429
 		f 3 91 92 93
-		mu 0 3 54 55 53
+		mu 0 3 430 431 36
 		f 3 -88 94 -94
-		mu 0 3 53 52 54
+		mu 0 3 36 429 430
 		f 3 95 96 97
-		mu 0 3 56 57 55
+		mu 0 3 432 38 431
 		f 3 -92 98 -98
-		mu 0 3 55 54 56
-		f 3 99 100 101
-		mu 0 3 58 57 59
-		f 3 -96 102 -101
-		mu 0 3 57 56 59
-		f 3 103 104 -102
-		mu 0 3 59 60 58
-		f 3 -104 105 106
-		mu 0 3 60 59 61
-		f 3 107 108 -107
-		mu 0 3 61 62 60
-		f 3 -108 109 110
-		mu 0 3 62 61 63
-		f 3 111 112 -111
-		mu 0 3 63 64 62
-		f 3 -112 113 114
-		mu 0 3 64 63 65
-		f 3 115 116 -115
-		mu 0 3 65 66 64
-		f 3 -116 117 118
-		mu 0 3 66 65 67
-		f 3 119 120 -119
-		mu 0 3 67 68 66
-		f 3 -120 121 122
-		mu 0 3 68 67 69
-		f 3 123 124 -123
-		mu 0 3 69 70 68
-		f 3 -124 125 126
-		mu 0 3 70 69 71
-		f 3 127 128 -127
-		mu 0 3 71 72 70
-		f 3 -128 129 130
-		mu 0 3 72 71 73
-		f 3 131 132 -131
-		mu 0 3 73 74 72
-		f 3 -132 133 134
-		mu 0 3 74 73 75
-		f 3 135 136 137
-		mu 0 3 76 75 77
-		f 3 -136 138 -135
-		mu 0 3 75 76 74
-		f 3 139 140 -138
-		mu 0 3 77 78 76
-		f 3 -140 141 142
-		mu 0 3 78 77 79
-		f 3 143 144 -143
-		mu 0 3 79 80 78
-		f 3 -144 145 146
-		mu 0 3 80 79 81
-		f 3 147 148 -147
-		mu 0 3 81 82 80
-		f 3 -148 149 150
-		mu 0 3 82 81 83
-		f 3 151 152 -151
-		mu 0 3 83 84 82
-		f 3 -152 153 154
-		mu 0 3 84 83 85
-		f 3 155 -155 156
-		mu 0 3 11 84 85
-		f 3 -156 -23 157
-		mu 0 3 84 11 13
-		f 3 158 -154 159
-		mu 0 3 86 85 83
-		f 3 -159 160 161
-		mu 0 3 85 86 87
-		f 3 162 -162 163
-		mu 0 3 88 85 87
-		f 3 -163 164 -157
-		mu 0 3 85 88 11
-		f 3 165 166 167
-		mu 0 3 89 87 90
-		f 3 -166 168 -164
-		mu 0 3 87 89 88
-		f 3 169 -169 170
-		mu 0 3 91 88 89
-		f 3 -170 171 172
-		mu 0 3 88 91 92
-		f 3 173 -165 -173
-		mu 0 3 92 11 88
-		f 3 -174 174 -21
-		mu 0 3 11 92 12
-		f 3 175 -172 176
-		mu 0 3 93 92 91
-		f 3 -176 177 178
-		mu 0 3 92 93 94
-		f 3 179 180 -32
-		mu 0 3 12 94 18
-		f 3 -180 -175 -179
-		mu 0 3 94 12 92
-		f 3 181 182 183
-		mu 0 3 95 93 96
-		f 3 -182 184 -178
-		mu 0 3 93 95 94
-		f 3 185 -181 -185
-		mu 0 3 95 18 94
-		f 3 -186 186 187
-		mu 0 3 18 95 97
-		f 3 188 -188 189
-		mu 0 3 98 18 97
-		f 3 -189 190 -33
-		mu 0 3 18 98 17
-		f 3 191 192 193
-		mu 0 3 99 95 100
-		f 3 -192 194 -187
-		mu 0 3 95 99 97
-		f 3 195 -195 196
-		mu 0 3 101 97 99
-		f 3 197 -190 -196
-		mu 0 3 101 98 97
-		f 3 198 -198 199
-		mu 0 3 102 98 101
-		f 3 -199 200 201
-		mu 0 3 98 102 103
-		f 3 202 203 204
-		mu 0 3 104 99 105
-		f 3 -203 205 -197
-		mu 0 3 99 104 101
-		f 3 206 -206 207
-		mu 0 3 106 101 104
-		f 3 -207 208 -200
-		mu 0 3 101 106 102
-		f 3 209 -209 210
-		mu 0 3 107 102 106
-		f 3 -210 211 212
-		mu 0 3 102 107 108
-		f 3 213 214 215
-		mu 0 3 109 104 110
-		f 3 -214 216 -208
-		mu 0 3 104 109 106
-		f 3 217 -217 218
-		mu 0 3 111 106 109
-		f 3 -218 219 -211
-		mu 0 3 106 111 107
-		f 3 220 -220 221
-		mu 0 3 112 107 111
-		f 3 -221 222 223
-		mu 0 3 107 112 113
-		f 3 224 225 226
-		mu 0 3 114 109 115
-		f 3 -225 227 -219
-		mu 0 3 109 114 111
-		f 3 228 -228 229
-		mu 0 3 116 111 114
-		f 3 -229 230 -222
-		mu 0 3 111 116 112
-		f 3 231 -231 232
-		mu 0 3 117 112 116
-		f 3 -232 233 234
-		mu 0 3 112 117 118
-		f 3 235 236 237
-		mu 0 3 119 114 120
-		f 3 -236 238 -230
-		mu 0 3 114 119 116
-		f 3 239 -239 240
-		mu 0 3 121 116 119
-		f 3 -240 241 -233
-		mu 0 3 116 121 117
-		f 3 242 -242 243
-		mu 0 3 122 117 121
-		f 3 -243 244 245
-		mu 0 3 117 122 123
-		f 3 246 247 248
-		mu 0 3 124 119 125
-		f 3 -247 249 -241
-		mu 0 3 119 124 121
-		f 3 250 -250 251
-		mu 0 3 126 121 124
-		f 3 -251 252 -244
-		mu 0 3 121 126 122
-		f 3 253 -253 254
-		mu 0 3 127 122 126
-		f 3 -254 255 256
-		mu 0 3 122 127 128
-		f 3 257 258 259
-		mu 0 3 129 124 130
-		f 3 -258 260 -252
-		mu 0 3 124 129 126
-		f 3 261 -255 -261
-		mu 0 3 129 127 126
-		f 3 -262 262 263
-		mu 0 3 127 129 131
-		f 3 264 -264 265
-		mu 0 3 132 127 131
-		f 3 -265 266 267
-		mu 0 3 127 132 133
-		f 3 268 269 270
-		mu 0 3 134 135 131
-		f 3 -271 -263 271
-		mu 0 3 134 131 129
-		f 3 272 -266 -270
-		mu 0 3 135 132 131
-		f 3 -273 273 274
-		mu 0 3 132 135 136
-		f 3 275 276 277
-		mu 0 3 137 138 136
-		f 3 -277 278 -275
-		mu 0 3 136 138 132
-		f 3 279 280 281
-		mu 0 3 139 140 136
-		f 3 -282 -274 282
-		mu 0 3 139 136 135
-		f 3 283 -278 -281
-		mu 0 3 140 137 136
-		f 3 -284 284 285
-		mu 0 3 137 140 141
-		f 3 286 287 288
-		mu 0 3 142 143 141
-		f 3 -288 289 -286
-		mu 0 3 141 143 137
-		f 3 290 291 292
-		mu 0 3 144 145 141
-		f 3 -293 -285 293
-		mu 0 3 144 141 140
-		f 3 294 -289 -292
-		mu 0 3 145 142 141
-		f 3 -295 295 296
-		mu 0 3 142 145 146
-		f 3 297 298 299
-		mu 0 3 147 148 146
-		f 3 -299 300 -297
-		mu 0 3 146 148 142
-		f 3 301 302 303
-		mu 0 3 149 150 146
-		f 3 -304 -296 304
-		mu 0 3 149 146 145
-		f 3 305 306 307
-		mu 0 3 147 150 151
-		f 3 -306 -300 -303
-		mu 0 3 150 147 146
-		f 3 308 309 310
-		mu 0 3 152 153 151
-		f 3 -310 311 -308
-		mu 0 3 151 153 147
-		f 3 312 313 314
-		mu 0 3 154 155 151
-		f 3 -315 -307 315
-		mu 0 3 154 151 150
-		f 3 316 -311 -314
-		mu 0 3 155 152 151
-		f 3 -317 317 318
-		mu 0 3 152 155 156
-		f 3 319 320 321
-		mu 0 3 157 158 156
-		f 3 -321 322 -319
-		mu 0 3 156 158 152
-		f 3 323 324 325
-		mu 0 3 159 160 156
-		f 3 -326 -318 326
-		mu 0 3 159 156 155
-		f 3 327 -322 -325
-		mu 0 3 160 157 156
-		f 3 -328 328 329
-		mu 0 3 157 160 161
-		f 3 330 331 332
-		mu 0 3 162 161 163
-		f 3 -331 333 -330
-		mu 0 3 161 162 157
-		f 3 334 335 336
-		mu 0 3 164 165 161
-		f 3 -337 -329 337
-		mu 0 3 164 161 160
-		f 3 338 -332 -336
-		mu 0 3 165 163 161
-		f 3 -339 339 340
-		mu 0 3 163 165 166
-		f 3 341 342 343
-		mu 0 3 167 166 168
-		f 3 -342 344 -341
-		mu 0 3 166 167 163
-		f 3 345 346 347
-		mu 0 3 169 170 166
-		f 3 -348 -340 348
-		mu 0 3 169 166 165
-		f 3 349 -343 -347
-		mu 0 3 170 168 166
-		f 3 -350 350 351
-		mu 0 3 168 170 171
-		f 3 352 353 354
-		mu 0 3 172 171 173
-		f 3 -353 355 -352
-		mu 0 3 171 172 168
-		f 3 356 357 358
-		mu 0 3 174 175 171
-		f 3 -359 -351 359
-		mu 0 3 174 171 170
-		f 3 360 -358 361
-		mu 0 3 176 171 175
-		f 3 -361 362 -354
-		mu 0 3 171 176 173
-		f 3 363 -363 364
-		mu 0 3 177 173 176
-		f 3 -364 365 366
-		mu 0 3 173 177 178
-		f 3 367 368 369
-		mu 0 3 179 180 176
-		f 3 -370 -362 370
-		mu 0 3 179 176 175
-		f 3 371 372 373
-		mu 0 3 181 182 180
-		f 3 -374 -368 374
-		mu 0 3 181 180 179
-		f 3 375 376 377
-		mu 0 3 183 181 184
-		f 3 -376 378 -372
-		mu 0 3 181 183 182
-		f 3 379 380 381
-		mu 0 3 185 184 186
-		f 3 -380 382 -378
-		mu 0 3 184 185 183
-		f 3 383 384 385
-		mu 0 3 187 186 188
-		f 3 -384 386 -382
-		mu 0 3 186 187 185
-		f 3 387 388 389
-		mu 0 3 189 188 190
-		f 3 -388 390 -386
-		mu 0 3 188 189 187
-		f 3 391 392 393
-		mu 0 3 191 192 189
-		f 3 -394 -390 394
-		mu 0 3 191 189 190
-		f 3 395 396 397
-		mu 0 3 193 191 194
-		f 3 -396 398 -392
-		mu 0 3 191 193 192
-		f 3 399 400 401
-		mu 0 3 195 194 196
-		f 3 -400 402 -398
-		mu 0 3 194 195 193
-		f 3 403 404 405
-		mu 0 3 197 196 198
-		f 3 -404 406 -402
-		mu 0 3 196 197 195
-		f 3 407 408 409
-		mu 0 3 199 198 200
-		f 3 -408 410 -406
-		mu 0 3 198 199 197
-		f 3 411 412 413
-		mu 0 3 201 200 202
-		f 3 -412 414 -410
-		mu 0 3 200 201 199
-		f 3 415 416 417
-		mu 0 3 203 202 204
-		f 3 -416 418 -414
-		mu 0 3 202 203 201
-		f 3 419 420 421
-		mu 0 3 205 204 206
-		f 3 -420 422 -418
-		mu 0 3 204 205 203
-		f 3 423 424 425
-		mu 0 3 207 208 209
-		f 3 -426 426 427
-		mu 0 3 207 209 210
-		f 3 428 429 430
-		mu 0 3 211 207 212
-		f 3 -429 431 -424
-		mu 0 3 207 211 208
-		f 3 432 433 434
-		mu 0 3 213 212 214
-		f 3 -433 435 -431
-		mu 0 3 212 213 211
-		f 3 436 437 438
-		mu 0 3 215 214 216
-		f 3 -437 439 -435
-		mu 0 3 214 215 213
-		f 3 440 441 442
-		mu 0 3 217 218 215
-		f 3 -443 -439 443
-		mu 0 3 217 215 216
-		f 3 444 445 446
-		mu 0 3 219 220 218
-		f 3 -447 -441 447
-		mu 0 3 219 218 217
-		f 3 448 449 450
-		mu 0 3 220 221 222
-		f 3 -449 -445 451
-		mu 0 3 221 220 219
-		f 3 452 453 454
-		mu 0 3 222 223 224
-		f 3 -453 -450 455
-		mu 0 3 223 222 221
-		f 3 456 457 458
-		mu 0 3 224 225 226
-		f 3 -457 -454 459
-		mu 0 3 225 224 223
-		f 3 460 461 462
-		mu 0 3 226 227 228
-		f 3 -461 -458 463
-		mu 0 3 227 226 225
-		f 3 464 465 466
-		mu 0 3 229 230 228
-		f 3 -467 -462 467
-		mu 0 3 229 228 227
-		f 3 468 469 470
-		mu 0 3 231 229 232
-		f 3 -468 471 -470
-		mu 0 3 229 227 232
-		f 3 472 473 474
-		mu 0 3 233 231 234
-		f 3 -471 475 -474
-		mu 0 3 231 232 234
-		f 3 476 477 478
-		mu 0 3 235 233 236
-		f 3 -475 479 -478
-		mu 0 3 233 234 236
-		f 3 480 481 482
-		mu 0 3 237 236 238
-		f 3 -481 483 -479
-		mu 0 3 236 237 235
-		f 3 484 485 486
-		mu 0 3 239 238 240
-		f 3 -485 487 -483
-		mu 0 3 238 239 237
-		f 3 488 489 -37
-		mu 0 3 21 240 22
-		f 3 -489 490 -487
-		mu 0 3 240 21 239
-		f 3 491 492 493
-		mu 0 3 241 240 242
-		f 3 -486 494 -493
-		mu 0 3 240 238 242
-		f 3 495 496 -43
-		mu 0 3 22 241 25
-		f 3 -496 -490 -492
-		mu 0 3 241 22 240
-		f 3 -494 497 498
-		mu 0 3 241 242 243
-		f 3 -499 499 500
-		mu 0 3 241 243 244
-		f 3 501 502 503
-		mu 0 3 25 244 245
-		f 3 -502 -497 -501
-		mu 0 3 244 25 241
-		f 3 -503 504 505
-		mu 0 3 245 244 246
-		f 3 -506 506 507
-		mu 0 3 245 246 247
-		f 3 508 509 510
-		mu 0 3 248 247 249
-		f 3 -509 511 -508
-		mu 0 3 247 248 245
-		f 3 512 -45 -504
-		mu 0 3 245 23 25
-		f 3 -513 -512 513
-		mu 0 3 23 245 248
-		f 3 514 515 516
-		mu 0 3 250 249 251
-		f 3 -515 517 -511
-		mu 0 3 249 250 248
-		f 3 -41 -514 518
-		mu 0 3 24 23 248
-		f 3 -519 -518 519
-		mu 0 3 24 248 250
-		f 3 520 521 522
-		mu 0 3 252 251 253
-		f 3 -521 523 -517
-		mu 0 3 251 252 250
-		f 3 524 -520 525
-		mu 0 3 254 24 250
-		f 3 -526 -524 526
-		mu 0 3 254 250 252
-		f 3 527 528 529
-		mu 0 3 255 252 256
-		f 3 -528 530 -527
-		mu 0 3 252 255 254
-		f 3 531 532 533
-		mu 0 3 257 258 254
-		f 3 -534 -531 534
-		mu 0 3 257 254 255
-		f 3 535 -525 -533
-		mu 0 3 258 24 254
-		f 3 -536 536 -42
-		mu 0 3 24 258 20
-		f 3 537 538 539
-		mu 0 3 259 258 260
-		f 3 -532 540 -539
-		mu 0 3 258 257 260
-		f 3 541 542 -35
-		mu 0 3 20 259 21
-		f 3 -542 -537 -538
-		mu 0 3 259 20 258
-		f 3 -541 543 544
-		mu 0 3 260 257 261
-		f 3 -545 545 546
-		mu 0 3 260 261 262
-		f 3 547 548 -546
-		mu 0 3 261 10 262
-		f 3 -548 549 -20
-		mu 0 3 10 261 8
-		f 3 550 -544 -535
-		mu 0 3 255 261 257
-		f 3 -551 551 552
-		mu 0 3 261 255 263
-		f 3 -550 553 -16
-		mu 0 3 8 261 9
-		f 3 -553 554 -554
-		mu 0 3 261 263 9
-		f 3 555 -552 -530
-		mu 0 3 256 263 255
-		f 3 -556 556 557
-		mu 0 3 263 256 264
-		f 3 558 559 560
-		mu 0 3 9 264 265
-		f 3 -559 -555 -558
-		mu 0 3 264 9 263
-		f 3 561 562 -560
-		mu 0 3 264 266 265
-		f 3 -563 563 564
-		mu 0 3 265 266 267
-		f 3 565 566 567
-		mu 0 3 268 267 269
-		f 3 -566 568 -565
-		mu 0 3 267 268 265
-		f 3 -17 -561 569
-		mu 0 3 1 9 265
-		f 3 -570 -569 570
-		mu 0 3 1 265 268
-		f 3 571 572 573
-		mu 0 3 270 269 271
-		f 3 -572 574 -568
-		mu 0 3 269 270 268
-		f 3 -2 -571 575
-		mu 0 3 2 1 268
-		f 3 -576 -575 576
-		mu 0 3 2 268 270
-		f 3 577 578 579
-		mu 0 3 272 271 273
-		f 3 -578 580 -574
-		mu 0 3 271 272 270
-		f 3 581 -581 582
-		mu 0 3 274 270 272
-		f 3 -582 583 -577
-		mu 0 3 270 274 2
-		f 3 584 585 586
-		mu 0 3 275 272 276
-		f 3 -585 587 -583
-		mu 0 3 272 275 274
-		f 3 588 589 590
-		mu 0 3 274 277 278
-		f 3 -589 -588 591
-		mu 0 3 277 274 275
-		f 3 592 -584 -591
-		mu 0 3 278 2 274
-		f 3 -593 593 -3
-		mu 0 3 2 278 0
-		f 3 594 -590 595
-		mu 0 3 279 278 277
-		f 3 -595 596 597
-		mu 0 3 278 279 280
-		f 3 598 -594 -598
-		mu 0 3 280 0 278
-		f 3 -599 599 -7
-		mu 0 3 0 280 4
-		f 3 600 601 602
-		mu 0 3 281 279 282
-		f 3 -596 603 -602
-		mu 0 3 279 277 282
-		f 3 604 605 606
-		mu 0 3 283 281 284
-		f 3 -603 607 -606
-		mu 0 3 281 282 284
-		f 3 608 -608 609
-		mu 0 3 285 284 282
-		f 3 -609 610 611
-		mu 0 3 284 285 286
-		f 3 612 613 -611
-		mu 0 3 285 287 286
-		f 3 -614 614 615
-		mu 0 3 286 287 288
-		f 3 616 617 -615
-		mu 0 3 287 289 288
-		f 3 -618 618 619
-		mu 0 3 288 289 290
-		f 3 620 621 -619
-		mu 0 3 289 291 290
-		f 3 -622 622 623
-		mu 0 3 290 291 292
-		f 3 624 625 -623
-		mu 0 3 291 293 292
-		f 3 -626 626 627
-		mu 0 3 292 293 294
-		f 3 628 629 -627
-		mu 0 3 293 295 294
-		f 3 -630 630 631
-		mu 0 3 294 295 296
-		f 3 632 633 -631
-		mu 0 3 295 297 296
-		f 3 -634 634 635
-		mu 0 3 296 297 298
-		f 3 636 637 -635
-		mu 0 3 297 299 298
-		f 3 -638 638 639
-		mu 0 3 298 299 300
-		f 3 640 641 -639
-		mu 0 3 299 301 300
-		f 3 -642 642 643
-		mu 0 3 300 301 302
-		f 3 644 645 -643
-		mu 0 3 301 303 302
-		f 3 -646 646 647
-		mu 0 3 302 303 304
-		f 3 648 649 -647
-		mu 0 3 303 305 304
-		f 3 -650 650 651
-		mu 0 3 304 305 306
-		f 3 652 653 -651
-		mu 0 3 305 307 306
-		f 3 -654 654 655
-		mu 0 3 306 307 308
-		f 3 656 657 -655
-		mu 0 3 307 309 308
-		f 3 -658 658 659
-		mu 0 3 308 309 310
-		f 3 660 661 -659
-		mu 0 3 309 311 310
-		f 3 -662 662 663
-		mu 0 3 310 311 312
-		f 3 664 665 -663
-		mu 0 3 311 313 312
-		f 3 -666 666 667
-		mu 0 3 312 313 314
-		f 3 668 669 -667
-		mu 0 3 313 315 314
-		f 3 -670 670 671
-		mu 0 3 314 315 316
-		f 3 672 -671 673
-		mu 0 3 317 316 315
-		f 3 -673 674 675
-		mu 0 3 316 317 318
-		f 3 676 -675 677
-		mu 0 3 319 318 317
-		f 3 -677 678 679
-		mu 0 3 318 319 320
-		f 3 680 681 682
-		mu 0 3 321 320 322
-		f 3 -681 683 -680
-		mu 0 3 320 321 318
-		f 3 684 685 -682
-		mu 0 3 320 323 322
-		f 3 -686 686 687
-		mu 0 3 322 323 324
-		f 3 688 689 -687
-		mu 0 3 323 325 324
-		f 3 -689 690 691
-		mu 0 3 325 323 326
-		f 3 692 693 -692
-		mu 0 3 326 327 325
-		f 3 -693 694 695
-		mu 0 3 327 326 328
-		f 3 696 697 -696
-		mu 0 3 328 329 327
-		f 3 -697 698 699
-		mu 0 3 329 328 330
-		f 3 700 701 -700
-		mu 0 3 330 331 329
-		f 3 -701 702 703
-		mu 0 3 331 330 332
-		f 3 704 705 -704
-		mu 0 3 332 333 331
-		f 3 -705 706 707
-		mu 0 3 333 332 334
-		f 3 708 709 -708
-		mu 0 3 334 335 333
-		f 3 -709 710 711
-		mu 0 3 335 334 336
-		f 3 712 713 -712
-		mu 0 3 336 337 335
-		f 3 -713 714 715
-		mu 0 3 337 336 338
-		f 3 716 717 -716
-		mu 0 3 338 339 337
-		f 3 -717 718 719
-		mu 0 3 339 338 340
-		f 3 720 721 -720
-		mu 0 3 340 341 339
-		f 3 -721 722 723
-		mu 0 3 341 340 342
-		f 3 724 725 -724
-		mu 0 3 342 343 341
-		f 3 -725 726 727
-		mu 0 3 343 342 344
-		f 3 728 729 -728
-		mu 0 3 344 345 343
-		f 3 -729 730 731
-		mu 0 3 345 344 346
-		f 3 732 733 -732
-		mu 0 3 346 347 345
-		f 3 -733 734 735
-		mu 0 3 347 346 348
-		f 3 736 737 -736
-		mu 0 3 348 349 347
-		f 3 -737 738 739
-		mu 0 3 349 348 350
-		f 3 740 741 -740
-		mu 0 3 350 351 349
-		f 3 -741 742 743
-		mu 0 3 351 350 352
-		f 3 744 745 -744
-		mu 0 3 352 353 351
-		f 3 -745 746 747
-		mu 0 3 353 352 354
-		f 3 748 749 -748
-		mu 0 3 354 355 353
-		f 3 -749 750 751
-		mu 0 3 355 354 356
-		f 3 752 753 -752
-		mu 0 3 356 357 355
-		f 3 -753 754 755
-		mu 0 3 357 356 358
-		f 3 756 757 -756
-		mu 0 3 358 359 357
-		f 3 -757 758 759
-		mu 0 3 359 358 360
-		f 3 760 761 -760
-		mu 0 3 360 361 359
-		f 3 -761 762 763
-		mu 0 3 361 360 362
-		f 3 764 765 -764
-		mu 0 3 362 363 361
-		f 3 -765 766 767
-		mu 0 3 363 362 364
-		f 3 768 769 -768
-		mu 0 3 364 365 363
-		f 3 -769 770 771
-		mu 0 3 365 364 366
-		f 3 772 773 774
-		mu 0 3 367 368 365
-		f 3 -772 775 -775
-		mu 0 3 365 366 367
-		f 3 776 777 778
-		mu 0 3 369 370 368
-		f 3 -773 779 -779
-		mu 0 3 368 367 369
-		f 3 780 781 782
-		mu 0 3 371 372 370
-		f 3 -777 783 -783
-		mu 0 3 370 369 371
-		f 3 784 785 786
-		mu 0 3 373 374 372
-		f 3 -787 -781 787
-		mu 0 3 373 372 371
-		f 3 788 789 790
-		mu 0 3 375 373 376
-		f 3 -789 791 -785
-		mu 0 3 373 375 374
-		f 3 792 793 794
-		mu 0 3 377 376 378
-		f 3 -793 795 -791
-		mu 0 3 376 377 375
-		f 3 796 797 798
-		mu 0 3 379 378 380
-		f 3 -797 799 -795
-		mu 0 3 378 379 377
-		f 3 800 801 802
-		mu 0 3 381 380 382
-		f 3 -801 803 -799
-		mu 0 3 380 381 379
-		f 3 804 805 806
-		mu 0 3 383 382 384
-		f 3 -805 807 -803
-		mu 0 3 382 383 381
-		f 3 808 809 810
-		mu 0 3 385 384 386
-		f 3 -809 811 -807
-		mu 0 3 384 385 383
-		f 3 812 813 814
-		mu 0 3 387 385 388
-		f 3 -811 815 -814
-		mu 0 3 385 386 388
-		f 3 816 817 818
-		mu 0 3 389 387 390
-		f 3 -815 819 -818
-		mu 0 3 387 388 390
-		f 3 820 821 822
-		mu 0 3 391 390 392
-		f 3 -821 823 -819
-		mu 0 3 390 391 389
-		f 3 824 825 826
-		mu 0 3 393 392 394
-		f 3 -825 827 -823
-		mu 0 3 392 393 391
-		f 3 828 829 830
-		mu 0 3 395 394 396
-		f 3 -829 831 -827
-		mu 0 3 394 395 393
-		f 3 832 833 834
-		mu 0 3 397 396 398
-		f 3 -833 835 -831
-		mu 0 3 396 397 395
-		f 3 836 837 838
-		mu 0 3 399 398 400
-		f 3 -837 839 -835
-		mu 0 3 398 399 397
-		f 3 840 -839 841
-		mu 0 3 401 399 400
-		f 3 -841 842 843
-		mu 0 3 399 401 402
-		f 3 844 -843 845
-		mu 0 3 403 402 401
-		f 3 -845 846 847
-		mu 0 3 402 403 404
-		f 3 848 849 -847
-		mu 0 3 403 405 404
-		f 3 -850 850 851
-		mu 0 3 404 405 406
-		f 3 852 853 -851
-		mu 0 3 405 407 406
-		f 3 -854 854 855
-		mu 0 3 406 407 408
-		f 3 856 857 -855
-		mu 0 3 407 409 408
-		f 3 -858 858 859
-		mu 0 3 408 409 410
-		f 3 860 861 -859
-		mu 0 3 409 411 410
-		f 3 -862 862 863
-		mu 0 3 410 411 412
-		f 3 864 865 866
-		mu 0 3 413 411 414
-		f 3 -865 867 -863
-		mu 0 3 411 413 412
-		f 3 868 869 870
-		mu 0 3 415 413 416
-		f 3 -867 871 -870
-		mu 0 3 413 414 416
-		f 3 872 873 874
-		mu 0 3 417 415 418
-		f 3 -871 875 -874
-		mu 0 3 415 416 418
-		f 3 876 877 -875
-		mu 0 3 418 419 417
-		f 3 -878 878 879
-		mu 0 3 417 419 420
-		f 3 880 881 -879
-		mu 0 3 421 422 423
-		f 3 -882 882 883
-		mu 0 3 423 422 424
-		f 3 884 885 -883
-		mu 0 3 422 425 424
-		f 3 -885 886 887
-		mu 0 3 425 422 426
-		f 3 888 889 -888
-		mu 0 3 426 427 425
-		f 3 -889 890 891
-		mu 0 3 427 426 428
-		f 3 892 893 -892
-		mu 0 3 428 429 427
-		f 3 -893 894 895
-		mu 0 3 429 428 430
-		f 3 896 897 -896
-		mu 0 3 430 431 429
-		f 3 -897 898 899
 		mu 0 3 431 430 432
-		f 3 900 -900 901
-		mu 0 3 433 431 432
+		f 3 99 100 101
+		mu 0 3 318 38 433
+		f 3 -96 102 -101
+		mu 0 3 38 432 433
+		f 3 103 104 -102
+		mu 0 3 433 39 318
+		f 3 -104 105 106
+		mu 0 3 39 433 434
+		f 3 107 108 -107
+		mu 0 3 434 41 39
+		f 3 -108 109 110
+		mu 0 3 41 434 435
+		f 3 111 112 -111
+		mu 0 3 435 42 41
+		f 3 -112 113 114
+		mu 0 3 42 435 436
+		f 3 115 116 -115
+		mu 0 3 436 43 42
+		f 3 -116 117 118
+		mu 0 3 43 436 437
+		f 3 119 120 -119
+		mu 0 3 437 45 43
+		f 3 -120 121 122
+		mu 0 3 45 437 438
+		f 3 123 124 -123
+		mu 0 3 438 46 45
+		f 3 -124 125 126
+		mu 0 3 46 438 439
+		f 3 127 128 -127
+		mu 0 3 439 48 46
+		f 3 -128 129 130
+		mu 0 3 48 439 440
+		f 3 131 132 -131
+		mu 0 3 440 49 48
+		f 3 -132 133 134
+		mu 0 3 49 440 441
+		f 3 135 136 137
+		mu 0 3 327 441 442
+		f 3 -136 138 -135
+		mu 0 3 441 327 49
+		f 3 139 140 141
+		mu 0 3 329 442 443
+		f 3 -140 142 -138
+		mu 0 3 442 329 327
+		f 3 143 144 -142
+		mu 0 3 443 50 329
+		f 3 -144 145 146
+		mu 0 3 50 443 444
+		f 3 147 148 -147
+		mu 0 3 444 52 50
+		f 3 -148 149 150
+		mu 0 3 52 444 51
+		f 3 151 152 -151
+		mu 0 3 51 53 52
+		f 3 -152 153 154
+		mu 0 3 53 51 54
+		f 3 155 -155 156
+		mu 0 3 418 53 54
+		f 3 -156 -23 157
+		mu 0 3 53 418 9
+		f 3 158 -154 159
+		mu 0 3 445 54 51
+		f 3 -159 160 161
+		mu 0 3 54 445 55
+		f 3 162 -162 163
+		mu 0 3 57 54 55
+		f 3 -163 164 -157
+		mu 0 3 54 57 418
+		f 3 165 166 167
+		mu 0 3 58 55 446
+		f 3 -166 168 -164
+		mu 0 3 55 58 57
+		f 3 169 -169 170
+		mu 0 3 59 57 58
+		f 3 -170 171 172
+		mu 0 3 57 59 447
+		f 3 173 -165 -173
+		mu 0 3 447 418 57
+		f 3 -174 174 -21
+		mu 0 3 418 447 7
+		f 3 175 176 -172
+		mu 0 3 59 448 447
+		f 3 -176 177 178
+		mu 0 3 448 59 60
+		f 3 -175 179 -32
+		mu 0 3 7 447 12
+		f 3 -177 180 -180
+		mu 0 3 447 448 12
+		f 3 181 -179 182
+		mu 0 3 61 448 60
+		f 3 -182 183 184
+		mu 0 3 448 61 449
+		f 3 185 186 -185
+		mu 0 3 449 62 448
+		f 3 -187 187 -181
+		mu 0 3 448 62 12
+		f 3 188 189 -33
+		mu 0 3 12 450 13
+		f 3 -189 -188 190
+		mu 0 3 450 12 62
+		f 3 191 192 193
+		mu 0 3 451 449 64
+		f 3 -192 194 -186
+		mu 0 3 449 451 62
+		f 3 195 196 -191
+		mu 0 3 62 452 450
+		f 3 -196 -195 197
+		mu 0 3 452 62 451
+		f 3 198 -197 199
+		mu 0 3 65 450 452
+		f 3 -199 200 201
+		mu 0 3 450 65 63
+		f 3 202 203 204
+		mu 0 3 453 452 454
+		f 3 -198 205 -204
+		mu 0 3 452 451 454
+		f 3 206 207 -200
+		mu 0 3 452 455 65
+		f 3 -207 -203 208
+		mu 0 3 455 452 453
+		f 3 209 -208 210
+		mu 0 3 456 65 455
+		f 3 -210 211 212
+		mu 0 3 65 456 457
+		f 3 213 214 215
+		mu 0 3 458 455 66
+		f 3 -209 216 -215
+		mu 0 3 455 453 66
+		f 3 217 218 219
+		mu 0 3 456 458 67
+		f 3 -218 -211 -214
+		mu 0 3 458 456 455
+		f 3 220 -220 221
+		mu 0 3 459 456 67
+		f 3 -221 222 223
+		mu 0 3 456 459 68
+		f 3 224 225 226
+		mu 0 3 70 458 69
+		f 3 -225 227 -219
+		mu 0 3 458 70 67
+		f 3 228 -222 -228
+		mu 0 3 70 459 67
+		f 3 -229 229 230
+		mu 0 3 459 70 460
+		f 3 231 -231 232
+		mu 0 3 71 459 460
+		f 3 -232 233 234
+		mu 0 3 459 71 461
+		f 3 235 236 237
+		mu 0 3 462 70 463
+		f 3 -236 238 -230
+		mu 0 3 70 462 460
+		f 3 239 -239 240
+		mu 0 3 464 460 462
+		f 3 -240 241 -233
+		mu 0 3 460 464 71
+		f 3 242 -242 243
+		mu 0 3 465 71 464
+		f 3 -243 244 245
+		mu 0 3 71 465 466
+		f 3 246 247 248
+		mu 0 3 467 462 73
+		f 3 -247 249 -241
+		mu 0 3 462 467 464
+		f 3 250 -250 251
+		mu 0 3 468 464 467
+		f 3 -251 252 -244
+		mu 0 3 464 468 465
+		f 3 253 -253 254
+		mu 0 3 74 465 468
+		f 3 -254 255 256
+		mu 0 3 465 74 469
+		f 3 257 258 259
+		mu 0 3 470 467 75
+		f 3 -258 260 -252
+		mu 0 3 467 470 468
+		f 3 261 -255 -261
+		mu 0 3 470 74 468
+		f 3 -262 262 263
+		mu 0 3 74 470 471
+		f 3 264 -264 265
+		mu 0 3 472 74 471
+		f 3 -265 266 267
+		mu 0 3 74 472 473
+		f 3 268 269 270
+		mu 0 3 474 475 471
+		f 3 -271 -263 271
+		mu 0 3 474 471 470
+		f 3 272 -266 -270
+		mu 0 3 475 472 471
+		f 3 -273 273 274
+		mu 0 3 472 475 476
+		f 3 275 276 277
+		mu 0 3 477 76 476
+		f 3 -277 278 -275
+		mu 0 3 476 76 472
+		f 3 279 280 281
+		mu 0 3 478 479 476
+		f 3 -282 -274 282
+		mu 0 3 478 476 475
+		f 3 283 -278 -281
+		mu 0 3 479 477 476
+		f 3 -284 284 285
+		mu 0 3 477 479 480
+		f 3 286 287 288
+		mu 0 3 481 482 480
+		f 3 -288 289 -286
+		mu 0 3 480 482 477
+		f 3 290 291 292
+		mu 0 3 483 484 480
+		f 3 -293 -285 293
+		mu 0 3 483 480 479
+		f 3 294 -289 -292
+		mu 0 3 484 481 480
+		f 3 -295 295 296
+		mu 0 3 481 484 485
+		f 3 297 298 299
+		mu 0 3 80 486 485
+		f 3 -297 -299 300
+		mu 0 3 481 485 486
+		f 3 301 302 303
+		mu 0 3 487 488 485
+		f 3 -304 -296 304
+		mu 0 3 487 485 484
+		f 3 305 306 307
+		mu 0 3 80 488 489
+		f 3 -306 -300 -303
+		mu 0 3 488 80 485
+		f 3 308 309 310
+		mu 0 3 490 491 489
+		f 3 -310 311 -308
+		mu 0 3 489 491 80
+		f 3 312 313 314
+		mu 0 3 492 489 493
+		f 3 -314 -307 315
+		mu 0 3 493 489 488
+		f 3 316 -311 -313
+		mu 0 3 492 490 489
+		f 3 -317 317 318
+		mu 0 3 490 492 494
+		f 3 319 320 321
+		mu 0 3 495 496 494
+		f 3 -321 322 -319
+		mu 0 3 494 496 490
+		f 3 323 324 325
+		mu 0 3 497 494 498
+		f 3 -318 326 -325
+		mu 0 3 494 492 498
+		f 3 327 328 329
+		mu 0 3 495 497 499
+		f 3 -328 -322 -324
+		mu 0 3 497 495 494
+		f 3 330 331 332
+		mu 0 3 83 499 500
+		f 3 -331 333 -330
+		mu 0 3 499 83 495
+		f 3 334 335 336
+		mu 0 3 501 499 502
+		f 3 -329 337 -336
+		mu 0 3 499 497 502
+		f 3 338 339 340
+		mu 0 3 500 501 503
+		f 3 -339 -332 -335
+		mu 0 3 501 500 499
+		f 3 341 342 343
+		mu 0 3 504 505 503
+		f 3 -343 344 -341
+		mu 0 3 503 505 500
+		f 3 345 346 347
+		mu 0 3 506 503 507
+		f 3 -340 348 -347
+		mu 0 3 503 501 507
+		f 3 349 350 351
+		mu 0 3 504 506 508
+		f 3 -350 -344 -346
+		mu 0 3 506 504 503
+		f 3 352 353 354
+		mu 0 3 509 508 510
+		f 3 -353 355 -352
+		mu 0 3 508 509 504
+		f 3 356 357 358
+		mu 0 3 511 508 512
+		f 3 -351 359 -358
+		mu 0 3 508 506 512
+		f 3 360 361 362
+		mu 0 3 510 511 87
+		f 3 -361 -354 -357
+		mu 0 3 511 510 508
+		f 3 363 364 365
+		mu 0 3 84 87 88
+		f 3 -364 366 -363
+		mu 0 3 87 84 510
+		f 3 367 368 369
+		mu 0 3 89 87 513
+		f 3 -362 370 -369
+		mu 0 3 87 511 513
+		f 3 371 372 373
+		mu 0 3 90 89 514
+		f 3 -370 374 -373
+		mu 0 3 89 513 514
+		f 3 375 376 377
+		mu 0 3 91 90 515
+		f 3 -374 378 -377
+		mu 0 3 90 514 515
+		f 3 379 380 381
+		mu 0 3 93 91 516
+		f 3 -378 382 -381
+		mu 0 3 91 515 516
+		f 3 383 384 385
+		mu 0 3 517 93 518
+		f 3 -382 386 -385
+		mu 0 3 93 516 518
+		f 3 387 388 389
+		mu 0 3 94 517 519
+		f 3 -386 390 -389
+		mu 0 3 517 518 519
+		f 3 391 392 393
+		mu 0 3 95 94 520
+		f 3 -390 394 -393
+		mu 0 3 94 519 520
+		f 3 395 396 397
+		mu 0 3 521 97 95
+		f 3 -394 398 -398
+		mu 0 3 95 520 521
+		f 3 399 400 401
+		mu 0 3 522 98 97
+		f 3 -396 402 -402
+		mu 0 3 97 521 522
+		f 3 403 404 405
+		mu 0 3 523 99 98
+		f 3 -406 -400 406
+		mu 0 3 523 98 522
+		f 3 407 408 409
+		mu 0 3 524 101 99
+		f 3 -410 -404 410
+		mu 0 3 524 99 523
+		f 3 411 412 413
+		mu 0 3 102 524 525
+		f 3 -412 414 -408
+		mu 0 3 524 102 101
+		f 3 415 416 417
+		mu 0 3 103 525 100
+		f 3 -416 418 -414
+		mu 0 3 525 103 102
+		f 3 419 420 421
+		mu 0 3 104 100 105
+		f 3 -420 422 -418
+		mu 0 3 100 104 103
+		f 3 423 424 425
+		mu 0 3 526 108 106
+		f 3 -426 426 427
+		mu 0 3 526 106 527
+		f 3 428 429 430
+		mu 0 3 352 526 528
+		f 3 -429 431 -424
+		mu 0 3 526 352 108
+		f 3 432 433 434
+		mu 0 3 529 528 530
+		f 3 -433 435 -431
+		mu 0 3 528 529 352
+		f 3 436 437 438
+		mu 0 3 109 530 531
+		f 3 -437 439 -435
+		mu 0 3 530 109 529
+		f 3 440 441 442
+		mu 0 3 532 111 109
+		f 3 -443 -439 443
+		mu 0 3 532 109 531
+		f 3 444 445 446
+		mu 0 3 110 112 111
+		f 3 -447 -441 447
+		mu 0 3 110 111 532
+		f 3 448 449 450
+		mu 0 3 112 533 113
+		f 3 -449 -445 451
+		mu 0 3 533 112 110
+		f 3 452 453 454
+		mu 0 3 113 534 114
+		f 3 -453 -450 455
+		mu 0 3 534 113 533
+		f 3 456 457 458
+		mu 0 3 114 535 536
+		f 3 -457 -454 459
+		mu 0 3 535 114 534
+		f 3 460 461 462
+		mu 0 3 536 537 116
+		f 3 -461 -458 463
+		mu 0 3 537 536 535
+		f 3 464 465 466
+		mu 0 3 115 117 116
+		f 3 -467 -462 467
+		mu 0 3 115 116 537
+		f 3 468 469 470
+		mu 0 3 538 115 539
+		f 3 -468 471 -470
+		mu 0 3 115 537 539
+		f 3 472 473 474
+		mu 0 3 119 538 540
+		f 3 -471 475 -474
+		mu 0 3 538 539 540
+		f 3 476 477 478
+		mu 0 3 121 119 541
+		f 3 -475 479 -478
+		mu 0 3 119 540 541
+		f 3 480 481 482
+		mu 0 3 123 541 122
+		f 3 -481 483 -479
+		mu 0 3 541 123 121
+		f 3 484 485 486
+		mu 0 3 124 122 542
+		f 3 -485 487 -483
+		mu 0 3 122 124 123
+		f 3 488 489 -37
+		mu 0 3 126 542 420
+		f 3 -489 490 -487
+		mu 0 3 542 126 124
+		f 3 491 492 493
+		mu 0 3 543 542 544
+		f 3 -486 494 -493
+		mu 0 3 542 122 544
+		f 3 495 496 -43
+		mu 0 3 420 543 423
+		f 3 -496 -490 -492
+		mu 0 3 543 420 542
+		f 3 -494 497 498
+		mu 0 3 543 544 545
+		f 3 -499 499 500
+		mu 0 3 543 545 546
+		f 3 501 502 503
+		mu 0 3 423 546 127
+		f 3 -502 -497 -501
+		mu 0 3 546 423 543
+		f 3 -503 504 505
+		mu 0 3 127 546 547
+		f 3 -506 506 507
+		mu 0 3 127 547 548
+		f 3 508 509 510
+		mu 0 3 129 548 549
+		f 3 -509 511 -508
+		mu 0 3 548 129 127
+		f 3 512 -45 -504
+		mu 0 3 127 421 423
+		f 3 -513 -512 513
+		mu 0 3 421 127 129
+		f 3 514 515 516
+		mu 0 3 130 549 550
+		f 3 -515 517 -511
+		mu 0 3 549 130 129
+		f 3 -41 -514 518
+		mu 0 3 422 421 129
+		f 3 -519 -518 519
+		mu 0 3 422 129 130
+		f 3 520 521 522
+		mu 0 3 551 550 552
+		f 3 -521 523 -517
+		mu 0 3 550 551 130
+		f 3 524 -520 525
+		mu 0 3 553 422 130
+		f 3 -526 -524 526
+		mu 0 3 553 130 551
+		f 3 527 528 529
+		mu 0 3 554 551 555
+		f 3 -528 530 -527
+		mu 0 3 551 554 553
+		f 3 531 532 533
+		mu 0 3 556 557 553
+		f 3 -534 -531 534
+		mu 0 3 556 553 554
+		f 3 535 -525 -533
+		mu 0 3 557 422 553
+		f 3 -536 536 -42
+		mu 0 3 422 557 419
+		f 3 537 538 539
+		mu 0 3 132 557 131
+		f 3 -532 540 -539
+		mu 0 3 557 556 131
+		f 3 541 542 -35
+		mu 0 3 419 132 126
+		f 3 -542 -537 -538
+		mu 0 3 132 419 557
+		f 3 -541 543 544
+		mu 0 3 131 556 558
+		f 3 -545 545 546
+		mu 0 3 131 558 133
+		f 3 547 548 -546
+		mu 0 3 558 6 133
+		f 3 -548 549 -20
+		mu 0 3 6 558 416
+		f 3 550 -544 -535
+		mu 0 3 554 558 556
+		f 3 -551 551 552
+		mu 0 3 558 554 559
+		f 3 -550 553 -16
+		mu 0 3 416 558 417
+		f 3 -553 554 -554
+		mu 0 3 558 559 417
+		f 3 555 -552 -530
+		mu 0 3 555 559 554
+		f 3 -556 556 557
+		mu 0 3 559 555 560
+		f 3 558 559 560
+		mu 0 3 417 560 561
+		f 3 -559 -555 -558
+		mu 0 3 560 417 559
+		f 3 561 562 -560
+		mu 0 3 560 562 561
+		f 3 -563 563 564
+		mu 0 3 561 562 563
+		f 3 565 566 567
+		mu 0 3 564 563 565
+		f 3 -566 568 -565
+		mu 0 3 563 564 561
+		f 3 -17 -561 569
+		mu 0 3 1 417 561
+		f 3 -570 -569 570
+		mu 0 3 1 561 564
+		f 3 571 572 573
+		mu 0 3 566 565 567
+		f 3 -572 574 -568
+		mu 0 3 565 566 564
+		f 3 -2 -571 575
+		mu 0 3 414 1 564
+		f 3 -576 -575 576
+		mu 0 3 414 564 566
+		f 3 577 578 579
+		mu 0 3 137 567 568
+		f 3 -578 580 -574
+		mu 0 3 567 137 566
+		f 3 581 -581 582
+		mu 0 3 569 566 137
+		f 3 -582 583 -577
+		mu 0 3 566 569 414
+		f 3 584 585 586
+		mu 0 3 138 137 570
+		f 3 -585 587 -583
+		mu 0 3 137 138 569
+		f 3 588 589 590
+		mu 0 3 569 139 0
+		f 3 -589 -588 591
+		mu 0 3 139 569 138
+		f 3 592 -584 -591
+		mu 0 3 0 414 569
+		f 3 -593 593 -3
+		mu 0 3 414 0 413
+		f 3 594 -590 595
+		mu 0 3 140 0 139
+		f 3 -595 596 597
+		mu 0 3 0 140 141
+		f 3 598 -594 -598
+		mu 0 3 141 413 0
+		f 3 -599 599 -7
+		mu 0 3 413 141 3
+		f 3 600 601 602
+		mu 0 3 143 140 142
+		f 3 -596 603 -602
+		mu 0 3 140 139 142
+		f 3 604 605 606
+		mu 0 3 145 143 144
+		f 3 -603 607 -606
+		mu 0 3 143 142 144
+		f 3 608 -608 609
+		mu 0 3 571 144 142
+		f 3 -609 610 611
+		mu 0 3 144 571 146
+		f 3 612 613 -611
+		mu 0 3 571 572 146
+		f 3 -614 614 615
+		mu 0 3 146 572 148
+		f 3 616 617 -615
+		mu 0 3 572 147 148
+		f 3 -618 618 619
+		mu 0 3 148 147 149
+		f 3 620 621 -619
+		mu 0 3 147 573 149
+		f 3 -622 622 623
+		mu 0 3 149 573 150
+		f 3 624 625 -623
+		mu 0 3 573 574 150
+		f 3 -626 626 627
+		mu 0 3 150 574 575
+		f 3 628 629 -627
+		mu 0 3 574 576 575
+		f 3 -630 630 631
+		mu 0 3 575 576 152
+		f 3 632 633 -631
+		mu 0 3 576 577 152
+		f 3 -634 634 635
+		mu 0 3 152 577 578
+		f 3 636 637 -635
+		mu 0 3 577 579 578
+		f 3 -638 638 639
+		mu 0 3 578 579 154
+		f 3 640 641 -639
+		mu 0 3 579 580 154
+		f 3 -642 642 643
+		mu 0 3 154 580 581
+		f 3 644 645 -643
+		mu 0 3 580 582 581
+		f 3 -646 646 647
+		mu 0 3 581 582 583
+		f 3 648 649 -647
+		mu 0 3 582 584 583
+		f 3 -650 650 651
+		mu 0 3 583 584 156
+		f 3 652 653 -651
+		mu 0 3 584 585 156
+		f 3 -654 654 655
+		mu 0 3 156 585 158
+		f 3 656 657 -655
+		mu 0 3 585 159 158
+		f 3 -657 658 659
+		mu 0 3 159 585 586
+		f 3 660 661 -660
+		mu 0 3 586 161 159
+		f 3 -661 662 663
+		mu 0 3 161 586 587
+		f 3 664 665 -664
+		mu 0 3 587 162 161
+		f 3 -665 666 667
+		mu 0 3 162 587 160
+		f 3 668 669 -668
+		mu 0 3 160 163 162
+		f 3 -669 670 671
+		mu 0 3 163 160 588
+		f 3 672 673 -672
+		mu 0 3 588 164 163
+		f 3 -673 674 675
+		mu 0 3 164 588 589
+		f 3 676 677 -676
+		mu 0 3 589 590 164
+		f 3 -677 678 679
+		mu 0 3 590 589 591
+		f 3 680 681 682
+		mu 0 3 167 164 166
+		f 3 -678 683 -682
+		mu 0 3 164 590 166
+		f 3 684 685 -684
+		mu 0 3 590 169 166
+		f 3 -685 686 687
+		mu 0 3 169 590 168
+		f 3 688 689 -688
+		mu 0 3 168 170 169
+		f 3 -689 690 691
+		mu 0 3 170 168 592
+		f 3 692 693 -692
+		mu 0 3 592 593 170
+		f 3 -693 694 695
+		mu 0 3 593 592 594
+		f 3 696 697 -696
+		mu 0 3 594 171 593
+		f 3 -697 698 699
+		mu 0 3 171 594 595
+		f 3 700 701 -700
+		mu 0 3 595 173 171
+		f 3 -701 702 703
+		mu 0 3 173 595 596
+		f 3 704 705 -704
+		mu 0 3 596 174 173
+		f 3 -705 706 707
+		mu 0 3 174 596 172
+		f 3 708 709 -708
+		mu 0 3 172 597 174
+		f 3 -709 710 711
+		mu 0 3 597 172 598
+		f 3 712 713 -712
+		mu 0 3 598 175 597
+		f 3 -713 714 715
+		mu 0 3 175 598 599
+		f 3 716 717 -716
+		mu 0 3 599 177 175
+		f 3 -717 718 719
+		mu 0 3 177 599 600
+		f 3 720 721 -720
+		mu 0 3 600 364 177
+		f 3 -721 722 723
+		mu 0 3 364 600 601
+		f 3 724 725 -724
+		mu 0 3 601 178 364
+		f 3 -725 726 727
+		mu 0 3 178 601 602
+		f 3 728 729 -728
+		mu 0 3 602 603 178
+		f 3 -729 730 731
+		mu 0 3 603 602 604
+		f 3 732 733 -732
+		mu 0 3 604 180 603
+		f 3 -733 734 735
+		mu 0 3 180 604 605
+		f 3 736 737 -736
+		mu 0 3 605 181 180
+		f 3 -737 738 739
+		mu 0 3 181 605 606
+		f 3 740 741 -740
+		mu 0 3 606 182 181
+		f 3 -741 742 743
+		mu 0 3 182 606 607
+		f 3 744 745 -744
+		mu 0 3 607 184 182
+		f 3 -745 746 747
+		mu 0 3 184 607 183
+		f 3 748 749 -748
+		mu 0 3 183 608 184
+		f 3 -749 750 751
+		mu 0 3 608 183 609
+		f 3 752 753 -752
+		mu 0 3 609 185 608
+		f 3 -753 754 755
+		mu 0 3 185 609 610
+		f 3 756 757 -756
+		mu 0 3 610 187 185
+		f 3 -757 758 759
+		mu 0 3 187 610 186
+		f 3 760 -760 761
+		mu 0 3 611 187 186
+		f 3 -761 762 763
+		mu 0 3 187 611 188
+		f 3 764 -763 765
+		mu 0 3 189 188 611
+		f 3 -765 766 767
+		mu 0 3 188 189 190
+		f 3 768 769 770
+		mu 0 3 191 192 190
+		f 3 -771 -767 771
+		mu 0 3 191 190 189
+		f 3 772 -769 773
+		mu 0 3 193 192 191
+		f 3 774 775 -773
+		mu 0 3 193 194 192
+		f 3 776 -775 777
+		mu 0 3 195 194 193
+		f 3 -777 778 779
+		mu 0 3 194 195 196
+		f 3 780 781 782
+		mu 0 3 198 196 197
+		f 3 -779 783 -782
+		mu 0 3 196 195 197
+		f 3 784 785 786
+		mu 0 3 612 199 198
+		f 3 -787 -783 787
+		mu 0 3 612 198 197
+		f 3 788 789 790
+		mu 0 3 202 612 201
+		f 3 -789 791 -785
+		mu 0 3 612 202 199
+		f 3 792 793 794
+		mu 0 3 203 201 204
+		f 3 -793 795 -791
+		mu 0 3 201 203 202
+		f 3 796 797 798
+		mu 0 3 205 204 206
+		f 3 -797 799 -795
+		mu 0 3 204 205 203
+		f 3 800 801 802
+		mu 0 3 207 206 613
+		f 3 -801 803 -799
+		mu 0 3 206 207 205
+		f 3 804 805 806
+		mu 0 3 210 613 209
+		f 3 -805 807 -803
+		mu 0 3 613 210 207
+		f 3 808 809 810
+		mu 0 3 211 212 210
+		f 3 -807 811 -811
+		mu 0 3 210 209 211
+		f 3 812 813 814
+		mu 0 3 214 212 213
+		f 3 -809 815 -814
+		mu 0 3 212 211 213
+		f 3 816 817 818
+		mu 0 3 216 214 215
+		f 3 -815 819 -818
+		mu 0 3 214 213 215
+		f 3 820 821 822
+		mu 0 3 217 215 218
+		f 3 -821 823 -819
+		mu 0 3 215 217 216
+		f 3 824 825 826
+		mu 0 3 219 218 614
+		f 3 -825 827 -823
+		mu 0 3 218 219 217
+		f 3 828 829 830
+		mu 0 3 406 614 615
+		f 3 -829 831 -827
+		mu 0 3 614 406 219
+		f 3 832 833 834
+		mu 0 3 407 615 616
+		f 3 -833 835 -831
+		mu 0 3 615 407 406
+		f 3 836 837 838
+		mu 0 3 408 616 617
+		f 3 -837 839 -835
+		mu 0 3 616 408 407
+		f 3 840 -839 841
+		mu 0 3 618 408 617
+		f 3 -841 842 843
+		mu 0 3 408 618 220
+		f 3 844 -843 845
+		mu 0 3 221 220 618
+		f 3 -845 846 847
+		mu 0 3 220 221 222
+		f 3 848 849 -847
+		mu 0 3 221 619 222
+		f 3 -850 850 851
+		mu 0 3 222 619 223
+		f 3 852 853 -851
+		mu 0 3 619 620 223
+		f 3 -854 854 855
+		mu 0 3 223 620 225
+		f 3 856 857 -855
+		mu 0 3 620 224 225
+		f 3 -858 858 859
+		mu 0 3 225 224 226
+		f 3 860 861 -859
+		mu 0 3 224 227 226
+		f 3 -861 862 863
+		mu 0 3 227 224 228
+		f 3 864 865 866
+		mu 0 3 229 228 230
+		f 3 -865 867 -864
+		mu 0 3 228 229 227
+		f 3 868 869 870
+		mu 0 3 231 229 232
+		f 3 -867 871 -870
+		mu 0 3 229 230 232
+		f 3 872 873 874
+		mu 0 3 233 231 234
+		f 3 -871 875 -874
+		mu 0 3 231 232 234
+		f 3 876 877 878
+		mu 0 3 236 233 235
+		f 3 -875 879 -878
+		mu 0 3 233 234 235
+		f 3 880 881 -879
+		mu 0 3 238 240 237
+		f 3 -882 882 883
+		mu 0 3 237 240 239
+		f 3 884 885 -883
+		mu 0 3 240 241 239
+		f 3 -885 886 887
+		mu 0 3 241 240 242
+		f 3 888 889 -888
+		mu 0 3 242 243 241
+		f 3 -889 890 891
+		mu 0 3 243 242 244
+		f 3 892 893 -892
+		mu 0 3 244 245 243
+		f 3 -893 894 895
+		mu 0 3 245 244 246
+		f 3 896 897 -896
+		mu 0 3 246 247 245
+		f 3 -897 898 899
+		mu 0 3 247 246 248
+		f 3 900 901 -900
+		mu 0 3 248 249 247
 		f 3 -901 902 903
-		mu 0 3 431 433 434
-		f 3 904 905 906
-		mu 0 3 435 436 434
-		f 3 -907 -903 907
-		mu 0 3 435 434 433
-		f 3 908 909 910
-		mu 0 3 437 438 436
-		f 3 -911 -905 911
-		mu 0 3 437 436 435
-		f 3 912 913 914
-		mu 0 3 439 440 438
-		f 3 -915 -909 915
-		mu 0 3 439 438 437
+		mu 0 3 249 248 250
+		f 3 904 905 -904
+		mu 0 3 250 252 249
+		f 3 -905 906 907
+		mu 0 3 252 250 251
+		f 3 908 -908 909
+		mu 0 3 621 252 251
+		f 3 -909 910 911
+		mu 0 3 252 621 253
+		f 3 912 913 -911
+		mu 0 3 621 255 253
+		f 3 -913 914 915
+		mu 0 3 255 621 254
 		f 3 916 917 918
-		mu 0 3 441 442 440
-		f 3 -913 919 -919
-		mu 0 3 440 439 441
+		mu 0 3 256 254 257
+		f 3 -917 919 -916
+		mu 0 3 254 256 255
 		f 3 920 921 922
-		mu 0 3 443 444 442
-		f 3 -917 923 -923
-		mu 0 3 442 441 443
+		mu 0 3 258 257 259
+		f 3 -921 923 -919
+		mu 0 3 257 258 256
 		f 3 924 925 926
-		mu 0 3 445 446 444
-		f 3 -921 927 -927
-		mu 0 3 444 443 445
+		mu 0 3 622 259 623
+		f 3 -925 927 -923
+		mu 0 3 259 622 258
 		f 3 928 929 930
-		mu 0 3 447 448 446
-		f 3 -925 931 -931
-		mu 0 3 446 445 447
+		mu 0 3 624 623 625
+		f 3 -929 931 -927
+		mu 0 3 623 624 622
 		f 3 932 933 934
-		mu 0 3 449 450 448
-		f 3 -929 935 -935
-		mu 0 3 448 447 449
+		mu 0 3 260 625 626
+		f 3 -933 935 -931
+		mu 0 3 625 260 624
 		f 3 936 937 938
-		mu 0 3 451 452 450
-		f 3 -933 939 -939
-		mu 0 3 450 449 451
+		mu 0 3 262 626 627
+		f 3 -937 939 -935
+		mu 0 3 626 262 260
 		f 3 940 941 942
-		mu 0 3 453 454 452
-		f 3 -937 943 -943
-		mu 0 3 452 451 453
+		mu 0 3 264 262 628
+		f 3 -939 943 -942
+		mu 0 3 262 627 628
 		f 3 944 945 946
-		mu 0 3 455 456 454
-		f 3 -941 947 -947
-		mu 0 3 454 453 455
+		mu 0 3 265 264 629
+		f 3 -943 947 -946
+		mu 0 3 264 628 629
 		f 3 948 949 950
-		mu 0 3 457 458 456
-		f 3 -945 951 -951
-		mu 0 3 456 455 457;
+		mu 0 3 630 265 631
+		f 3 -947 951 -950
+		mu 0 3 265 629 631;
 	setAttr ".fc[500:999]"
 		f 3 952 953 954
-		mu 0 3 459 460 458
-		f 3 -949 955 -955
-		mu 0 3 458 457 459
+		mu 0 3 632 630 633
+		f 3 -951 955 -954
+		mu 0 3 630 631 633
 		f 3 956 957 958
-		mu 0 3 172 461 460
-		f 3 -959 -953 959
-		mu 0 3 172 460 459
-		f 3 960 -355 -367
-		mu 0 3 178 172 173
-		f 3 -961 961 -957
-		mu 0 3 172 178 461
+		mu 0 3 85 632 509
+		f 3 -955 959 -958
+		mu 0 3 632 633 509
+		f 3 -367 960 961
+		mu 0 3 510 84 85
+		f 3 -959 -355 -962
+		mu 0 3 85 509 510
 		f 3 962 963 -956
-		mu 0 3 457 167 459
+		mu 0 3 631 505 633
 		f 3 -963 964 965
-		mu 0 3 167 457 462
-		f 3 -356 -960 966
-		mu 0 3 168 172 459
-		f 3 -967 -964 -344
-		mu 0 3 168 459 167
+		mu 0 3 505 631 634
+		f 3 -960 966 -356
+		mu 0 3 509 633 504
+		f 3 -964 -342 -967
+		mu 0 3 633 505 504
 		f 3 967 -965 -952
-		mu 0 3 455 462 457
+		mu 0 3 629 634 631
 		f 3 -968 968 969
-		mu 0 3 462 455 463
-		f 3 970 971 972
-		mu 0 3 162 463 464
-		f 3 -971 973 -970
-		mu 0 3 463 162 462
-		f 3 -345 -966 974
-		mu 0 3 163 167 462
-		f 3 -975 -974 -333
-		mu 0 3 163 462 162
-		f 3 975 -972 976
-		mu 0 3 465 464 463
+		mu 0 3 634 629 635
+		f 3 970 971 -970
+		mu 0 3 635 83 634
+		f 3 -971 972 973
+		mu 0 3 83 635 636
+		f 3 -966 974 -345
+		mu 0 3 505 634 500
+		f 3 -972 -333 -975
+		mu 0 3 634 83 500
+		f 3 975 -973 976
+		mu 0 3 263 636 635
 		f 3 -976 977 978
-		mu 0 3 464 465 466
+		mu 0 3 636 263 637
 		f 3 979 980 981
-		mu 0 3 158 466 467
+		mu 0 3 496 637 638
 		f 3 -980 982 -979
-		mu 0 3 466 158 464
-		f 3 -334 -973 983
-		mu 0 3 157 162 464
-		f 3 -984 -983 -320
-		mu 0 3 157 464 158
+		mu 0 3 637 496 636
+		f 3 -974 983 -334
+		mu 0 3 83 636 495
+		f 3 -983 -320 -984
+		mu 0 3 636 496 495
 		f 3 984 985 -981
-		mu 0 3 466 468 467
+		mu 0 3 637 82 638
 		f 3 -986 986 987
-		mu 0 3 467 468 469
-		f 3 988 989 -988
-		mu 0 3 469 153 467
-		f 3 -989 990 991
-		mu 0 3 153 469 470
-		f 3 -323 -982 992
-		mu 0 3 152 158 467
-		f 3 -993 -990 -309
-		mu 0 3 152 467 153
-		f 3 993 994 -991
-		mu 0 3 469 471 470
+		mu 0 3 638 82 639
+		f 3 988 989 990
+		mu 0 3 491 639 640
+		f 3 -989 991 -988
+		mu 0 3 639 491 638
+		f 3 -982 992 -323
+		mu 0 3 496 638 490
+		f 3 -992 -309 -993
+		mu 0 3 638 491 490
+		f 3 993 994 -990
+		mu 0 3 639 641 640
 		f 3 -995 995 996
-		mu 0 3 470 471 472
-		f 3 997 998 -997
-		mu 0 3 472 148 470
-		f 3 -998 999 1000
-		mu 0 3 148 472 473
-		f 3 -312 -992 1001
-		mu 0 3 147 153 470
-		f 3 -999 -298 -1002
-		mu 0 3 470 148 147
-		f 3 1002 1003 -1000
-		mu 0 3 472 474 473
+		mu 0 3 640 641 642
+		f 3 997 998 999
+		mu 0 3 486 642 643
+		f 3 -998 1000 -997
+		mu 0 3 642 486 640
+		f 3 -991 1001 -312
+		mu 0 3 491 640 80
+		f 3 -1001 -298 -1002
+		mu 0 3 640 486 80
+		f 3 1002 1003 -999
+		mu 0 3 642 644 643
 		f 3 -1004 1004 1005
-		mu 0 3 473 474 475
+		mu 0 3 643 644 645
 		f 3 1006 1007 1008
-		mu 0 3 143 475 476
+		mu 0 3 482 645 646
 		f 3 -1007 1009 -1006
-		mu 0 3 475 143 473
-		f 3 -301 -1001 1010
-		mu 0 3 142 148 473
+		mu 0 3 645 482 643
+		f 3 -1000 1010 -301
+		mu 0 3 486 643 481
 		f 3 -1011 -1010 -287
-		mu 0 3 142 473 143
+		mu 0 3 481 643 482
 		f 3 1011 1012 -1008
-		mu 0 3 475 477 476
+		mu 0 3 645 647 646
 		f 3 -1013 1013 1014
-		mu 0 3 476 477 478
+		mu 0 3 646 647 267
 		f 3 1015 1016 1017
-		mu 0 3 138 478 479
+		mu 0 3 76 267 648
 		f 3 -1016 1018 -1015
-		mu 0 3 478 138 476
+		mu 0 3 267 76 646
 		f 3 -290 -1009 1019
-		mu 0 3 137 143 476
+		mu 0 3 477 482 646
 		f 3 -1020 -1019 -276
-		mu 0 3 137 476 138
+		mu 0 3 477 646 76
 		f 3 1020 1021 -1017
-		mu 0 3 478 480 479
+		mu 0 3 267 649 648
 		f 3 -1022 1022 1023
-		mu 0 3 479 480 481
+		mu 0 3 648 649 650
 		f 3 1024 1025 1026
-		mu 0 3 133 481 482
+		mu 0 3 473 650 72
 		f 3 -1025 1027 -1024
-		mu 0 3 481 133 479
+		mu 0 3 650 473 648
 		f 3 -279 -1018 1028
-		mu 0 3 132 138 479
+		mu 0 3 472 76 648
 		f 3 -1029 -1028 -267
-		mu 0 3 132 479 133
+		mu 0 3 472 648 473
 		f 3 1029 1030 -1026
-		mu 0 3 481 483 482
+		mu 0 3 650 269 72
 		f 3 -1031 1031 1032
-		mu 0 3 482 483 484
+		mu 0 3 72 269 651
 		f 3 1033 1034 1035
-		mu 0 3 128 484 485
+		mu 0 3 469 651 652
 		f 3 -1034 1036 -1033
-		mu 0 3 484 128 482
+		mu 0 3 651 469 72
 		f 3 -268 -1027 1037
-		mu 0 3 127 133 482
+		mu 0 3 74 473 72
 		f 3 -1038 -1037 -256
-		mu 0 3 127 482 128
+		mu 0 3 74 72 469
 		f 3 1038 1039 -1035
-		mu 0 3 484 486 485
+		mu 0 3 651 653 652
 		f 3 -1040 1040 1041
-		mu 0 3 485 486 487
+		mu 0 3 652 653 654
 		f 3 1042 1043 1044
-		mu 0 3 123 485 488
+		mu 0 3 466 652 655
 		f 3 -1042 1045 -1044
-		mu 0 3 485 487 488
+		mu 0 3 652 654 655
 		f 3 1046 -245 -257
-		mu 0 3 128 123 122
+		mu 0 3 469 466 465
 		f 3 -1047 -1036 -1043
-		mu 0 3 123 128 485
+		mu 0 3 466 469 652
 		f 3 1047 1048 -1046
-		mu 0 3 487 489 488
+		mu 0 3 654 271 655
 		f 3 -1048 1049 1050
-		mu 0 3 489 487 490
+		mu 0 3 271 654 656
 		f 3 1051 1052 1053
-		mu 0 3 118 488 491
+		mu 0 3 461 655 657
 		f 3 -1049 1054 -1053
-		mu 0 3 488 489 491
+		mu 0 3 655 271 657
 		f 3 1055 -234 -246
-		mu 0 3 123 118 117
+		mu 0 3 466 461 71
 		f 3 -1056 -1045 -1052
-		mu 0 3 118 123 488
-		f 3 1056 1057 -1055
-		mu 0 3 489 492 491
+		mu 0 3 461 466 655
+		f 3 1056 -1055 1057
+		mu 0 3 658 657 271
 		f 3 -1057 1058 1059
-		mu 0 3 492 489 493
+		mu 0 3 657 658 659
 		f 3 1060 1061 1062
-		mu 0 3 113 491 494
-		f 3 -1058 1063 -1062
-		mu 0 3 491 492 494
-		f 3 1064 -223 -235
-		mu 0 3 118 113 112
-		f 3 -1065 -1054 -1061
-		mu 0 3 113 118 491
-		f 3 1065 1066 -1064
-		mu 0 3 492 495 494
+		mu 0 3 68 659 660
+		f 3 -1061 1063 -1060
+		mu 0 3 659 68 657
+		f 3 -235 -1054 1064
+		mu 0 3 459 461 657
+		f 3 -1065 -1064 -223
+		mu 0 3 459 657 68
+		f 3 1065 1066 -1062
+		mu 0 3 659 661 660
 		f 3 -1066 1067 1068
-		mu 0 3 495 492 496
+		mu 0 3 661 659 272
 		f 3 1069 1070 1071
-		mu 0 3 108 494 497
+		mu 0 3 457 660 273
 		f 3 -1067 1072 -1071
-		mu 0 3 494 495 497
+		mu 0 3 660 661 273
 		f 3 1073 -212 -224
-		mu 0 3 113 108 107
+		mu 0 3 68 457 456
 		f 3 -1074 -1063 -1070
-		mu 0 3 108 113 494
-		f 3 1074 1075 -1073
-		mu 0 3 495 498 497
-		f 3 -1075 1076 1077
-		mu 0 3 498 495 499
-		f 3 1078 1079 1080
-		mu 0 3 103 497 500
-		f 3 -1076 1081 -1080
-		mu 0 3 497 498 500
+		mu 0 3 457 68 660
+		f 3 1074 1075 1076
+		mu 0 3 274 661 662
+		f 3 -1075 1077 -1073
+		mu 0 3 661 274 273
+		f 3 1078 -1078 1079
+		mu 0 3 275 273 274
+		f 3 -1079 1080 1081
+		mu 0 3 273 275 63
 		f 3 1082 -201 -213
-		mu 0 3 108 103 102
-		f 3 -1083 -1072 -1079
-		mu 0 3 103 108 497
+		mu 0 3 457 63 65
+		f 3 -1083 -1072 -1082
+		mu 0 3 63 457 273
 		f 3 1083 1084 1085
-		mu 0 3 501 498 502
-		f 3 -1084 1086 -1082
-		mu 0 3 498 501 500
+		mu 0 3 276 274 277
+		f 3 -1084 1086 -1080
+		mu 0 3 274 276 275
 		f 3 1087 -1087 1088
-		mu 0 3 15 500 501
+		mu 0 3 10 275 276
 		f 3 -1088 -31 1089
-		mu 0 3 500 15 17
-		f 3 1090 -191 -202
-		mu 0 3 103 17 98
-		f 3 -1091 -1081 -1090
-		mu 0 3 17 103 500
+		mu 0 3 275 10 13
+		f 3 1090 -1081 -1090
+		mu 0 3 13 63 275
+		f 3 -1091 -190 -202
+		mu 0 3 63 13 450
 		f 3 1091 1092 1093
-		mu 0 3 503 502 504
-		f 3 -1092 1094 -1086
-		mu 0 3 502 503 501
-		f 3 1095 -1095 1096
-		mu 0 3 16 501 503
+		mu 0 3 276 279 278
+		f 3 -1092 -1086 1094
+		mu 0 3 279 276 277
+		f 3 1095 -1094 1096
+		mu 0 3 11 276 278
 		f 3 -1096 -27 -1089
-		mu 0 3 501 16 15
+		mu 0 3 276 11 10
 		f 3 1097 1098 1099
-		mu 0 3 505 504 506
-		f 3 -1093 1100 -1099
-		mu 0 3 504 502 506
+		mu 0 3 280 279 663
+		f 3 -1095 1100 -1099
+		mu 0 3 279 277 663
 		f 3 1101 1102 1103
-		mu 0 3 507 505 508
-		f 3 -1100 1104 -1103
-		mu 0 3 505 506 508
+		mu 0 3 282 663 664
+		f 3 -1102 1104 -1100
+		mu 0 3 663 282 280
 		f 3 1105 1106 1107
-		mu 0 3 509 508 510
+		mu 0 3 283 664 281
 		f 3 -1106 1108 -1104
-		mu 0 3 508 509 507
+		mu 0 3 664 283 282
 		f 3 -1108 1109 1110
-		mu 0 3 509 510 511
+		mu 0 3 283 281 665
 		f 3 -1111 1111 1112
-		mu 0 3 509 511 512
-		f 3 1113 1114 -1112
-		mu 0 3 511 513 512
-		f 3 -1114 1115 1116
-		mu 0 3 513 511 514
-		f 3 1117 1118 -1117
-		mu 0 3 514 515 513
+		mu 0 3 283 665 284
+		f 3 -1112 1113 1114
+		mu 0 3 284 665 666
+		f 3 -1115 1115 1116
+		mu 0 3 284 666 285
+		f 3 1117 1118 -1116
+		mu 0 3 666 286 285
 		f 3 -1118 1119 1120
-		mu 0 3 515 514 516
+		mu 0 3 286 666 667
 		f 3 1121 1122 -1121
-		mu 0 3 516 28 515
+		mu 0 3 667 17 286
 		f 3 -1122 1123 -48
-		mu 0 3 28 516 26
+		mu 0 3 17 667 16
 		f 3 1124 -1124 1125
-		mu 0 3 517 26 516
+		mu 0 3 287 16 667
 		f 3 -1125 1126 1127
-		mu 0 3 26 517 518
+		mu 0 3 16 287 288
 		f 3 -49 1128 1129
-		mu 0 3 29 26 519
+		mu 0 3 14 16 289
 		f 3 -1128 1130 -1129
-		mu 0 3 26 518 519
+		mu 0 3 16 288 289
 		f 3 1131 -1130 1132
-		mu 0 3 520 29 519
+		mu 0 3 290 14 289
 		f 3 -1133 1133 1134
-		mu 0 3 520 519 521
+		mu 0 3 290 289 668
 		f 3 1135 1136 1137
-		mu 0 3 522 523 519
+		mu 0 3 291 669 289
 		f 3 -1138 -1131 1138
-		mu 0 3 522 519 518
+		mu 0 3 291 289 288
 		f 3 1139 -1134 -1137
-		mu 0 3 523 521 519
+		mu 0 3 669 668 289
 		f 3 -1140 1140 1141
-		mu 0 3 521 523 524
+		mu 0 3 668 669 670
 		f 3 -1142 1142 1143
-		mu 0 3 521 524 525
+		mu 0 3 668 670 293
 		f 3 1144 1145 -1143
-		mu 0 3 524 526 525
+		mu 0 3 670 292 293
 		f 3 1146 1147 1148
-		mu 0 3 527 528 524
-		f 3 -1149 -1141 1149
-		mu 0 3 527 524 523
-		f 3 1150 -1145 -1148
-		mu 0 3 528 526 524
+		mu 0 3 670 671 294
+		f 3 -1147 -1141 1149
+		mu 0 3 671 670 669
+		f 3 1150 -1145 -1149
+		mu 0 3 294 292 670
 		f 3 -1151 1151 1152
-		mu 0 3 526 528 529
-		f 3 -1153 1153 1154
-		mu 0 3 526 529 530
-		f 3 1155 1156 -1154
-		mu 0 3 529 531 530
+		mu 0 3 292 294 295
+		f 3 1153 -1153 1154
+		mu 0 3 672 292 295
+		f 3 -1154 1155 1156
+		mu 0 3 292 672 673
 		f 3 1157 1158 1159
-		mu 0 3 532 533 529
-		f 3 -1160 -1152 1160
-		mu 0 3 532 529 528
-		f 3 1161 -1156 -1159
-		mu 0 3 533 531 529
-		f 3 -1162 1162 1163
-		mu 0 3 531 533 534
+		mu 0 3 674 294 675
+		f 3 -1158 1160 -1152
+		mu 0 3 294 674 295
+		f 3 1161 -1161 1162
+		mu 0 3 297 295 674
+		f 3 -1162 1163 -1155
+		mu 0 3 295 297 672
 		f 3 1164 1165 1166
-		mu 0 3 534 535 536
-		f 3 -1167 1167 -1164
-		mu 0 3 534 536 531
+		mu 0 3 672 676 296
+		f 3 -1165 -1164 1167
+		mu 0 3 676 672 297
 		f 3 1168 1169 1170
-		mu 0 3 537 538 534
-		f 3 -1171 -1163 1171
-		mu 0 3 537 534 533
-		f 3 1172 -1165 -1170
-		mu 0 3 538 535 534
-		f 3 -1173 1173 1174
-		mu 0 3 535 538 539
-		f 3 1175 -916 1176
-		mu 0 3 539 439 437
-		f 3 -1177 1177 -1175
-		mu 0 3 539 437 535
+		mu 0 3 677 674 298
+		f 3 -1169 1171 -1163
+		mu 0 3 674 677 297
+		f 3 -1172 1172 1173
+		mu 0 3 297 677 678
+		f 3 -1174 1174 -1168
+		mu 0 3 297 678 676
+		f 3 -915 1175 1176
+		mu 0 3 254 621 678
+		f 3 -1175 -1176 1177
+		mu 0 3 676 678 621
 		f 3 1178 1179 1180
-		mu 0 3 540 541 539
-		f 3 -1181 -1174 1181
-		mu 0 3 540 539 538
-		f 3 1182 -1176 -1180
-		mu 0 3 541 439 539
-		f 3 -1183 1183 -920
-		mu 0 3 439 541 441
+		mu 0 3 679 677 680
+		f 3 -1179 1181 -1173
+		mu 0 3 677 679 678
+		f 3 1182 -1177 -1182
+		mu 0 3 679 254 678
+		f 3 -1183 1183 -918
+		mu 0 3 254 679 257
 		f 3 1184 1185 1186
-		mu 0 3 542 543 541
-		f 3 -1179 1187 -1187
-		mu 0 3 541 540 542
-		f 3 1188 1189 -924
-		mu 0 3 441 543 443
-		f 3 -1189 -1184 -1186
-		mu 0 3 543 441 541
+		mu 0 3 681 680 682
+		f 3 -1185 1187 -1181
+		mu 0 3 680 681 679
+		f 3 1188 -1184 -1188
+		mu 0 3 681 257 679
+		f 3 -1189 1189 -922
+		mu 0 3 257 681 259
 		f 3 1190 1191 1192
-		mu 0 3 544 545 543
-		f 3 -1185 1193 -1193
-		mu 0 3 543 542 544
-		f 3 1194 1195 -928
-		mu 0 3 443 545 445
-		f 3 -1195 -1190 -1192
-		mu 0 3 545 443 543
+		mu 0 3 300 681 683
+		f 3 -1192 -1187 1193
+		mu 0 3 683 681 682
+		f 3 1194 -1190 -1191
+		mu 0 3 300 259 681
+		f 3 -1195 1195 -926
+		mu 0 3 259 300 623
 		f 3 1196 1197 1198
-		mu 0 3 546 547 545
-		f 3 -1191 1199 -1199
-		mu 0 3 545 544 546
-		f 3 1200 1201 -932
-		mu 0 3 445 547 447
-		f 3 -1201 -1196 -1198
-		mu 0 3 547 445 545
+		mu 0 3 684 300 685
+		f 3 -1193 1199 -1198
+		mu 0 3 300 683 685
+		f 3 1200 -1196 -1197
+		mu 0 3 684 623 300
+		f 3 -1201 1201 -930
+		mu 0 3 623 684 625
 		f 3 1202 1203 1204
-		mu 0 3 548 549 547
-		f 3 -1197 1205 -1205
-		mu 0 3 547 546 548
-		f 3 1206 1207 -936
-		mu 0 3 447 549 449
-		f 3 -1207 -1202 -1204
-		mu 0 3 549 447 547
+		mu 0 3 261 684 686
+		f 3 -1204 -1199 1205
+		mu 0 3 686 684 685
+		f 3 1206 -1203 1207
+		mu 0 3 626 684 261
+		f 3 -1207 -934 -1202
+		mu 0 3 684 626 625
 		f 3 1208 1209 1210
-		mu 0 3 468 550 549
-		f 3 -1203 1211 -1211
-		mu 0 3 549 548 468
-		f 3 1212 1213 -940
-		mu 0 3 449 550 451
-		f 3 -1213 -1208 -1210
-		mu 0 3 550 449 549
-		f 3 -978 1214 1215
-		mu 0 3 466 465 550
-		f 3 -1209 -985 -1216
-		mu 0 3 550 468 466
-		f 3 1216 1217 -944
-		mu 0 3 451 465 453
-		f 3 -1217 -1214 -1215
-		mu 0 3 465 451 550
-		f 3 1218 1219 -1206
-		mu 0 3 546 471 548
-		f 3 -1219 1220 1221
-		mu 0 3 471 546 551
-		f 3 -987 -1212 1222
-		mu 0 3 469 468 548
-		f 3 -1220 -994 -1223
-		mu 0 3 548 471 469
-		f 3 -1200 1223 -1221
-		mu 0 3 546 544 551
+		mu 0 3 687 261 82
+		f 3 -1205 1211 -1210
+		mu 0 3 261 686 82
+		f 3 1212 -938 -1208
+		mu 0 3 261 627 626
+		f 3 -1213 -1209 1213
+		mu 0 3 627 261 687
+		f 3 1214 1215 -978
+		mu 0 3 263 687 637
+		f 3 -1211 -985 -1216
+		mu 0 3 687 82 637
+		f 3 1216 -944 -1214
+		mu 0 3 687 628 627
+		f 3 -1217 -1215 1217
+		mu 0 3 628 687 263
+		f 3 1218 1219 1220
+		mu 0 3 641 685 688
+		f 3 -1219 1221 -1206
+		mu 0 3 685 641 686
+		f 3 -1212 1222 -987
+		mu 0 3 82 686 639
+		f 3 -1222 -994 -1223
+		mu 0 3 686 641 639
+		f 3 -1200 1223 -1220
+		mu 0 3 685 683 688
 		f 3 -1224 1224 1225
-		mu 0 3 551 544 552
-		f 3 1226 1227 -1226
-		mu 0 3 552 474 551
-		f 3 -1227 1228 1229
-		mu 0 3 474 552 553
-		f 3 -996 -1222 1230
-		mu 0 3 472 471 551
-		f 3 -1228 -1003 -1231
-		mu 0 3 551 474 472
-		f 3 1231 1232 -1229
-		mu 0 3 552 554 553
+		mu 0 3 688 683 266
+		f 3 1226 1227 1228
+		mu 0 3 644 266 689
+		f 3 -1227 1229 -1226
+		mu 0 3 266 644 688
+		f 3 -1221 1230 -996
+		mu 0 3 641 688 642
+		f 3 -1230 -1003 -1231
+		mu 0 3 688 644 642
+		f 3 1231 1232 -1228
+		mu 0 3 266 299 689
 		f 3 -1233 1233 1234
-		mu 0 3 553 554 555
+		mu 0 3 689 299 690
 		f 3 1235 1236 1237
-		mu 0 3 477 555 556
+		mu 0 3 647 690 691
 		f 3 -1236 1238 -1235
-		mu 0 3 555 477 553
-		f 3 -1005 -1230 1239
-		mu 0 3 475 474 553
+		mu 0 3 690 647 689
+		f 3 -1229 1239 -1005
+		mu 0 3 644 689 645
 		f 3 -1240 -1239 -1012
-		mu 0 3 475 553 477
+		mu 0 3 645 689 647
 		f 3 1240 1241 -1237
-		mu 0 3 555 557 556
+		mu 0 3 690 692 691
 		f 3 -1242 1242 1243
-		mu 0 3 556 557 558
+		mu 0 3 691 692 693
 		f 3 1244 1245 1246
-		mu 0 3 480 558 559
+		mu 0 3 649 693 268
 		f 3 -1245 1247 -1244
-		mu 0 3 558 480 556
-		f 3 -1014 -1238 1248
-		mu 0 3 478 477 556
+		mu 0 3 693 649 691
+		f 3 -1238 1248 -1014
+		mu 0 3 647 691 267
 		f 3 -1249 -1248 -1021
-		mu 0 3 478 556 480
+		mu 0 3 267 691 649
 		f 3 1249 1250 -1246
-		mu 0 3 558 560 559
+		mu 0 3 693 694 268
 		f 3 -1251 1251 1252
-		mu 0 3 559 560 561
+		mu 0 3 268 694 302
 		f 3 1253 1254 1255
-		mu 0 3 483 561 562
+		mu 0 3 269 302 695
 		f 3 -1254 1256 -1253
-		mu 0 3 561 483 559
+		mu 0 3 302 269 268
 		f 3 -1023 -1247 1257
-		mu 0 3 481 480 559
+		mu 0 3 650 649 268
 		f 3 -1258 -1257 -1030
-		mu 0 3 481 559 483
+		mu 0 3 650 268 269
 		f 3 1258 1259 -1255
-		mu 0 3 561 563 562
+		mu 0 3 302 696 695
 		f 3 -1260 1260 1261
-		mu 0 3 562 563 564
+		mu 0 3 695 696 270
 		f 3 1262 1263 1264
-		mu 0 3 486 564 565
+		mu 0 3 653 270 697
 		f 3 -1263 1265 -1262
-		mu 0 3 564 486 562
+		mu 0 3 270 653 695
 		f 3 -1032 -1256 1266
-		mu 0 3 484 483 562
+		mu 0 3 651 269 695
 		f 3 -1267 -1266 -1039
-		mu 0 3 484 562 486
+		mu 0 3 651 695 653
 		f 3 1267 1268 -1264
-		mu 0 3 564 566 565
+		mu 0 3 270 698 697
 		f 3 -1269 1269 1270
-		mu 0 3 565 566 567
+		mu 0 3 697 698 699
 		f 3 1271 1272 1273
-		mu 0 3 490 567 568
+		mu 0 3 656 699 700
 		f 3 -1272 1274 -1271
-		mu 0 3 567 490 565
+		mu 0 3 699 656 697
 		f 3 -1041 -1265 1275
-		mu 0 3 487 486 565
+		mu 0 3 654 653 697
 		f 3 -1276 -1275 -1050
-		mu 0 3 487 565 490
+		mu 0 3 654 697 656
 		f 3 1276 1277 -1273
-		mu 0 3 567 569 568
+		mu 0 3 699 701 700
 		f 3 -1277 1278 1279
-		mu 0 3 569 567 570
+		mu 0 3 701 699 303
 		f 3 1280 1281 1282
-		mu 0 3 493 569 571
+		mu 0 3 658 701 702
 		f 3 -1281 1283 -1278
-		mu 0 3 569 493 568
-		f 3 1284 -1059 -1051
-		mu 0 3 490 493 489
+		mu 0 3 701 658 700
+		f 3 1284 -1058 -1051
+		mu 0 3 656 658 271
 		f 3 -1285 -1274 -1284
-		mu 0 3 493 490 568
-		f 3 1285 1286 -1282
-		mu 0 3 569 572 571
-		f 3 -1287 1287 1288
-		mu 0 3 571 572 573
-		f 3 1289 1290 1291
-		mu 0 3 496 571 574
-		f 3 -1289 1292 -1291
-		mu 0 3 571 573 574
-		f 3 -1060 -1283 1293
-		mu 0 3 492 493 571
-		f 3 -1294 -1290 -1068
-		mu 0 3 492 571 496
+		mu 0 3 658 656 700
+		f 3 1285 1286 1287
+		mu 0 3 304 703 702
+		f 3 -1288 -1282 1288
+		mu 0 3 304 702 701
+		f 3 1289 -1287 1290
+		mu 0 3 704 702 703
+		f 3 -1290 1291 1292
+		mu 0 3 702 704 272
+		f 3 -1059 -1283 1293
+		mu 0 3 659 658 702
+		f 3 -1294 -1293 -1068
+		mu 0 3 659 702 272
 		f 3 -1107 1294 1295
-		mu 0 3 510 508 574
-		f 3 -1296 -1293 1296
-		mu 0 3 510 574 573
+		mu 0 3 281 664 704
+		f 3 -1296 -1291 1296
+		mu 0 3 281 704 703
 		f 3 1297 1298 -1295
-		mu 0 3 508 499 574
-		f 3 -1298 -1105 1299
-		mu 0 3 499 508 506
-		f 3 1300 -1077 -1069
-		mu 0 3 496 499 495
-		f 3 -1301 -1292 -1299
-		mu 0 3 499 496 574
+		mu 0 3 664 662 704
+		f 3 -1298 -1103 1299
+		mu 0 3 662 664 663
+		f 3 1300 -1292 -1299
+		mu 0 3 662 272 704
+		f 3 -1301 -1076 -1069
+		mu 0 3 272 662 661
 		f 3 -1110 -1297 1301
-		mu 0 3 511 510 573
-		f 3 -1302 -1288 1302
-		mu 0 3 511 573 572
-		f 3 -1116 -1303 1303
-		mu 0 3 514 511 572
+		mu 0 3 665 281 703
+		f 3 -1302 -1286 1302
+		mu 0 3 665 703 304
+		f 3 -1114 -1303 1303
+		mu 0 3 666 665 304
 		f 3 -1304 1304 1305
-		mu 0 3 514 572 575
-		f 3 1306 -1305 -1286
-		mu 0 3 569 575 572
-		f 3 -1307 -1280 1307
-		mu 0 3 575 569 570
+		mu 0 3 666 304 705
+		f 3 1306 -1280 1307
+		mu 0 3 705 701 303
+		f 3 -1307 -1305 -1289
+		mu 0 3 701 705 304
 		f 3 -1120 -1306 1308
-		mu 0 3 516 514 575
+		mu 0 3 667 666 705
 		f 3 -1309 1309 -1126
-		mu 0 3 516 575 517
-		f 3 1310 -1310 -1308
-		mu 0 3 570 517 575
-		f 3 -1311 1311 1312
-		mu 0 3 517 570 576
+		mu 0 3 667 705 287
+		f 3 1310 1311 1312
+		mu 0 3 287 303 706
+		f 3 -1311 -1310 -1308
+		mu 0 3 303 287 705
 		f 3 -1139 1313 1314
-		mu 0 3 522 518 576
+		mu 0 3 291 288 706
 		f 3 -1314 -1127 -1313
-		mu 0 3 576 518 517
+		mu 0 3 706 288 287
 		f 3 -1270 1315 1316
-		mu 0 3 567 566 576
+		mu 0 3 699 698 706
 		f 3 -1317 -1312 -1279
-		mu 0 3 567 576 570
+		mu 0 3 699 706 303
 		f 3 1317 -1315 -1316
-		mu 0 3 566 522 576
+		mu 0 3 698 291 706
 		f 3 -1318 1318 1319
-		mu 0 3 522 566 577
+		mu 0 3 291 698 707
 		f 3 -1150 1320 1321
-		mu 0 3 527 523 577
+		mu 0 3 671 669 707
 		f 3 -1321 -1136 -1320
-		mu 0 3 577 523 522
+		mu 0 3 707 669 291
 		f 3 -1261 1322 1323
-		mu 0 3 564 563 577
+		mu 0 3 270 696 707
 		f 3 -1324 -1319 -1268
-		mu 0 3 564 577 566
+		mu 0 3 270 707 698
 		f 3 1324 -1322 -1323
-		mu 0 3 563 527 577
+		mu 0 3 696 671 707
 		f 3 -1325 1325 1326
-		mu 0 3 527 563 578
-		f 3 -1161 1327 1328
-		mu 0 3 532 528 578
-		f 3 -1328 -1147 -1327
-		mu 0 3 578 528 527
-		f 3 -1252 1329 1330
-		mu 0 3 561 560 578
-		f 3 -1331 -1326 -1259
-		mu 0 3 561 578 563
-		f 3 1331 -1329 -1330
-		mu 0 3 560 532 578
-		f 3 -1332 1332 1333
-		mu 0 3 532 560 579
-		f 3 -1172 1334 1335
-		mu 0 3 537 533 579
-		f 3 -1335 -1158 -1334
-		mu 0 3 579 533 532
-		f 3 -1243 1336 1337
-		mu 0 3 558 557 579
-		f 3 -1338 -1333 -1250
-		mu 0 3 558 579 560
-		f 3 1338 -1336 -1337
-		mu 0 3 557 537 579
-		f 3 -1339 1339 1340
-		mu 0 3 537 557 580
-		f 3 -1182 1341 1342
-		mu 0 3 540 538 580
-		f 3 -1342 -1169 -1341
-		mu 0 3 580 538 537
-		f 3 -1234 1343 1344
-		mu 0 3 555 554 580
-		f 3 -1345 -1340 -1241
-		mu 0 3 555 580 557
-		f 3 1345 -1343 -1344
-		mu 0 3 554 540 580
-		f 3 -1346 1346 -1188
-		mu 0 3 540 554 542
-		f 3 1347 -1225 -1194
-		mu 0 3 542 552 544
-		f 3 -1348 -1347 -1232
-		mu 0 3 552 542 554
-		f 3 1348 -908 1349
-		mu 0 3 536 435 433
-		f 3 -1350 1350 1351
-		mu 0 3 536 433 581
-		f 3 1352 1353 -1157
-		mu 0 3 531 581 530
-		f 3 -1353 -1168 -1352
-		mu 0 3 581 531 536
-		f 3 1354 -1349 -1166
-		mu 0 3 535 435 536
-		f 3 -1355 -1178 -912
-		mu 0 3 435 535 437
-		f 3 -1351 -902 1355
-		mu 0 3 581 433 432
-		f 3 -1356 1356 1357
-		mu 0 3 581 432 582
-		f 3 1358 1359 1360
-		mu 0 3 530 582 583
-		f 3 -1359 -1354 -1358
-		mu 0 3 582 530 581
-		f 3 1361 1362 1363
-		mu 0 3 583 584 585
-		f 3 -1362 -1360 1364
-		mu 0 3 584 583 582
-		f 3 1365 -1364 1366
-		mu 0 3 586 583 585
+		mu 0 3 671 696 708
+		f 3 -1159 1327 1328
+		mu 0 3 675 294 708
+		f 3 -1328 -1148 -1327
+		mu 0 3 708 294 671
+		f 3 1329 -1252 1330
+		mu 0 3 708 302 694
+		f 3 -1330 -1326 -1259
+		mu 0 3 302 708 696
+		f 3 1331 -1331 1332
+		mu 0 3 301 708 694
+		f 3 -1332 1333 -1329
+		mu 0 3 708 301 675
+		f 3 1334 -1334 1335
+		mu 0 3 298 675 301
+		f 3 -1335 -1170 -1160
+		mu 0 3 675 298 674
+		f 3 1336 -1250 -1243
+		mu 0 3 692 694 693
+		f 3 -1337 1337 -1333
+		mu 0 3 694 692 301
+		f 3 1338 -1338 1339
+		mu 0 3 709 301 692
+		f 3 -1339 1340 -1336
+		mu 0 3 301 709 298
+		f 3 1341 -1341 1342
+		mu 0 3 680 298 709
+		f 3 -1342 -1180 -1171
+		mu 0 3 298 680 677
+		f 3 1343 -1241 -1234
+		mu 0 3 299 692 690
+		f 3 -1344 1344 -1340
+		mu 0 3 692 299 709
+		f 3 1345 -1345 1346
+		mu 0 3 682 709 299
+		f 3 -1346 -1186 -1343
+		mu 0 3 709 682 680
+		f 3 1347 -1347 -1232
+		mu 0 3 266 682 299
+		f 3 -1348 -1225 -1194
+		mu 0 3 682 266 683
+		f 3 1348 1349 1350
+		mu 0 3 251 305 296
+		f 3 -1349 -907 1351
+		mu 0 3 305 251 250
+		f 3 -1156 -1167 1352
+		mu 0 3 673 672 296
+		f 3 -1353 -1350 1353
+		mu 0 3 673 296 305
+		f 3 1354 -1166 -1178
+		mu 0 3 621 296 676
+		f 3 -1355 -910 -1351
+		mu 0 3 296 621 251
+		f 3 1355 1356 -1352
+		mu 0 3 250 710 305
+		f 3 -1356 -903 1357
+		mu 0 3 710 250 248
+		f 3 1358 -1354 -1357
+		mu 0 3 710 673 305
+		f 3 -1359 1359 1360
+		mu 0 3 673 710 711
+		f 3 1361 -1360 1362
+		mu 0 3 712 711 710
+		f 3 -1362 1363 1364
+		mu 0 3 711 712 306
+		f 3 1365 1366 -1365
+		mu 0 3 306 293 711
 		f 3 -1366 1367 1368
-		mu 0 3 583 586 525
-		f 3 1369 -1369 -1146
-		mu 0 3 526 583 525
-		f 3 -1155 -1361 -1370
-		mu 0 3 526 530 583
-		f 3 1370 1371 1372
-		mu 0 3 586 587 588
-		f 3 -1371 -1367 1373
-		mu 0 3 587 586 585
+		mu 0 3 293 306 713
+		f 3 1369 -1157 -1361
+		mu 0 3 711 292 673
+		f 3 -1370 -1367 -1146
+		mu 0 3 292 711 293
+		f 3 1370 -1368 1371
+		mu 0 3 307 713 306
+		f 3 -1371 1372 1373
+		mu 0 3 713 307 714
 		f 3 1374 -1135 1375
-		mu 0 3 586 520 521
-		f 3 -1376 -1144 -1368
-		mu 0 3 586 521 525
+		mu 0 3 713 290 668
+		f 3 -1376 -1144 -1369
+		mu 0 3 713 668 293
 		f 3 1376 1377 1378
-		mu 0 3 588 589 590
-		f 3 -1377 -1372 1379
-		mu 0 3 589 588 587
+		mu 0 3 714 308 715
+		f 3 -1377 -1373 1379
+		mu 0 3 308 714 307
 		f 3 1380 1381 -1379
-		mu 0 3 590 30 588
+		mu 0 3 715 19 714
 		f 3 -1381 1382 -54
-		mu 0 3 30 590 33
+		mu 0 3 19 715 21
 		f 3 1383 1384 1385
-		mu 0 3 591 589 592
+		mu 0 3 716 308 717
 		f 3 -1384 1386 -1378
-		mu 0 3 589 591 590
+		mu 0 3 308 716 715
 		f 3 1387 -1387 1388
-		mu 0 3 35 590 591
+		mu 0 3 23 715 716
 		f 3 -1388 -57 -1383
-		mu 0 3 590 35 33
+		mu 0 3 715 23 21
 		f 3 1389 1390 1391
-		mu 0 3 593 594 591
-		f 3 -1392 -1386 1392
-		mu 0 3 593 591 592
-		f 3 1393 -1391 1394
-		mu 0 3 37 591 594
-		f 3 -1394 -61 -1389
-		mu 0 3 591 37 35
-		f 3 1395 1396 1397
-		mu 0 3 595 596 597
-		f 3 -1390 1398 -1397
-		mu 0 3 596 598 597
-		f 3 1399 1400 -67
-		mu 0 3 41 595 38
-		f 3 -1400 -1395 -1396
-		mu 0 3 595 41 596
-		f 3 1401 1402 1403
-		mu 0 3 595 599 600
-		f 3 -1402 -1398 1404
-		mu 0 3 599 595 597
-		f 3 1405 -1404 1406
-		mu 0 3 43 595 600
-		f 3 -1406 -70 -1401
-		mu 0 3 595 43 38
-		f 3 1407 1408 1409
-		mu 0 3 600 601 602
-		f 3 -1408 -1403 1410
-		mu 0 3 601 600 599
-		f 3 1411 -1407 -1410
-		mu 0 3 602 43 600
-		f 3 -1412 1412 -75
-		mu 0 3 43 602 44
-		f 3 1413 1414 1415
-		mu 0 3 603 604 602
-		f 3 -1416 -1409 1416
-		mu 0 3 603 602 601
-		f 3 1417 -1413 -1415
-		mu 0 3 604 44 602
-		f 3 -1418 1418 -79
-		mu 0 3 44 604 46
-		f 3 1419 1420 1421
-		mu 0 3 605 606 604
-		f 3 -1422 -1414 1422
-		mu 0 3 605 604 603
-		f 3 1423 -1419 -1421
-		mu 0 3 606 46 604
-		f 3 -1424 1424 -83
-		mu 0 3 46 606 48
-		f 3 1425 1426 1427
-		mu 0 3 607 608 606
-		f 3 -1428 -1420 1428
-		mu 0 3 607 606 605
-		f 3 1429 -1425 -1427
-		mu 0 3 608 48 606
-		f 3 -1430 1430 -87
-		mu 0 3 48 608 50
-		f 3 1431 1432 1433
-		mu 0 3 609 610 608
-		f 3 -1434 -1426 1434
-		mu 0 3 609 608 607
-		f 3 1435 1436 -91
-		mu 0 3 50 610 52
-		f 3 -1436 -1431 -1433
-		mu 0 3 610 50 608
-		f 3 1437 1438 1439
-		mu 0 3 611 612 610
-		f 3 -1432 1440 -1440
-		mu 0 3 610 609 611
-		f 3 1441 1442 -95
-		mu 0 3 52 612 54
-		f 3 -1442 -1437 -1439
-		mu 0 3 612 52 610
-		f 3 1443 1444 1445
-		mu 0 3 613 611 614
-		f 3 -1444 1446 -1438
-		mu 0 3 611 613 612
-		f 3 1447 -99 -1443
-		mu 0 3 612 56 54
-		f 3 -1448 -1447 1448
-		mu 0 3 56 612 613
-		f 3 1449 1450 1451
-		mu 0 3 615 614 616
-		f 3 -1450 1452 -1446
-		mu 0 3 614 615 613
-		f 3 -103 -1449 1453
-		mu 0 3 59 56 613
-		f 3 -1454 -1453 1454
-		mu 0 3 59 613 615
-		f 3 1455 1456 -1452
-		mu 0 3 616 617 615
-		f 3 -1456 1457 1458
-		mu 0 3 617 616 618
-		f 3 -106 -1455 1459
-		mu 0 3 61 59 615
-		f 3 -1457 1460 -1460
-		mu 0 3 615 617 61
-		f 3 1461 1462 -1459
-		mu 0 3 618 619 617
-		f 3 -1462 1463 1464
-		mu 0 3 619 618 620
-		f 3 -110 -1461 1465
-		mu 0 3 63 61 617
-		f 3 -1463 1466 -1466
-		mu 0 3 617 619 63
-		f 3 1467 1468 -1465
-		mu 0 3 620 621 619
-		f 3 -1468 1469 1470
-		mu 0 3 621 620 622
-		f 3 -1467 1471 -114
-		mu 0 3 63 619 65
-		f 3 -1469 1472 -1472
-		mu 0 3 619 621 65
-		f 3 1473 1474 -1471
-		mu 0 3 622 623 621
-		f 3 -1474 1475 1476
-		mu 0 3 623 622 624
-		f 3 -1473 1477 -118
-		mu 0 3 65 621 67
-		f 3 -1475 1478 -1478
-		mu 0 3 621 623 67
-		f 3 1479 1480 -1477
-		mu 0 3 624 625 623
-		f 3 -1480 1481 1482
-		mu 0 3 625 624 626
-		f 3 -1479 1483 -122
-		mu 0 3 67 623 69
-		f 3 -1481 1484 -1484
-		mu 0 3 623 625 69
-		f 3 1485 1486 -1483
-		mu 0 3 626 627 625
-		f 3 -1486 1487 1488
-		mu 0 3 627 626 628
-		f 3 -1485 1489 -126
-		mu 0 3 69 625 71
-		f 3 -1487 1490 -1490
-		mu 0 3 625 627 71
-		f 3 1491 1492 -1489
-		mu 0 3 628 629 627
-		f 3 -1492 1493 1494
-		mu 0 3 629 628 630
-		f 3 1495 1496 -1493
-		mu 0 3 629 73 627
-		f 3 -1491 -1497 -130
-		mu 0 3 71 627 73
-		f 3 1497 1498 -1495
-		mu 0 3 630 631 629
-		f 3 -1498 1499 1500
-		mu 0 3 631 630 632
-		f 3 1501 1502 -1499
-		mu 0 3 631 75 629
-		f 3 -1503 -134 -1496
-		mu 0 3 629 75 73
-		f 3 1503 1504 -1501
-		mu 0 3 632 633 631
-		f 3 -1504 1505 1506
-		mu 0 3 633 632 634
-		f 3 1507 1508 -1505
-		mu 0 3 633 77 631
-		f 3 -1509 -137 -1502
-		mu 0 3 631 77 75
-		f 3 1509 1510 -1507
-		mu 0 3 634 635 633
-		f 3 -1510 1511 1512
-		mu 0 3 635 634 636
-		f 3 -142 -1508 1513
-		mu 0 3 79 77 633
-		f 3 -1511 1514 -1514
-		mu 0 3 633 635 79
-		f 3 1515 1516 -1513
-		mu 0 3 636 637 635
-		f 3 -1516 1517 1518
-		mu 0 3 637 636 638
-		f 3 -1515 1519 -146
-		mu 0 3 79 635 81
-		f 3 -1517 1520 -1520
-		mu 0 3 635 637 81
-		f 3 1521 1522 -1519
-		mu 0 3 638 86 637
-		f 3 -1522 1523 1524
-		mu 0 3 86 638 639
-		f 3 -1521 1525 -150
-		mu 0 3 81 637 83
-		f 3 -1523 -160 -1526
-		mu 0 3 637 86 83
-		f 3 1526 -1524 1527
-		mu 0 3 640 639 638
-		f 3 -1527 1528 1529
-		mu 0 3 639 640 641
-		f 3 1530 1531 -1530
-		mu 0 3 641 642 639
-		f 3 -1532 1532 1533
-		mu 0 3 639 642 90
-		f 3 -1525 1534 -161
-		mu 0 3 86 639 87
-		f 3 -1534 -167 -1535
-		mu 0 3 639 90 87
-		f 3 1535 1536 -1531
-		mu 0 3 641 373 642
-		f 3 -1536 1537 -790
-		mu 0 3 373 641 376
-		f 3 -788 1538 -1537
-		mu 0 3 373 371 642
-		f 3 -1539 1539 1540
-		mu 0 3 642 371 643
-		f 3 1541 1542 -168
-		mu 0 3 90 643 89
-		f 3 -1542 -1533 -1541
-		mu 0 3 643 90 642
-		f 3 -784 1543 -1540
-		mu 0 3 371 369 643
-		f 3 -1544 1544 1545
-		mu 0 3 643 369 644
-		f 3 1546 -1543 -1546
-		mu 0 3 644 89 643
-		f 3 -1547 1547 -171
-		mu 0 3 89 644 91
-		f 3 -780 1548 -1545
-		mu 0 3 369 367 644
-		f 3 -1549 1549 1550
-		mu 0 3 644 367 645
-		f 3 1551 -1548 -1551
-		mu 0 3 645 91 644
-		f 3 -1552 1552 -177
-		mu 0 3 91 645 93
-		f 3 1553 -776 1554
-		mu 0 3 646 367 366
-		f 3 -1554 1555 -1550
-		mu 0 3 367 646 645
-		f 3 -1553 1556 -183
-		mu 0 3 93 645 96
-		f 3 -1557 -1556 1557
-		mu 0 3 96 645 646
-		f 3 1558 -771 1559
-		mu 0 3 647 366 364
-		f 3 -1559 1560 -1555
-		mu 0 3 366 647 646
-		f 3 1561 -1561 1562
-		mu 0 3 648 646 647
-		f 3 -1558 -1562 1563
-		mu 0 3 96 646 648
-		f 3 1564 -1564 1565
-		mu 0 3 100 96 648
-		f 3 -1565 -193 -184
-		mu 0 3 96 100 95
-		f 3 1566 1567 1568
-		mu 0 3 649 647 650
-		f 3 -1567 1569 -1563
-		mu 0 3 647 649 648
-		f 3 1570 -1570 1571
-		mu 0 3 651 648 649
-		f 3 1572 -1566 -1571
-		mu 0 3 651 100 648
-		f 3 1573 -1573 1574
-		mu 0 3 105 100 651
-		f 3 -1574 -204 -194
-		mu 0 3 100 105 99
-		f 3 1575 1576 1577
-		mu 0 3 652 649 653
-		f 3 -1576 1578 -1572
-		mu 0 3 649 652 651
-		f 3 1579 -1579 1580
-		mu 0 3 654 651 652
-		f 3 1581 -1575 -1580
-		mu 0 3 654 105 651
-		f 3 1582 -1582 1583
-		mu 0 3 110 105 654
-		f 3 -1583 -215 -205
-		mu 0 3 105 110 104
-		f 3 1584 1585 1586
-		mu 0 3 655 652 656
-		f 3 -1585 1587 -1581
-		mu 0 3 652 655 654
-		f 3 1588 -1588 1589
-		mu 0 3 657 654 655
-		f 3 -1589 1590 -1584
-		mu 0 3 654 657 110
-		f 3 1591 -1591 1592
-		mu 0 3 115 110 657
-		f 3 -1592 -226 -216
-		mu 0 3 110 115 109
-		f 3 1593 1594 1595
-		mu 0 3 658 655 659
-		f 3 -1594 1596 -1590
-		mu 0 3 655 658 657
-		f 3 1597 -1597 1598
-		mu 0 3 660 657 658
-		f 3 -1598 1599 -1593
-		mu 0 3 657 660 115
-		f 3 1600 -1600 1601
-		mu 0 3 120 115 660
-		f 3 -1601 -237 -227
-		mu 0 3 115 120 114
-		f 3 1602 1603 1604
-		mu 0 3 661 658 662
-		f 3 -1603 1605 -1599
-		mu 0 3 658 661 660
-		f 3 1606 -1606 1607
-		mu 0 3 663 660 661
-		f 3 -1607 1608 -1602
-		mu 0 3 660 663 120
-		f 3 1609 -1609 1610
-		mu 0 3 125 120 663
-		f 3 -1610 -248 -238
-		mu 0 3 120 125 119
-		f 3 1611 1612 1613
-		mu 0 3 664 661 665
-		f 3 -1612 1614 -1608
-		mu 0 3 661 664 663
-		f 3 1615 -1615 1616
-		mu 0 3 666 663 664
-		f 3 -1616 1617 -1611
-		mu 0 3 663 666 125
-		f 3 1618 -1618 1619
-		mu 0 3 130 125 666
-		f 3 -1619 -259 -249
-		mu 0 3 125 130 124
-		f 3 1620 1621 1622
-		mu 0 3 667 664 668
-		f 3 -1621 1623 -1617
-		mu 0 3 664 667 666
-		f 3 1624 -1624 1625
-		mu 0 3 669 666 667
-		f 3 -1625 1626 -1620
-		mu 0 3 666 669 130
-		f 3 1627 -1627 1628
-		mu 0 3 134 130 669
-		f 3 -1628 -272 -260
-		mu 0 3 130 134 129
-		f 3 1629 1630 1631
-		mu 0 3 670 667 671
-		f 3 -1630 1632 -1626
-		mu 0 3 667 670 669
-		f 3 1633 -1633 1634
-		mu 0 3 672 669 670
-		f 3 -1634 1635 -1629
-		mu 0 3 669 672 134
-		f 3 1636 1637 -283
-		mu 0 3 135 672 139
-		f 3 -1637 -269 -1636
-		mu 0 3 672 135 134
-		f 3 1638 1639 1640
-		mu 0 3 673 670 674
-		f 3 -1639 1641 -1635
-		mu 0 3 670 673 672
-		f 3 1642 -1642 1643
-		mu 0 3 675 672 673
-		f 3 -1643 1644 -1638
-		mu 0 3 672 675 139
-		f 3 -294 1645 1646
-		mu 0 3 144 140 675
-		f 3 -1646 -280 -1645
-		mu 0 3 675 140 139
-		f 3 1647 1648 1649
-		mu 0 3 676 673 677
-		f 3 -1648 1650 -1644
-		mu 0 3 673 676 675
-		f 3 1651 -1647 -1651
-		mu 0 3 676 144 675
-		f 3 -1652 1652 1653
-		mu 0 3 144 676 678
-		f 3 -305 1654 1655
-		mu 0 3 149 145 678
-		f 3 -1655 -291 -1654
-		mu 0 3 678 145 144
-		f 3 1656 1657 1658
-		mu 0 3 679 680 678
-		f 3 -1659 -1653 1659
-		mu 0 3 679 678 676
-		f 3 1660 -1656 -1658
-		mu 0 3 680 149 678
-		f 3 -1661 1661 1662
-		mu 0 3 149 680 681
-		f 3 -316 1663 1664
-		mu 0 3 154 150 681
-		f 3 -1664 -302 -1663
-		mu 0 3 681 150 149
-		f 3 1665 1666 1667
-		mu 0 3 682 683 681
-		f 3 -1668 -1662 1668
-		mu 0 3 682 681 680
-		f 3 1669 -1665 -1667
-		mu 0 3 683 154 681
-		f 3 -1670 1670 1671
-		mu 0 3 154 683 684
-		f 3 -327 1672 1673
-		mu 0 3 159 155 684
-		f 3 -1673 -313 -1672
-		mu 0 3 684 155 154
-		f 3 1674 1675 1676
-		mu 0 3 685 686 684
-		f 3 -1677 -1671 1677
-		mu 0 3 685 684 683
-		f 3 1678 -1674 -1676
-		mu 0 3 686 159 684
-		f 3 -1679 1679 1680
-		mu 0 3 159 686 687
-		f 3 -338 1681 1682
-		mu 0 3 164 160 687
-		f 3 -1682 -324 -1681
-		mu 0 3 687 160 159
-		f 3 1683 1684 1685
-		mu 0 3 688 689 687
-		f 3 -1686 -1680 1686
-		mu 0 3 688 687 686;
-	setAttr ".fc[1000:1499]"
-		f 3 1687 -1683 -1685
-		mu 0 3 689 164 687
-		f 3 -1688 1688 1689
-		mu 0 3 164 689 690
-		f 3 -349 1690 1691
-		mu 0 3 169 165 690
-		f 3 -1691 -335 -1690
-		mu 0 3 690 165 164
-		f 3 1692 1693 1694
-		mu 0 3 691 692 690
-		f 3 -1695 -1689 1695
-		mu 0 3 691 690 689
-		f 3 1696 -1692 -1694
-		mu 0 3 692 169 690
-		f 3 -1697 1697 1698
-		mu 0 3 169 692 693
-		f 3 -360 1699 1700
-		mu 0 3 174 170 693
-		f 3 -1700 -346 -1699
-		mu 0 3 693 170 169
-		f 3 1701 1702 1703
-		mu 0 3 694 695 693
-		f 3 -1704 -1698 1704
-		mu 0 3 694 693 692
-		f 3 1705 -1701 -1703
-		mu 0 3 695 174 693
-		f 3 -1706 1706 1707
-		mu 0 3 174 695 696
-		f 3 -371 1708 1709
-		mu 0 3 179 175 696
-		f 3 -1709 -357 -1708
-		mu 0 3 696 175 174
-		f 3 1710 1711 1712
-		mu 0 3 697 698 696
-		f 3 -1713 -1707 1713
-		mu 0 3 697 696 695
-		f 3 1714 -1710 -1712
-		mu 0 3 698 179 696
-		f 3 -1715 1715 -375
-		mu 0 3 179 698 181
-		f 3 1716 1717 1718
-		mu 0 3 699 700 698
-		f 3 -1719 -1711 1719
-		mu 0 3 699 698 697
-		f 3 1720 -1716 -1718
-		mu 0 3 700 181 698
-		f 3 -1721 1721 -377
-		mu 0 3 181 700 184
-		f 3 1722 1723 1724
-		mu 0 3 701 702 700
-		f 3 -1725 -1717 1725
-		mu 0 3 701 700 699
-		f 3 1726 -1722 -1724
-		mu 0 3 702 184 700
-		f 3 -1727 1727 -381
-		mu 0 3 184 702 186
-		f 3 1728 1729 1730
-		mu 0 3 703 704 702
-		f 3 -1731 -1723 1731
-		mu 0 3 703 702 701
-		f 3 1732 -1728 -1730
-		mu 0 3 704 186 702
-		f 3 -1733 1733 -385
-		mu 0 3 186 704 188
-		f 3 1734 1735 1736
-		mu 0 3 705 706 704
-		f 3 -1737 -1729 1737
-		mu 0 3 705 704 703
-		f 3 1738 -1734 -1736
-		mu 0 3 706 188 704
-		f 3 -1739 1739 -389
-		mu 0 3 188 706 190
-		f 3 1740 1741 1742
-		mu 0 3 707 708 706
-		f 3 -1743 -1735 1743
-		mu 0 3 707 706 705
-		f 3 1744 -1740 -1742
-		mu 0 3 708 190 706
-		f 3 -1745 1745 -395
-		mu 0 3 190 708 191
-		f 3 1746 1747 1748
-		mu 0 3 709 710 708
-		f 3 -1749 -1741 1749
-		mu 0 3 709 708 707
-		f 3 1750 -1746 -1748
-		mu 0 3 710 191 708
-		f 3 -1751 1751 -397
-		mu 0 3 191 710 194
-		f 3 1752 1753 1754
-		mu 0 3 711 712 710
-		f 3 -1755 -1747 1755
-		mu 0 3 711 710 709
-		f 3 1756 -1752 -1754
-		mu 0 3 712 194 710
-		f 3 -1757 1757 -401
-		mu 0 3 194 712 196
-		f 3 1758 1759 1760
-		mu 0 3 713 714 712
-		f 3 -1761 -1753 1761
-		mu 0 3 713 712 711
-		f 3 1762 -1758 -1760
-		mu 0 3 714 196 712
-		f 3 -1763 1763 -405
-		mu 0 3 196 714 198
-		f 3 1764 1765 1766
-		mu 0 3 715 716 714
-		f 3 -1767 -1759 1767
-		mu 0 3 715 714 713
-		f 3 1768 -1766 1769
-		mu 0 3 200 714 716
-		f 3 -1769 -409 -1764
-		mu 0 3 714 200 198
-		f 3 1770 1771 1772
+		mu 0 3 718 717 309
+		f 3 -1390 1392 -1386
 		mu 0 3 717 718 716
-		f 3 -1773 -1765 1773
-		mu 0 3 717 716 715
-		f 3 1774 -1772 1775
-		mu 0 3 202 716 718
-		f 3 -1775 -413 -1770
-		mu 0 3 716 202 200
-		f 3 1776 1777 1778
-		mu 0 3 719 720 718
-		f 3 -1779 -1771 1779
-		mu 0 3 719 718 717
-		f 3 1780 -1778 1781
-		mu 0 3 204 718 720
-		f 3 -1781 -417 -1776
-		mu 0 3 718 204 202
-		f 3 1782 1783 1784
-		mu 0 3 721 717 722
-		f 3 -1783 1785 -1780
-		mu 0 3 717 721 719
-		f 3 1786 1787 1788
-		mu 0 3 723 724 719
-		f 3 -1789 -1786 1789
-		mu 0 3 723 719 721
-		f 3 1790 -1777 -1788
-		mu 0 3 724 720 719
-		f 3 -1791 1791 1792
-		mu 0 3 720 724 210
-		f 3 1793 1794 1795
-		mu 0 3 725 726 724
-		f 3 -1796 -1787 1796
+		f 3 1393 -1393 1394
+		mu 0 3 25 716 718
+		f 3 -1394 -61 -1389
+		mu 0 3 716 25 23
+		f 3 1395 1396 -1392
+		mu 0 3 310 312 719
+		f 3 -1396 1397 1398
+		mu 0 3 312 310 311
+		f 3 1399 1400 -1397
+		mu 0 3 312 424 719
+		f 3 -1401 -67 -1395
+		mu 0 3 719 424 27
+		f 3 1401 -1399 1402
+		mu 0 3 720 312 311
+		f 3 -1402 1403 1404
+		mu 0 3 312 720 721
+		f 3 1405 -1405 1406
+		mu 0 3 425 312 721
+		f 3 -1406 -69 -1400
+		mu 0 3 312 425 424
+		f 3 1407 -1404 1408
+		mu 0 3 313 721 720
+		f 3 -1408 1409 1410
+		mu 0 3 721 313 722
+		f 3 1411 -1407 -1411
+		mu 0 3 722 425 721
+		f 3 -1412 1412 -73
+		mu 0 3 425 722 426
+		f 3 1413 1414 1415
+		mu 0 3 722 723 724
+		f 3 -1414 -1410 1416
+		mu 0 3 723 722 313
+		f 3 1417 -1413 -1416
+		mu 0 3 724 426 722
+		f 3 -1418 1418 -79
+		mu 0 3 426 724 30
+		f 3 1419 1420 1421
+		mu 0 3 725 314 724
+		f 3 -1422 -1415 1422
 		mu 0 3 725 724 723
-		f 3 1797 -1792 -1795
-		mu 0 3 726 210 724
-		f 3 -1798 1798 -428
-		mu 0 3 210 726 207
-		f 3 1799 1800 1801
-		mu 0 3 727 728 726
-		f 3 -1802 -1794 1802
-		mu 0 3 727 726 725
-		f 3 1803 -1799 -1801
-		mu 0 3 728 207 726
-		f 3 -1804 1804 -430
-		mu 0 3 207 728 212
-		f 3 1805 1806 1807
-		mu 0 3 729 730 728
-		f 3 -1808 -1800 1808
-		mu 0 3 729 728 727
-		f 3 1809 -1805 -1807
-		mu 0 3 730 212 728
-		f 3 -1810 1810 -434
-		mu 0 3 212 730 214
-		f 3 1811 1812 1813
-		mu 0 3 731 732 730
-		f 3 -1814 -1806 1814
-		mu 0 3 731 730 729
-		f 3 1815 -1811 -1813
-		mu 0 3 732 214 730
-		f 3 -1816 1816 -438
-		mu 0 3 214 732 216
-		f 3 1817 1818 1819
-		mu 0 3 733 734 732
-		f 3 -1820 -1812 1820
-		mu 0 3 733 732 731
-		f 3 1821 -1817 -1819
-		mu 0 3 734 216 732
-		f 3 -1822 1822 -444
-		mu 0 3 216 734 217
-		f 3 1823 1824 1825
-		mu 0 3 735 736 734
-		f 3 -1826 -1818 1826
-		mu 0 3 735 734 733
-		f 3 1827 -1823 -1825
-		mu 0 3 736 217 734
-		f 3 -1828 1828 -448
-		mu 0 3 217 736 219
-		f 3 1829 1830 1831
-		mu 0 3 737 738 736
-		f 3 -1832 -1824 1832
-		mu 0 3 737 736 735
-		f 3 1833 -1829 -1831
-		mu 0 3 738 219 736
-		f 3 -1834 1834 -452
-		mu 0 3 219 738 221
-		f 3 1835 1836 1837
-		mu 0 3 739 740 738
-		f 3 -1838 -1830 1838
-		mu 0 3 739 738 737
-		f 3 1839 -1835 -1837
-		mu 0 3 740 221 738
-		f 3 -1840 1840 -456
-		mu 0 3 221 740 223
-		f 3 1841 1842 1843
-		mu 0 3 741 742 740
-		f 3 -1844 -1836 1844
-		mu 0 3 741 740 739
-		f 3 1845 -1841 -1843
-		mu 0 3 742 223 740
-		f 3 -1846 1846 -460
-		mu 0 3 223 742 225
-		f 3 1847 1848 -476
-		mu 0 3 232 741 234
-		f 3 -1848 1849 -1842
-		mu 0 3 741 232 742
-		f 3 1850 -1850 -472
-		mu 0 3 227 742 232
-		f 3 -1851 -464 -1847
-		mu 0 3 742 227 225
-		f 3 1851 1852 1853
-		mu 0 3 743 739 744
-		f 3 -1852 1854 -1845
-		mu 0 3 739 743 741
-		f 3 1855 1856 -480
-		mu 0 3 234 743 236
-		f 3 -1856 -1849 -1855
-		mu 0 3 743 234 741
-		f 3 1857 1858 -498
-		mu 0 3 242 744 243
-		f 3 -1858 1859 -1854
-		mu 0 3 744 242 743
-		f 3 1860 -482 -1857
-		mu 0 3 743 238 236
-		f 3 -1861 -1860 -495
-		mu 0 3 238 743 242
-		f 3 -1839 1861 -1853
-		mu 0 3 739 737 744
-		f 3 -1862 1862 1863
-		mu 0 3 744 737 745
-		f 3 1864 1865 1866
-		mu 0 3 243 745 746
-		f 3 -1865 -1859 -1864
-		mu 0 3 745 243 744
-		f 3 1867 1868 -1866
-		mu 0 3 745 747 746
-		f 3 -1869 1869 1870
-		mu 0 3 746 747 748
-		f 3 1871 1872 1873
-		mu 0 3 246 748 749
-		f 3 -1872 1874 -1871
-		mu 0 3 748 246 746
-		f 3 1875 -500 -1867
-		mu 0 3 746 244 243
-		f 3 -1876 -1875 -505
-		mu 0 3 244 746 246
-		f 3 1876 1877 -1873
-		mu 0 3 748 750 749
-		f 3 -1878 1878 1879
-		mu 0 3 749 750 751
-		f 3 1880 1881 1882
-		mu 0 3 752 751 753
-		f 3 -1881 1883 -1880
-		mu 0 3 751 752 749
-		f 3 -507 -1874 1884
-		mu 0 3 247 246 749
-		f 3 -1885 -1884 1885
-		mu 0 3 247 749 752
-		f 3 1886 1887 1888
-		mu 0 3 754 753 755
-		f 3 -1887 1889 -1883
-		mu 0 3 753 754 752
-		f 3 -510 -1886 1890
-		mu 0 3 249 247 752
-		f 3 -1891 -1890 1891
-		mu 0 3 249 752 754
-		f 3 1892 1893 1894
-		mu 0 3 756 755 757
-		f 3 -1893 1895 -1889
-		mu 0 3 755 756 754
-		f 3 -516 -1892 1896
-		mu 0 3 251 249 754
-		f 3 -1897 -1896 1897
-		mu 0 3 251 754 756
-		f 3 1898 1899 1900
-		mu 0 3 758 757 759
-		f 3 -1899 1901 -1895
-		mu 0 3 757 758 756
-		f 3 -522 -1898 1902
-		mu 0 3 253 251 756
-		f 3 -1903 -1902 1903
-		mu 0 3 253 756 758
-		f 3 1904 1905 1906
-		mu 0 3 760 759 761
-		f 3 -1905 1907 -1901
-		mu 0 3 759 760 758
-		f 3 1908 -1904 1909
-		mu 0 3 762 253 758
-		f 3 -1910 -1908 1910
-		mu 0 3 762 758 760
-		f 3 1911 1912 1913
-		mu 0 3 266 760 763
-		f 3 -1912 1914 -1911
-		mu 0 3 760 266 762
-		f 3 -557 1915 1916
-		mu 0 3 264 256 762
-		f 3 -1917 -1915 -562
-		mu 0 3 264 762 266
-		f 3 1917 -1909 -1916
-		mu 0 3 256 253 762
-		f 3 -1918 -529 -523
-		mu 0 3 253 256 252
-		f 3 -1907 1918 -1913
-		mu 0 3 760 761 763
-		f 3 -1919 1919 1920
-		mu 0 3 763 761 764
-		f 3 1921 1922 1923
-		mu 0 3 765 764 766
-		f 3 -1922 1924 -1921
+		f 3 1423 -1419 -1421
+		mu 0 3 314 30 724
+		f 3 -1424 1424 -83
+		mu 0 3 30 314 427
+		f 3 1425 1426 1427
+		mu 0 3 726 727 314
+		f 3 -1428 -1420 1428
+		mu 0 3 726 314 725
+		f 3 1429 -1425 -1427
+		mu 0 3 727 427 314
+		f 3 -1430 1430 -87
+		mu 0 3 427 727 428
+		f 3 1431 1432 1433
+		mu 0 3 315 35 727
+		f 3 -1434 -1426 1434
+		mu 0 3 315 727 726
+		f 3 1435 1436 -91
+		mu 0 3 428 35 429
+		f 3 -1436 -1431 -1433
+		mu 0 3 35 428 727
+		f 3 1437 1438 1439
+		mu 0 3 37 728 35
+		f 3 -1432 1440 -1440
+		mu 0 3 35 315 37
+		f 3 1441 1442 -95
+		mu 0 3 429 728 430
+		f 3 -1442 -1437 -1439
+		mu 0 3 728 429 35
+		f 3 1443 1444 1445
+		mu 0 3 729 37 316
+		f 3 -1444 1446 -1438
+		mu 0 3 37 729 728
+		f 3 1447 -99 -1443
+		mu 0 3 728 432 430
+		f 3 -1448 -1447 1448
+		mu 0 3 432 728 729
+		f 3 1449 1450 1451
+		mu 0 3 730 316 317
+		f 3 -1450 1452 -1446
+		mu 0 3 316 730 729
+		f 3 -103 -1449 1453
+		mu 0 3 433 432 729
+		f 3 -1454 -1453 1454
+		mu 0 3 433 729 730
+		f 3 1455 1456 -1452
+		mu 0 3 317 731 730
+		f 3 -1456 1457 1458
+		mu 0 3 731 317 319
+		f 3 -106 -1455 1459
+		mu 0 3 434 433 730
+		f 3 -1457 1460 -1460
+		mu 0 3 730 731 434
+		f 3 1461 1462 -1459
+		mu 0 3 319 40 731
+		f 3 -1462 1463 1464
+		mu 0 3 40 319 732
+		f 3 -110 -1461 1465
+		mu 0 3 435 434 731
+		f 3 -1463 1466 -1466
+		mu 0 3 731 40 435
+		f 3 1467 1468 -1465
+		mu 0 3 732 733 40
+		f 3 -1468 1469 1470
+		mu 0 3 733 732 734
+		f 3 -1467 1471 -114
+		mu 0 3 435 40 436
+		f 3 -1469 1472 -1472
+		mu 0 3 40 733 436
+		f 3 1473 1474 -1471
+		mu 0 3 734 735 733
+		f 3 -1474 1475 1476
+		mu 0 3 735 734 320
+		f 3 -1473 1477 -118
+		mu 0 3 436 733 437
+		f 3 -1475 1478 -1478
+		mu 0 3 733 735 437
+		f 3 1479 1480 -1477
+		mu 0 3 320 44 735
+		f 3 -1480 1481 1482
+		mu 0 3 44 320 736
+		f 3 -1479 1483 -122
+		mu 0 3 437 735 438
+		f 3 -1481 1484 -1484
+		mu 0 3 735 44 438
+		f 3 1485 1486 -1483
+		mu 0 3 736 737 44
+		f 3 -1486 1487 1488
+		mu 0 3 737 736 322
+		f 3 -1485 1489 -126
+		mu 0 3 438 44 439
+		f 3 -1487 1490 -1490
+		mu 0 3 44 737 439
+		f 3 1491 1492 -1489
+		mu 0 3 322 47 737
+		f 3 -1492 1493 1494
+		mu 0 3 47 322 323
+		f 3 1495 1496 -1493
+		mu 0 3 47 440 737
+		f 3 -1497 -130 -1491
+		mu 0 3 737 440 439
+		f 3 1497 1498 -1495
+		mu 0 3 323 738 47
+		f 3 -1498 1499 1500
+		mu 0 3 738 323 324
+		f 3 1501 1502 -1499
+		mu 0 3 738 441 47
+		f 3 -1503 -134 -1496
+		mu 0 3 47 441 440
+		f 3 1503 1504 -1501
+		mu 0 3 324 325 738
+		f 3 -1504 1505 1506
+		mu 0 3 325 324 326
+		f 3 1507 1508 -1505
+		mu 0 3 325 442 738
+		f 3 -1509 -137 -1502
+		mu 0 3 738 442 441
+		f 3 1509 1510 -1507
+		mu 0 3 326 739 325
+		f 3 -1510 1511 1512
+		mu 0 3 739 326 328
+		f 3 1513 1514 -1511
+		mu 0 3 739 443 325
+		f 3 -1515 -141 -1508
+		mu 0 3 325 443 442
+		f 3 1515 1516 -1513
+		mu 0 3 328 56 739
+		f 3 -1516 1517 1518
+		mu 0 3 56 328 330
+		f 3 -1514 1519 -146
+		mu 0 3 443 739 444
+		f 3 -1517 1520 -1520
+		mu 0 3 739 56 444
+		f 3 1521 1522 -1519
+		mu 0 3 330 445 56
+		f 3 -1522 1523 1524
+		mu 0 3 445 330 331
+		f 3 -1521 1525 -150
+		mu 0 3 444 56 51
+		f 3 -1523 -160 -1526
+		mu 0 3 56 445 51
+		f 3 1526 -1524 1527
+		mu 0 3 740 331 330
+		f 3 -1527 1528 1529
+		mu 0 3 331 740 741
+		f 3 1530 1531 -1530
+		mu 0 3 741 200 331
+		f 3 -1532 1532 1533
+		mu 0 3 331 200 446
+		f 3 -1525 1534 -161
+		mu 0 3 445 331 55
+		f 3 -1534 -167 -1535
+		mu 0 3 331 446 55
+		f 3 1535 1536 -1531
+		mu 0 3 741 612 200
+		f 3 -1536 1537 -790
+		mu 0 3 612 741 201
+		f 3 -788 1538 -1537
+		mu 0 3 612 197 200
+		f 3 -1539 1539 1540
+		mu 0 3 200 197 332
+		f 3 1541 1542 -168
+		mu 0 3 446 332 58
+		f 3 -1542 -1533 -1541
+		mu 0 3 332 446 200
+		f 3 -784 1543 -1540
+		mu 0 3 197 195 332
+		f 3 -1544 1544 1545
+		mu 0 3 332 195 333
+		f 3 1546 -1543 -1546
+		mu 0 3 333 58 332
+		f 3 -1547 1547 -171
+		mu 0 3 58 333 59
+		f 3 1548 1549 -1545
+		mu 0 3 195 334 333
+		f 3 -1549 -778 1550
+		mu 0 3 334 195 193
+		f 3 1551 -1548 -1550
+		mu 0 3 334 59 333
+		f 3 -1552 1552 -178
+		mu 0 3 59 334 60
+		f 3 1553 1554 -1551
+		mu 0 3 193 335 334
+		f 3 -1554 -774 1555
+		mu 0 3 335 193 191
+		f 3 -1553 1556 -183
+		mu 0 3 60 334 61
+		f 3 -1555 1557 -1557
+		mu 0 3 334 335 61
+		f 3 1558 1559 -1556
+		mu 0 3 191 336 335
+		f 3 -1559 -772 1560
+		mu 0 3 336 191 189
+		f 3 1561 -1558 1562
+		mu 0 3 337 61 335
+		f 3 -1560 1563 -1563
+		mu 0 3 335 336 337
+		f 3 1564 -193 -184
+		mu 0 3 61 64 449
+		f 3 -1565 -1562 1565
+		mu 0 3 64 61 337
+		f 3 1566 1567 -1564
+		mu 0 3 336 338 337
+		f 3 -1567 1568 1569
+		mu 0 3 338 336 339
+		f 3 1570 -1566 1571
+		mu 0 3 742 64 337
+		f 3 -1568 1572 -1572
+		mu 0 3 337 338 742
+		f 3 1573 -1571 1574
+		mu 0 3 454 64 742
+		f 3 -1574 -206 -194
+		mu 0 3 64 454 451
+		f 3 1575 1576 -1573
+		mu 0 3 338 340 742
+		f 3 -1576 1577 1578
+		mu 0 3 340 338 341
+		f 3 1579 -1575 1580
+		mu 0 3 743 454 742
+		f 3 -1577 1581 -1581
+		mu 0 3 742 340 743
+		f 3 1582 1583 -217
+		mu 0 3 453 743 66
+		f 3 -1583 -205 -1580
+		mu 0 3 743 453 454
+		f 3 1584 1585 -1582
+		mu 0 3 340 342 743
+		f 3 -1585 1586 1587
+		mu 0 3 342 340 343
+		f 3 1588 1589 -1584
+		mu 0 3 743 744 66
+		f 3 -1589 -1586 1590
+		mu 0 3 744 743 342
+		f 3 1591 1592 -226
+		mu 0 3 458 744 69
+		f 3 -1592 -216 -1590
+		mu 0 3 744 458 66
+		f 3 1593 1594 1595
+		mu 0 3 745 342 746
+		f 3 -1594 1596 -1591
+		mu 0 3 342 745 744
+		f 3 1597 1598 -1593
+		mu 0 3 744 747 69
+		f 3 -1598 -1597 1599
+		mu 0 3 747 744 745
+		f 3 1600 -1599 1601
+		mu 0 3 463 69 747
+		f 3 -1601 -237 -227
+		mu 0 3 69 463 70
+		f 3 1602 1603 1604
+		mu 0 3 748 745 749
+		f 3 -1603 1605 -1600
+		mu 0 3 745 748 747
+		f 3 1606 -1606 1607
+		mu 0 3 344 747 748
+		f 3 -1607 1608 -1602
+		mu 0 3 747 344 463
+		f 3 1609 -1609 1610
+		mu 0 3 73 463 344
+		f 3 -1610 -248 -238
+		mu 0 3 463 73 462
+		f 3 1611 1612 1613
+		mu 0 3 750 748 751
+		f 3 -1612 1614 -1608
+		mu 0 3 748 750 344
+		f 3 1615 -1615 1616
+		mu 0 3 752 344 750
+		f 3 -1616 1617 -1611
+		mu 0 3 344 752 73
+		f 3 1618 -1618 1619
+		mu 0 3 75 73 752
+		f 3 -1619 -259 -249
+		mu 0 3 73 75 467
+		f 3 1620 1621 1622
+		mu 0 3 753 750 754
+		f 3 -1621 1623 -1617
+		mu 0 3 750 753 752
+		f 3 1624 -1624 1625
+		mu 0 3 755 752 753
+		f 3 -1625 1626 -1620
+		mu 0 3 752 755 75
+		f 3 1627 -1627 1628
+		mu 0 3 474 75 755
+		f 3 -1628 -272 -260
+		mu 0 3 75 474 470
+		f 3 1629 1630 1631
+		mu 0 3 77 753 756
+		f 3 -1630 1632 -1626
+		mu 0 3 753 77 755
+		f 3 1633 -1633 1634
+		mu 0 3 757 755 77
+		f 3 -1634 1635 -1629
+		mu 0 3 755 757 474
+		f 3 1636 1637 -283
+		mu 0 3 475 757 478
+		f 3 -1637 -269 -1636
+		mu 0 3 757 475 474
+		f 3 1638 1639 1640
+		mu 0 3 758 77 759
+		f 3 -1639 1641 -1635
+		mu 0 3 77 758 757
+		f 3 1642 -1642 1643
+		mu 0 3 760 757 758
+		f 3 -1643 1644 -1638
+		mu 0 3 757 760 478
+		f 3 -294 1645 1646
+		mu 0 3 483 479 760
+		f 3 -1646 -280 -1645
+		mu 0 3 760 479 478
+		f 3 1647 1648 1649
+		mu 0 3 761 758 762
+		f 3 -1648 1650 -1644
+		mu 0 3 758 761 760
+		f 3 1651 -1647 -1651
+		mu 0 3 761 483 760
+		f 3 -1652 1652 1653
+		mu 0 3 483 761 763
+		f 3 -305 1654 1655
+		mu 0 3 487 484 763
+		f 3 -1655 -291 -1654
+		mu 0 3 763 484 483
+		f 3 1656 1657 1658
 		mu 0 3 764 765 763
-		f 3 -564 -1914 1925
-		mu 0 3 267 266 763
-		f 3 -1926 -1925 1926
-		mu 0 3 267 763 765
-		f 3 1927 1928 1929
-		mu 0 3 767 766 768
-		f 3 -1928 1930 -1924
-		mu 0 3 766 767 765
-		f 3 -567 -1927 1931
-		mu 0 3 269 267 765
-		f 3 -1932 -1931 1932
-		mu 0 3 269 765 767
-		f 3 1933 1934 1935
-		mu 0 3 769 768 770
-		f 3 -1934 1936 -1930
-		mu 0 3 768 769 767
-		f 3 -573 -1933 1937
-		mu 0 3 271 269 767
-		f 3 -1938 -1937 1938
-		mu 0 3 271 767 769
-		f 3 1939 1940 1941
-		mu 0 3 771 770 772
-		f 3 -1940 1942 -1936
-		mu 0 3 770 771 769
-		f 3 -579 -1939 1943
-		mu 0 3 273 271 769
-		f 3 -1944 -1943 1944
-		mu 0 3 273 769 771
-		f 3 1945 1946 1947
-		mu 0 3 773 772 774
-		f 3 -1946 1948 -1942
-		mu 0 3 772 773 771
-		f 3 1949 -1945 1950
-		mu 0 3 775 273 771
-		f 3 -1951 -1949 1951
-		mu 0 3 775 771 773
-		f 3 1952 1953 -621
-		mu 0 3 289 773 291
-		f 3 -1953 1954 -1952
-		mu 0 3 773 289 775
-		f 3 1955 1956 1957
-		mu 0 3 287 276 775
-		f 3 -1958 -1955 -617
-		mu 0 3 287 775 289
-		f 3 1958 -1950 -1957
-		mu 0 3 276 273 775
-		f 3 -1959 -586 -580
-		mu 0 3 273 276 272
-		f 3 1959 1960 -625
-		mu 0 3 291 774 293
-		f 3 -1960 -1954 -1948
-		mu 0 3 774 291 773
-		f 3 1961 1962 -1947
-		mu 0 3 772 776 774
-		f 3 -1963 1963 1964
-		mu 0 3 774 776 777
-		f 3 1965 1966 -629
-		mu 0 3 293 777 295
-		f 3 -1966 -1961 -1965
-		mu 0 3 777 293 774
-		f 3 1967 1968 -1964
-		mu 0 3 776 778 777
-		f 3 -1969 1969 1970
-		mu 0 3 777 778 779
-		f 3 1971 1972 -633
-		mu 0 3 295 779 297
-		f 3 -1972 -1967 -1971
-		mu 0 3 779 295 777
-		f 3 1973 1974 -1970
-		mu 0 3 778 780 779
-		f 3 -1975 1975 1976
-		mu 0 3 779 780 781
-		f 3 1977 1978 -637
-		mu 0 3 297 781 299
-		f 3 -1978 -1973 -1977
-		mu 0 3 781 297 779
-		f 3 1979 1980 -1976
-		mu 0 3 780 782 781
-		f 3 -1981 1981 1982
-		mu 0 3 781 782 783
-		f 3 1983 1984 -641
-		mu 0 3 299 783 301
-		f 3 -1984 -1979 -1983
-		mu 0 3 783 299 781
-		f 3 1985 1986 -1982
-		mu 0 3 782 784 783
-		f 3 -1987 1987 1988
+		f 3 -1659 -1653 1659
+		mu 0 3 764 763 761
+		f 3 1660 -1656 -1658
+		mu 0 3 765 487 763
+		f 3 -1661 1661 1662
+		mu 0 3 487 765 78
+		f 3 -316 1663 1664
+		mu 0 3 493 488 78
+		f 3 -1664 -302 -1663
+		mu 0 3 78 488 487
+		f 3 1665 1666 1667
+		mu 0 3 766 767 78
+		f 3 -1668 -1662 1668
+		mu 0 3 766 78 765
+		f 3 1669 -1665 -1667
+		mu 0 3 767 493 78
+		f 3 -1670 1670 1671
+		mu 0 3 493 767 768
+		f 3 -327 1672 1673
+		mu 0 3 498 492 768
+		f 3 -1673 -315 -1672
+		mu 0 3 768 492 493
+		f 3 1674 1675 1676
+		mu 0 3 769 770 768
+		f 3 -1677 -1671 1677
+		mu 0 3 769 768 767
+		f 3 1678 -1674 -1676
+		mu 0 3 770 498 768
+		f 3 -1679 1679 1680
+		mu 0 3 498 770 771
+		f 3 -338 1681 1682
+		mu 0 3 502 497 771
+		f 3 -1682 -326 -1681
+		mu 0 3 771 497 498
+		f 3 1683 -1680 1684
+		mu 0 3 772 771 770
+		f 3 1685 1686 -1684
+		mu 0 3 772 773 771;
+	setAttr ".fc[1000:1499]"
+		f 3 1687 1688 1689
+		mu 0 3 502 773 774
+		f 3 -1688 -1683 -1687
+		mu 0 3 773 502 771
+		f 3 -349 1690 1691
+		mu 0 3 507 501 774
+		f 3 -1691 -337 -1690
+		mu 0 3 774 501 502
+		f 3 1692 1693 1694
+		mu 0 3 775 774 776
+		f 3 -1689 1695 -1694
+		mu 0 3 774 773 776
+		f 3 1696 1697 1698
+		mu 0 3 507 775 777
+		f 3 -1697 -1692 -1693
+		mu 0 3 775 507 774
+		f 3 -360 1699 1700
+		mu 0 3 512 506 777
+		f 3 -1700 -348 -1699
+		mu 0 3 777 506 507
+		f 3 1701 1702 1703
+		mu 0 3 778 777 779
+		f 3 -1698 1704 -1703
+		mu 0 3 777 775 779
+		f 3 1705 1706 1707
+		mu 0 3 512 778 86
+		f 3 -1706 -1701 -1702
+		mu 0 3 778 512 777
+		f 3 -371 1708 1709
+		mu 0 3 513 511 86
+		f 3 -1709 -359 -1708
+		mu 0 3 86 511 512
+		f 3 1710 1711 1712
+		mu 0 3 780 86 781
+		f 3 -1707 1713 -1712
+		mu 0 3 86 778 781
+		f 3 1714 1715 -375
+		mu 0 3 513 780 514
+		f 3 -1715 -1710 -1711
+		mu 0 3 780 513 86
+		f 3 1716 1717 1718
+		mu 0 3 782 780 347
+		f 3 -1713 1719 -1718
+		mu 0 3 780 781 347
+		f 3 1720 1721 -379
+		mu 0 3 514 782 515
+		f 3 -1721 -1716 -1717
+		mu 0 3 782 514 780
+		f 3 1722 1723 1724
+		mu 0 3 783 782 784
+		f 3 -1719 1725 -1724
+		mu 0 3 782 347 784
+		f 3 1726 1727 -383
+		mu 0 3 515 783 516
+		f 3 -1727 -1722 -1723
+		mu 0 3 783 515 782
+		f 3 1728 1729 1730
+		mu 0 3 92 783 785
+		f 3 -1725 1731 -1730
 		mu 0 3 783 784 785
-		f 3 1989 1990 -645
-		mu 0 3 301 785 303
-		f 3 -1990 -1985 -1989
-		mu 0 3 785 301 783
-		f 3 1991 1992 -1988
-		mu 0 3 784 786 785
-		f 3 -1993 1993 1994
-		mu 0 3 785 786 787
-		f 3 1995 1996 -649
-		mu 0 3 303 787 305
-		f 3 -1996 -1991 -1995
-		mu 0 3 787 303 785
-		f 3 1997 1998 -1994
-		mu 0 3 786 788 787
-		f 3 -1999 1999 2000
-		mu 0 3 787 788 789
-		f 3 2001 2002 -653
-		mu 0 3 305 789 307
-		f 3 -2002 -1997 -2001
-		mu 0 3 789 305 787
-		f 3 2003 2004 -2000
-		mu 0 3 788 790 789
-		f 3 -2005 2005 2006
-		mu 0 3 789 790 791
-		f 3 2007 2008 -657
-		mu 0 3 307 791 309
-		f 3 -2008 -2003 -2007
-		mu 0 3 791 307 789
-		f 3 2009 2010 -2006
-		mu 0 3 790 792 791
-		f 3 -2011 2011 2012
-		mu 0 3 791 792 793
-		f 3 2013 2014 -661
-		mu 0 3 309 793 311
-		f 3 -2014 -2009 -2013
-		mu 0 3 793 309 791
-		f 3 2015 2016 -2012
-		mu 0 3 792 794 793
-		f 3 -2016 2017 2018
-		mu 0 3 794 792 795
-		f 3 2019 2020 -665
-		mu 0 3 311 794 313
-		f 3 -2020 -2015 -2017
-		mu 0 3 794 311 793
-		f 3 2021 2022 -2019
-		mu 0 3 795 796 794
-		f 3 -2022 2023 2024
-		mu 0 3 796 795 797
-		f 3 -2021 2025 -669
-		mu 0 3 313 794 315
-		f 3 -2023 2026 -2026
-		mu 0 3 794 796 315
-		f 3 2027 2028 -2025
-		mu 0 3 797 798 796
-		f 3 -2028 2029 2030
-		mu 0 3 798 797 799
-		f 3 -2027 2031 -674
-		mu 0 3 315 796 317
-		f 3 -2029 2032 -2032
-		mu 0 3 796 798 317
-		f 3 2033 2034 -2031
-		mu 0 3 799 800 798
-		f 3 -2034 2035 2036
-		mu 0 3 800 799 801
-		f 3 -2033 2037 -678
-		mu 0 3 317 798 319
-		f 3 -2035 2038 -2038
-		mu 0 3 798 800 319
-		f 3 2039 2040 -2037
-		mu 0 3 801 802 800
-		f 3 -2040 2041 2042
-		mu 0 3 802 801 803
-		f 3 -2039 2043 2044
-		mu 0 3 319 800 804
-		f 3 -2041 2045 -2044
-		mu 0 3 800 802 804
-		f 3 2046 2047 -2046
-		mu 0 3 802 805 804
-		f 3 -2047 2048 2049
-		mu 0 3 805 802 806
-		f 3 2050 2051 -691
-		mu 0 3 323 804 326
-		f 3 -2048 2052 -2052
-		mu 0 3 804 805 326
-		f 3 2053 -685 -679
-		mu 0 3 319 323 320
-		f 3 -2054 -2045 -2051
-		mu 0 3 323 319 804
-		f 3 2054 2055 -2050
+		f 3 1732 1733 -387
+		mu 0 3 516 92 518
+		f 3 -1733 -1728 -1729
+		mu 0 3 92 516 783
+		f 3 1734 1735 1736
+		mu 0 3 786 787 92
+		f 3 -1731 1737 -1737
+		mu 0 3 92 785 786
+		f 3 1738 1739 -391
+		mu 0 3 518 787 519
+		f 3 -1739 -1734 -1736
+		mu 0 3 787 518 92
+		f 3 1740 1741 1742
+		mu 0 3 788 789 787
+		f 3 -1735 1743 -1743
+		mu 0 3 787 786 788
+		f 3 1744 1745 -395
+		mu 0 3 519 789 520
+		f 3 -1745 -1740 -1742
+		mu 0 3 789 519 787
+		f 3 1746 1747 1748
+		mu 0 3 348 790 789
+		f 3 -1741 1749 -1749
+		mu 0 3 789 788 348
+		f 3 1750 1751 -399
+		mu 0 3 520 790 521
+		f 3 -1751 -1746 -1748
+		mu 0 3 790 520 789
+		f 3 1752 1753 1754
+		mu 0 3 791 792 790
+		f 3 -1755 -1747 1755
+		mu 0 3 791 790 348
+		f 3 1756 -1752 -1754
+		mu 0 3 792 521 790
+		f 3 -1757 1757 -403
+		mu 0 3 521 792 522
+		f 3 1758 1759 1760
+		mu 0 3 793 96 792
+		f 3 -1761 -1753 1761
+		mu 0 3 793 792 791
+		f 3 1762 -1758 -1760
+		mu 0 3 96 522 792
+		f 3 -1763 1763 -407
+		mu 0 3 522 96 523
+		f 3 1764 1765 1766
+		mu 0 3 794 795 96
+		f 3 -1767 -1759 1767
+		mu 0 3 794 96 793
+		f 3 1768 -1764 -1766
+		mu 0 3 795 523 96
+		f 3 -1769 1769 -411
+		mu 0 3 523 795 524
+		f 3 1770 1771 1772
+		mu 0 3 796 797 795
+		f 3 -1773 -1765 1773
+		mu 0 3 796 795 794
+		f 3 1774 -1772 1775
+		mu 0 3 525 795 797
+		f 3 -1775 -413 -1770
+		mu 0 3 795 525 524
+		f 3 1776 1777 1778
+		mu 0 3 798 799 797
+		f 3 -1779 -1771 1779
+		mu 0 3 798 797 796
+		f 3 1780 -1778 1781
+		mu 0 3 100 797 799
+		f 3 -1781 -417 -1776
+		mu 0 3 797 100 525
+		f 3 1782 1783 1784
+		mu 0 3 349 796 800
+		f 3 -1783 1785 -1780
+		mu 0 3 796 349 798
+		f 3 1786 1787 1788
+		mu 0 3 801 107 798
+		f 3 -1789 -1786 1789
+		mu 0 3 801 798 349
+		f 3 1790 -1777 -1788
+		mu 0 3 107 799 798
+		f 3 -1791 1791 1792
+		mu 0 3 799 107 527
+		f 3 1793 1794 1795
+		mu 0 3 802 803 107
+		f 3 -1796 -1787 1796
+		mu 0 3 802 107 801
+		f 3 1797 -1792 -1795
+		mu 0 3 803 527 107
+		f 3 -1798 1798 -428
+		mu 0 3 527 803 526
+		f 3 1799 1800 1801
+		mu 0 3 804 805 803
+		f 3 -1802 -1794 1802
+		mu 0 3 804 803 802
+		f 3 1803 -1799 -1801
+		mu 0 3 805 526 803
+		f 3 -1804 1804 -430
+		mu 0 3 526 805 528
+		f 3 1805 1806 1807
 		mu 0 3 806 807 805
-		f 3 -2055 2056 2057
-		mu 0 3 807 806 808
-		f 3 -2053 2058 -695
-		mu 0 3 326 805 328
-		f 3 -2056 2059 -2059
-		mu 0 3 805 807 328
-		f 3 2060 2061 -2058
+		f 3 -1808 -1800 1808
+		mu 0 3 806 805 804
+		f 3 1809 -1805 -1807
+		mu 0 3 807 528 805
+		f 3 -1810 1810 -434
+		mu 0 3 528 807 530
+		f 3 1811 1812 1813
 		mu 0 3 808 809 807
-		f 3 -2061 2062 2063
-		mu 0 3 809 808 810
-		f 3 -2060 2064 -699
-		mu 0 3 328 807 330
-		f 3 -2062 2065 -2065
-		mu 0 3 807 809 330
-		f 3 2066 2067 -2064
-		mu 0 3 810 811 809
-		f 3 -2067 2068 2069
-		mu 0 3 811 810 812
-		f 3 -2066 2070 -703
-		mu 0 3 330 809 332
-		f 3 -2068 2071 -2071
-		mu 0 3 809 811 332
-		f 3 2072 2073 -2070
+		f 3 -1814 -1806 1814
+		mu 0 3 808 807 806
+		f 3 1815 -1811 -1813
+		mu 0 3 809 530 807
+		f 3 -1816 1816 -438
+		mu 0 3 530 809 531
+		f 3 1817 1818 1819
+		mu 0 3 810 350 809
+		f 3 -1820 -1812 1820
+		mu 0 3 810 809 808
+		f 3 1821 -1817 -1819
+		mu 0 3 350 531 809
+		f 3 -1822 1822 -444
+		mu 0 3 531 350 532
+		f 3 1823 1824 1825
+		mu 0 3 351 811 350
+		f 3 -1826 -1818 1826
+		mu 0 3 351 350 810
+		f 3 1827 -1823 -1825
+		mu 0 3 811 532 350
+		f 3 -1828 1828 -448
+		mu 0 3 532 811 110
+		f 3 1829 1830 1831
 		mu 0 3 812 813 811
-		f 3 -2073 2074 2075
-		mu 0 3 813 812 814
-		f 3 -2072 2076 -707
-		mu 0 3 332 811 334
-		f 3 -2074 2077 -2077
-		mu 0 3 811 813 334
-		f 3 2078 2079 -2076
+		f 3 -1832 -1824 1832
+		mu 0 3 812 811 351
+		f 3 1833 -1829 -1831
+		mu 0 3 813 110 811
+		f 3 -1834 1834 -452
+		mu 0 3 110 813 533
+		f 3 1835 1836 1837
 		mu 0 3 814 815 813
-		f 3 -2079 2080 2081
-		mu 0 3 815 814 816
-		f 3 -2078 2082 -711
-		mu 0 3 334 813 336
-		f 3 -2080 2083 -2083
-		mu 0 3 813 815 336
-		f 3 2084 2085 -2082
-		mu 0 3 816 817 815
-		f 3 -2085 2086 2087
-		mu 0 3 817 816 818
-		f 3 -2084 2088 -715
-		mu 0 3 336 815 338
-		f 3 -2086 2089 -2089
-		mu 0 3 815 817 338
-		f 3 2090 2091 -2088
-		mu 0 3 818 819 817
-		f 3 -2091 2092 2093
-		mu 0 3 819 818 820
-		f 3 -2090 2094 -719
-		mu 0 3 338 817 340
-		f 3 -2092 2095 -2095
-		mu 0 3 817 819 340
-		f 3 2096 2097 -2094
-		mu 0 3 820 821 819
-		f 3 -2097 2098 2099
-		mu 0 3 821 820 822
-		f 3 -2096 2100 -723
-		mu 0 3 340 819 342
-		f 3 -2098 2101 -2101
-		mu 0 3 819 821 342
-		f 3 2102 2103 -2100
-		mu 0 3 822 823 821
-		f 3 -2103 2104 2105
-		mu 0 3 823 822 824
-		f 3 -2102 2106 -727
-		mu 0 3 342 821 344
-		f 3 -2104 2107 -2107
-		mu 0 3 821 823 344
-		f 3 2108 2109 -2106
-		mu 0 3 824 825 823
-		f 3 -2109 2110 2111
+		f 3 -1838 -1830 1838
+		mu 0 3 814 813 812
+		f 3 1839 -1835 -1837
+		mu 0 3 815 533 813
+		f 3 -1840 1840 -456
+		mu 0 3 533 815 534
+		f 3 1841 1842 1843
+		mu 0 3 120 118 815
+		f 3 -1844 -1836 1844
+		mu 0 3 120 815 814
+		f 3 1845 -1841 -1843
+		mu 0 3 118 534 815
+		f 3 -1846 1846 -460
+		mu 0 3 534 118 535
+		f 3 1847 1848 -476
+		mu 0 3 539 120 540
+		f 3 -1848 1849 -1842
+		mu 0 3 120 539 118
+		f 3 1850 -1850 -472
+		mu 0 3 537 118 539
+		f 3 -1851 -464 -1847
+		mu 0 3 118 537 535
+		f 3 1851 1852 1853
+		mu 0 3 816 814 817
+		f 3 -1852 1854 -1845
+		mu 0 3 814 816 120
+		f 3 1855 1856 -480
+		mu 0 3 540 816 541
+		f 3 -1856 -1849 -1855
+		mu 0 3 816 540 120
+		f 3 1857 1858 -498
+		mu 0 3 544 817 545
+		f 3 -1858 1859 -1854
+		mu 0 3 817 544 816
+		f 3 1860 -482 -1857
+		mu 0 3 816 122 541
+		f 3 -1861 -1860 -495
+		mu 0 3 122 816 544
+		f 3 -1839 1861 -1853
+		mu 0 3 814 812 817
+		f 3 -1862 1862 1863
+		mu 0 3 817 812 818
+		f 3 1864 1865 1866
+		mu 0 3 545 818 819
+		f 3 -1865 -1859 -1864
+		mu 0 3 818 545 817
+		f 3 1867 1868 -1866
+		mu 0 3 818 820 819
+		f 3 -1869 1869 1870
+		mu 0 3 819 820 821
+		f 3 1871 1872 1873
+		mu 0 3 547 821 822
+		f 3 -1872 1874 -1871
+		mu 0 3 821 547 819
+		f 3 1875 -500 -1867
+		mu 0 3 819 546 545
+		f 3 -1876 -1875 -505
+		mu 0 3 546 819 547
+		f 3 1876 1877 -1873
+		mu 0 3 821 823 822
+		f 3 -1878 1878 1879
+		mu 0 3 822 823 824
+		f 3 1880 1881 1882
 		mu 0 3 825 824 826
-		f 3 -2108 2112 -731
-		mu 0 3 344 823 346
-		f 3 -2110 2113 -2113
-		mu 0 3 823 825 346
-		f 3 2114 2115 -2112
-		mu 0 3 826 827 825
-		f 3 -2115 2116 2117
-		mu 0 3 827 826 828
-		f 3 -2114 2118 -735
-		mu 0 3 346 825 348
-		f 3 -2116 2119 -2119
-		mu 0 3 825 827 348
-		f 3 2120 2121 -2118
-		mu 0 3 828 829 827
-		f 3 -2121 2122 2123
-		mu 0 3 829 828 830
-		f 3 2124 2125 -2122
-		mu 0 3 829 350 827
-		f 3 -2120 -2126 -739
-		mu 0 3 348 827 350
-		f 3 2126 2127 -2124
-		mu 0 3 830 831 829
-		f 3 -2127 2128 2129
-		mu 0 3 831 830 832
-		f 3 -2125 2130 -743
-		mu 0 3 350 829 352
-		f 3 -2128 2131 -2131
-		mu 0 3 829 831 352
-		f 3 2132 2133 -2130
-		mu 0 3 832 833 831
-		f 3 -2133 2134 2135
-		mu 0 3 833 832 834
-		f 3 -2132 2136 -747
-		mu 0 3 352 831 354
-		f 3 -2134 2137 -2137
-		mu 0 3 831 833 354
-		f 3 2138 2139 -2136
-		mu 0 3 834 835 833
-		f 3 -2139 2140 2141
-		mu 0 3 835 834 836
-		f 3 2142 2143 -2140
-		mu 0 3 835 356 833
-		f 3 -2138 -2144 -751
-		mu 0 3 354 833 356
-		f 3 2144 2145 -2142
-		mu 0 3 836 837 835
-		f 3 -2145 2146 2147
-		mu 0 3 837 836 838
-		f 3 2148 2149 -2146
-		mu 0 3 837 358 835
-		f 3 -2143 -2150 -755
-		mu 0 3 356 835 358
-		f 3 2150 2151 -2148
-		mu 0 3 838 839 837
-		f 3 -2151 2152 2153
-		mu 0 3 839 838 653
-		f 3 2154 2155 -2152
-		mu 0 3 839 360 837
-		f 3 -2149 -2156 -759
-		mu 0 3 358 837 360
-		f 3 2156 2157 -2154
-		mu 0 3 653 650 839
-		f 3 -2157 -1577 -1569
-		mu 0 3 650 653 649
-		f 3 2158 2159 -2158
-		mu 0 3 650 362 839
-		f 3 -2155 -2160 -763
-		mu 0 3 360 839 362
-		f 3 2160 -2153 2161
-		mu 0 3 656 653 838
-		f 3 -2161 -1586 -1578
-		mu 0 3 653 656 652
-		f 3 2162 -2147 2163
-		mu 0 3 840 838 836
-		f 3 -2163 2164 -2162
-		mu 0 3 838 840 656
-		f 3 2165 -2165 2166
-		mu 0 3 659 656 840
-		f 3 -2166 -1595 -1587
-		mu 0 3 656 659 655
-		f 3 2167 -2141 2168
-		mu 0 3 841 836 834
-		f 3 -2168 2169 -2164
-		mu 0 3 836 841 840
-		f 3 2170 -2170 2171
-		mu 0 3 842 840 841
-		f 3 -2171 2172 -2167
-		mu 0 3 840 842 659
-		f 3 2173 -2173 2174
-		mu 0 3 662 659 842
-		f 3 -2174 -1604 -1596
-		mu 0 3 659 662 658
-		f 3 2175 2176 2177
-		mu 0 3 843 841 844
-		f 3 -2176 2178 -2172
-		mu 0 3 841 843 842
-		f 3 2179 -2179 2180
-		mu 0 3 845 842 843
-		f 3 -2180 2181 -2175
-		mu 0 3 842 845 662
-		f 3 2182 -2182 2183
-		mu 0 3 665 662 845
-		f 3 -2183 -1613 -1605
-		mu 0 3 662 665 661
-		f 3 2184 2185 2186
-		mu 0 3 846 843 847
-		f 3 -2185 2187 -2181
-		mu 0 3 843 846 845
-		f 3 2188 -2188 2189
-		mu 0 3 848 845 846
-		f 3 -2189 2190 -2184
-		mu 0 3 845 848 665
-		f 3 2191 -2191 2192
-		mu 0 3 668 665 848
-		f 3 -2192 -1622 -1614
-		mu 0 3 665 668 664
-		f 3 2193 2194 2195
-		mu 0 3 849 846 850
-		f 3 -2194 2196 -2190
-		mu 0 3 846 849 848
-		f 3 2197 -2197 2198
-		mu 0 3 851 848 849
-		f 3 -2198 2199 -2193
-		mu 0 3 848 851 668
-		f 3 2200 -2200 2201
-		mu 0 3 671 668 851
-		f 3 -2201 -1631 -1623
-		mu 0 3 668 671 667
-		f 3 2202 2203 2204
-		mu 0 3 852 849 853
-		f 3 -2203 2205 -2199
-		mu 0 3 849 852 851
-		f 3 2206 -2206 2207
-		mu 0 3 854 851 852
-		f 3 -2207 2208 -2202
-		mu 0 3 851 854 671
-		f 3 2209 -2209 2210
-		mu 0 3 674 671 854
-		f 3 -2210 -1640 -1632
-		mu 0 3 671 674 670
-		f 3 2211 2212 2213
-		mu 0 3 855 852 856
-		f 3 -2212 2214 -2208
-		mu 0 3 852 855 854
-		f 3 2215 -2215 2216
-		mu 0 3 857 854 855
-		f 3 -2216 2217 -2211
-		mu 0 3 854 857 674
-		f 3 2218 -2218 2219
-		mu 0 3 677 674 857
-		f 3 -2219 -1649 -1641
-		mu 0 3 674 677 673
-		f 3 2220 2221 2222
-		mu 0 3 858 855 859
-		f 3 -2221 2223 -2217
-		mu 0 3 855 858 857
-		f 3 2224 -2224 2225
-		mu 0 3 860 857 858
-		f 3 -2225 2226 -2220
-		mu 0 3 857 860 677
-		f 3 2227 -2227 2228
-		mu 0 3 679 677 860
-		f 3 -2228 -1660 -1650
-		mu 0 3 677 679 676
-		f 3 2229 2230 2231
-		mu 0 3 861 858 862
-		f 3 -2230 2232 -2226
-		mu 0 3 858 861 860
-		f 3 2233 -2233 2234
-		mu 0 3 863 860 861
-		f 3 -2234 2235 -2229
-		mu 0 3 860 863 679
-		f 3 -1669 2236 2237
-		mu 0 3 682 680 863
-		f 3 -2237 -1657 -2236
-		mu 0 3 863 680 679
-		f 3 2238 2239 2240
-		mu 0 3 864 865 863
-		f 3 -2241 -2235 2241
-		mu 0 3 864 863 861
-		f 3 2242 -2238 -2240
-		mu 0 3 865 682 863
-		f 3 -2243 2243 2244
-		mu 0 3 682 865 866
-		f 3 -1678 2245 2246
-		mu 0 3 685 683 866
-		f 3 -2246 -1666 -2245
-		mu 0 3 866 683 682
-		f 3 2247 2248 2249
+		f 3 -1881 1883 -1880
+		mu 0 3 824 825 822
+		f 3 -507 -1874 1884
+		mu 0 3 548 547 822
+		f 3 -1885 -1884 1885
+		mu 0 3 548 822 825
+		f 3 1886 1887 1888
+		mu 0 3 353 826 827
+		f 3 -1887 1889 -1883
+		mu 0 3 826 353 825
+		f 3 -510 -1886 1890
+		mu 0 3 549 548 825
+		f 3 -1891 -1890 1891
+		mu 0 3 549 825 353
+		f 3 1892 1893 1894
+		mu 0 3 828 827 829
+		f 3 -1893 1895 -1889
+		mu 0 3 827 828 353
+		f 3 -516 -1892 1896
+		mu 0 3 550 549 353
+		f 3 -1897 -1896 1897
+		mu 0 3 550 353 828
+		f 3 1898 1899 1900
+		mu 0 3 830 829 831
+		f 3 -1899 1901 -1895
+		mu 0 3 829 830 828
+		f 3 -522 -1898 1902
+		mu 0 3 552 550 828
+		f 3 -1903 -1902 1903
+		mu 0 3 552 828 830
+		f 3 1904 1905 1906
+		mu 0 3 832 831 833
+		f 3 -1905 1907 -1901
+		mu 0 3 831 832 830
+		f 3 1908 -1904 1909
+		mu 0 3 134 552 830
+		f 3 -1910 -1908 1910
+		mu 0 3 134 830 832
+		f 3 1911 1912 1913
+		mu 0 3 562 832 834
+		f 3 -1912 1914 -1911
+		mu 0 3 832 562 134
+		f 3 -557 1915 1916
+		mu 0 3 560 555 134
+		f 3 -1917 -1915 -562
+		mu 0 3 560 134 562
+		f 3 1917 -1909 -1916
+		mu 0 3 555 552 134
+		f 3 -1918 -529 -523
+		mu 0 3 552 555 551
+		f 3 -1907 1918 -1913
+		mu 0 3 832 833 834
+		f 3 -1919 1919 1920
+		mu 0 3 834 833 835
+		f 3 1921 1922 1923
+		mu 0 3 836 835 837
+		f 3 -1922 1924 -1921
+		mu 0 3 835 836 834
+		f 3 -564 -1914 1925
+		mu 0 3 563 562 834
+		f 3 -1926 -1925 1926
+		mu 0 3 563 834 836
+		f 3 1927 1928 1929
+		mu 0 3 136 837 838
+		f 3 -1928 1930 -1924
+		mu 0 3 837 136 836
+		f 3 -567 -1927 1931
+		mu 0 3 565 563 836
+		f 3 -1932 -1931 1932
+		mu 0 3 565 836 136
+		f 3 1933 1934 1935
+		mu 0 3 839 838 840
+		f 3 -1934 1936 -1930
+		mu 0 3 838 839 136
+		f 3 -573 -1933 1937
+		mu 0 3 567 565 136
+		f 3 -1938 -1937 1938
+		mu 0 3 567 136 839
+		f 3 1939 1940 1941
+		mu 0 3 841 840 356
+		f 3 -1940 1942 -1936
+		mu 0 3 840 841 839
+		f 3 -579 -1939 1943
+		mu 0 3 568 567 839
+		f 3 -1944 -1943 1944
+		mu 0 3 568 839 841
+		f 3 1945 1946 1947
+		mu 0 3 842 356 151
+		f 3 -1946 1948 -1942
+		mu 0 3 356 842 841
+		f 3 1949 -1945 1950
+		mu 0 3 843 568 841
+		f 3 -1951 -1949 1951
+		mu 0 3 843 841 842
+		f 3 1952 1953 -621
+		mu 0 3 147 842 573
+		f 3 -1953 1954 -1952
+		mu 0 3 842 147 843
+		f 3 1955 1956 1957
+		mu 0 3 572 570 843
+		f 3 -1958 -1955 -617
+		mu 0 3 572 843 147
+		f 3 1958 -1950 -1957
+		mu 0 3 570 568 843
+		f 3 -1959 -586 -580
+		mu 0 3 568 570 137
+		f 3 1959 1960 -625
+		mu 0 3 573 151 574
+		f 3 -1960 -1954 -1948
+		mu 0 3 151 573 842
+		f 3 1961 1962 -1947
+		mu 0 3 356 844 151
+		f 3 -1963 1963 1964
+		mu 0 3 151 844 845
+		f 3 1965 1966 -629
+		mu 0 3 574 845 576
+		f 3 -1966 -1961 -1965
+		mu 0 3 845 574 151
+		f 3 1967 1968 -1964
+		mu 0 3 844 357 845
+		f 3 -1969 1969 1970
+		mu 0 3 845 357 153
+		f 3 1971 1972 -633
+		mu 0 3 576 153 577
+		f 3 -1972 -1967 -1971
+		mu 0 3 153 576 845
+		f 3 1973 1974 -1970
+		mu 0 3 357 846 153
+		f 3 -1975 1975 1976
+		mu 0 3 153 846 847
+		f 3 1977 1978 -637
+		mu 0 3 577 847 579
+		f 3 -1978 -1973 -1977
+		mu 0 3 847 577 153
+		f 3 1979 1980 -1976
+		mu 0 3 846 848 847
+		f 3 -1981 1981 1982
+		mu 0 3 847 848 849
+		f 3 1983 1984 -641
+		mu 0 3 579 849 580
+		f 3 -1984 -1979 -1983
+		mu 0 3 849 579 847
+		f 3 1985 1986 -1982
+		mu 0 3 848 850 849
+		f 3 -1987 1987 1988
+		mu 0 3 849 850 851
+		f 3 1989 1990 -645
+		mu 0 3 580 851 582
+		f 3 -1990 -1985 -1989
+		mu 0 3 851 580 849
+		f 3 1991 1992 -1988
+		mu 0 3 850 852 851
+		f 3 -1993 1993 1994
+		mu 0 3 851 852 155
+		f 3 1995 1996 -649
+		mu 0 3 582 155 584
+		f 3 -1996 -1991 -1995
+		mu 0 3 155 582 851
+		f 3 1997 1998 -1994
+		mu 0 3 852 358 155
+		f 3 -1999 1999 2000
+		mu 0 3 155 358 157
+		f 3 2001 2002 -653
+		mu 0 3 584 157 585
+		f 3 -2002 -1997 -2001
+		mu 0 3 157 584 155
+		f 3 2003 2004 -2000
+		mu 0 3 358 853 157
+		f 3 -2004 2005 2006
+		mu 0 3 853 358 854
+		f 3 -2003 2007 -659
+		mu 0 3 585 157 586
+		f 3 -2005 2008 -2008
+		mu 0 3 157 853 586
+		f 3 2009 2010 -2007
+		mu 0 3 854 359 853
+		f 3 -2010 2011 2012
+		mu 0 3 359 854 360
+		f 3 -2009 2013 -663
+		mu 0 3 586 853 587
+		f 3 -2011 2014 -2014
+		mu 0 3 853 359 587
+		f 3 2015 2016 -2013
+		mu 0 3 360 855 359
+		f 3 -2016 2017 2018
+		mu 0 3 855 360 856
+		f 3 -2015 2019 -667
+		mu 0 3 587 359 160
+		f 3 -2017 2020 -2020
+		mu 0 3 359 855 160
+		f 3 2021 2022 -2019
+		mu 0 3 856 857 855
+		f 3 -2022 2023 2024
+		mu 0 3 857 856 858
+		f 3 -2021 2025 -671
+		mu 0 3 160 855 588
+		f 3 -2023 2026 -2026
+		mu 0 3 855 857 588
+		f 3 2027 2028 -2025
+		mu 0 3 858 361 857
+		f 3 -2028 2029 2030
+		mu 0 3 361 858 859
+		f 3 -2027 2031 -675
+		mu 0 3 588 857 589
+		f 3 -2029 2032 -2032
+		mu 0 3 857 361 589
+		f 3 2033 2034 -2031
+		mu 0 3 859 860 361
+		f 3 -2034 2035 2036
+		mu 0 3 860 859 861
+		f 3 -2033 2037 -679
+		mu 0 3 589 361 591
+		f 3 -2035 2038 -2038
+		mu 0 3 361 860 591
+		f 3 2039 2040 -2037
+		mu 0 3 861 862 860
+		f 3 -2040 2041 2042
+		mu 0 3 862 861 863
+		f 3 -2039 2043 2044
+		mu 0 3 591 860 165
+		f 3 -2041 2045 -2044
+		mu 0 3 860 862 165
+		f 3 2046 2047 -2046
+		mu 0 3 862 864 165
+		f 3 -2047 2048 2049
+		mu 0 3 864 862 865
+		f 3 2050 2051 -691
+		mu 0 3 168 165 592
+		f 3 -2048 2052 -2052
+		mu 0 3 165 864 592
+		f 3 2053 -687 -680
+		mu 0 3 591 168 590
+		f 3 -2054 -2045 -2051
+		mu 0 3 168 591 165
+		f 3 2054 2055 -2050
+		mu 0 3 865 866 864
+		f 3 -2055 2056 2057
+		mu 0 3 866 865 867
+		f 3 -2053 2058 -695
+		mu 0 3 592 864 594
+		f 3 -2056 2059 -2059
+		mu 0 3 864 866 594
+		f 3 2060 2061 -2058
 		mu 0 3 867 868 866
-		f 3 -2250 -2244 2250
-		mu 0 3 867 866 865
-		f 3 2251 -2247 -2249
-		mu 0 3 868 685 866
-		f 3 -2252 2252 2253
-		mu 0 3 685 868 869
-		f 3 -1687 2254 2255
-		mu 0 3 688 686 869
-		f 3 -2255 -1675 -2254
-		mu 0 3 869 686 685
-		f 3 2256 2257 2258
-		mu 0 3 870 871 869
-		f 3 -2259 -2253 2259
-		mu 0 3 870 869 868
-		f 3 2260 -2256 -2258
-		mu 0 3 871 688 869
-		f 3 -2261 2261 2262
-		mu 0 3 688 871 872
-		f 3 -1696 2263 2264
-		mu 0 3 691 689 872
-		f 3 -2264 -1684 -2263
-		mu 0 3 872 689 688
-		f 3 2265 2266 2267
+		f 3 -2061 2062 2063
+		mu 0 3 868 867 869
+		f 3 -2060 2064 -699
+		mu 0 3 594 866 595
+		f 3 -2062 2065 -2065
+		mu 0 3 866 868 595
+		f 3 2066 2067 -2064
+		mu 0 3 869 870 868
+		f 3 -2067 2068 2069
+		mu 0 3 870 869 871
+		f 3 -2066 2070 -703
+		mu 0 3 595 868 596
+		f 3 -2068 2071 -2071
+		mu 0 3 868 870 596
+		f 3 2072 2073 -2070
+		mu 0 3 871 872 870
+		f 3 -2073 2074 2075
+		mu 0 3 872 871 873
+		f 3 -2072 2076 -707
+		mu 0 3 596 870 172
+		f 3 -2074 2077 -2077
+		mu 0 3 870 872 172
+		f 3 2078 2079 -2076
 		mu 0 3 873 874 872
-		f 3 -2268 -2262 2268
-		mu 0 3 873 872 871
-		f 3 2269 -2265 -2267
-		mu 0 3 874 691 872
-		f 3 -2270 2270 2271
-		mu 0 3 691 874 875
-		f 3 -1705 2272 2273
-		mu 0 3 694 692 875
-		f 3 -2273 -1693 -2272
-		mu 0 3 875 692 691
-		f 3 2274 2275 2276
-		mu 0 3 876 877 875
-		f 3 -2277 -2271 2277
-		mu 0 3 876 875 874
-		f 3 2278 -2274 -2276
-		mu 0 3 877 694 875
-		f 3 -2279 2279 2280
-		mu 0 3 694 877 878
-		f 3 -1714 2281 2282
-		mu 0 3 697 695 878
-		f 3 -2282 -1702 -2281
-		mu 0 3 878 695 694
-		f 3 2283 2284 2285
-		mu 0 3 879 880 878
-		f 3 -2286 -2280 2286
-		mu 0 3 879 878 877
-		f 3 2287 -2283 -2285
-		mu 0 3 880 697 878
-		f 3 -2288 2288 -1720
-		mu 0 3 697 880 699
-		f 3 2289 2290 2291
-		mu 0 3 881 882 880
-		f 3 -2292 -2284 2292
-		mu 0 3 881 880 879
-		f 3 2293 -2289 -2291
-		mu 0 3 882 699 880
-		f 3 -2294 2294 -1726
-		mu 0 3 699 882 701
-		f 3 2295 2296 2297
-		mu 0 3 883 884 882
-		f 3 -2298 -2290 2298
-		mu 0 3 883 882 881
-		f 3 2299 -2295 -2297
-		mu 0 3 884 701 882
-		f 3 -2300 2300 -1732
-		mu 0 3 701 884 703
-		f 3 2301 2302 2303
-		mu 0 3 885 886 884
-		f 3 -2304 -2296 2304
-		mu 0 3 885 884 883
-		f 3 2305 -2301 -2303
-		mu 0 3 886 703 884
-		f 3 -2306 2306 -1738
-		mu 0 3 703 886 705
-		f 3 2307 2308 2309
-		mu 0 3 887 888 886
-		f 3 -2310 -2302 2310
-		mu 0 3 887 886 885
-		f 3 2311 -2307 -2309
-		mu 0 3 888 705 886
-		f 3 -2312 2312 -1744
-		mu 0 3 705 888 707
-		f 3 2313 2314 2315
-		mu 0 3 889 890 888
-		f 3 -2316 -2308 2316
-		mu 0 3 889 888 887
-		f 3 2317 -2313 -2315
-		mu 0 3 890 707 888
-		f 3 -2318 2318 -1750
-		mu 0 3 707 890 709
-		f 3 2319 2320 2321
-		mu 0 3 891 892 890
-		f 3 -2322 -2314 2322
-		mu 0 3 891 890 889
-		f 3 2323 -2319 -2321
-		mu 0 3 892 709 890
-		f 3 -2324 2324 -1756
-		mu 0 3 709 892 711
-		f 3 2325 2326 2327
-		mu 0 3 893 894 892
-		f 3 -2328 -2320 2328
-		mu 0 3 893 892 891
-		f 3 2329 -2325 -2327
-		mu 0 3 894 711 892
-		f 3 -2330 2330 -1762
-		mu 0 3 711 894 713
-		f 3 2331 2332 2333
-		mu 0 3 895 896 894
-		f 3 -2334 -2326 2334
-		mu 0 3 895 894 893
-		f 3 2335 -2331 -2333
-		mu 0 3 896 713 894
-		f 3 -2336 2336 -1768
-		mu 0 3 713 896 715
-		f 3 2337 2338 2339
-		mu 0 3 897 722 896
-		f 3 -2340 -2332 2340
-		mu 0 3 897 896 895
-		f 3 2341 -2337 -2339
-		mu 0 3 722 715 896
-		f 3 -2342 -1784 -1774
-		mu 0 3 715 722 717
-		f 3 2342 2343 2344
-		mu 0 3 898 895 899
-		f 3 -2343 2345 -2341
-		mu 0 3 895 898 897
-		f 3 2346 2347 2348
-		mu 0 3 900 901 897
-		f 3 -2349 -2346 2349
-		mu 0 3 900 897 898
-		f 3 2350 -2338 -2348
-		mu 0 3 901 722 897
-		f 3 -2351 2351 -1785
-		mu 0 3 722 901 721
-		f 3 2352 2353 2354
-		mu 0 3 902 903 901
-		f 3 -2355 -2347 2355
-		mu 0 3 902 901 900
-		f 3 2356 -2352 -2354
-		mu 0 3 903 721 901
-		f 3 -2357 2357 -1790
-		mu 0 3 721 903 723
-		f 3 2358 2359 2360
-		mu 0 3 904 905 903
-		f 3 -2361 -2353 2361
-		mu 0 3 904 903 902
-		f 3 2362 -2358 -2360
-		mu 0 3 905 723 903
-		f 3 -2363 2363 -1797
-		mu 0 3 723 905 725
-		f 3 2364 2365 2366
-		mu 0 3 906 907 905
-		f 3 -2367 -2359 2367
-		mu 0 3 906 905 904
-		f 3 2368 -2364 -2366
-		mu 0 3 907 725 905
-		f 3 -2369 2369 -1803
-		mu 0 3 725 907 727
-		f 3 2370 2371 2372
-		mu 0 3 908 909 907
-		f 3 -2373 -2365 2373
-		mu 0 3 908 907 906
-		f 3 2374 -2370 -2372
-		mu 0 3 909 727 907
-		f 3 -2375 2375 -1809
-		mu 0 3 727 909 729
-		f 3 2376 2377 2378
-		mu 0 3 910 911 909
-		f 3 -2379 -2371 2379
-		mu 0 3 910 909 908
-		f 3 2380 -2376 -2378
-		mu 0 3 911 729 909
-		f 3 -2381 2381 -1815
-		mu 0 3 729 911 731
-		f 3 2382 2383 2384
-		mu 0 3 750 912 911
-		f 3 -2385 -2377 2385
-		mu 0 3 750 911 910
-		f 3 2386 -2382 -2384
-		mu 0 3 912 731 911
-		f 3 -2387 2387 -1821
-		mu 0 3 731 912 733
-		f 3 -1870 2388 2389
-		mu 0 3 748 747 912
-		f 3 -2390 -2383 -1877
-		mu 0 3 748 912 750
-		f 3 2390 -2388 -2389
-		mu 0 3 747 733 912
-		f 3 -2391 2391 -1827
-		mu 0 3 733 747 735
-		f 3 2392 2393 2394
-		mu 0 3 913 908 914
-		f 3 -2393 2395 -2380
-		mu 0 3 908 913 910
-		f 3 -1879 -2386 2396
-		mu 0 3 751 750 910
-		f 3 -2397 -2396 2397
-		mu 0 3 751 910 913
-		f 3 2398 2399 2400
-		mu 0 3 915 914 916
-		f 3 -2399 2401 -2395
+		f 3 -2079 2080 2081
+		mu 0 3 874 873 875
+		f 3 -2078 2082 -711
+		mu 0 3 172 872 598
+		f 3 -2080 2083 -2083
+		mu 0 3 872 874 598
+		f 3 2084 2085 -2082
+		mu 0 3 875 176 874
+		f 3 -2085 2086 2087
+		mu 0 3 176 875 876
+		f 3 -2084 2088 -715
+		mu 0 3 598 874 599
+		f 3 -2086 2089 -2089
+		mu 0 3 874 176 599
+		f 3 2090 2091 -2088
+		mu 0 3 876 877 176
+		f 3 -2091 2092 2093
+		mu 0 3 877 876 878
+		f 3 -719 -2090 2094
+		mu 0 3 600 599 176
+		f 3 -2092 2095 -2095
+		mu 0 3 176 877 600
+		f 3 2096 2097 -2094
+		mu 0 3 878 879 877
+		f 3 -2097 2098 2099
+		mu 0 3 879 878 880
+		f 3 -2096 2100 -723
+		mu 0 3 600 877 601
+		f 3 -2098 2101 -2101
+		mu 0 3 877 879 601
+		f 3 2102 2103 -2100
+		mu 0 3 880 881 879
+		f 3 -2103 2104 2105
+		mu 0 3 881 880 882
+		f 3 -2102 2106 -727
+		mu 0 3 601 879 602
+		f 3 -2104 2107 -2107
+		mu 0 3 879 881 602
+		f 3 2108 2109 -2106
+		mu 0 3 882 883 881
+		f 3 -2109 2110 2111
+		mu 0 3 883 882 884
+		f 3 -2108 2112 -731
+		mu 0 3 602 881 604
+		f 3 -2110 2113 -2113
+		mu 0 3 881 883 604
+		f 3 2114 2115 -2112
+		mu 0 3 884 885 883
+		f 3 -2115 2116 2117
+		mu 0 3 885 884 886
+		f 3 -2114 2118 -735
+		mu 0 3 604 883 605
+		f 3 -2116 2119 -2119
+		mu 0 3 883 885 605
+		f 3 2120 2121 -2118
+		mu 0 3 886 179 885
+		f 3 -2121 2122 2123
+		mu 0 3 179 886 366
+		f 3 -2120 2124 -739
+		mu 0 3 605 885 606
+		f 3 -2122 2125 -2125
+		mu 0 3 885 179 606
+		f 3 2126 2127 -2124
+		mu 0 3 366 887 179
+		f 3 -2127 2128 2129
+		mu 0 3 887 366 888
+		f 3 -2126 2130 -743
+		mu 0 3 606 179 607
+		f 3 -2128 2131 -2131
+		mu 0 3 179 887 607
+		f 3 2132 2133 -2130
+		mu 0 3 888 889 887
+		f 3 -2133 2134 2135
+		mu 0 3 889 888 890
+		f 3 -2132 2136 -747
+		mu 0 3 607 887 183
+		f 3 -2134 2137 -2137
+		mu 0 3 887 889 183
+		f 3 2138 2139 2140
+		mu 0 3 368 890 367
+		f 3 -2139 2141 -2136
+		mu 0 3 890 368 889
+		f 3 -2138 2142 -751
+		mu 0 3 183 889 609
+		f 3 -2142 2143 -2143
+		mu 0 3 889 368 609
+		f 3 2144 2145 2146
+		mu 0 3 891 367 369
+		f 3 -2145 2147 -2141
+		mu 0 3 367 891 368
+		f 3 -2144 2148 -755
+		mu 0 3 609 368 610
+		f 3 -2148 2149 -2149
+		mu 0 3 368 891 610
+		f 3 2150 2151 2152
+		mu 0 3 370 369 341
+		f 3 -2151 2153 -2147
+		mu 0 3 369 370 891
+		f 3 2154 2155 -2154
+		mu 0 3 370 186 891
+		f 3 -2150 -2156 -759
+		mu 0 3 610 891 186
+		f 3 2156 -1578 -1570
+		mu 0 3 339 341 338
+		f 3 -2157 2157 -2153
+		mu 0 3 341 339 370
+		f 3 2158 2159 -2158
+		mu 0 3 339 611 370
+		f 3 -2160 -762 -2155
+		mu 0 3 370 611 186
+		f 3 2160 -1587 -1579
+		mu 0 3 341 343 340
+		f 3 -2161 -2152 2161
+		mu 0 3 343 341 369
+		f 3 2162 -2162 2163
+		mu 0 3 371 343 369
+		f 3 -2146 2164 -2164
+		mu 0 3 369 367 371
+		f 3 2165 -2163 2166
+		mu 0 3 746 343 371
+		f 3 -2166 -1595 -1588
+		mu 0 3 343 746 342
+		f 3 2167 -2140 2168
+		mu 0 3 892 367 890
+		f 3 -2168 2169 -2165
+		mu 0 3 367 892 371
+		f 3 2170 -2170 2171
+		mu 0 3 893 371 892
+		f 3 2172 -2167 -2171
+		mu 0 3 893 746 371
+		f 3 2173 -2173 2174
+		mu 0 3 749 746 893
+		f 3 -2174 -1604 -1596
+		mu 0 3 746 749 745
+		f 3 2175 2176 2177
+		mu 0 3 894 892 895
+		f 3 -2176 2178 -2172
+		mu 0 3 892 894 893
+		f 3 2179 -2179 2180
+		mu 0 3 896 893 894
+		f 3 2181 -2175 -2180
+		mu 0 3 896 749 893
+		f 3 2182 -2182 2183
+		mu 0 3 751 749 896
+		f 3 -2183 -1613 -1605
+		mu 0 3 749 751 748
+		f 3 2184 2185 2186
+		mu 0 3 372 894 897
+		f 3 -2185 2187 -2181
+		mu 0 3 894 372 896
+		f 3 2188 -2188 2189
+		mu 0 3 898 896 372
+		f 3 2190 -2184 -2189
+		mu 0 3 898 751 896
+		f 3 2191 -2191 2192
+		mu 0 3 754 751 898
+		f 3 -2192 -1622 -1614
+		mu 0 3 751 754 750
+		f 3 2193 2194 2195
+		mu 0 3 899 372 900
+		f 3 -2194 2196 -2190
+		mu 0 3 372 899 898
+		f 3 2197 -2197 2198
+		mu 0 3 901 898 899
+		f 3 -2198 2199 -2193
+		mu 0 3 898 901 754
+		f 3 2200 -2200 2201
+		mu 0 3 756 754 901
+		f 3 -2201 -1631 -1623
+		mu 0 3 754 756 753
+		f 3 2202 2203 2204
+		mu 0 3 345 899 902
+		f 3 -2203 2205 -2199
+		mu 0 3 899 345 901
+		f 3 2206 -2206 2207
+		mu 0 3 903 901 345
+		f 3 -2207 2208 -2202
+		mu 0 3 901 903 756
+		f 3 2209 -2209 2210
+		mu 0 3 759 756 903
+		f 3 -2210 -1640 -1632
+		mu 0 3 756 759 77
+		f 3 2211 2212 2213
+		mu 0 3 346 345 904
+		f 3 -2212 2214 -2208
+		mu 0 3 345 346 903
+		f 3 2215 -2215 2216
+		mu 0 3 905 903 346
+		f 3 -2216 2217 -2211
+		mu 0 3 903 905 759
+		f 3 2218 -2218 2219
+		mu 0 3 762 759 905
+		f 3 -2219 -1649 -1641
+		mu 0 3 759 762 758
+		f 3 2220 2221 2222
+		mu 0 3 79 346 906
+		f 3 -2221 2223 -2217
+		mu 0 3 346 79 905
+		f 3 2224 -2224 2225
+		mu 0 3 907 905 79
+		f 3 -2225 2226 -2220
+		mu 0 3 905 907 762
+		f 3 2227 -2227 2228
+		mu 0 3 764 762 907
+		f 3 -2228 -1660 -1650
+		mu 0 3 762 764 761
+		f 3 2229 2230 2231
+		mu 0 3 908 79 909
+		f 3 -2230 2232 -2226
+		mu 0 3 79 908 907
+		f 3 2233 -2233 2234
+		mu 0 3 910 907 908
+		f 3 -2234 2235 -2229
+		mu 0 3 907 910 764
+		f 3 -1669 2236 2237
+		mu 0 3 766 765 910
+		f 3 -2237 -1657 -2236
+		mu 0 3 910 765 764
+		f 3 2238 2239 2240
+		mu 0 3 911 912 910
+		f 3 -2241 -2235 2241
+		mu 0 3 911 910 908
+		f 3 2242 -2238 -2240
+		mu 0 3 912 766 910
+		f 3 -2243 2243 2244
+		mu 0 3 766 912 913
+		f 3 -1678 2245 2246
+		mu 0 3 769 767 913
+		f 3 -2246 -1666 -2245
+		mu 0 3 913 767 766
+		f 3 2247 2248 2249
 		mu 0 3 914 915 913
+		f 3 -2250 -2244 2250
+		mu 0 3 914 913 912
+		f 3 2251 -2247 -2249
+		mu 0 3 915 769 913
+		f 3 -2252 2252 2253
+		mu 0 3 769 915 916
+		f 3 -1685 2254 2255
+		mu 0 3 772 770 916
+		f 3 -2255 -1675 -2254
+		mu 0 3 916 770 769
+		f 3 2256 2257 2258
+		mu 0 3 917 918 916
+		f 3 -2259 -2253 2259
+		mu 0 3 917 916 915
+		f 3 2260 -2256 -2258
+		mu 0 3 918 772 916
+		f 3 -2261 2261 2262
+		mu 0 3 772 918 81
+		f 3 -1696 2263 2264
+		mu 0 3 776 773 81
+		f 3 -2264 -1686 -2263
+		mu 0 3 81 773 772
+		f 3 2265 2266 2267
+		mu 0 3 919 920 81
+		f 3 -2268 -2262 2268
+		mu 0 3 919 81 918
+		f 3 2269 -2265 -2267
+		mu 0 3 920 776 81
+		f 3 -2270 2270 2271
+		mu 0 3 776 920 921
+		f 3 -1705 2272 2273
+		mu 0 3 779 775 921
+		f 3 -2273 -1695 -2272
+		mu 0 3 921 775 776
+		f 3 2274 2275 2276
+		mu 0 3 922 923 921
+		f 3 -2277 -2271 2277
+		mu 0 3 922 921 920
+		f 3 2278 -2274 -2276
+		mu 0 3 923 779 921
+		f 3 -2279 2279 2280
+		mu 0 3 779 923 924
+		f 3 -1714 2281 2282
+		mu 0 3 781 778 924
+		f 3 -2282 -1704 -2281
+		mu 0 3 924 778 779
+		f 3 2283 2284 2285
+		mu 0 3 925 926 924
+		f 3 -2286 -2280 2286
+		mu 0 3 925 924 923
+		f 3 2287 2288 -1720
+		mu 0 3 781 926 347
+		f 3 -2288 -2283 -2285
+		mu 0 3 926 781 924
+		f 3 2289 2290 2291
+		mu 0 3 375 927 926
+		f 3 -2292 -2284 2292
+		mu 0 3 375 926 925
+		f 3 2293 2294 -1726
+		mu 0 3 347 927 784
+		f 3 -2294 -2289 -2291
+		mu 0 3 927 347 926
+		f 3 2295 2296 2297
+		mu 0 3 928 929 927
+		f 3 -2298 -2290 2298
+		mu 0 3 928 927 375
+		f 3 2299 2300 -1732
+		mu 0 3 784 929 785
+		f 3 -2300 -2295 -2297
+		mu 0 3 929 784 927
+		f 3 2301 2302 2303
+		mu 0 3 930 931 929
+		f 3 -2304 -2296 2304
+		mu 0 3 930 929 928
+		f 3 2305 2306 -1738
+		mu 0 3 785 931 786
+		f 3 -2306 -2301 -2303
+		mu 0 3 931 785 929
+		f 3 2307 2308 2309
+		mu 0 3 932 933 931
+		f 3 -2310 -2302 2310
+		mu 0 3 932 931 930
+		f 3 2311 -2307 -2309
+		mu 0 3 933 786 931
+		f 3 -2312 2312 -1744
+		mu 0 3 786 933 788
+		f 3 2313 2314 2315
+		mu 0 3 934 935 933
+		f 3 -2316 -2308 2316
+		mu 0 3 934 933 932
+		f 3 2317 -2313 -2315
+		mu 0 3 935 788 933
+		f 3 -2318 2318 -1750
+		mu 0 3 788 935 348
+		f 3 2319 2320 2321
+		mu 0 3 936 937 935
+		f 3 -2322 -2314 2322
+		mu 0 3 936 935 934
+		f 3 2323 -2319 -2321
+		mu 0 3 937 348 935
+		f 3 -2324 2324 -1756
+		mu 0 3 348 937 791
+		f 3 2325 2326 2327
+		mu 0 3 938 939 937
+		f 3 -2328 -2320 2328
+		mu 0 3 938 937 936
+		f 3 2329 -2325 -2327
+		mu 0 3 939 791 937
+		f 3 -2330 2330 -1762
+		mu 0 3 791 939 793
+		f 3 2331 2332 2333
+		mu 0 3 940 941 939
+		f 3 -2334 -2326 2334
+		mu 0 3 940 939 938
+		f 3 2335 -2331 -2333
+		mu 0 3 941 793 939
+		f 3 -2336 2336 -1768
+		mu 0 3 793 941 794
+		f 3 2337 2338 2339
+		mu 0 3 942 800 941
+		f 3 -2340 -2332 2340
+		mu 0 3 942 941 940
+		f 3 2341 -2337 -2339
+		mu 0 3 800 794 941
+		f 3 -2342 -1784 -1774
+		mu 0 3 794 800 796
+		f 3 2342 2343 2344
+		mu 0 3 943 940 944
+		f 3 -2343 2345 -2341
+		mu 0 3 940 943 942
+		f 3 2346 2347 2348
+		mu 0 3 945 946 942
+		f 3 -2349 -2346 2349
+		mu 0 3 945 942 943
+		f 3 2350 -2338 -2348
+		mu 0 3 946 800 942
+		f 3 -2351 2351 -1785
+		mu 0 3 800 946 349
+		f 3 2352 2353 2354
+		mu 0 3 947 948 946
+		f 3 -2355 -2347 2355
+		mu 0 3 947 946 945
+		f 3 2356 -2352 -2354
+		mu 0 3 948 349 946
+		f 3 -2357 2357 -1790
+		mu 0 3 349 948 801
+		f 3 2358 2359 2360
+		mu 0 3 949 377 948
+		f 3 -2361 -2353 2361
+		mu 0 3 949 948 947
+		f 3 2362 -2358 -2360
+		mu 0 3 377 801 948
+		f 3 -2363 2363 -1797
+		mu 0 3 801 377 802
+		f 3 2364 2365 2366
+		mu 0 3 950 951 377
+		f 3 -2367 -2359 2367
+		mu 0 3 950 377 949
+		f 3 2368 -2364 -2366
+		mu 0 3 951 802 377
+		f 3 -2369 2369 -1803
+		mu 0 3 802 951 804
+		f 3 2370 2371 2372
+		mu 0 3 952 953 951
+		f 3 -2373 -2365 2373
+		mu 0 3 952 951 950
+		f 3 2374 -2370 -2372
+		mu 0 3 953 804 951
+		f 3 -2375 2375 -1809
+		mu 0 3 804 953 806
+		f 3 2376 2377 2378
+		mu 0 3 954 955 953
+		f 3 -2379 -2371 2379
+		mu 0 3 954 953 952
+		f 3 2380 -2376 -2378
+		mu 0 3 955 806 953
+		f 3 -2381 2381 -1815
+		mu 0 3 806 955 808
+		f 3 2382 2383 2384
+		mu 0 3 823 128 955
+		f 3 -2385 -2377 2385
+		mu 0 3 823 955 954
+		f 3 2386 -2382 -2384
+		mu 0 3 128 808 955
+		f 3 -2387 2387 -1821
+		mu 0 3 808 128 810
+		f 3 -1870 2388 2389
+		mu 0 3 821 820 128
+		f 3 -2390 -2383 -1877
+		mu 0 3 821 128 823
+		f 3 2390 -2388 -2389
+		mu 0 3 820 810 128
+		f 3 -2391 2391 -1827
+		mu 0 3 810 820 351
+		f 3 2392 2393 2394
+		mu 0 3 956 952 957
+		f 3 -2393 2395 -2380
+		mu 0 3 952 956 954
+		f 3 -1879 -2386 2396
+		mu 0 3 824 823 954
+		f 3 -2397 -2396 2397
+		mu 0 3 824 954 956
+		f 3 2398 2399 2400
+		mu 0 3 958 957 959
+		f 3 -2399 2401 -2395
+		mu 0 3 957 958 956
 		f 3 -1882 -2398 2402
-		mu 0 3 753 751 913
+		mu 0 3 826 824 956
 		f 3 -2403 -2402 2403
-		mu 0 3 753 913 915
+		mu 0 3 826 956 958
 		f 3 2404 2405 2406
-		mu 0 3 917 916 918
+		mu 0 3 960 959 354
 		f 3 -2405 2407 -2401
-		mu 0 3 916 917 915
+		mu 0 3 959 960 958
 		f 3 -1888 -2404 2408
-		mu 0 3 755 753 915
+		mu 0 3 827 826 958
 		f 3 -2409 -2408 2409
-		mu 0 3 755 915 917
+		mu 0 3 827 958 960
 		f 3 2410 2411 2412
-		mu 0 3 919 918 920
+		mu 0 3 961 354 962
 		f 3 -2411 2413 -2407
-		mu 0 3 918 919 917
+		mu 0 3 354 961 960
 		f 3 -1894 -2410 2414
-		mu 0 3 757 755 917
+		mu 0 3 829 827 960
 		f 3 -2415 -2414 2415
-		mu 0 3 757 917 919
+		mu 0 3 829 960 961
 		f 3 2416 2417 2418
-		mu 0 3 921 920 922
+		mu 0 3 963 962 964
 		f 3 -2417 2419 -2413
-		mu 0 3 920 921 919
+		mu 0 3 962 963 961
 		f 3 -1900 -2416 2420
-		mu 0 3 759 757 919
+		mu 0 3 831 829 961
 		f 3 -2421 -2420 2421
-		mu 0 3 759 919 921
+		mu 0 3 831 961 963
 		f 3 2422 2423 2424
-		mu 0 3 923 922 924
+		mu 0 3 965 964 379
 		f 3 -2423 2425 -2419
-		mu 0 3 922 923 921;
+		mu 0 3 964 965 963;
 	setAttr ".fc[1500:1999]"
 		f 3 -1906 -2422 2426
-		mu 0 3 761 759 921
+		mu 0 3 833 831 963
 		f 3 -2427 -2426 2427
-		mu 0 3 761 921 923
+		mu 0 3 833 963 965
 		f 3 2428 2429 2430
-		mu 0 3 925 924 926
+		mu 0 3 135 379 966
 		f 3 -2429 2431 -2425
-		mu 0 3 924 925 923
+		mu 0 3 379 135 965
 		f 3 -1920 -2428 2432
-		mu 0 3 764 761 923
+		mu 0 3 835 833 965
 		f 3 -2433 -2432 2433
-		mu 0 3 764 923 925
+		mu 0 3 835 965 135
 		f 3 2434 2435 2436
-		mu 0 3 927 926 928
+		mu 0 3 967 966 968
 		f 3 -2435 2437 -2431
-		mu 0 3 926 927 925
+		mu 0 3 966 967 135
 		f 3 -1923 -2434 2438
-		mu 0 3 766 764 925
+		mu 0 3 837 835 135
 		f 3 -2439 -2438 2439
-		mu 0 3 766 925 927
+		mu 0 3 837 135 967
 		f 3 2440 2441 2442
-		mu 0 3 929 928 930
+		mu 0 3 355 968 380
 		f 3 -2441 2443 -2437
-		mu 0 3 928 929 927
+		mu 0 3 968 355 967
 		f 3 -1929 -2440 2444
-		mu 0 3 768 766 927
+		mu 0 3 838 837 967
 		f 3 -2445 -2444 2445
-		mu 0 3 768 927 929
+		mu 0 3 838 967 355
 		f 3 2446 2447 2448
-		mu 0 3 931 930 932
+		mu 0 3 969 380 970
 		f 3 -2447 2449 -2443
-		mu 0 3 930 931 929
+		mu 0 3 380 969 355
 		f 3 -1935 -2446 2450
-		mu 0 3 770 768 929
+		mu 0 3 840 838 355
 		f 3 -2451 -2450 2451
-		mu 0 3 770 929 931
+		mu 0 3 840 355 969
 		f 3 2452 2453 -1968
-		mu 0 3 776 932 778
+		mu 0 3 844 970 357
 		f 3 -2453 2454 -2449
-		mu 0 3 932 776 931
+		mu 0 3 970 844 969
 		f 3 -1941 -2452 2455
-		mu 0 3 772 770 931
+		mu 0 3 356 840 969
 		f 3 -2456 -2455 -1962
-		mu 0 3 772 931 776
+		mu 0 3 356 969 844
 		f 3 2456 2457 -2448
-		mu 0 3 930 933 932
+		mu 0 3 380 971 970
 		f 3 -2458 2458 2459
-		mu 0 3 932 933 934
+		mu 0 3 970 971 972
 		f 3 2460 2461 -1974
-		mu 0 3 778 934 780
+		mu 0 3 357 972 846
 		f 3 -2461 -2454 -2460
-		mu 0 3 934 778 932
+		mu 0 3 972 357 970
 		f 3 2462 2463 -2459
-		mu 0 3 933 935 934
+		mu 0 3 971 973 972
 		f 3 -2464 2464 2465
-		mu 0 3 934 935 936
+		mu 0 3 972 973 974
 		f 3 2466 2467 -1980
-		mu 0 3 780 936 782
+		mu 0 3 846 974 848
 		f 3 -2467 -2462 -2466
-		mu 0 3 936 780 934
+		mu 0 3 974 846 972
 		f 3 2468 2469 -2465
-		mu 0 3 935 937 936
+		mu 0 3 973 975 974
 		f 3 -2470 2470 2471
-		mu 0 3 936 937 938
+		mu 0 3 974 975 976
 		f 3 2472 2473 -1986
-		mu 0 3 782 938 784
+		mu 0 3 848 976 850
 		f 3 -2473 -2468 -2472
-		mu 0 3 938 782 936
+		mu 0 3 976 848 974
 		f 3 2474 2475 -2471
-		mu 0 3 937 939 938
+		mu 0 3 975 977 976
 		f 3 -2476 2476 2477
-		mu 0 3 938 939 940
+		mu 0 3 976 977 381
 		f 3 2478 2479 -1992
-		mu 0 3 784 940 786
+		mu 0 3 850 381 852
 		f 3 -2479 -2474 -2478
-		mu 0 3 940 784 938
+		mu 0 3 381 850 976
 		f 3 2480 2481 -2477
-		mu 0 3 939 941 940
+		mu 0 3 977 382 381
 		f 3 -2482 2482 2483
-		mu 0 3 940 941 942
+		mu 0 3 381 382 978
 		f 3 2484 2485 -1998
-		mu 0 3 786 942 788
+		mu 0 3 852 978 358
 		f 3 -2485 -2480 -2484
-		mu 0 3 942 786 940
+		mu 0 3 978 852 381
 		f 3 2486 2487 -2483
-		mu 0 3 941 943 942
-		f 3 -2488 2488 2489
-		mu 0 3 942 943 944
-		f 3 2490 2491 -2004
-		mu 0 3 788 944 790
-		f 3 -2491 -2486 -2490
-		mu 0 3 944 788 942
-		f 3 2492 2493 -2489
-		mu 0 3 943 945 944
+		mu 0 3 382 979 978
+		f 3 -2487 2488 2489
+		mu 0 3 979 382 980
+		f 3 -2486 2490 -2006
+		mu 0 3 358 978 854
+		f 3 -2488 2491 -2491
+		mu 0 3 978 979 854
+		f 3 2492 2493 -2490
+		mu 0 3 980 383 979
 		f 3 -2493 2494 2495
-		mu 0 3 945 943 946
-		f 3 -2492 2496 -2010
-		mu 0 3 790 944 792
+		mu 0 3 383 980 981
+		f 3 -2492 2496 -2012
+		mu 0 3 854 979 360
 		f 3 -2494 2497 -2497
-		mu 0 3 944 945 792
+		mu 0 3 979 383 360
 		f 3 2498 2499 -2496
-		mu 0 3 946 947 945
+		mu 0 3 981 982 383
 		f 3 -2499 2500 2501
-		mu 0 3 947 946 948
+		mu 0 3 982 981 983
 		f 3 -2498 2502 -2018
-		mu 0 3 792 945 795
+		mu 0 3 360 383 856
 		f 3 -2500 2503 -2503
-		mu 0 3 945 947 795
+		mu 0 3 383 982 856
 		f 3 2504 2505 -2502
-		mu 0 3 948 949 947
+		mu 0 3 983 984 982
 		f 3 -2505 2506 2507
-		mu 0 3 949 948 950
+		mu 0 3 984 983 985
 		f 3 -2504 2508 -2024
-		mu 0 3 795 947 797
+		mu 0 3 856 982 858
 		f 3 -2506 2509 -2509
-		mu 0 3 947 949 797
+		mu 0 3 982 984 858
 		f 3 2510 2511 -2508
-		mu 0 3 950 951 949
+		mu 0 3 985 986 984
 		f 3 -2511 2512 2513
-		mu 0 3 951 950 952
+		mu 0 3 986 985 987
 		f 3 -2510 2514 -2030
-		mu 0 3 797 949 799
+		mu 0 3 858 984 859
 		f 3 -2512 2515 -2515
-		mu 0 3 949 951 799
+		mu 0 3 984 986 859
 		f 3 2516 2517 -2514
-		mu 0 3 952 953 951
+		mu 0 3 987 384 986
 		f 3 -2517 2518 2519
-		mu 0 3 953 952 954
+		mu 0 3 384 987 988
 		f 3 -2516 2520 -2036
-		mu 0 3 799 951 801
+		mu 0 3 859 986 861
 		f 3 -2518 2521 -2521
-		mu 0 3 951 953 801
+		mu 0 3 986 384 861
 		f 3 2522 2523 -2520
-		mu 0 3 954 955 953
+		mu 0 3 988 989 384
 		f 3 -2523 2524 2525
-		mu 0 3 955 954 956
+		mu 0 3 989 988 990
 		f 3 -2522 2526 -2042
-		mu 0 3 801 953 803
+		mu 0 3 861 384 863
 		f 3 -2524 2527 -2527
-		mu 0 3 953 955 803
+		mu 0 3 384 989 863
 		f 3 2528 2529 -2526
-		mu 0 3 956 957 955
+		mu 0 3 990 362 989
 		f 3 -2529 2530 2531
-		mu 0 3 957 956 958
+		mu 0 3 362 990 991
 		f 3 -2528 2532 2533
-		mu 0 3 803 955 959
+		mu 0 3 863 989 992
 		f 3 -2530 2534 -2533
-		mu 0 3 955 957 959
+		mu 0 3 989 362 992
 		f 3 2535 2536 -2535
-		mu 0 3 957 960 959
+		mu 0 3 362 993 992
 		f 3 -2536 2537 2538
-		mu 0 3 960 957 961
+		mu 0 3 993 362 994
 		f 3 2539 2540 -2057
-		mu 0 3 806 959 808
+		mu 0 3 865 992 867
 		f 3 -2537 2541 -2541
-		mu 0 3 959 960 808
+		mu 0 3 992 993 867
 		f 3 2542 -2049 -2043
-		mu 0 3 803 806 802
+		mu 0 3 863 865 862
 		f 3 -2543 -2534 -2540
-		mu 0 3 806 803 959
+		mu 0 3 865 863 992
 		f 3 2543 2544 -2539
-		mu 0 3 961 962 960
+		mu 0 3 994 995 993
 		f 3 -2544 2545 2546
-		mu 0 3 962 961 963
+		mu 0 3 995 994 996
 		f 3 -2542 2547 -2063
-		mu 0 3 808 960 810
+		mu 0 3 867 993 869
 		f 3 -2545 2548 -2548
-		mu 0 3 960 962 810
+		mu 0 3 993 995 869
 		f 3 2549 2550 -2547
-		mu 0 3 963 964 962
+		mu 0 3 996 997 995
 		f 3 -2550 2551 2552
-		mu 0 3 964 963 965
+		mu 0 3 997 996 998
 		f 3 -2549 2553 -2069
-		mu 0 3 810 962 812
+		mu 0 3 869 995 871
 		f 3 -2551 2554 -2554
-		mu 0 3 962 964 812
+		mu 0 3 995 997 871
 		f 3 2555 2556 -2553
-		mu 0 3 965 966 964
+		mu 0 3 998 385 997
 		f 3 -2556 2557 2558
-		mu 0 3 966 965 967
+		mu 0 3 385 998 999
 		f 3 -2555 2559 -2075
-		mu 0 3 812 964 814
+		mu 0 3 871 997 873
 		f 3 -2557 2560 -2560
-		mu 0 3 964 966 814
+		mu 0 3 997 385 873
 		f 3 2561 2562 -2559
-		mu 0 3 967 968 966
+		mu 0 3 999 1000 385
 		f 3 -2562 2563 2564
-		mu 0 3 968 967 969
+		mu 0 3 1000 999 1001
 		f 3 -2561 2565 -2081
-		mu 0 3 814 966 816
+		mu 0 3 873 385 875
 		f 3 -2563 2566 -2566
-		mu 0 3 966 968 816
+		mu 0 3 385 1000 875
 		f 3 2567 2568 -2565
-		mu 0 3 969 970 968
-		f 3 -2568 2569 2570
-		mu 0 3 970 969 971
-		f 3 -2567 2571 -2087
-		mu 0 3 816 968 818
-		f 3 -2569 2572 -2572
-		mu 0 3 968 970 818
-		f 3 2573 2574 -2571
-		mu 0 3 971 972 970
-		f 3 -2574 2575 2576
-		mu 0 3 972 971 973
-		f 3 -2573 2577 -2093
-		mu 0 3 818 970 820
-		f 3 -2575 2578 -2578
-		mu 0 3 970 972 820
-		f 3 2579 2580 -2577
-		mu 0 3 973 974 972
-		f 3 -2580 2581 2582
-		mu 0 3 974 973 975
-		f 3 -2579 2583 -2099
-		mu 0 3 820 972 822
-		f 3 -2581 2584 -2584
-		mu 0 3 972 974 822
-		f 3 2585 2586 -2583
-		mu 0 3 975 976 974
-		f 3 -2586 2587 2588
-		mu 0 3 976 975 977
-		f 3 -2585 2589 -2105
-		mu 0 3 822 974 824
-		f 3 -2587 2590 -2590
-		mu 0 3 974 976 824
-		f 3 2591 2592 -2589
-		mu 0 3 977 978 976
-		f 3 -2592 2593 2594
-		mu 0 3 978 977 979
-		f 3 -2591 2595 -2111
-		mu 0 3 824 976 826
-		f 3 -2593 2596 -2596
-		mu 0 3 976 978 826
-		f 3 2597 2598 -2595
-		mu 0 3 979 980 978
-		f 3 -2598 2599 2600
-		mu 0 3 980 979 981
-		f 3 -2597 2601 -2117
-		mu 0 3 826 978 828
-		f 3 -2599 2602 -2602
-		mu 0 3 978 980 828
-		f 3 2603 2604 -2601
-		mu 0 3 981 982 980
-		f 3 -2604 2605 2606
-		mu 0 3 982 981 847
-		f 3 2607 2608 -2605
-		mu 0 3 982 830 980
-		f 3 -2603 -2609 -2123
-		mu 0 3 828 980 830
-		f 3 2609 2610 -2607
-		mu 0 3 847 844 982
-		f 3 -2610 -2186 -2178
-		mu 0 3 844 847 843
-		f 3 -2608 2611 -2129
-		mu 0 3 830 982 832
-		f 3 -2611 2612 -2612
-		mu 0 3 982 844 832
-		f 3 2613 -2606 2614
-		mu 0 3 850 847 981
-		f 3 -2614 -2195 -2187
-		mu 0 3 847 850 846
-		f 3 2615 -2600 2616
-		mu 0 3 983 981 979
-		f 3 -2616 2617 -2615
-		mu 0 3 981 983 850
-		f 3 2618 -2618 2619
-		mu 0 3 853 850 983
-		f 3 -2619 -2204 -2196
-		mu 0 3 850 853 849
-		f 3 2620 -2594 2621
-		mu 0 3 984 979 977
-		f 3 -2621 2622 -2617
-		mu 0 3 979 984 983
-		f 3 2623 -2623 2624
-		mu 0 3 985 983 984
-		f 3 -2624 2625 -2620
-		mu 0 3 983 985 853
-		f 3 2626 -2626 2627
-		mu 0 3 856 853 985
-		f 3 -2627 -2213 -2205
-		mu 0 3 853 856 852
-		f 3 2628 2629 2630
-		mu 0 3 986 984 987
-		f 3 -2629 2631 -2625
-		mu 0 3 984 986 985
-		f 3 2632 -2632 2633
-		mu 0 3 988 985 986
-		f 3 -2633 2634 -2628
-		mu 0 3 985 988 856
-		f 3 2635 -2635 2636
-		mu 0 3 859 856 988
-		f 3 -2636 -2222 -2214
-		mu 0 3 856 859 855
-		f 3 2637 2638 2639
-		mu 0 3 989 986 990
-		f 3 -2638 2640 -2634
-		mu 0 3 986 989 988
-		f 3 2641 -2641 2642
-		mu 0 3 991 988 989
-		f 3 -2642 2643 -2637
-		mu 0 3 988 991 859
-		f 3 2644 -2644 2645
-		mu 0 3 862 859 991
-		f 3 -2645 -2231 -2223
-		mu 0 3 859 862 858
-		f 3 2646 2647 2648
-		mu 0 3 992 989 993
-		f 3 -2647 2649 -2643
-		mu 0 3 989 992 991
-		f 3 2650 -2650 2651
-		mu 0 3 994 991 992
-		f 3 -2651 2652 -2646
-		mu 0 3 991 994 862
-		f 3 2653 2654 -2242
-		mu 0 3 861 994 864
-		f 3 -2654 -2232 -2653
-		mu 0 3 994 861 862
-		f 3 2655 2656 2657
-		mu 0 3 995 992 996
-		f 3 -2656 2658 -2652
-		mu 0 3 992 995 994
-		f 3 2659 -2655 -2659
-		mu 0 3 995 864 994
-		f 3 -2660 2660 2661
-		mu 0 3 864 995 997
-		f 3 -2251 2662 2663
-		mu 0 3 867 865 997
-		f 3 -2663 -2239 -2662
-		mu 0 3 997 865 864
-		f 3 2664 2665 2666
-		mu 0 3 998 999 997
-		f 3 -2667 -2661 2667
-		mu 0 3 998 997 995
-		f 3 2668 -2664 -2666
-		mu 0 3 999 867 997
-		f 3 -2669 2669 2670
-		mu 0 3 867 999 1000
-		f 3 -2260 2671 2672
-		mu 0 3 870 868 1000
-		f 3 -2672 -2248 -2671
-		mu 0 3 1000 868 867
-		f 3 2673 2674 2675
 		mu 0 3 1001 1002 1000
+		f 3 -2568 2569 2570
+		mu 0 3 1002 1001 1003
+		f 3 -2087 -2567 2571
+		mu 0 3 876 875 1000
+		f 3 -2569 2572 -2572
+		mu 0 3 1000 1002 876
+		f 3 2573 2574 -2571
+		mu 0 3 1003 1004 1002
+		f 3 -2574 2575 2576
+		mu 0 3 1004 1003 363
+		f 3 -2093 -2573 2577
+		mu 0 3 878 876 1002
+		f 3 -2575 2578 -2578
+		mu 0 3 1002 1004 878
+		f 3 2579 2580 -2577
+		mu 0 3 363 1005 1004
+		f 3 -2580 2581 2582
+		mu 0 3 1005 363 1006
+		f 3 -2099 -2579 2583
+		mu 0 3 880 878 1004
+		f 3 -2581 2584 -2584
+		mu 0 3 1004 1005 880
+		f 3 2585 2586 -2583
+		mu 0 3 1006 365 1005
+		f 3 -2586 2587 2588
+		mu 0 3 365 1006 1007
+		f 3 -2105 -2585 2589
+		mu 0 3 882 880 1005
+		f 3 -2587 2590 -2590
+		mu 0 3 1005 365 882
+		f 3 2591 2592 -2589
+		mu 0 3 1007 1008 365
+		f 3 -2592 2593 2594
+		mu 0 3 1008 1007 1009
+		f 3 -2111 -2591 2595
+		mu 0 3 884 882 365
+		f 3 -2593 2596 -2596
+		mu 0 3 365 1008 884
+		f 3 2597 2598 -2595
+		mu 0 3 1009 1010 1008
+		f 3 -2598 2599 2600
+		mu 0 3 1010 1009 1011
+		f 3 -2117 -2597 2601
+		mu 0 3 886 884 1008
+		f 3 -2599 2602 -2602
+		mu 0 3 1008 1010 886
+		f 3 2603 2604 -2601
+		mu 0 3 1011 1012 1010
+		f 3 -2604 2605 2606
+		mu 0 3 1012 1011 897
+		f 3 -2603 2607 -2123
+		mu 0 3 886 1010 366
+		f 3 -2605 2608 -2608
+		mu 0 3 1010 1012 366
+		f 3 2609 2610 -2607
+		mu 0 3 897 895 1012
+		f 3 -2610 -2186 -2178
+		mu 0 3 895 897 894
+		f 3 -2129 -2609 2611
+		mu 0 3 888 366 1012
+		f 3 -2611 2612 -2612
+		mu 0 3 1012 895 888
+		f 3 2613 -2606 2614
+		mu 0 3 900 897 1011
+		f 3 -2614 -2195 -2187
+		mu 0 3 897 900 372
+		f 3 2615 -2600 2616
+		mu 0 3 1013 1011 1009
+		f 3 2617 -2615 -2616
+		mu 0 3 1013 900 1011
+		f 3 2618 -2618 2619
+		mu 0 3 902 900 1013
+		f 3 -2619 -2204 -2196
+		mu 0 3 900 902 899
+		f 3 2620 -2594 2621
+		mu 0 3 373 1009 1007
+		f 3 -2621 2622 -2617
+		mu 0 3 1009 373 1013
+		f 3 2623 -2623 2624
+		mu 0 3 1014 1013 373
+		f 3 2625 -2620 -2624
+		mu 0 3 1014 902 1013
+		f 3 2626 -2626 2627
+		mu 0 3 904 902 1014
+		f 3 -2627 -2213 -2205
+		mu 0 3 902 904 345
+		f 3 2628 2629 2630
+		mu 0 3 1015 373 1016
+		f 3 -2629 2631 -2625
+		mu 0 3 373 1015 1014
+		f 3 2632 -2632 2633
+		mu 0 3 1017 1014 1015
+		f 3 2634 -2628 -2633
+		mu 0 3 1017 904 1014
+		f 3 2635 -2635 2636
+		mu 0 3 906 904 1017
+		f 3 -2636 -2222 -2214
+		mu 0 3 904 906 346
+		f 3 2637 2638 2639
+		mu 0 3 1018 1015 386
+		f 3 -2638 2640 -2634
+		mu 0 3 1015 1018 1017
+		f 3 2641 -2641 2642
+		mu 0 3 1019 1017 1018
+		f 3 -2642 2643 -2637
+		mu 0 3 1017 1019 906
+		f 3 2644 -2644 2645
+		mu 0 3 909 906 1019
+		f 3 -2645 -2231 -2223
+		mu 0 3 906 909 79
+		f 3 2646 2647 2648
+		mu 0 3 1020 1018 1021
+		f 3 -2647 2649 -2643
+		mu 0 3 1018 1020 1019
+		f 3 2650 -2650 2651
+		mu 0 3 1022 1019 1020
+		f 3 -2651 2652 -2646
+		mu 0 3 1019 1022 909
+		f 3 2653 2654 -2242
+		mu 0 3 908 1022 911
+		f 3 -2654 -2232 -2653
+		mu 0 3 1022 908 909
+		f 3 2655 2656 2657
+		mu 0 3 374 1020 1023
+		f 3 -2656 2658 -2652
+		mu 0 3 1020 374 1022
+		f 3 2659 -2655 -2659
+		mu 0 3 374 911 1022
+		f 3 -2660 2660 2661
+		mu 0 3 911 374 1024
+		f 3 -2251 2662 2663
+		mu 0 3 914 912 1024
+		f 3 -2663 -2239 -2662
+		mu 0 3 1024 912 911
+		f 3 2664 2665 2666
+		mu 0 3 1025 1026 1024
+		f 3 -2667 -2661 2667
+		mu 0 3 1025 1024 374
+		f 3 2668 -2664 -2666
+		mu 0 3 1026 914 1024
+		f 3 -2669 2669 2670
+		mu 0 3 914 1026 1027
+		f 3 -2260 2671 2672
+		mu 0 3 917 915 1027
+		f 3 -2672 -2248 -2671
+		mu 0 3 1027 915 914
+		f 3 2673 2674 2675
+		mu 0 3 1028 1029 1027
 		f 3 -2676 -2670 2676
-		mu 0 3 1001 1000 999
+		mu 0 3 1028 1027 1026
 		f 3 2677 -2673 -2675
-		mu 0 3 1002 870 1000
+		mu 0 3 1029 917 1027
 		f 3 -2678 2678 2679
-		mu 0 3 870 1002 1003
+		mu 0 3 917 1029 1030
 		f 3 -2269 2680 2681
-		mu 0 3 873 871 1003
+		mu 0 3 919 918 1030
 		f 3 -2681 -2257 -2680
-		mu 0 3 1003 871 870
+		mu 0 3 1030 918 917
 		f 3 2682 2683 2684
-		mu 0 3 1004 1005 1003
-		f 3 -2685 -2679 2685
-		mu 0 3 1004 1003 1002
-		f 3 2686 -2682 -2684
-		mu 0 3 1005 873 1003
-		f 3 -2687 2687 2688
-		mu 0 3 873 1005 1006
-		f 3 -2278 2689 2690
-		mu 0 3 876 874 1006
-		f 3 -2690 -2266 -2689
-		mu 0 3 1006 874 873
-		f 3 2691 2692 2693
-		mu 0 3 1007 1008 1006
-		f 3 -2694 -2688 2694
-		mu 0 3 1007 1006 1005
-		f 3 2695 -2691 -2693
-		mu 0 3 1008 876 1006
-		f 3 -2696 2696 2697
-		mu 0 3 876 1008 1009
-		f 3 -2287 2698 2699
-		mu 0 3 879 877 1009
-		f 3 -2699 -2275 -2698
-		mu 0 3 1009 877 876
-		f 3 2700 2701 2702
-		mu 0 3 1010 1011 1009
-		f 3 -2703 -2697 2703
-		mu 0 3 1010 1009 1008
-		f 3 2704 -2700 -2702
-		mu 0 3 1011 879 1009
-		f 3 -2705 2705 -2293
-		mu 0 3 879 1011 881
-		f 3 2706 2707 2708
-		mu 0 3 1012 1013 1011
-		f 3 -2709 -2701 2709
-		mu 0 3 1012 1011 1010
-		f 3 2710 -2706 -2708
-		mu 0 3 1013 881 1011
-		f 3 -2711 2711 -2299
-		mu 0 3 881 1013 883
-		f 3 2712 2713 2714
-		mu 0 3 1014 1015 1013
-		f 3 -2715 -2707 2715
-		mu 0 3 1014 1013 1012
-		f 3 2716 -2712 -2714
-		mu 0 3 1015 883 1013
-		f 3 -2717 2717 -2305
-		mu 0 3 883 1015 885
-		f 3 2718 2719 2720
-		mu 0 3 1016 1017 1015
-		f 3 -2721 -2713 2721
-		mu 0 3 1016 1015 1014
-		f 3 2722 -2718 -2720
-		mu 0 3 1017 885 1015
-		f 3 -2723 2723 -2311
-		mu 0 3 885 1017 887
-		f 3 2724 2725 2726
-		mu 0 3 1018 1019 1017
-		f 3 -2727 -2719 2727
-		mu 0 3 1018 1017 1016
-		f 3 2728 -2724 -2726
-		mu 0 3 1019 887 1017
-		f 3 -2729 2729 -2317
-		mu 0 3 887 1019 889
-		f 3 2730 2731 2732
-		mu 0 3 1020 1021 1019
-		f 3 -2733 -2725 2733
-		mu 0 3 1020 1019 1018
-		f 3 2734 -2730 -2732
-		mu 0 3 1021 889 1019
-		f 3 -2735 2735 -2323
-		mu 0 3 889 1021 891
-		f 3 2736 2737 2738
-		mu 0 3 1022 1023 1021
-		f 3 -2739 -2731 2739
-		mu 0 3 1022 1021 1020
-		f 3 2740 -2736 -2738
-		mu 0 3 1023 891 1021
-		f 3 -2741 2741 -2329
-		mu 0 3 891 1023 893
-		f 3 2742 2743 2744
-		mu 0 3 1024 899 1023
-		f 3 -2745 -2737 2745
-		mu 0 3 1024 1023 1022
-		f 3 2746 -2742 -2744
-		mu 0 3 899 893 1023
-		f 3 -2747 -2344 -2335
-		mu 0 3 893 899 895
-		f 3 2747 2748 2749
-		mu 0 3 1025 1022 1026
-		f 3 -2748 2750 -2746
-		mu 0 3 1022 1025 1024
-		f 3 2751 2752 2753
-		mu 0 3 1027 1028 1024
-		f 3 -2754 -2751 2754
-		mu 0 3 1027 1024 1025
-		f 3 2755 -2743 -2753
-		mu 0 3 1028 899 1024
-		f 3 -2756 2756 -2345
-		mu 0 3 899 1028 898
-		f 3 2757 2758 2759
-		mu 0 3 1029 1030 1028
-		f 3 -2760 -2752 2760
-		mu 0 3 1029 1028 1027
-		f 3 2761 -2757 -2759
-		mu 0 3 1030 898 1028
-		f 3 -2762 2762 -2350
-		mu 0 3 898 1030 900
-		f 3 2763 2764 2765
 		mu 0 3 1031 1032 1030
-		f 3 -2766 -2758 2766
+		f 3 -2685 -2679 2685
 		mu 0 3 1031 1030 1029
-		f 3 2767 -2763 -2765
-		mu 0 3 1032 900 1030
-		f 3 -2768 2768 -2356
-		mu 0 3 900 1032 902
-		f 3 2769 2770 2771
-		mu 0 3 1033 1034 1032
-		f 3 -2772 -2764 2772
-		mu 0 3 1033 1032 1031
-		f 3 2773 -2769 -2771
-		mu 0 3 1034 902 1032
-		f 3 -2774 2774 -2362
-		mu 0 3 902 1034 904
-		f 3 2775 2776 2777
-		mu 0 3 1035 1036 1034
-		f 3 -2778 -2770 2778
-		mu 0 3 1035 1034 1033
-		f 3 2779 -2775 -2777
-		mu 0 3 1036 904 1034
-		f 3 -2780 2780 -2368
-		mu 0 3 904 1036 906
-		f 3 -2400 2781 2782
-		mu 0 3 916 914 1036
-		f 3 -2783 -2776 2783
-		mu 0 3 916 1036 1035
-		f 3 2784 -2781 -2782
-		mu 0 3 914 906 1036
-		f 3 -2785 -2394 -2374
-		mu 0 3 906 914 908
-		f 3 2785 2786 2787
-		mu 0 3 1037 1033 1038
-		f 3 -2786 2788 -2779
-		mu 0 3 1033 1037 1035
-		f 3 -2406 -2784 2789
-		mu 0 3 918 916 1035
-		f 3 -2790 -2789 2790
-		mu 0 3 918 1035 1037
-		f 3 2791 2792 2793
-		mu 0 3 1039 1038 1040
-		f 3 -2792 2794 -2788
-		mu 0 3 1038 1039 1037
-		f 3 -2412 -2791 2795
-		mu 0 3 920 918 1037
-		f 3 -2796 -2795 2796
-		mu 0 3 920 1037 1039
-		f 3 2797 2798 2799
-		mu 0 3 1041 1040 1042
-		f 3 -2798 2800 -2794
+		f 3 2686 -2682 -2684
+		mu 0 3 1032 919 1030
+		f 3 -2687 2687 2688
+		mu 0 3 919 1032 1033
+		f 3 -2278 2689 2690
+		mu 0 3 922 920 1033
+		f 3 -2690 -2266 -2689
+		mu 0 3 1033 920 919
+		f 3 2691 2692 2693
+		mu 0 3 1034 1035 1033
+		f 3 -2694 -2688 2694
+		mu 0 3 1034 1033 1032
+		f 3 2695 -2691 -2693
+		mu 0 3 1035 922 1033
+		f 3 -2696 2696 2697
+		mu 0 3 922 1035 1036
+		f 3 -2287 2698 2699
+		mu 0 3 925 923 1036
+		f 3 -2699 -2275 -2698
+		mu 0 3 1036 923 922
+		f 3 2700 2701 2702
+		mu 0 3 1037 1038 1036
+		f 3 -2703 -2697 2703
+		mu 0 3 1037 1036 1035
+		f 3 2704 -2700 -2702
+		mu 0 3 1038 925 1036
+		f 3 -2705 2705 -2293
+		mu 0 3 925 1038 375
+		f 3 2706 2707 2708
+		mu 0 3 388 1039 1038
+		f 3 -2709 -2701 2709
+		mu 0 3 388 1038 1037
+		f 3 2710 -2706 -2708
+		mu 0 3 1039 375 1038
+		f 3 -2711 2711 -2299
+		mu 0 3 375 1039 928
+		f 3 2712 2713 2714
 		mu 0 3 1040 1041 1039
-		f 3 -2418 -2797 2801
-		mu 0 3 922 920 1039
-		f 3 -2802 -2801 2802
-		mu 0 3 922 1039 1041
-		f 3 2803 2804 2805
-		mu 0 3 1043 1042 1044
-		f 3 -2804 2806 -2800
-		mu 0 3 1042 1043 1041
-		f 3 -2424 -2803 2807
-		mu 0 3 924 922 1041
-		f 3 -2808 -2807 2808
-		mu 0 3 924 1041 1043
-		f 3 2809 2810 2811
-		mu 0 3 1045 1044 1046
-		f 3 -2810 2812 -2806
-		mu 0 3 1044 1045 1043
-		f 3 -2430 -2809 2813
-		mu 0 3 926 924 1043
-		f 3 -2814 -2813 2814
-		mu 0 3 926 1043 1045
-		f 3 2815 2816 2817
-		mu 0 3 1047 1046 1048
-		f 3 -2816 2818 -2812
-		mu 0 3 1046 1047 1045
-		f 3 -2436 -2815 2819
-		mu 0 3 928 926 1045
-		f 3 -2820 -2819 2820
-		mu 0 3 928 1045 1047
-		f 3 2821 2822 -2463
-		mu 0 3 933 1048 935
-		f 3 -2822 2823 -2818
-		mu 0 3 1048 933 1047
-		f 3 -2442 -2821 2824
-		mu 0 3 930 928 1047
-		f 3 -2825 -2824 -2457
-		mu 0 3 930 1047 933
-		f 3 2825 2826 -2817
-		mu 0 3 1046 1049 1048
-		f 3 -2827 2827 2828
-		mu 0 3 1048 1049 1050
-		f 3 2829 2830 -2469
-		mu 0 3 935 1050 937
-		f 3 -2830 -2823 -2829
-		mu 0 3 1050 935 1048
-		f 3 2831 2832 -2828
-		mu 0 3 1049 1051 1050
-		f 3 -2833 2833 2834
-		mu 0 3 1050 1051 1052
-		f 3 2835 2836 -2475
-		mu 0 3 937 1052 939
-		f 3 -2836 -2831 -2835
-		mu 0 3 1052 937 1050
-		f 3 2837 2838 -2834
-		mu 0 3 1051 1053 1052
-		f 3 -2839 2839 2840
-		mu 0 3 1052 1053 1054
-		f 3 2841 2842 -2481
-		mu 0 3 939 1054 941
-		f 3 -2842 -2837 -2841
-		mu 0 3 1054 939 1052
-		f 3 2843 2844 -2840
-		mu 0 3 1053 1055 1054
-		f 3 -2845 2845 2846
-		mu 0 3 1054 1055 1056
-		f 3 2847 2848 -2487
-		mu 0 3 941 1056 943
-		f 3 -2848 -2843 -2847
-		mu 0 3 1056 941 1054
-		f 3 2849 2850 -2846
-		mu 0 3 1055 1057 1056
-		f 3 -2851 2851 2852
-		mu 0 3 1056 1057 1058
-		f 3 -2849 2853 -2495
-		mu 0 3 943 1056 946
-		f 3 -2853 2854 -2854
-		mu 0 3 1056 1058 946
-		f 3 2855 2856 -2852
-		mu 0 3 1057 1059 1058
-		f 3 -2856 2857 2858
-		mu 0 3 1059 1057 1060
-		f 3 -2855 2859 -2501
-		mu 0 3 946 1058 948
-		f 3 -2857 2860 -2860
-		mu 0 3 1058 1059 948
-		f 3 2861 2862 -2859
-		mu 0 3 1060 1061 1059
-		f 3 -2862 2863 2864
+		f 3 -2715 -2707 2715
+		mu 0 3 1040 1039 388
+		f 3 2716 -2712 -2714
+		mu 0 3 1041 928 1039
+		f 3 -2717 2717 -2305
+		mu 0 3 928 1041 930
+		f 3 2718 2719 2720
+		mu 0 3 390 1042 1041
+		f 3 -2721 -2713 2721
+		mu 0 3 390 1041 1040
+		f 3 2722 -2718 -2720
+		mu 0 3 1042 930 1041
+		f 3 -2723 2723 -2311
+		mu 0 3 930 1042 932
+		f 3 2724 2725 2726
+		mu 0 3 1043 376 1042
+		f 3 -2727 -2719 2727
+		mu 0 3 1043 1042 390
+		f 3 2728 -2724 -2726
+		mu 0 3 376 932 1042
+		f 3 -2729 2729 -2317
+		mu 0 3 932 376 934
+		f 3 2730 2731 2732
+		mu 0 3 1044 1045 376
+		f 3 -2733 -2725 2733
+		mu 0 3 1044 376 1043
+		f 3 2734 -2730 -2732
+		mu 0 3 1045 934 376
+		f 3 -2735 2735 -2323
+		mu 0 3 934 1045 936
+		f 3 2736 2737 2738
+		mu 0 3 391 1046 1045
+		f 3 -2739 -2731 2739
+		mu 0 3 391 1045 1044
+		f 3 2740 -2736 -2738
+		mu 0 3 1046 936 1045
+		f 3 -2741 2741 -2329
+		mu 0 3 936 1046 938
+		f 3 2742 2743 2744
+		mu 0 3 1047 944 1046
+		f 3 -2745 -2737 2745
+		mu 0 3 1047 1046 391
+		f 3 2746 -2742 -2744
+		mu 0 3 944 938 1046
+		f 3 -2747 -2344 -2335
+		mu 0 3 938 944 940
+		f 3 2747 2748 2749
+		mu 0 3 1048 391 1049
+		f 3 -2748 2750 -2746
+		mu 0 3 391 1048 1047
+		f 3 2751 2752 2753
+		mu 0 3 1050 1051 1047
+		f 3 -2754 -2751 2754
+		mu 0 3 1050 1047 1048
+		f 3 2755 -2743 -2753
+		mu 0 3 1051 944 1047
+		f 3 -2756 2756 -2345
+		mu 0 3 944 1051 943
+		f 3 2757 2758 2759
+		mu 0 3 1052 1053 1051
+		f 3 -2760 -2752 2760
+		mu 0 3 1052 1051 1050
+		f 3 2761 -2757 -2759
+		mu 0 3 1053 943 1051
+		f 3 -2762 2762 -2350
+		mu 0 3 943 1053 945
+		f 3 2763 2764 2765
+		mu 0 3 1054 1055 1053
+		f 3 -2766 -2758 2766
+		mu 0 3 1054 1053 1052
+		f 3 2767 -2763 -2765
+		mu 0 3 1055 945 1053
+		f 3 -2768 2768 -2356
+		mu 0 3 945 1055 947
+		f 3 2769 2770 2771
+		mu 0 3 1056 1057 1055
+		f 3 -2772 -2764 2772
+		mu 0 3 1056 1055 1054
+		f 3 2773 -2769 -2771
+		mu 0 3 1057 947 1055
+		f 3 -2774 2774 -2362
+		mu 0 3 947 1057 949
+		f 3 2775 2776 2777
+		mu 0 3 1058 378 1057
+		f 3 -2778 -2770 2778
+		mu 0 3 1058 1057 1056
+		f 3 2779 -2775 -2777
+		mu 0 3 378 949 1057
+		f 3 -2780 2780 -2368
+		mu 0 3 949 378 950
+		f 3 -2400 2781 2782
+		mu 0 3 959 957 378
+		f 3 -2783 -2776 2783
+		mu 0 3 959 378 1058
+		f 3 2784 -2781 -2782
+		mu 0 3 957 950 378
+		f 3 -2785 -2394 -2374
+		mu 0 3 950 957 952
+		f 3 2785 2786 2787
+		mu 0 3 1059 1056 1060
+		f 3 -2786 2788 -2779
+		mu 0 3 1056 1059 1058
+		f 3 -2406 -2784 2789
+		mu 0 3 354 959 1058
+		f 3 -2790 -2789 2790
+		mu 0 3 354 1058 1059
+		f 3 2791 2792 2793
 		mu 0 3 1061 1060 1062
-		f 3 -2861 2865 -2507
-		mu 0 3 948 1059 950
-		f 3 -2863 2866 -2866
-		mu 0 3 1059 1061 950
-		f 3 2867 2868 -2865
-		mu 0 3 1062 1063 1061
-		f 3 -2868 2869 2870
+		f 3 -2792 2794 -2788
+		mu 0 3 1060 1061 1059
+		f 3 -2412 -2791 2795
+		mu 0 3 962 354 1059
+		f 3 -2796 -2795 2796
+		mu 0 3 962 1059 1061
+		f 3 2797 2798 2799
 		mu 0 3 1063 1062 1064
+		f 3 -2798 2800 -2794
+		mu 0 3 1062 1063 1061
+		f 3 -2418 -2797 2801
+		mu 0 3 964 962 1061
+		f 3 -2802 -2801 2802
+		mu 0 3 964 1061 1063
+		f 3 2803 2804 2805
+		mu 0 3 393 1064 1065
+		f 3 -2804 2806 -2800
+		mu 0 3 1064 393 1063
+		f 3 -2424 -2803 2807
+		mu 0 3 379 964 1063
+		f 3 -2808 -2807 2808
+		mu 0 3 379 1063 393
+		f 3 2809 2810 2811
+		mu 0 3 1066 1065 1067
+		f 3 -2810 2812 -2806
+		mu 0 3 1065 1066 393
+		f 3 -2430 -2809 2813
+		mu 0 3 966 379 393
+		f 3 -2814 -2813 2814
+		mu 0 3 966 393 1066
+		f 3 2815 2816 2817
+		mu 0 3 1068 1067 1069
+		f 3 -2816 2818 -2812
+		mu 0 3 1067 1068 1066
+		f 3 -2436 -2815 2819
+		mu 0 3 968 966 1066
+		f 3 -2820 -2819 2820
+		mu 0 3 968 1066 1068
+		f 3 2821 2822 -2463
+		mu 0 3 971 1069 973
+		f 3 -2822 2823 -2818
+		mu 0 3 1069 971 1068
+		f 3 -2442 -2821 2824
+		mu 0 3 380 968 1068
+		f 3 -2825 -2824 -2457
+		mu 0 3 380 1068 971
+		f 3 2825 2826 -2817
+		mu 0 3 1067 1070 1069
+		f 3 -2827 2827 2828
+		mu 0 3 1069 1070 1071
+		f 3 2829 2830 -2469
+		mu 0 3 973 1071 975
+		f 3 -2830 -2823 -2829
+		mu 0 3 1071 973 1069
+		f 3 2831 2832 -2828
+		mu 0 3 1070 1072 1071
+		f 3 -2833 2833 2834
+		mu 0 3 1071 1072 1073
+		f 3 2835 2836 -2475
+		mu 0 3 975 1073 977
+		f 3 -2836 -2831 -2835
+		mu 0 3 1073 975 1071
+		f 3 2837 2838 -2834
+		mu 0 3 1072 394 1073
+		f 3 -2839 2839 2840
+		mu 0 3 1073 394 1074
+		f 3 2841 2842 -2481
+		mu 0 3 977 1074 382
+		f 3 -2842 -2837 -2841
+		mu 0 3 1074 977 1073
+		f 3 2843 2844 -2840
+		mu 0 3 394 1075 1074
+		f 3 -2845 2845 2846
+		mu 0 3 1074 1075 395
+		f 3 2847 2848 -2489
+		mu 0 3 382 395 980
+		f 3 -2848 -2843 -2847
+		mu 0 3 395 382 1074
+		f 3 2849 2850 -2846
+		mu 0 3 1075 1076 395
+		f 3 -2850 2851 2852
+		mu 0 3 1076 1075 396
+		f 3 -2849 2853 -2495
+		mu 0 3 980 395 981
+		f 3 -2851 2854 -2854
+		mu 0 3 395 1076 981
+		f 3 2855 2856 -2853
+		mu 0 3 396 1077 1076
+		f 3 -2856 2857 2858
+		mu 0 3 1077 396 1078
+		f 3 -2855 2859 -2501
+		mu 0 3 981 1076 983
+		f 3 -2857 2860 -2860
+		mu 0 3 1076 1077 983
+		f 3 2861 2862 -2859
+		mu 0 3 1078 1079 1077
+		f 3 -2862 2863 2864
+		mu 0 3 1079 1078 1080
+		f 3 -2861 2865 -2507
+		mu 0 3 983 1077 985
+		f 3 -2863 2866 -2866
+		mu 0 3 1077 1079 985
+		f 3 2867 2868 -2865
+		mu 0 3 1080 1081 1079
+		f 3 -2868 2869 2870
+		mu 0 3 1081 1080 1082
 		f 3 -2867 2871 -2513
-		mu 0 3 950 1061 952
+		mu 0 3 985 1079 987
 		f 3 -2869 2872 -2872
-		mu 0 3 1061 1063 952
+		mu 0 3 1079 1081 987
 		f 3 2873 2874 -2871
-		mu 0 3 1064 1065 1063
+		mu 0 3 1082 397 1081
 		f 3 -2874 2875 2876
-		mu 0 3 1065 1064 1066
+		mu 0 3 397 1082 1083
 		f 3 -2873 2877 -2519
-		mu 0 3 952 1063 954
+		mu 0 3 987 1081 988
 		f 3 -2875 2878 -2878
-		mu 0 3 1063 1065 954
+		mu 0 3 1081 397 988
 		f 3 2879 2880 -2877
-		mu 0 3 1066 1067 1065
+		mu 0 3 1083 1084 397
 		f 3 -2880 2881 2882
-		mu 0 3 1067 1066 1068
+		mu 0 3 1084 1083 1085
 		f 3 -2879 2883 -2525
-		mu 0 3 954 1065 956
+		mu 0 3 988 397 990
 		f 3 -2881 2884 -2884
-		mu 0 3 1065 1067 956
+		mu 0 3 397 1084 990
 		f 3 2885 2886 -2883
-		mu 0 3 1068 1069 1067
+		mu 0 3 1085 1086 1084
 		f 3 -2886 2887 2888
-		mu 0 3 1069 1068 1070
+		mu 0 3 1086 1085 1087
 		f 3 -2885 2889 -2531
-		mu 0 3 956 1067 958
+		mu 0 3 990 1084 991
 		f 3 -2887 2890 -2890
-		mu 0 3 1067 1069 958
+		mu 0 3 1084 1086 991
 		f 3 2891 2892 -2889
-		mu 0 3 1070 1071 1069
+		mu 0 3 1087 1088 1086
 		f 3 -2892 2893 2894
-		mu 0 3 1071 1070 1072
+		mu 0 3 1088 1087 1089
 		f 3 -2891 2895 2896
-		mu 0 3 958 1069 1073
+		mu 0 3 991 1086 1090
 		f 3 -2893 2897 -2896
-		mu 0 3 1069 1071 1073
+		mu 0 3 1086 1088 1090
 		f 3 2898 2899 -2898
-		mu 0 3 1071 1074 1073
-		f 3 -2899 2900 2901
-		mu 0 3 1074 1071 1075
-		f 3 2902 2903 -2546
-		mu 0 3 961 1073 963
-		f 3 -2900 2904 -2904
-		mu 0 3 1073 1074 963
-		f 3 2905 -2538 -2532
-		mu 0 3 958 961 957
-		f 3 -2906 -2897 -2903
-		mu 0 3 961 958 1073
-		f 3 2906 2907 -2902
-		mu 0 3 1075 1076 1074
-		f 3 -2907 2908 2909
-		mu 0 3 1076 1075 1077
-		f 3 -2905 2910 -2552
-		mu 0 3 963 1074 965
-		f 3 -2908 2911 -2911
-		mu 0 3 1074 1076 965
-		f 3 2912 2913 -2910
-		mu 0 3 1077 1078 1076
-		f 3 -2913 2914 2915
-		mu 0 3 1078 1077 1079
-		f 3 -2912 2916 -2558
-		mu 0 3 965 1076 967
-		f 3 -2914 2917 -2917
-		mu 0 3 1076 1078 967
-		f 3 2918 2919 -2916
-		mu 0 3 1079 1080 1078
-		f 3 -2919 2920 2921
-		mu 0 3 1080 1079 1081
-		f 3 2922 2923 -2920
-		mu 0 3 1080 969 1078
-		f 3 -2918 -2924 -2564
-		mu 0 3 967 1078 969
-		f 3 2924 2925 -2922
-		mu 0 3 1081 1082 1080
-		f 3 -2925 2926 2927
-		mu 0 3 1082 1081 1083
-		f 3 -2923 2928 -2570
-		mu 0 3 969 1080 971
-		f 3 -2926 2929 -2929
-		mu 0 3 1080 1082 971
-		f 3 2930 2931 -2928
-		mu 0 3 1083 1084 1082
-		f 3 -2931 2932 2933
-		mu 0 3 1084 1083 990
-		f 3 -2930 2934 -2576
-		mu 0 3 971 1082 973
-		f 3 -2932 2935 -2935
-		mu 0 3 1082 1084 973
-		f 3 2936 2937 -2934
-		mu 0 3 990 987 1084
-		f 3 -2937 -2639 -2631
-		mu 0 3 987 990 986
-		f 3 -2936 2938 -2582
-		mu 0 3 973 1084 975
-		f 3 -2938 2939 -2939
-		mu 0 3 1084 987 975
-		f 3 2940 -2933 2941
-		mu 0 3 993 990 1083
-		f 3 -2941 -2648 -2640
-		mu 0 3 990 993 989
-		f 3 2942 -2927 2943
-		mu 0 3 1085 1083 1081
-		f 3 -2943 2944 -2942
-		mu 0 3 1083 1085 993
-		f 3 2945 -2945 2946
-		mu 0 3 996 993 1085
-		f 3 -2946 -2657 -2649
-		mu 0 3 993 996 992
-		f 3 2947 -2921 2948
-		mu 0 3 1086 1081 1079
-		f 3 -2948 2949 -2944
-		mu 0 3 1081 1086 1085
-		f 3 2950 -2950 2951
-		mu 0 3 1087 1085 1086
-		f 3 -2951 2952 -2947
-		mu 0 3 1085 1087 996
-		f 3 2953 -2953 2954
-		mu 0 3 998 996 1087
-		f 3 -2954 -2668 -2658
-		mu 0 3 996 998 995
-		f 3 2955 2956 2957
-		mu 0 3 1088 1086 1089
-		f 3 -2956 2958 -2952
-		mu 0 3 1086 1088 1087
-		f 3 2959 -2959 2960
-		mu 0 3 1090 1087 1088
-		f 3 -2960 2961 -2955
-		mu 0 3 1087 1090 998
-		f 3 2962 2963 -2677
-		mu 0 3 999 1090 1001
-		f 3 -2963 -2665 -2962
-		mu 0 3 1090 999 998
-		f 3 2964 2965 2966
-		mu 0 3 1091 1088 1092
-		f 3 -2965 2967 -2961
 		mu 0 3 1088 1091 1090
-		f 3 2968 -2968 2969
-		mu 0 3 1093 1090 1091
-		f 3 -2969 2970 -2964
-		mu 0 3 1090 1093 1001
-		f 3 -2686 2971 2972
-		mu 0 3 1004 1002 1093
-		f 3 -2972 -2674 -2971
-		mu 0 3 1093 1002 1001
-		f 3 2973 2974 2975
-		mu 0 3 1094 1091 1095
-		f 3 -2974 2976 -2970
-		mu 0 3 1091 1094 1093
-		f 3 2977 -2973 -2977
-		mu 0 3 1094 1004 1093
-		f 3 -2978 2978 2979
-		mu 0 3 1004 1094 1096
-		f 3 -2695 2980 2981
-		mu 0 3 1007 1005 1096
-		f 3 -2981 -2683 -2980
-		mu 0 3 1096 1005 1004
-		f 3 2982 2983 2984
-		mu 0 3 1097 1098 1096
-		f 3 -2985 -2979 2985
-		mu 0 3 1097 1096 1094
-		f 3 2986 -2982 -2984
-		mu 0 3 1098 1007 1096
-		f 3 -2987 2987 2988
-		mu 0 3 1007 1098 1099
-		f 3 -2704 2989 2990
-		mu 0 3 1010 1008 1099
-		f 3 -2990 -2692 -2989
-		mu 0 3 1099 1008 1007
-		f 3 2991 2992 2993
+		f 3 -2899 2900 2901
+		mu 0 3 1091 1088 1092
+		f 3 2902 2903 -2546
+		mu 0 3 994 1090 996
+		f 3 -2900 2904 -2904
+		mu 0 3 1090 1091 996
+		f 3 2905 -2538 -2532
+		mu 0 3 991 994 362
+		f 3 -2906 -2897 -2903
+		mu 0 3 994 991 1090
+		f 3 2906 2907 -2902
+		mu 0 3 1092 1093 1091
+		f 3 -2907 2908 2909
+		mu 0 3 1093 1092 1094
+		f 3 -2905 2910 -2552
+		mu 0 3 996 1091 998
+		f 3 -2908 2911 -2911
+		mu 0 3 1091 1093 998
+		f 3 2912 2913 -2910
+		mu 0 3 1094 1095 1093
+		f 3 -2913 2914 2915
+		mu 0 3 1095 1094 1096
+		f 3 -2912 2916 -2558
+		mu 0 3 998 1093 999
+		f 3 -2914 2917 -2917
+		mu 0 3 1093 1095 999
+		f 3 2918 2919 -2916
+		mu 0 3 1096 1097 1095
+		f 3 -2919 2920 2921
+		mu 0 3 1097 1096 1098
+		f 3 -2918 2922 -2564
+		mu 0 3 999 1095 1001
+		f 3 -2920 2923 -2923
+		mu 0 3 1095 1097 1001
+		f 3 2924 2925 -2922
+		mu 0 3 1098 1099 1097
+		f 3 -2925 2926 2927
+		mu 0 3 1099 1098 1100
+		f 3 -2924 2928 -2570
+		mu 0 3 1001 1097 1003
+		f 3 -2926 2929 -2929
+		mu 0 3 1097 1099 1003
+		f 3 2930 2931 -2928
 		mu 0 3 1100 1101 1099
-		f 3 -2994 -2988 2994
-		mu 0 3 1100 1099 1098
-		f 3 2995 -2991 -2993
-		mu 0 3 1101 1010 1099
-		f 3 -2996 2996 -2710
-		mu 0 3 1010 1101 1012
-		f 3 2997 2998 2999
-		mu 0 3 1102 1103 1101
-		f 3 -3000 -2992 3000
-		mu 0 3 1102 1101 1100
-		f 3 3001 -2997 -2999
-		mu 0 3 1103 1012 1101
-		f 3 -3002 3002 -2716
-		mu 0 3 1012 1103 1014
-		f 3 3003 3004 3005
-		mu 0 3 1104 1105 1103
-		f 3 -3006 -2998 3006
-		mu 0 3 1104 1103 1102
-		f 3 3007 -3003 -3005
-		mu 0 3 1105 1014 1103
-		f 3 -3008 3008 -2722
-		mu 0 3 1014 1105 1016
-		f 3 3009 3010 3011
-		mu 0 3 1106 1107 1105
-		f 3 -3012 -3004 3012
-		mu 0 3 1106 1105 1104
-		f 3 3013 -3009 -3011
-		mu 0 3 1107 1016 1105
-		f 3 -3014 3014 -2728
-		mu 0 3 1016 1107 1018
-		f 3 3015 3016 3017
-		mu 0 3 1108 1109 1107
-		f 3 -3018 -3010 3018
-		mu 0 3 1108 1107 1106
-		f 3 3019 -3015 -3017
-		mu 0 3 1109 1018 1107
-		f 3 -3020 3020 -2734
-		mu 0 3 1018 1109 1020
-		f 3 3021 3022 3023
-		mu 0 3 1110 1026 1109
-		f 3 -3024 -3016 3024
-		mu 0 3 1110 1109 1108
-		f 3 3025 -3021 -3023
-		mu 0 3 1026 1020 1109
-		f 3 -3026 -2749 -2740
-		mu 0 3 1020 1026 1022
-		f 3 3026 3027 3028
-		mu 0 3 1111 1108 1112
-		f 3 -3027 3029 -3025
-		mu 0 3 1108 1111 1110
-		f 3 3030 3031 3032
-		mu 0 3 1113 1114 1110
-		f 3 -3033 -3030 3033
-		mu 0 3 1113 1110 1111
-		f 3 3034 -3022 -3032
-		mu 0 3 1114 1026 1110
-		f 3 -3035 3035 -2750
-		mu 0 3 1026 1114 1025
-		f 3 3036 3037 3038
+		f 3 -2931 2932 2933
+		mu 0 3 1101 1100 386
+		f 3 -2576 -2930 2934
+		mu 0 3 363 1003 1099
+		f 3 -2932 2935 -2935
+		mu 0 3 1099 1101 363
+		f 3 2936 2937 -2934
+		mu 0 3 386 1016 1101
+		f 3 -2937 -2639 -2631
+		mu 0 3 1016 386 1015
+		f 3 -2582 -2936 2938
+		mu 0 3 1006 363 1101
+		f 3 -2938 2939 -2939
+		mu 0 3 1101 1016 1006
+		f 3 2940 -2933 2941
+		mu 0 3 1021 386 1100
+		f 3 -2941 -2648 -2640
+		mu 0 3 386 1021 1018
+		f 3 2942 -2927 2943
+		mu 0 3 1102 1100 1098
+		f 3 -2943 2944 -2942
+		mu 0 3 1100 1102 1021
+		f 3 2945 -2945 2946
+		mu 0 3 1023 1021 1102
+		f 3 -2946 -2657 -2649
+		mu 0 3 1021 1023 1020
+		f 3 2947 -2921 2948
+		mu 0 3 387 1098 1096
+		f 3 -2948 2949 -2944
+		mu 0 3 1098 387 1102
+		f 3 2950 -2950 2951
+		mu 0 3 1103 1102 387
+		f 3 -2951 2952 -2947
+		mu 0 3 1102 1103 1023
+		f 3 2953 -2953 2954
+		mu 0 3 1025 1023 1103
+		f 3 -2954 -2668 -2658
+		mu 0 3 1023 1025 374
+		f 3 2955 2956 2957
+		mu 0 3 1104 387 1105
+		f 3 -2956 2958 -2952
+		mu 0 3 387 1104 1103
+		f 3 2959 -2959 2960
+		mu 0 3 1106 1103 1104
+		f 3 -2960 2961 -2955
+		mu 0 3 1103 1106 1025
+		f 3 2962 2963 -2677
+		mu 0 3 1026 1106 1028
+		f 3 -2963 -2665 -2962
+		mu 0 3 1106 1026 1025
+		f 3 2964 2965 2966
+		mu 0 3 1107 1104 1108
+		f 3 -2965 2967 -2961
+		mu 0 3 1104 1107 1106
+		f 3 2968 -2968 2969
+		mu 0 3 1109 1106 1107
+		f 3 -2969 2970 -2964
+		mu 0 3 1106 1109 1028
+		f 3 -2686 2971 2972
+		mu 0 3 1031 1029 1109
+		f 3 -2972 -2674 -2971
+		mu 0 3 1109 1029 1028
+		f 3 2973 2974 2975
+		mu 0 3 1110 1107 1111
+		f 3 -2974 2976 -2970
+		mu 0 3 1107 1110 1109
+		f 3 2977 -2973 -2977
+		mu 0 3 1110 1031 1109
+		f 3 -2978 2978 2979
+		mu 0 3 1031 1110 1112
+		f 3 -2695 2980 2981
+		mu 0 3 1034 1032 1112
+		f 3 -2981 -2683 -2980
+		mu 0 3 1112 1032 1031
+		f 3 2982 2983 2984
+		mu 0 3 389 1113 1112
+		f 3 -2985 -2979 2985
+		mu 0 3 389 1112 1110
+		f 3 2986 -2982 -2984
+		mu 0 3 1113 1034 1112
+		f 3 -2987 2987 2988
+		mu 0 3 1034 1113 1114
+		f 3 -2704 2989 2990
+		mu 0 3 1037 1035 1114
+		f 3 -2990 -2692 -2989
+		mu 0 3 1114 1035 1034
+		f 3 2991 2992 2993
 		mu 0 3 1115 1116 1114
-		f 3 -3039 -3031 3039
+		f 3 -2994 -2988 2994
 		mu 0 3 1115 1114 1113
-		f 3 3040 -3036 -3038
-		mu 0 3 1116 1025 1114
-		f 3 -3041 3041 -2755
-		mu 0 3 1025 1116 1027
-		f 3 3042 3043 3044
-		mu 0 3 1117 1118 1116
-		f 3 -3045 -3037 3045
-		mu 0 3 1117 1116 1115
-		f 3 3046 -3042 -3044
-		mu 0 3 1118 1027 1116
-		f 3 -3047 3047 -2761
-		mu 0 3 1027 1118 1029
-		f 3 3048 3049 3050
-		mu 0 3 1119 1120 1118
-		f 3 -3051 -3043 3051
-		mu 0 3 1119 1118 1117
-		f 3 3052 -3048 -3050
-		mu 0 3 1120 1029 1118
-		f 3 -3053 3053 -2767
-		mu 0 3 1029 1120 1031
-		f 3 -2793 3054 3055
-		mu 0 3 1040 1038 1120
-		f 3 -3056 -3049 3056
-		mu 0 3 1040 1120 1119
-		f 3 3057 -3054 -3055
-		mu 0 3 1038 1031 1120
-		f 3 -3058 -2787 -2773
-		mu 0 3 1031 1038 1033
-		f 3 3058 3059 3060
-		mu 0 3 1121 1117 1122
-		f 3 -3059 3061 -3052
-		mu 0 3 1117 1121 1119
-		f 3 -2799 -3057 3062
-		mu 0 3 1042 1040 1119
-		f 3 -3063 -3062 3063
-		mu 0 3 1042 1119 1121
-		f 3 3064 3065 3066
-		mu 0 3 1123 1122 1124
-		f 3 -3065 3067 -3061
+		f 3 2995 -2991 -2993
+		mu 0 3 1116 1037 1114
+		f 3 -2996 2996 -2710
+		mu 0 3 1037 1116 388
+		f 3 2997 2998 2999
+		mu 0 3 399 1117 1116
+		f 3 -3000 -2992 3000
+		mu 0 3 399 1116 1115
+		f 3 3001 -2997 -2999
+		mu 0 3 1117 388 1116
+		f 3 -3002 3002 -2716
+		mu 0 3 388 1117 1040
+		f 3 3003 3004 3005
+		mu 0 3 1118 1119 1117
+		f 3 -3006 -2998 3006
+		mu 0 3 1118 1117 399
+		f 3 3007 -3003 -3005
+		mu 0 3 1119 1040 1117
+		f 3 -3008 3008 -2722
+		mu 0 3 1040 1119 390
+		f 3 3009 3010 3011
+		mu 0 3 1120 1121 1119
+		f 3 -3012 -3004 3012
+		mu 0 3 1120 1119 1118
+		f 3 3013 -3009 -3011
+		mu 0 3 1121 390 1119
+		f 3 -3014 3014 -2728
+		mu 0 3 390 1121 1043
+		f 3 3015 3016 3017
 		mu 0 3 1122 1123 1121
-		f 3 -2805 -3064 3068
-		mu 0 3 1044 1042 1121
-		f 3 -3069 -3068 3069
-		mu 0 3 1044 1121 1123
-		f 3 3070 3071 -2832
-		mu 0 3 1049 1124 1051
-		f 3 -3071 3072 -3067
+		f 3 -3018 -3010 3018
+		mu 0 3 1122 1121 1120
+		f 3 3019 -3015 -3017
+		mu 0 3 1123 1043 1121
+		f 3 -3020 3020 -2734
+		mu 0 3 1043 1123 1044
+		f 3 3021 3022 3023
 		mu 0 3 1124 1049 1123
-		f 3 -2811 -3070 3073
-		mu 0 3 1046 1044 1123
-		f 3 -3074 -3073 -2826
-		mu 0 3 1046 1123 1049
-		f 3 3074 3075 -3066
+		f 3 -3024 -3016 3024
+		mu 0 3 1124 1123 1122
+		f 3 3025 -3021 -3023
+		mu 0 3 1049 1044 1123
+		f 3 -3026 -2749 -2740
+		mu 0 3 1044 1049 391
+		f 3 3026 3027 3028
+		mu 0 3 1125 1122 400
+		f 3 -3027 3029 -3025
 		mu 0 3 1122 1125 1124
+		f 3 3030 3031 3032
+		mu 0 3 1126 1127 1124
+		f 3 -3033 -3030 3033
+		mu 0 3 1126 1124 1125
+		f 3 3034 -3022 -3032
+		mu 0 3 1127 1049 1124
+		f 3 -3035 3035 -2750
+		mu 0 3 1049 1127 1048
+		f 3 3036 3037 3038
+		mu 0 3 1128 1129 1127
+		f 3 -3039 -3031 3039
+		mu 0 3 1128 1127 1126
+		f 3 3040 -3036 -3038
+		mu 0 3 1129 1048 1127
+		f 3 -3041 3041 -2755
+		mu 0 3 1048 1129 1050
+		f 3 3042 3043 3044
+		mu 0 3 1130 1131 1129
+		f 3 -3045 -3037 3045
+		mu 0 3 1130 1129 1128
+		f 3 3046 -3042 -3044
+		mu 0 3 1131 1050 1129
+		f 3 -3047 3047 -2761
+		mu 0 3 1050 1131 1052
+		f 3 3048 3049 3050
+		mu 0 3 392 1132 1131
+		f 3 -3051 -3043 3051
+		mu 0 3 392 1131 1130
+		f 3 3052 -3048 -3050
+		mu 0 3 1132 1052 1131
+		f 3 -3053 3053 -2767
+		mu 0 3 1052 1132 1054
+		f 3 -2793 3054 3055
+		mu 0 3 1062 1060 1132
+		f 3 -3056 -3049 3056
+		mu 0 3 1062 1132 392
+		f 3 3057 -3054 -3055
+		mu 0 3 1060 1054 1132
+		f 3 -3058 -2787 -2773
+		mu 0 3 1054 1060 1056
+		f 3 3058 3059 3060
+		mu 0 3 1133 1130 1134
+		f 3 -3059 3061 -3052
+		mu 0 3 1130 1133 392
+		f 3 -2799 -3057 3062
+		mu 0 3 1064 1062 392
+		f 3 -3063 -3062 3063
+		mu 0 3 1064 392 1133
+		f 3 3064 3065 3066
+		mu 0 3 1135 1134 1136
+		f 3 -3065 3067 -3061
+		mu 0 3 1134 1135 1133
+		f 3 -2805 -3064 3068
+		mu 0 3 1065 1064 1133
+		f 3 -3069 -3068 3069
+		mu 0 3 1065 1133 1135
+		f 3 3070 3071 -2832
+		mu 0 3 1070 1136 1072
+		f 3 -3071 3072 -3067
+		mu 0 3 1136 1070 1135
+		f 3 -2811 -3070 3073
+		mu 0 3 1067 1065 1135
+		f 3 -3074 -3073 -2826
+		mu 0 3 1067 1135 1070
+		f 3 3074 3075 -3066
+		mu 0 3 1134 1137 1136
 		f 3 -3076 3076 3077
-		mu 0 3 1124 1125 1126
+		mu 0 3 1136 1137 1138
 		f 3 3078 3079 -2838
-		mu 0 3 1051 1126 1053
+		mu 0 3 1072 1138 394
 		f 3 -3079 -3072 -3078
-		mu 0 3 1126 1051 1124
+		mu 0 3 1138 1072 1136
 		f 3 3080 3081 -3077
-		mu 0 3 1125 1127 1126
+		mu 0 3 1137 1139 1138
 		f 3 -3082 3082 3083
-		mu 0 3 1126 1127 1128
+		mu 0 3 1138 1139 1140
 		f 3 3084 3085 -2844
-		mu 0 3 1053 1128 1055
+		mu 0 3 394 1140 1075
 		f 3 -3085 -3080 -3084
-		mu 0 3 1128 1053 1126
+		mu 0 3 1140 394 1138
 		f 3 3086 3087 -3083
-		mu 0 3 1127 1129 1128
+		mu 0 3 1139 1141 1140
 		f 3 -3088 3088 3089
-		mu 0 3 1128 1129 1130
-		f 3 3090 3091 -2850
-		mu 0 3 1055 1130 1057
+		mu 0 3 1140 1141 1142
+		f 3 3090 3091 -2852
+		mu 0 3 1075 1142 396
 		f 3 -3091 -3086 -3090
-		mu 0 3 1130 1055 1128
+		mu 0 3 1142 1075 1140
 		f 3 3092 3093 -3089
-		mu 0 3 1129 1131 1130
+		mu 0 3 1141 1143 1142
 		f 3 -3094 3094 3095
-		mu 0 3 1130 1131 1132
+		mu 0 3 1142 1143 1144
 		f 3 3096 3097 -2858
-		mu 0 3 1057 1132 1060
+		mu 0 3 396 1144 1078
 		f 3 -3097 -3092 -3096
-		mu 0 3 1132 1057 1130
+		mu 0 3 1144 396 1142
 		f 3 3098 3099 -3095
-		mu 0 3 1131 1133 1132
+		mu 0 3 1143 1145 1144
 		f 3 -3100 3100 3101
-		mu 0 3 1132 1133 1134
+		mu 0 3 1144 1145 1146
 		f 3 -3098 3102 -2864
-		mu 0 3 1060 1132 1062
+		mu 0 3 1078 1144 1080
 		f 3 -3102 3103 -3103
-		mu 0 3 1132 1134 1062
+		mu 0 3 1144 1146 1080
 		f 3 3104 3105 -3101
-		mu 0 3 1133 1135 1134
-		f 3 -3106 3106 3107
-		mu 0 3 1134 1135 1136
+		mu 0 3 1145 1147 1146
+		f 3 -3105 3106 3107
+		mu 0 3 1147 1145 401
 		f 3 -3104 3108 -2870
-		mu 0 3 1062 1134 1064
-		f 3 -3108 3109 -3109
-		mu 0 3 1134 1136 1064
-		f 3 3110 3111 -3107
-		mu 0 3 1135 1137 1136
+		mu 0 3 1080 1146 1082
+		f 3 -3106 3109 -3109
+		mu 0 3 1146 1147 1082
+		f 3 3110 3111 -3108
+		mu 0 3 401 1148 1147
 		f 3 -3111 3112 3113
-		mu 0 3 1137 1135 1138
+		mu 0 3 1148 401 1149
 		f 3 -3110 3114 -2876
-		mu 0 3 1064 1136 1066
+		mu 0 3 1082 1147 1083
 		f 3 -3112 3115 -3115
-		mu 0 3 1136 1137 1066
+		mu 0 3 1147 1148 1083
 		f 3 3116 3117 -3114
-		mu 0 3 1138 1139 1137
+		mu 0 3 1149 1150 1148
 		f 3 -3117 3118 3119
-		mu 0 3 1139 1138 1140
+		mu 0 3 1150 1149 1151
 		f 3 -3116 3120 -2882
-		mu 0 3 1066 1137 1068
+		mu 0 3 1083 1148 1085
 		f 3 -3118 3121 -3121
-		mu 0 3 1137 1139 1068
+		mu 0 3 1148 1150 1085
 		f 3 3122 3123 -3120
-		mu 0 3 1140 1141 1139
+		mu 0 3 1151 398 1150
 		f 3 -3123 3124 3125
-		mu 0 3 1141 1140 1142
+		mu 0 3 398 1151 1152
 		f 3 -3122 3126 -2888
-		mu 0 3 1068 1139 1070
+		mu 0 3 1085 1150 1087
 		f 3 -3124 3127 -3127
-		mu 0 3 1139 1141 1070
+		mu 0 3 1150 398 1087
 		f 3 3128 3129 -3126
-		mu 0 3 1142 1143 1141
+		mu 0 3 1152 1153 398
 		f 3 -3129 3130 3131
-		mu 0 3 1143 1142 1095
+		mu 0 3 1153 1152 1111
 		f 3 -3128 3132 -2894
-		mu 0 3 1070 1141 1072
+		mu 0 3 1087 398 1089
 		f 3 -3130 3133 -3133
-		mu 0 3 1141 1143 1072
+		mu 0 3 398 1153 1089
 		f 3 3134 3135 -3132
-		mu 0 3 1095 1092 1143
+		mu 0 3 1111 1108 1153
 		f 3 -3135 -2975 -2967
-		mu 0 3 1092 1095 1091
+		mu 0 3 1108 1111 1107
 		f 3 -3134 3136 3137
-		mu 0 3 1072 1143 1144
+		mu 0 3 1089 1153 1154
 		f 3 -3136 3138 -3137
-		mu 0 3 1143 1092 1144
+		mu 0 3 1153 1108 1154
 		f 3 3139 3140 -3139
-		mu 0 3 1092 1089 1144
+		mu 0 3 1108 1105 1154
 		f 3 -3140 -2966 -2958
-		mu 0 3 1089 1092 1088
+		mu 0 3 1105 1108 1104
 		f 3 3141 3142 -2909
-		mu 0 3 1075 1144 1077
+		mu 0 3 1092 1154 1094
 		f 3 -3141 3143 -3143
-		mu 0 3 1144 1089 1077
+		mu 0 3 1154 1105 1094
 		f 3 3144 -2901 -2895
-		mu 0 3 1072 1075 1071
+		mu 0 3 1089 1092 1088
 		f 3 -3145 -3138 -3142
-		mu 0 3 1075 1072 1144
+		mu 0 3 1092 1089 1154
 		f 3 3145 -3131 3146
-		mu 0 3 1097 1095 1142
+		mu 0 3 389 1111 1152
 		f 3 -3146 -2986 -2976
-		mu 0 3 1095 1097 1094
+		mu 0 3 1111 389 1110
 		f 3 3147 -3125 3148
-		mu 0 3 1145 1142 1140
+		mu 0 3 1155 1152 1151
 		f 3 -3148 3149 -3147
-		mu 0 3 1142 1145 1097;
+		mu 0 3 1152 1155 389;
 	setAttr ".fc[2000:2155]"
 		f 3 -2995 3150 3151
-		mu 0 3 1100 1098 1145
+		mu 0 3 1115 1113 1155
 		f 3 -3151 -2983 -3150
-		mu 0 3 1145 1098 1097
-		f 3 3152 -3119 3153
-		mu 0 3 1146 1140 1138
-		f 3 -3153 3154 -3149
-		mu 0 3 1140 1146 1145
-		f 3 3155 -3152 -3155
-		mu 0 3 1146 1100 1145
+		mu 0 3 1155 1113 389
+		f 3 3152 3153 3154
+		mu 0 3 1149 1156 1155
+		f 3 -3155 -3149 -3119
+		mu 0 3 1149 1155 1151
+		f 3 3155 -3152 -3154
+		mu 0 3 1156 1115 1155
 		f 3 -3156 3156 -3001
-		mu 0 3 1100 1146 1102
+		mu 0 3 1115 1156 399
 		f 3 3157 3158 3159
-		mu 0 3 1135 1147 1146
-		f 3 -3160 -3154 -3113
-		mu 0 3 1135 1146 1138
+		mu 0 3 401 1157 1156
+		f 3 -3160 -3153 -3113
+		mu 0 3 401 1156 1149
 		f 3 3160 -3157 -3159
-		mu 0 3 1147 1102 1146
+		mu 0 3 1157 399 1156
 		f 3 -3161 3161 -3007
-		mu 0 3 1102 1147 1104
+		mu 0 3 399 1157 1118
 		f 3 3162 3163 3164
-		mu 0 3 1133 1148 1147
-		f 3 -3165 -3158 -3105
-		mu 0 3 1133 1147 1135
+		mu 0 3 1145 1158 1157
+		f 3 -3165 -3158 -3107
+		mu 0 3 1145 1157 401
 		f 3 3165 -3162 -3164
-		mu 0 3 1148 1104 1147
+		mu 0 3 1158 1118 1157
 		f 3 -3166 3166 -3013
-		mu 0 3 1104 1148 1106
+		mu 0 3 1118 1158 1120
 		f 3 3167 3168 3169
-		mu 0 3 1131 1112 1148
+		mu 0 3 1143 400 1158
 		f 3 -3170 -3163 -3099
-		mu 0 3 1131 1148 1133
+		mu 0 3 1143 1158 1145
 		f 3 3170 -3167 -3169
-		mu 0 3 1112 1106 1148
+		mu 0 3 400 1120 1158
 		f 3 -3171 -3028 -3019
-		mu 0 3 1106 1112 1108
+		mu 0 3 1120 400 1122
 		f 3 3171 -3168 -3093
-		mu 0 3 1129 1112 1131
+		mu 0 3 1141 400 1143
 		f 3 -3172 3172 -3029
-		mu 0 3 1112 1129 1111
+		mu 0 3 400 1141 1125
 		f 3 3173 -3173 -3087
-		mu 0 3 1127 1111 1129
+		mu 0 3 1139 1125 1141
 		f 3 -3174 3174 -3034
-		mu 0 3 1111 1127 1113
+		mu 0 3 1125 1139 1126
 		f 3 3175 -3175 -3081
-		mu 0 3 1125 1113 1127
+		mu 0 3 1137 1126 1139
 		f 3 -3176 3176 -3040
-		mu 0 3 1113 1125 1115
+		mu 0 3 1126 1137 1128
 		f 3 3177 -3177 -3075
-		mu 0 3 1122 1115 1125
+		mu 0 3 1134 1128 1137
 		f 3 -3178 -3060 -3046
-		mu 0 3 1115 1122 1117
+		mu 0 3 1128 1134 1130
 		f 3 -3144 3178 -2915
-		mu 0 3 1077 1089 1079
+		mu 0 3 1094 1105 1096
 		f 3 -2957 -2949 -3179
-		mu 0 3 1089 1086 1079
-		f 3 -2940 3179 -2588
-		mu 0 3 975 987 977
+		mu 0 3 1105 387 1096
+		f 3 -2588 -2940 3179
+		mu 0 3 1007 1006 1016
 		f 3 -2630 -2622 -3180
-		mu 0 3 987 984 977
-		f 3 -2613 3180 -2135
-		mu 0 3 832 844 834
+		mu 0 3 1016 373 1007
+		f 3 -2135 -2613 3180
+		mu 0 3 890 888 895
 		f 3 -2177 -2169 -3181
-		mu 0 3 844 841 834
+		mu 0 3 895 892 890
 		f 3 3181 -2392 -1868
-		mu 0 3 745 735 747
+		mu 0 3 818 351 820
 		f 3 -3182 -1863 -1833
-		mu 0 3 735 745 737
-		f 3 -1560 3182 -1568
-		mu 0 3 647 364 650
-		f 3 -2159 -3183 -767
-		mu 0 3 362 650 364
+		mu 0 3 351 818 812
+		f 3 3182 -1569 -1561
+		mu 0 3 189 339 336
+		f 3 -3183 -766 -2159
+		mu 0 3 339 189 611
 		f 3 3183 -1529 3184
-		mu 0 3 378 641 640
+		mu 0 3 204 741 740
 		f 3 -3184 -794 -1538
-		mu 0 3 641 378 376
+		mu 0 3 741 204 201
 		f 3 3185 -1518 3186
-		mu 0 3 1149 638 636
+		mu 0 3 1159 330 328
 		f 3 -3186 3187 -1528
-		mu 0 3 638 1149 640
+		mu 0 3 330 1159 740
 		f 3 3188 -3188 3189
-		mu 0 3 380 640 1149
+		mu 0 3 206 740 1159
 		f 3 -3189 -798 -3185
-		mu 0 3 640 380 378
+		mu 0 3 740 206 204
 		f 3 3190 -1512 3191
-		mu 0 3 1150 636 634
+		mu 0 3 208 328 326
 		f 3 -3191 3192 -3187
-		mu 0 3 636 1150 1149
+		mu 0 3 328 208 1159
 		f 3 3193 3194 -3193
-		mu 0 3 1150 382 1149
+		mu 0 3 208 613 1159
 		f 3 -3195 -802 -3190
-		mu 0 3 1149 382 380
+		mu 0 3 1159 613 206
 		f 3 3195 -1506 3196
-		mu 0 3 1151 634 632
+		mu 0 3 402 326 324
 		f 3 -3196 3197 -3192
-		mu 0 3 634 1151 1150
-		f 3 -806 -3194 3198
-		mu 0 3 384 382 1150
+		mu 0 3 326 402 208
+		f 3 3198 -806 -3194
+		mu 0 3 208 209 613
 		f 3 -3199 -3198 3199
-		mu 0 3 384 1150 1151
-		f 3 3200 -1500 3201
-		mu 0 3 1152 632 630
-		f 3 -3201 3202 -3197
-		mu 0 3 632 1152 1151
-		f 3 -810 -3200 3203
-		mu 0 3 386 384 1151
-		f 3 -3204 -3203 3204
-		mu 0 3 386 1151 1152
-		f 3 3205 -1494 3206
-		mu 0 3 1153 630 628
-		f 3 -3206 3207 -3202
-		mu 0 3 630 1153 1152
+		mu 0 3 209 208 402
+		f 3 3200 3201 3202
+		mu 0 3 403 402 323
+		f 3 -3197 -1500 -3202
+		mu 0 3 402 324 323
+		f 3 3203 3204 -812
+		mu 0 3 209 403 211
+		f 3 -3204 -3200 -3201
+		mu 0 3 403 209 402
+		f 3 3205 3206 3207
+		mu 0 3 404 403 322
+		f 3 -3203 -1494 -3207
+		mu 0 3 403 323 322
 		f 3 3208 3209 -816
-		mu 0 3 386 1153 388
-		f 3 -3209 -3205 -3208
-		mu 0 3 1153 386 1152
+		mu 0 3 211 404 213
+		f 3 -3209 -3205 -3206
+		mu 0 3 404 211 403
 		f 3 3210 -1488 3211
-		mu 0 3 1154 628 626
-		f 3 -3211 3212 -3207
-		mu 0 3 628 1154 1153
-		f 3 3213 -3213 3214
-		mu 0 3 390 1153 1154
-		f 3 -3214 -820 -3210
-		mu 0 3 1153 390 388
+		mu 0 3 321 322 736
+		f 3 -3211 3212 -3208
+		mu 0 3 322 321 404
+		f 3 3213 -820 -3210
+		mu 0 3 404 215 213
+		f 3 -3214 -3213 3214
+		mu 0 3 215 404 321
 		f 3 3215 -1482 3216
-		mu 0 3 1155 626 624
+		mu 0 3 405 736 320
 		f 3 -3216 3217 -3212
-		mu 0 3 626 1155 1154
+		mu 0 3 736 405 321
 		f 3 3218 -3218 3219
-		mu 0 3 392 1154 1155
+		mu 0 3 218 321 405
 		f 3 -3219 -822 -3215
-		mu 0 3 1154 392 390
+		mu 0 3 321 218 215
 		f 3 3220 -1476 3221
-		mu 0 3 1156 624 622
+		mu 0 3 1160 320 734
 		f 3 -3221 3222 -3217
-		mu 0 3 624 1156 1155
+		mu 0 3 320 1160 405
 		f 3 3223 -3223 3224
-		mu 0 3 394 1155 1156
+		mu 0 3 614 405 1160
 		f 3 -3224 -826 -3220
-		mu 0 3 1155 394 392
+		mu 0 3 405 614 218
 		f 3 3225 -1470 3226
-		mu 0 3 1157 622 620
+		mu 0 3 1161 734 732
 		f 3 -3226 3227 -3222
-		mu 0 3 622 1157 1156
+		mu 0 3 734 1161 1160
 		f 3 3228 -3228 3229
-		mu 0 3 396 1156 1157
+		mu 0 3 615 1160 1161
 		f 3 -3229 -830 -3225
-		mu 0 3 1156 396 394
+		mu 0 3 1160 615 614
 		f 3 3230 -1464 3231
-		mu 0 3 1158 620 618
+		mu 0 3 1162 732 319
 		f 3 -3231 3232 -3227
-		mu 0 3 620 1158 1157
+		mu 0 3 732 1162 1161
 		f 3 3233 -3233 3234
-		mu 0 3 398 1157 1158
+		mu 0 3 616 1161 1162
 		f 3 -3234 -834 -3230
-		mu 0 3 1157 398 396
+		mu 0 3 1161 616 615
 		f 3 3235 -1458 3236
-		mu 0 3 1159 618 616
+		mu 0 3 1163 319 317
 		f 3 -3236 3237 -3232
-		mu 0 3 618 1159 1158
+		mu 0 3 319 1163 1162
 		f 3 3238 -3238 3239
-		mu 0 3 400 1158 1159
+		mu 0 3 617 1162 1163
 		f 3 -3239 -838 -3235
-		mu 0 3 1158 400 398
+		mu 0 3 1162 617 616
 		f 3 3240 3241 -3237
-		mu 0 3 616 1160 1159
+		mu 0 3 317 1164 1163
 		f 3 -3241 -1451 3242
-		mu 0 3 1160 616 614
+		mu 0 3 1164 317 316
 		f 3 3243 -3240 -3242
-		mu 0 3 1160 400 1159
+		mu 0 3 1164 617 1163
 		f 3 -3244 3244 -842
-		mu 0 3 400 1160 401
+		mu 0 3 617 1164 618
 		f 3 3245 3246 -3243
-		mu 0 3 614 1161 1160
+		mu 0 3 316 1165 1164
 		f 3 -3246 -1445 3247
-		mu 0 3 1161 614 611
+		mu 0 3 1165 316 37
 		f 3 3248 -3245 -3247
-		mu 0 3 1161 401 1160
+		mu 0 3 1165 618 1164
 		f 3 -3249 3249 -846
-		mu 0 3 401 1161 403
+		mu 0 3 618 1165 221
 		f 3 3250 -3248 -1441
-		mu 0 3 609 1161 611
+		mu 0 3 315 1165 37
 		f 3 -3251 3251 3252
-		mu 0 3 1161 609 1162
+		mu 0 3 1165 315 1166
 		f 3 3253 3254 -849
-		mu 0 3 403 1162 405
+		mu 0 3 221 1166 619
 		f 3 -3254 -3250 -3253
-		mu 0 3 1162 403 1161
+		mu 0 3 1166 221 1165
 		f 3 3255 -3252 -1435
-		mu 0 3 607 1162 609
+		mu 0 3 726 1166 315
 		f 3 -3256 3256 3257
-		mu 0 3 1162 607 1163
+		mu 0 3 1166 726 1167
 		f 3 3258 3259 -853
-		mu 0 3 405 1163 407
+		mu 0 3 619 1167 620
 		f 3 -3259 -3255 -3258
-		mu 0 3 1163 405 1162
+		mu 0 3 1167 619 1166
 		f 3 -1429 3260 -3257
-		mu 0 3 607 605 1163
+		mu 0 3 726 725 1167
 		f 3 -3261 3261 3262
-		mu 0 3 1163 605 1164
+		mu 0 3 1167 725 1168
 		f 3 3263 -3260 -3263
-		mu 0 3 1164 407 1163
+		mu 0 3 1168 620 1167
 		f 3 -3264 3264 -857
-		mu 0 3 407 1164 409
+		mu 0 3 620 1168 224
 		f 3 -1423 3265 -3262
-		mu 0 3 605 603 1164
+		mu 0 3 725 723 1168
 		f 3 -3266 3266 3267
-		mu 0 3 1164 603 1165
-		f 3 3268 3269 -861
-		mu 0 3 409 1165 411
+		mu 0 3 1168 723 409
+		f 3 3268 3269 -863
+		mu 0 3 224 409 228
 		f 3 -3269 -3265 -3268
-		mu 0 3 1165 409 1164
+		mu 0 3 409 224 1168
 		f 3 -1417 3270 -3267
-		mu 0 3 603 601 1165
-		f 3 -3271 3271 3272
-		mu 0 3 1165 601 1166
-		f 3 3273 3274 -866
-		mu 0 3 411 1166 414
-		f 3 -3274 -3270 -3273
-		mu 0 3 1166 411 1165
-		f 3 -3272 -1411 3275
-		mu 0 3 1166 601 599
-		f 3 -3276 3276 3277
-		mu 0 3 1166 599 1167
+		mu 0 3 723 313 409
+		f 3 3271 -3271 3272
+		mu 0 3 410 409 313
+		f 3 -866 -3270 3273
+		mu 0 3 230 228 409
+		f 3 -3274 -3272 3274
+		mu 0 3 230 409 410
+		f 3 3275 3276 3277
+		mu 0 3 411 410 720
+		f 3 -3273 -1409 -3277
+		mu 0 3 410 313 720
 		f 3 3278 3279 -872
-		mu 0 3 414 1167 416
-		f 3 -3279 -3275 -3278
-		mu 0 3 1167 414 1166
+		mu 0 3 230 411 232
+		f 3 -3279 -3275 -3276
+		mu 0 3 411 230 410
 		f 3 3280 3281 3282
-		mu 0 3 1168 1167 597
-		f 3 -3277 -1405 -3282
-		mu 0 3 1167 599 597
+		mu 0 3 412 411 311
+		f 3 -3278 -1403 -3282
+		mu 0 3 411 720 311
 		f 3 3283 3284 -876
-		mu 0 3 416 1168 418
+		mu 0 3 232 412 234
 		f 3 -3284 -3280 -3281
-		mu 0 3 1168 416 1167
-		f 3 -1399 3285 -3283
-		mu 0 3 597 598 1168
-		f 3 -3286 3286 3287
-		mu 0 3 1168 598 1169
-		f 3 3288 -3285 -3288
-		mu 0 3 1169 418 1168
-		f 3 -3289 3289 -877
-		mu 0 3 418 1169 419
-		f 3 -1393 3290 -3287
-		mu 0 3 593 592 1170
-		f 3 -3291 3291 3292
-		mu 0 3 1170 592 1171
+		mu 0 3 412 232 411
+		f 3 3285 3286 3287
+		mu 0 3 1169 412 310
+		f 3 -3283 -1398 -3287
+		mu 0 3 412 311 310
+		f 3 3288 -3285 -3286
+		mu 0 3 1169 234 412
+		f 3 -3289 3289 -880
+		mu 0 3 234 1169 235
+		f 3 3290 3291 -3288
+		mu 0 3 309 1170 1171
+		f 3 -3291 -1391 3292
+		mu 0 3 1170 309 717
 		f 3 3293 3294 -881
-		mu 0 3 421 1171 422
-		f 3 -3294 -3290 -3293
-		mu 0 3 1171 421 1170
-		f 3 3295 3296 -3292
-		mu 0 3 592 1172 1171
+		mu 0 3 238 1170 240
+		f 3 -3294 -3290 -3292
+		mu 0 3 1170 238 1171
+		f 3 3295 3296 -3293
+		mu 0 3 717 1172 1170
 		f 3 -3296 -1385 3297
-		mu 0 3 1172 592 589
-		f 3 -887 -3295 3298
-		mu 0 3 426 422 1171
+		mu 0 3 1172 717 308
+		f 3 -3295 3298 -887
+		mu 0 3 240 1170 242
 		f 3 -3297 3299 -3299
-		mu 0 3 1171 1172 426
-		f 3 3300 3301 -3298
-		mu 0 3 589 1173 1172
-		f 3 -3301 -1380 3302
-		mu 0 3 1173 589 587
+		mu 0 3 1170 1172 242
+		f 3 -1380 3300 -3298
+		mu 0 3 308 307 1172
+		f 3 -3301 3301 3302
+		mu 0 3 1172 307 1173
 		f 3 -891 -3300 3303
-		mu 0 3 428 426 1172
-		f 3 -3302 3304 -3304
-		mu 0 3 1172 1173 428
-		f 3 -1374 3305 -3303
-		mu 0 3 587 585 1173
-		f 3 -3306 -1363 3306
-		mu 0 3 1173 585 584
-		f 3 -895 -3305 3307
-		mu 0 3 430 428 1173
-		f 3 -3307 3308 -3308
-		mu 0 3 1173 584 430
-		f 3 -3309 3309 -899
-		mu 0 3 430 584 432
-		f 3 -1365 -1357 -3310
-		mu 0 3 584 582 432
+		mu 0 3 244 242 1172
+		f 3 -3303 3304 -3304
+		mu 0 3 1172 1173 244
+		f 3 -1372 3305 -3302
+		mu 0 3 307 306 1173
+		f 3 3306 -3306 -1364
+		mu 0 3 712 1173 306
+		f 3 3307 3308 -895
+		mu 0 3 244 712 246
+		f 3 -3308 -3305 -3307
+		mu 0 3 712 244 1173
+		f 3 3309 -1358 -899
+		mu 0 3 246 710 248
+		f 3 -3310 -3309 -1363
+		mu 0 3 710 246 712
 		f 3 3310 -1300 -1101
-		mu 0 3 502 499 506
-		f 3 -3311 -1085 -1078
-		mu 0 3 499 502 498
+		mu 0 3 277 662 663
+		f 3 -3311 -1085 -1077
+		mu 0 3 662 277 274
 		f 3 3311 -969 -948
-		mu 0 3 453 463 455
+		mu 0 3 628 635 629
 		f 3 -3312 -1218 -977
-		mu 0 3 463 453 465
+		mu 0 3 635 628 263
 		f 3 3312 -1956 -613
-		mu 0 3 285 276 287
+		mu 0 3 571 570 572
 		f 3 -3313 3313 -587
-		mu 0 3 276 285 275
+		mu 0 3 570 571 138
 		f 3 3314 -3314 -610
-		mu 0 3 282 275 285
+		mu 0 3 142 138 571
 		f 3 -3315 -604 -592
-		mu 0 3 275 282 277
+		mu 0 3 138 142 139
 		f 3 3315 3316 -421
-		mu 0 3 204 209 206
+		mu 0 3 100 106 105
 		f 3 -3316 -1782 3317
-		mu 0 3 209 204 720
+		mu 0 3 106 100 799
 		f 3 -1793 -427 -3318
-		mu 0 3 720 210 209
+		mu 0 3 799 527 106
 		f 3 3318 -53 3319
-		mu 0 3 29 30 32
+		mu 0 3 14 19 18
 		f 3 -3320 3320 -50
-		mu 0 3 29 32 27
-		f 3 3321 -1382 3322
-		mu 0 3 520 588 30
-		f 3 -3322 -1375 -1373
-		mu 0 3 588 520 586
+		mu 0 3 14 18 15
+		f 3 3321 -1375 -1374
+		mu 0 3 714 290 713
+		f 3 -3322 -1382 3322
+		mu 0 3 290 714 19
 		f 3 -3323 -3319 -1132
-		mu 0 3 520 30 29;
+		mu 0 3 290 19 14;
 	setAttr ".cd" -type "dataPolyComponent" Index_Data Edge 0 ;
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
@@ -8416,1853 +9553,1558 @@ createNode mesh -n "CapeShapeOrig" -p "Cape";
 	setAttr ".ndt" 0;
 	setAttr ".vcs" 2;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "9B456AC9-42CB-EDFE-1EF0-A7BBB885860E";
-	setAttr -s 2 ".lnk";
-	setAttr -s 2 ".slnk";
+	rename -uid "4EDC1638-424B-36E7-499C-45A5DED9E7AE";
+	setAttr -s 3 ".lnk";
+	setAttr -s 3 ".slnk";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "FE375475-4B9C-187E-D598-9499192CD9D8";
+	rename -uid "C193B41B-445F-49C8-472E-4C919F0F01BD";
 createNode displayLayer -n "defaultLayer";
-	rename -uid "C2C17F47-4C4B-3979-2A99-1EB69B048421";
+	rename -uid "DA1BD2FB-45DA-15F3-F0E1-CA8602F06339";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "5D6F7106-40C8-74FA-D092-8E9137710B7B";
+	rename -uid "9C89DC05-4BCB-2834-55A7-8CAC04F0754D";
 createNode renderLayer -n "defaultRenderLayer";
-	rename -uid "8B859E9D-44B3-9E85-A1FC-9882D066ED70";
+	rename -uid "CD643D32-4BAC-CE16-B94C-4F821AB0D0A2";
 	setAttr ".g" yes;
 createNode skinCluster -n "Cape_skinCluster";
-	rename -uid "3BC6CED6-4F6A-B461-4753-A59A39316881";
+	rename -uid "C5C1674F-4AA4-8ECA-052C-2598066162E2";
 	setAttr -s 1167 ".wl";
-	setAttr ".wl[0:133].w"
-		2 0 0.8 1 0.2
-		4 4 0.15881590781831603 5 0.15858701107780651 7 0.44977492764256788 
-		8 0.23282215346130958
-		2 0 0.8 1 0.2
-		4 4 0.48421454068858527 5 0.2751506844524243 6 0.048401616153108951 
-		11 0.19223315870588153
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		4 4 0.21806667907585708 5 0.33279925832747859 7 0.34903487823184487 
-		8 0.1000991843648194
-		4 4 0.087739378213882446 5 0.2226749062538147 7 0.45883879065513611 
-		8 0.23074692487716675
-		4 4 0.05076676607131958 5 0.10173189640045166 7 0.51117724180221558 
-		8 0.33632409572601318
-		4 4 0.36580452595505519 5 0.33368429790202003 6 0.080521859828545594 
-		7 0.21998931631437924
-		4 4 0.34471655919303179 5 0.37001601964283048 6 0.17024490744605383 
-		7 0.1150225137180839
-		4 3 0.077943086624145508 4 0.22877851128578186 7 0.47829404473304749 
-		8 0.21498435735702515
-		4 3 0.083497369665593721 4 0.38150606412081561 5 0.20625620051300975 
-		7 0.32874036570058091
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		4 4 0.43149461699285185 5 0.18350499594949191 11 0.33899443836518467 
-		12 0.04600594869247155
-		4 4 0.38179597827488154 5 0.22223240468252309 11 0.34814984125122189 
-		12 0.047821775791373491
-		4 4 0.39449148782355359 5 0.2998703077454819 6 0.14679178376806104 
-		11 0.15884642066290347
-		4 4 0.24861524813908897 5 0.22841229864647761 11 0.43746089609368966 
-		12 0.085511557120743709
-		4 4 0.28854810976573741 5 0.2988174237398995 6 0.086442358147782394 
-		11 0.32619210834658063
-		4 4 0.10830853879451752 5 0.19728389382362366 11 0.48609140515327454 
-		12 0.20831616222858429
-		4 4 0.15176622569561005 5 0.27647823095321655 6 0.14595253765583038 
-		11 0.42580300569534302
-		4 4 0.062531471252441406 5 0.17618066072463989 11 0.5073167085647583 
-		12 0.2539711594581604
-		4 4 0.10074005870908412 5 0.26710918147699264 6 0.14258029844492229 
-		11 0.48957046136900095
-		4 4 0.10402075123771465 5 0.14172579242493366 11 0.51061266280254236 
-		12 0.24364079353480939
-		4 4 0.13849088343246455 5 0.25455098964943007 11 0.53380637565543687 
-		12 0.073151751262668499
-		4 4 0.1736171543598175 5 0.065323874354362488 11 0.51985961198806763 
-		12 0.24119935929775238
-		4 4 0.20297551457547419 5 0.20740062307418322 11 0.51628900343610351 
-		12 0.07333485891423909
-		4 4 0.2441748669588012 5 0.045136187057434815 11 0.51515984343305288 
-		12 0.1955291025507111
-		4 4 0.27060350674911027 5 0.18005645208039711 11 0.48862439211970421 
-		12 0.060715649050788398
-		4 3 0.13177691203688216 4 0.29791715297226379 11 0.50011443346568296 
-		12 0.070191501525171077
-		4 3 0.12501716613769531 4 0.30891889333724976 5 0.12541389465332031 
-		11 0.44065004587173462
-		4 3 0.23413442900301881 4 0.33118181479997433 11 0.42697795012702466 
-		12 0.0077058060699821589
-		4 3 0.2219729870557785 4 0.33852139115333557 5 0.034073397517204285 
-		11 0.40543222427368164
-		4 2 0.0018616006735641519 3 0.29724574130575043 4 0.35130846549473954 
-		11 0.34958419252594586
-		4 3 0.28648814398895123 4 0.35820552506555509 5 0.004257267317228388 
-		11 0.35104906362826527
-		4 2 0.0034637979931314805 3 0.33299762235417291 4 0.36531624444624666 
-		11 0.29822233520644897
-		4 2 0.0018463417071048474 3 0.32251469314551995 4 0.37010757298314068 
-		11 0.30553139216423453
-		4 2 0.005081254430967885 3 0.3554741675669828 4 0.37653162391635897 
-		11 0.26291295408569032
-		4 3 0.34421301577294228 4 0.37889678044829589 7 0.0065003434566384037 
-		11 0.27038986032212337
-		4 3 0.36797130656199611 4 0.38312352274542338 7 0.03913939057498262 
-		11 0.20976578011759789
-		4 3 0.35518425967681599 4 0.38306248473422599 7 0.051331349099661028 
-		11 0.21042190648929704
-		4 3 0.37103837313832672 4 0.38384070563494371 7 0.20437933276169748 
-		11 0.040741588465032112
-		4 3 0.35777828763757435 4 0.38310826538332299 7 0.20653085795288642 
-		11 0.052582589026216216
-		4 2 0.0063935303524678827 3 0.36308842593077956 4 0.37756922524597214 
-		7 0.25294881847078038
-		4 3 0.3512626838932662 4 0.37856107438994985 7 0.26343175413109321 
-		11 0.0067444875856907385
-		4 2 0.0051270314133953091 3 0.34595254450238361 4 0.36580452731778318 
-		7 0.28311589676643795
-		4 2 0.0029297321598271706 3 0.33516442276292407 4 0.3676966373965645 
-		7 0.2942092076806842
-		4 2 0.0035248339727851799 3 0.31747921539927854 4 0.34943159576704391 
-		7 0.32956435486089242
-		4 2 0.0018768596950416217 3 0.30922406947848396 4 0.35306325595949689 
-		7 0.33583581486697756
-		4 3 0.26445410049638302 4 0.32455939538120321 7 0.4021973073809938 
-		8 0.0087891967414199818
-		4 3 0.26329443005823211 4 0.33203631825020341 7 0.39919126256848458 
-		8 0.0054779891230798648
-		4 3 0.16623178124427795 4 0.28140687942504883 7 0.47402152419090271 
-		8 0.078339815139770508
-		4 3 0.18327611548247846 4 0.29863431827251374 7 0.46675821791024341 
-		8 0.051331348334764326
-		4 3 0.057831694086995282 4 0.22487220419427981 7 0.47667658861737622 
-		8 0.2406195131013488
-		4 3 0.070389865780027719 4 0.24612801900315256 7 0.47785153272969227 
-		8 0.20563058248712746
-		4 3 0.013855191633805036 4 0.18034638145325591 7 0.50211339300483981 
-		8 0.30368503390809926
-		4 3 0.020782787585066121 4 0.2053559147420069 7 0.50485998956330114 
-		8 0.26900130810962591
-		4 3 0.0018768596950416217 4 0.14250400679011829 7 0.52033263505475202 
-		8 0.33528649846008807
-		4 3 0.0039063096628533253 4 0.1646295959447264 7 0.52922863556785338 
-		8 0.30223545882456687
-		4 4 0.10597390809809865 5 0.0045777066233662761 7 0.5281452600526515 
-		8 0.36130312522588354
-		4 4 0.1164873750900398 5 0.018738079606688624 7 0.5347219049775388 
-		8 0.33005264032573284
-		4 4 0.063706414572689316 5 0.02853437214993166 7 0.52872510143025109 
-		8 0.37903411184712793
-		4 4 0.063935303150643455 5 0.073685818518486892 7 0.52495611496204309 
-		8 0.33742276336882654
-		4 4 0.026520180127996916 5 0.067887389560716757 7 0.52919812094639862 
-		8 0.37639430936488771
-		4 4 0.022919051349163055 5 0.098100252449512482 7 0.53203630447387695 
-		8 0.34694439172744751
-		4 4 0.012314030510674196 5 0.065766384605265155 7 0.5373769828390168 
-		8 0.38454260204504387
-		4 4 0.010650797836349514 5 0.098283358742064078 7 0.53975737547298563 
-		8 0.35130846794860082
-		4 4 0.016250858174176094 5 0.069504842550520834 7 0.53191423713367936 
-		8 0.38233006214162368
-		4 4 0.023178454574862326 5 0.13112077165812541 7 0.51963073208790544 
-		8 0.3260700416791068
-		4 4 0.017181659581389397 5 0.014236667577981352 7 0.52483405100199154 
-		8 0.44374762183863764
-		4 4 0.015533684854149627 5 0.013305867177565647 7 0.52463567598951022 
-		8 0.44652477197877449
-		4 4 0.028137637564331644 5 0.016128786058433223 7 0.52413213741157327 
-		8 0.43160143896566183
-		4 4 0.0077821012850894326 7 0.49700159598190941 8 0.47672236698299558 
-		9 0.01849393575000571
-		4 4 0.012558175274279295 7 0.49854275677081711 8 0.47229725210424001 
-		9 0.016601815850663587
-		4 4 0.028351262079778769 7 0.49719998008944105 8 0.45949491644513368 
-		9 0.014953841385646531
-		4 3 0.024704354918229601 4 0.069108111329477279 7 0.5181048338750619 
-		8 0.38808269987723121
-		4 3 0.047013047382041109 4 0.05920500592581919 7 0.47862973096028372 
-		8 0.41515221573185601
-		4 3 0.066803999245166779 4 0.12272831052541733 7 0.4927290678024292 
-		8 0.31773862242698669
-		4 3 0.10995650872652965 4 0.11375600675111999 7 0.4327153499019839 
-		8 0.34357213462036645
-		4 3 0.12800793540489577 4 0.19420157662334409 7 0.43222705173830767 
-		8 0.2455634362334525
-		4 3 0.13687342609276512 4 0.28932631446907392 7 0.41268024463475117 
-		8 0.16112001480340979
-		4 3 0.13559167289125432 4 0.41060501948900552 5 0.11154344844137801 
-		7 0.34225985917836216
-		4 3 0.19905394315719604 4 0.28216981887817383 7 0.34277868270874023 
-		8 0.17599755525588989
-		4 3 0.20169375836849213 4 0.35617607831954956 7 0.32379645109176636 
-		8 0.11833371222019196
-		4 3 0.19771114580962496 4 0.44417486918493715 7 0.29759670190801329 
-		8 0.060517283097424601
-		4 3 0.17007705695984554 4 0.50070953742198299 5 0.077470057289824312 
-		7 0.25174334832834711
-		4 3 0.11273365551779907 4 0.47876707076107761 5 0.1604486119780586 
-		7 0.24805066174306467
-		4 3 0.26262301402258137 4 0.41387045691810886 7 0.24213016213573635 
-		8 0.081376366923573362
-		4 3 0.25000381004058181 4 0.46985580642044905 7 0.2311436639885667 
-		8 0.048996719550402468
-		4 3 0.22586404039558813 4 0.52353704560775738 5 0.032516975319202716 
-		7 0.21808193867745182
-		4 3 0.19052415092911221 4 0.56771190454804643 5 0.039383535369056269 
-		7 0.20238040915378505
-		4 3 0.13820096335556495 4 0.54511330481196552 5 0.10493629034845939 
-		7 0.21174944148401018
-		4 3 0.2950331899713709 4 0.4887159521361733 7 0.17785915931156829 
-		8 0.038391698580887527
-		4 3 0.26701763272285461 4 0.53606468439102173 7 0.17735561728477478 
-		8 0.019562065601348877
-		4 3 0.22940413568390855 4 0.57364767576140285 7 0.17326618666475196 
-		11 0.023682001889936619
-		4 3 0.18962386391776698 4 0.60207522364016786 7 0.16585031275339657 
-		11 0.042450599688668544
-		4 3 0.15329213040677864 4 0.61550317589744075 7 0.18837262198847401 
-		11 0.042832071707306421
-		4 3 0.29800870070951446 4 0.53771267618776208 7 0.14566261605124087 
-		8 0.018616007051482572
-		4 3 0.25845730545425138 4 0.57026017243284899 7 0.14848554272656833 
-		11 0.022796979386331323
-		4 3 0.22250705708741705 4 0.59295033745895698 7 0.14854657483980163 
-		11 0.035996030613824385
-		4 3 0.19855039339457733 4 0.61078812284587647 7 0.14155795049259681 
-		11 0.049103533266949405
-		4 3 0.15748836686791357 4 0.63071640695320097 7 0.15272754999725335 
-		11 0.059067676181632139
-		4 3 0.28290226054351225 4 0.5648432174101079 7 0.13434043051215228 
-		11 0.017914091534227617
-		4 3 0.2514991988009066 4 0.58059052990962201 7 0.13878079861083631 
-		11 0.029129472678635103
-		4 3 0.23511101393070449 4 0.58635843018575928 7 0.1348439758078902 
-		11 0.043686580075646117
-		4 3 0.24104676781525064 4 0.58515297494600749 7 0.11821164014620125 
-		11 0.055588617092540607
-		4 3 0.19365224242210388 4 0.61750209331512451 7 0.12561227381229401 
-		11 0.0632333904504776
-		4 3 0.27850767114129554 4 0.57274739174110445 7 0.13699549015532139 
-		11 0.01174944696227857
-		4 3 0.2690775990486145 4 0.56710153818130493 7 0.13168536126613617 
-		11 0.032135501503944397
-		4 3 0.28491646369825824 4 0.55942625432565329 7 0.10844586910805705 
-		11 0.047211412868031259
-		4 3 0.31686884164810181 4 0.55049973726272583 7 0.064240485429763794 
-		11 0.068390935659408569
-		4 3 0.26472877469924189 4 0.57644007442742318 7 0.089936670290802781 
-		11 0.068894480582532266
-		4 2 0.019516289234161377 3 0.29404136538505554 4 0.54758524894714355 
-		7 0.13885709643363953
-		4 3 0.32570382042684165 4 0.5416800228409463 7 0.10827801819113964 
-		11 0.02433813854107246
-		4 3 0.36626231261049608 4 0.52735179073342919 7 0.040283817347692506 
-		11 0.066102079308382286
-		4 2 0.012085145091756068 3 0.40279238590837224 4 0.50620280659155759 
-		11 0.078919662408314106
-		4 3 0.35439076755649768 4 0.52991532884601256 7 0.037659264820372573 
-		11 0.078034638777117138
-		4 2 0.05490196103266641 3 0.33838406079119421 4 0.49719998055249459 
-		7 0.10951399762364478
-		4 2 0.049423970097959152 3 0.39763486237214929 4 0.49262225444383079 
-		11 0.060318913086060758
-		4 2 0.053360800593784445 3 0.41725795994783238 4 0.45694666590228677 
-		11 0.072434573556096407
-		4 2 0.050370030105113983 3 0.43773555755615234 4 0.43904784321784973 
-		11 0.072846569120883942;
-	setAttr ".wl[134:326].w"
-		4 2 0.017593652009963989 3 0.42842754721641541 4 0.47801938652992249 
-		11 0.07595941424369812
-		4 2 0.16884108076439516 3 0.37334248840819101 4 0.41078812343017895 
-		7 0.047028307397234896
-		4 2 0.13871976526499144 3 0.41005569085395799 4 0.39372854838179727 
-		11 0.057495995499253341
-		4 2 0.11142137397628932 3 0.43265431152311762 4 0.38823529210160762 
-		11 0.067689022398985416
-		4 2 0.087800413370132446 3 0.43164721131324768 4 0.40833142399787903 
-		11 0.072220951318740845
-		4 2 0.038529030978679657 3 0.43813228607177734 4 0.44644847512245178 
-		11 0.076890207827091217
-		4 2 0.25590905928476243 3 0.38109407396754735 4 0.31503776185270788 
-		11 0.047959104894982355
-		4 2 0.20863661014559409 3 0.41029983453229191 4 0.32393377777983412 
-		11 0.057129777542279825
-		4 2 0.18121614647173553 3 0.41982146159213496 4 0.3486686569004806 
-		11 0.050293735035648907
-		4 2 0.15274280309677124 3 0.38535133004188538 4 0.39182117581367493 
-		12 0.070084691047668457
-		4 3 0.40108338297220603 4 0.46861982694730031 11 0.059555963125496825 
-		12 0.070740826954996783
-		4 2 0.33836880326271057 3 0.37013810873031616 4 0.25250628590583801 
-		11 0.038986802101135254
-		4 2 0.30351719260215759 3 0.38294041156768799 4 0.27455559372901917 
-		12 0.038986802101135254
-		4 2 0.27133592761057668 3 0.35921263427128913 4 0.30447852384687568 
-		12 0.064972914271258453
-		4 2 0.24582284322645004 3 0.3431906648994883 4 0.33797206971090926 
-		12 0.073014422163152362
-		4 2 0.13430991768836975 3 0.36025023460388184 4 0.41953155398368835 
-		12 0.085908293724060059
-		4 2 0.44574654434432492 3 0.32043946028083159 4 0.1981078848101786 
-		12 0.035706110564664828
-		4 2 0.41150531019454717 3 0.31723505140380914 4 0.2192721507725412 
-		12 0.051987487629102588
-		4 2 0.38219272520851011 3 0.31239795219305228 4 0.24673838545771859 
-		12 0.05867093714071904
-		4 2 0.364553302526474 3 0.31129929423332214 4 0.26355382800102234 
-		12 0.060593575239181519
-		4 2 0.23189134723029026 3 0.3339589511308152 4 0.35651179882502704 
-		12 0.077637902813867454
-		4 0 0.046234835455955962 2 0.57056534927970193 3 0.23764400449742382 
-		4 0.14555581076691834
-		4 0 0.052994583394317889 2 0.54811931269004177 3 0.24107729167950107 
-		4 0.15780881223613932
-		4 0 0.056458381124928243 2 0.5433279973143339 3 0.24747081561891018 
-		4 0.15274280594182771
-		4 0 0.052445259140600484 2 0.55556571690576417 3 0.25137713645166582 
-		4 0.14061188750196951
-		4 2 0.36900892441337269 3 0.31175708422336262 4 0.26187532847514011 
-		12 0.057358662888124627
-		4 0 0.10737773936059683 2 0.68043030322239262 3 0.13228045601070607 
-		4 0.079911501406304555
-		4 0 0.11107041935035034 2 0.67721064412319609 3 0.14032197312240244 
-		4 0.071396963404051147
-		4 0 0.11340504673486489 2 0.69047074223923055 3 0.14029144979470504 
-		4 0.05583276123119963
-		4 0 0.11342031101644966 2 0.71268787123822785 3 0.12811474883898344 
-		4 0.045777068906339077
-		4 0 0.050400548809779039 2 0.57935453756200983 3 0.23961242078868494 
-		4 0.13063249283952622
-		4 0 0.18146029385120113 1 0.045365073462800283 2 0.71992064595104233 
-		3 0.053253986734956307
-		4 0 0.18652628431665258 1 0.046631571079163145 2 0.7151293185171832 
-		3 0.051712826087001063
-		4 0 0.1901121586561203 1 0.0475318543612957 2 0.71918821334838867 
-		3 0.043167773634195328
-		4 0 0.18487831011051864 1 0.046204318738112413 2 0.73217364347498548 
-		3 0.036743727676383488
-		4 0 0.11497672690069946 2 0.7499656705184492 3 0.1020370800124 
-		4 0.033020522568451324
-		4 0 0.27058824443203544 1 0.067643246410807184 2 0.6484779010781998 
-		3 0.013290608078957586
-		4 0 0.27608147520647824 1 0.068986036525909192 2 0.64434272650948476 
-		3 0.010589761758127826
-		4 0 0.27098498354073575 1 0.067582206448514898 2 0.65018691085696767 
-		3 0.011245899153781663
-		4 0 0.21776150288672094 1 0.054413672840671647 2 0.703501943704683 
-		3 0.024322880567924383
-		4 0 0.17195391398736962 1 0.042984663799633623 2 0.74493019662901472 
-		3 0.040131225583982084
-		4 0 0.36296636187301989 1 0.090592817273579318 2 0.54409093146106591 
-		3 0.0023498893923349206
-		4 0 0.36328679779951628 1 0.09031815195390494 2 0.54380101649212997 
-		3 0.0025940337544488306
-		3 0 0.45705347572187371 1 0.11421377786675427 2 0.42873274641137205
-		3 0 0.45682459729295521 1 0.11396963064395166 2 0.42920577206309307
-		3 0 0.5563744472376837 1 0.1390859824146623 2 0.30453957034765394
-		3 0 0.55243762816954978 1 0.13806363067315358 2 0.30949874115729664
-		3 0 0.64724193074578251 1 0.16180666798929369 2 0.19095140126492377
-		3 0 0.64093995094299316 1 0.16023498773574829 2 0.19882506132125854
-		3 0 0.72216373143968182 1 0.18054474755715766 2 0.097291521003160464
-		3 0 0.7153582030188903 1 0.17883573605742853 2 0.10580606092368111
-		3 0 0.77305256744435003 1 0.1932555124666131 2 0.03369192008903682
-		3 0 0.7679255375884313 1 0.1919890137914117 2 0.040085448620156984
-		3 0 0.79545281132137602 1 0.19885557343602234 2 0.0056916152426016988
-		3 0 0.79349965670006006 1 0.19836728478040558 2 0.0081330585195344349
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		3 0 0.79572747396342858 1 0.19893186849085714 2 0.0053406575457142181
-		3 0 0.79505607689302149 1 0.19876401922325537 2 0.0061799038837231732
-		3 0 0.77749294187406626 1 0.19436942077124383 2 0.028137637354689906
-		3 0 0.77683680526132881 1 0.1942168307097924 2 0.028946364028878846
-		3 0 0.74039826019114785 1 0.1850919356535399 2 0.074509804155312317
-		3 0 0.74015411511637708 1 0.18504615817390971 2 0.074799726709713285
-		3 0 0.73728541872012421 1 0.18432898407439177 2 0.078385597205483978
-		3 0 0.76574349688643029 1 0.19143968891888741 2 0.042816814194682293
-		3 0 0.68848706317673725 1 0.17212176579418428 2 0.13939117102907853
-		3 0 0.68691538740820612 1 0.17172503215484272 2 0.14135958043695121
-		3 0 0.6228274888642874 1 0.15570305751869254 2 0.22146945361702006
-		3 0 0.6206454542183063 1 0.15516899294899414 2 0.22418555283269953
-		3 0 0.54612040519714355 1 0.13653773069381714 2 0.31734186410903931
-		3 0 0.54419774627980211 1 0.13604943656995053 2 0.31975281715024734
-		3 0 0.4622568155656992 1 0.11557183328589921 2 0.42217135114840154
-		3 0 0.4609140157699585 1 0.11522087454795837 2 0.42386510968208313;
-	setAttr ".wl[327:456].w"
-		3 0 0.3787594381159628 1 0.094697488923408263 2 0.52654307296062897
-		4 0 0.37814908048747392 1 0.094544899516163475 2 0.5262531475183394 
-		3 0.0010528724780231621
-		4 0 0.29835965374991358 1 0.074586098740322015 2 0.62371252181086689 
-		3 0.0033417256988975542
-		4 0 0.29744410168561036 1 0.074357210724181375 2 0.6235294269452637 
-		3 0.0046692606449446096
-		4 0 0.22200349946498174 1 0.055497060169068628 2 0.70904098290388984 
-		3 0.013458457462059859
-		4 0 0.22008086699977356 1 0.055024031447201908 2 0.70646220314044106 
-		3 0.018432898412583585
-		4 0 0.15025558955776996 1 0.037567712086679694 2 0.76140993266247259 
-		3 0.050766765693077698
-		4 0 0.1484702864262909 1 0.037125201001302927 2 0.75550468746026167 
-		3 0.05889982511214456
-		4 0 0.09036393021522228 2 0.73623254383389991 3 0.13105974040753268 
-		8 0.042343785543345176
-		4 0 0.089539936007187959 2 0.73662929354926021 3 0.13005263861170713 
-		8 0.043778131831844674
-		4 2 0.59212635182957796 3 0.21649500082448123 4 0.1239490323081901 
-		8 0.067429615037750745
-		4 2 0.59501028947547507 3 0.20968948617114852 4 0.12410162574204245 
-		8 0.071198598611333944
-		4 2 0.40859082036770267 3 0.28471809413494098 4 0.21631190019613578 
-		8 0.090379185301220522
-		4 2 0.41689172697731647 3 0.28290227266328238 4 0.2052185848744108 
-		8 0.09498741548499029
-		4 2 0.26100557848061934 3 0.34042876705207847 4 0.28470283534599217 
-		8 0.11386281912130997
-		4 2 0.26753643155097961 3 0.34431982040405273 4 0.2690165638923645 
-		8 0.11912718415260315
-		4 2 0.13990996986493423 3 0.37949187128978779 4 0.33566797279816823 
-		8 0.14493018604710975
-		4 2 0.13891813365993103 3 0.38539711215193739 4 0.32262149933906642 
-		8 0.15306325484906516
-		4 3 0.38516822170340848 4 0.36266118017836524 8 0.17143511644426646 
-		10 0.080735481673959775
-		4 3 0.37653162794909156 4 0.33807888375163908 8 0.1764553325142314 
-		10 0.1089341557850379
-		4 3 0.35616081953048706 4 0.35489434003829956 8 0.18063630163669586 
-		9 0.10830853879451752
-		4 3 0.35257496641781255 4 0.34148164820339572 8 0.2068970753201006 
-		10 0.099046310058691134
-		4 3 0.32709237933158875 4 0.33698025345802307 8 0.18179598450660706 
-		9 0.15413138270378113
-		4 3 0.31438162454394064 4 0.31619745021764262 8 0.22035553723043894 
-		9 0.14906538800797778
-		4 3 0.3129777954962521 4 0.31859311936189411 8 0.19186693715850917 
-		9 0.1765621479833446
-		4 3 0.28247502446174622 4 0.28197145462036133 8 0.23189134895801544 
-		9 0.20366217195987701
-		4 3 0.30235752463340759 4 0.29324787855148315 8 0.22342260181903839 
-		9 0.18097199499607086
-		4 3 0.25883879486206784 4 0.24087891754868873 8 0.25929655852030042 
-		9 0.240985729068943
-		4 3 0.28537422843835097 4 0.2544594444999016 8 0.29544517838128176 
-		9 0.16472114868046564
-		4 3 0.22951095148192274 4 0.18362707173268603 8 0.32077515603266887 
-		9 0.26608682075272233
-		4 3 0.22496375441551208 4 0.16711680591106415 7 0.22923628985881805 
-		8 0.37868314981460571
-		4 3 0.16554513326965073 7 0.1179522407360041 8 0.44063478051670224 
-		9 0.27586784547764293
-		4 3 0.13446250457717102 4 0.074464030009031068 7 0.35088121629594848 
-		8 0.44019224911784938
-		4 3 0.081452659655715076 7 0.21719690995516694 8 0.46398108851923736 
-		9 0.23736934186988068
-		4 3 0.044434271421773197 7 0.41376363922831683 8 0.46666666517655064 
-		9 0.075135424173359389
-		4 3 0.014389258146085928 7 0.33485922841092997 8 0.48126954736690125 
-		9 0.16948196607608285
-		4 3 0.0056610973710038625 7 0.44988173372079171 8 0.47612726821413431 
-		9 0.068329900694070106
-		3 7 0.38968490973584491 8 0.48462652437945419 9 0.12568856588470093
-		3 7 0.46272984147071838 8 0.47873654961585999 9 0.058533608913421631
-		3 7 0.41318379909134362 8 0.47966735482959399 9 0.10714884607906239
-		3 7 0.46343174922042896 8 0.47649348137150316 9 0.06007476940806783
-		3 7 0.41379416297222793 8 0.47125962727710324 9 0.11494620975066877
-		3 7 0.4604257345199585 8 0.47113755345344543 9 0.068436712026596069
-		3 7 0.40775158393753197 8 0.46021210461538875 9 0.13203631144707931
-		3 7 0.45427635312080383 8 0.46347752213478088 9 0.082246124744415283
-		3 7 0.40071716904640198 8 0.44893568754196167 9 0.15034714341163635
-		3 7 0.44615853830036234 8 0.45377279342203125 9 0.10006866827760641
-		3 7 0.39597162014288279 8 0.4371251994799793 9 0.16690318037713794
-		3 7 0.43739986745566029 8 0.44399175378674083 9 0.11860837875759883
-		3 7 0.39279773831367493 8 0.42708477377891541 9 0.18011748790740967
-		3 7 0.42858014149338219 8 0.43347830226240014 9 0.13794155624421769
-		3 7 0.38986801520186642 8 0.4179598626798412 9 0.19217212211829243
-		4 4 0.0017395284755675998 7 0.41704433670914343 8 0.41853969801986013 
-		9 0.1626764367954289
-		3 7 0.38457313179969788 8 0.40691232681274414 9 0.20851454138755798
-		4 4 0.0052948809530325453 7 0.40317387327491011 8 0.39940489268407442 
-		9 0.19212635308798293
-		4 4 0.001617456328958282 7 0.3728847224739063 8 0.3931181748976465 
-		9 0.2323796462994889
-		4 4 0.017029069490947346 7 0.3923704951433129 8 0.37787440700735453 
-		9 0.21272602835838517
-		4 4 0.008529793629977734 7 0.36025024131406547 8 0.37593651518107418 
-		9 0.25528344987488261
-		4 4 0.050965134624002144 7 0.39855039565135236 8 0.35600823561856415 
-		9 0.19447623410608136
-		4 4 0.035446707027231503 7 0.35796138510867437 8 0.35281911360912355 
-		9 0.25377279425497057
-		4 3 0.19945067167282104 4 0.15187305212020874 7 0.40285342931747437 
-		8 0.24582284688949585
-		4 4 0.12310978586808166 7 0.38612955233261659 8 0.29800870570527455 
-		9 0.19275195609402723
-		4 3 0.36211184071874442 4 0.27257192439480044 7 0.32500189905988314 
-		8 0.040314335826572061
-		4 3 0.35016402471749475 4 0.25900664829087761 7 0.33398946995292056 
-		8 0.056839857038707073
-		4 2 0.037796598631825273 3 0.41503012953382229 4 0.31879148481025332 
-		7 0.22838178702409914
-		4 2 0.043396659518753433 3 0.42278170900629253 4 0.30464637506489733 
-		7 0.22917525641005676
-		4 2 0.044831006382971814 3 0.44840161656136462 4 0.33311971029282478 
-		7 0.17364766676283877
-		4 2 0.050583657065718088 3 0.46350804143960789 4 0.32007324814823734 
-		7 0.16583505334643667
-		4 2 0.048783093690872192 3 0.47356373071670532 4 0.34505227208137512 
-		7 0.13260090351104736
-		4 2 0.055374990942422334 3 0.49369039947654902 4 0.33237200851599868 
-		7 0.11856260106502994
-		4 2 0.045578700407942763 3 0.46349278955706935 4 0.34628824044555873 
-		11 0.14464026958942916
-		4 2 0.051438164924050962 3 0.48139161768167499 4 0.33241779231313229 
-		11 0.13475242508114177
-		4 2 0.036835279452932176 3 0.42549783149919596 4 0.33437094216931962 
-		11 0.20329594687855224
-		4 2 0.041611350142702085 3 0.4406500360224388 4 0.31601434239713083 
-		11 0.20172427143772831
-		4 2 0.027267871475346147 3 0.3851682252905671 4 0.30644694027760427 
-		11 0.28111696295648247
-		4 3 0.39427787212385934 4 0.278156698786306 11 0.28496223794282316 
-		12 0.042603191147011485
-		4 3 0.30070954785279591 4 0.23364614124332472 11 0.3809414832364133 
-		12 0.084702827667466007
-		4 3 0.26184481382369995 4 0.17779812216758728 11 0.36899366974830627 
-		12 0.19136339426040649
-		4 3 0.13698023557662964 4 0.13298237323760986 11 0.43605706095695496 
-		12 0.29398033022880554
-		4 3 0.086839093464030417 11 0.42575722298387852 12 0.34280919517861014 
-		13 0.14459448837348091
-		4 4 0.067139699554892629 11 0.44516670372212896 12 0.36322575536947133 
-		13 0.12446784135350702
-		4 4 0.032135501025088116 11 0.42175936070443154 12 0.37067216082405802 
-		13 0.17543297744642231
-		4 4 0.037918669229115118 11 0.4520332633116575 12 0.39311818313534291 
-		13 0.11692988432388451
-		4 4 0.015259021978410083 11 0.4338292503757174 12 0.40007630214137752 
-		13 0.15083542550449497
-		4 4 0.017792019926786348 11 0.45687037536177644 12 0.41998931609098122 
-		13 0.10534828862045598
-		4 4 0.0062256808048440351 11 0.44470893425532004 12 0.42723735291583298 
-		13 0.12182803202400291
-		4 4 0.0079346913105371279 11 0.46503394409051219 12 0.44652476490917836 
-		13 0.080506599689772362
-		4 4 0.0022430762417936768 11 0.4574959922086726 12 0.45120928164208718 
-		13 0.089051649907446517
-		4 4 0.0036011292237967223 11 0.47490654147547784 12 0.4656443073562842 
-		13 0.055848021944441252
-		3 11 0.47037461049575646 12 0.46851300844167909 13 0.061112381062564392
-		4 4 0.0012817578378303369 11 0.4845197196262705 12 0.47643244222138781 
-		13 0.037766080314511362
-		3 11 0.47972839534586226 12 0.47862973274331838 13 0.041641871910819354
-		4 4 0.0023346303621531693 11 0.49082169199569592 12 0.48027771968543237 
-		13 0.026565957956718522
-		3 11 0.48612192273139954 12 0.48464179039001465 13 0.029236286878585815
-		4 4 0.011749447421864631 11 0.49047074132993507 12 0.47696650428017467 
-		13 0.020813306968025642
-		4 4 0.0041657130913303709 11 0.48743419454736364 12 0.48538948706874685 
-		13 0.023010605292559171
-		4 4 0.039230946451425552 11 0.4768139123916626 12 0.46462196111679077 
-		13 0.019333180040121078
-		4 4 0.017029069649542917 11 0.47885862795585327 12 0.47734797801101914 
-		13 0.026764324383584632
-		4 4 0.075242235065327956 11 0.46193637712586821 12 0.45299457786520214 
-		13 0.0098268099436017043
-		4 4 0.033432517387527137 11 0.46836042665891586 12 0.46758219861005729 
-		13 0.030624857343499682
-		4 3 0.013763638085092995 4 0.107835507878703 11 0.4424963850295508 
-		12 0.43590446900665325
-		4 4 0.048828869148551127 11 0.4545815204348132 12 0.45442893254703037 
-		13 0.042160677869605312
-		4 3 0.046173799610980601 4 0.1338826561947068 11 0.41167315687360928 
-		12 0.40827038732070331
-		4 4 0.060715650407888934 11 0.43802548270720026 12 0.44211489785676633 
-		13 0.059143969028144498
-		4 3 0.10458533465862274 4 0.18094147741794586 11 0.35478752851486206 
-		12 0.35968565940856934
-		4 3 0.074998095631599426 4 0.094682231545448303 11 0.40180057287216187 
-		12 0.42851909995079041
-		4 3 0.18268101189555244 4 0.23447013250693877 11 0.27754635032335445 
-		12 0.30530250527415431
-		4 3 0.16140992939472198 4 0.14894331991672516 11 0.31517508625984192 
-		12 0.37447166442871094
-		4 3 0.25566491484642029 4 0.29358357191085815 11 0.18754863739013672 
-		12 0.26320287585258484
-		4 3 0.25513085722923279 4 0.23173876106739044 11 0.19821469485759735 
-		12 0.31491568684577942
-		4 3 0.31676202540454229 4 0.34094759313840278 12 0.22427710556571029 
-		13 0.11801327589134461
-		4 3 0.31546502835355655 4 0.29477378286758388 12 0.24846264349724884 
-		13 0.1412985452816107
-		4 3 0.31641107797622681 4 0.33981841802597046 12 0.18558022379875183 
-		13 0.1581902801990509
-		4 3 0.31932554600612956 4 0.31337452868743326 12 0.19531548605309385 
-		13 0.17198443925334334
-		4 3 0.31232165824887664 4 0.34720378596777052 12 0.17375448087223647 
-		13 0.16672007491111643
-		4 3 0.32242313027381897 4 0.33127337694168091 12 0.17897306382656097 
-		13 0.16733042895793915
-		4 3 0.32005798816680908 4 0.35596245527267456 12 0.17114518582820892 
-		13 0.15283437073230743
-		4 3 0.33803310990333557 4 0.3492942750453949 12 0.17819485068321228 
-		13 0.13447776436805725
-		4 3 0.34833294153213501 4 0.37451744079589844 12 0.1735256016254425 
-		13 0.10362401604652405
-		4 3 0.37611963224054479 4 0.37605859708611378 12 0.18525978370726753 
-		14 0.062561986966073901
-		4 2 0.1512169047827451 3 0.34500648543219314 4 0.35661860237662191 
-		12 0.1471580074084399
-		4 2 0.15307850907625989 3 0.35295643876557886 4 0.33939116687489795 
-		12 0.15457388528326324
-		4 2 0.2557106931188009 3 0.32187381626571576 4 0.31528190013231261 
-		12 0.10713359048317067
-		4 2 0.27330433915101976 3 0.31827267530154174 4 0.29045548602259924 
-		12 0.11796749952483923
-		4 2 0.41690698266029358 3 0.27856871485710144 4 0.23141832649707794 
-		12 0.073105975985527039
-		4 2 0.4320134254694985 3 0.26355382996465138 4 0.21387045244776048 
-		12 0.090562292118089582
-		4 0 0.048233769834041595 2 0.62081331014633179 3 0.21135270595550537 
-		4 0.11960021406412125
-		4 2 0.64141298296172899 3 0.18561074414269244 4 0.11200121957065493 
-		12 0.060975053324923714
-		4 0 0.11142137688182807 2 0.75793087764803646 3 0.092332341120885092 
-		12 0.038315404349250362
-		4 2 0.38104829901919324 3 0.3035477158342994 4 0.25404745813547558 
-		12 0.061356527011031788;
-	setAttr ".wl[457:583].w"
-		4 2 0.23584344807383828 3 0.32585641498970674 4 0.34398412448179627 
-		12 0.094316012454658649
-		4 2 0.22940413824769956 3 0.32990005858168048 4 0.35614556339491577 
-		12 0.084550239775704139
-		4 2 0.14210727387347002 3 0.3355611462723867 4 0.3877470079735813 
-		12 0.13458457188056194
-		4 2 0.13270771602323439 3 0.33824673547034512 4 0.41213092514970096 
-		12 0.11691462335671948
-		4 2 0.12979324162006378 3 0.34766155481338501 4 0.42601662874221802 
-		12 0.096528574824333191
-		4 3 0.3201342773417491 4 0.43297474931218105 12 0.1382925191776079 
-		13 0.10859845416846195
-		4 3 0.34279393383576123 4 0.46619363577231088 12 0.1068436703046336 
-		13 0.084168760087294278
-		4 3 0.36653696671418173 4 0.48168154474314573 12 0.091203173446584337 
-		13 0.060578315096088159
-		4 3 0.33073929445057054 4 0.4708323846881447 12 0.10321202282923495 
-		13 0.095216298032049812
-		4 3 0.36174562303911428 4 0.49320211639104694 12 0.083939879507274329 
-		13 0.061112381062564392
-		4 3 0.39372854251478484 4 0.47949950458110857 11 0.068711375632543092 
-		12 0.058060577271563489
-		4 3 0.37631800910948965 4 0.49887845106005091 11 0.056275274814200679 
-		12 0.068528265016258749
-		4 3 0.40408941802315845 4 0.48204776285553153 11 0.070832378634569204 
-		12 0.043030440486740762
-		4 2 0.014679179294457615 3 0.43926145931012478 4 0.46973373742264368 
-		11 0.076325623972773912
-		4 3 0.40866711583485038 4 0.48349737940915904 11 0.072938121583543264 
-		12 0.034897383172447297
-		4 3 0.43079270949678028 4 0.48384832254391186 11 0.07803463761431044 
-		12 0.007324330344997413
-		4 3 0.40309757332119922 4 0.50360876743912597 7 0.014587625052117394 
-		11 0.078706034187557464
-		4 3 0.40450140683166158 4 0.49347677643046983 7 0.021759364672901613 
-		11 0.08026245206496696
-		4 3 0.36194398459875604 4 0.52182804760593104 7 0.036545358053663997 
-		11 0.079682609741648883
-		4 3 0.30745402322099386 4 0.55469597005876869 7 0.059723813754213755 
-		11 0.078126192966023758
-		4 3 0.31519034974560661 4 0.55082018004089861 7 0.045014113858552481 
-		11 0.088975356354942262
-		4 3 0.25796901603112332 4 0.58829634066753822 7 0.067017620794081217 
-		11 0.086717022507257255
-		4 3 0.21139848862285879 4 0.61077286633172234 7 0.10008392781269335 
-		11 0.077744717232725538
-		4 3 0.19450674806157686 4 0.62847333678250505 7 0.071259632175716514 
-		11 0.10576028298020151
-		4 3 0.14804303535786989 4 0.64856945985131365 7 0.1054398409616959 
-		11 0.097947663829120513
-		4 3 0.14015412226204482 4 0.64821850770549094 7 0.1332417716589438 
-		11 0.078385598373520382
-		4 3 0.094468603159530526 4 0.69648279316312356 7 0.087754638964413975 
-		11 0.12129396471293191
-		4 3 0.092698557783684757 4 0.68693064619704125 7 0.12971694574181816 
-		11 0.090653850277455886
-		4 3 0.11754024511113215 4 0.6546273085185742 7 0.16258486741964071 
-		11 0.065247578950652946
-		4 3 0.051956969276872107 4 0.6864271036083418 5 0.16400396518401866 
-		7 0.097611961930767405
-		4 3 0.073929958596303746 4 0.63671321151191895 5 0.14491492617811952 
-		7 0.14444190371365773
-		4 3 0.10536355015703031 4 0.59104294905907551 5 0.12352178521875556 
-		7 0.18007171556513865
-		4 3 0.039383535369056269 4 0.62269015743893052 5 0.25601587367099193 
-		7 0.081910433521021286
-		4 3 0.062867172999190882 4 0.58344394837981395 5 0.23514153413685462 
-		7 0.11854734448414064
-		4 3 0.08889906108379364 4 0.5389639139175415 5 0.20325016975402832 
-		7 0.16888685524463654
-		4 3 0.030930037543085522 4 0.5634851613124412 5 0.33652246938615488 
-		6 0.069062331758318427
-		4 4 0.53937590323156082 5 0.32056152940005633 6 0.080827042761545786 
-		7 0.059235524606837051
-		4 3 0.069336995482444763 4 0.4767681360244751 5 0.27501335740089417 
-		7 0.17888151109218597
-		4 3 0.02111848610342959 4 0.46608683032834131 5 0.36351567168239812 
-		6 0.14927901188583101
-		4 4 0.43590447631407137 5 0.3516746785616478 6 0.14953841380431065 
-		7 0.062882431319970122
-		4 3 0.010238803846845002 4 0.41660180377511824 5 0.38576334427473435 
-		6 0.18739604810330235
-		4 4 0.39827573596146504 5 0.37177080192991196 6 0.20990310765730669 
-		7 0.020050354451316255
-		4 3 0.01106279050575916 4 0.48821240072440242 5 0.38777753241257007 
-		6 0.11294727635726837
-		4 3 0.0044708936079652147 4 0.42928206540813707 5 0.42543679099376358 
-		6 0.14081024999013414
-		4 3 0.0045929656708144761 4 0.51042954426235632 5 0.40750743591551297 
-		6 0.077470054151316248
-		4 3 0.0013733120029973389 4 0.44226748801564886 5 0.46152437829307436 
-		6 0.094834821688279461
-		4 3 0.00129701685457552 4 0.52652781944324167 5 0.41077285804175073 
-		6 0.061402305660432109
-		3 4 0.45777064902909581 5 0.46874189726070981 6 0.073487453710194328
-		3 4 0.53701073731498028 5 0.3995117306636532 6 0.063477532021366537
-		3 4 0.46695659260387112 5 0.457892722754072 6 0.075150684642056889
-		4 4 0.53762112696117681 5 0.37460898411046473 6 0.086610203293640636 
-		11 0.0011596856347177995
-		3 4 0.47322803735733032 5 0.42137789726257324 6 0.10539406538009644
-		4 4 0.53154802891686781 5 0.34244296321467876 6 0.11891356237931733 
-		11 0.0070954454891361514
-		3 4 0.47391471266746521 5 0.37206071615219116 6 0.15402457118034363
-		4 4 0.52082092928046919 5 0.3127946935205268 6 0.11682307279766169 
-		11 0.049561304401342314
-		4 4 0.46788740375958104 5 0.33476767099819926 6 0.18886090903012506 
-		11 0.0084840162120946513
-		4 4 0.6028381630989772 5 0.29619288665199939 6 0.061936371489885234 
-		11 0.039032578759138126
-		4 4 0.57964444808264581 5 0.26474404630896503 6 0.035278860873865274 
-		11 0.12033264473452394
-		4 3 0.01042191254497577 4 0.54077972845067268 5 0.2110170198675522 
-		11 0.23778133913679939
-		4 4 0.46698711366177603 5 0.12643625124773944 11 0.35051498600501535 
-		12 0.056061649085469151
-		4 3 0.039734493497001082 4 0.60495918313086949 5 0.17843900421516221 
-		11 0.17686731915696727
-		4 3 0.049027240050210211 4 0.56406500266758741 5 0.12622263054716937 
-		11 0.26068512673503308
-		4 3 0.052079038811060227 4 0.50240330203760519 11 0.34090181042210649 
-		12 0.10461584872922808
-		4 3 0.041947051257684061 4 0.39595636135404766 11 0.36881055878385066 
-		12 0.19328602860441763
-		4 4 0.35579461256930173 5 0.022705424830750654 11 0.41622034180410589 
-		12 0.20527962079584175
-		4 3 0.1420309713785495 4 0.5584954702629964 5 0.064682991276427973 
-		11 0.23479056708202611
-		4 3 0.1455252926463283 4 0.49239337811167072 11 0.26799419721956697 
-		12 0.094087132022433961
-		4 3 0.12637521514855646 4 0.42204929027034777 11 0.29115739898618159 
-		12 0.16041809559491418
-		4 3 0.090150302123644152 4 0.34541847529817055 11 0.32329290382654435 
-		12 0.24113831875164093
-		4 3 0.027634087847046226 4 0.30373084431986941 11 0.39038681838517331 
-		12 0.27824824944791104
-		4 3 0.25976959064431182 4 0.48339054348610744 11 0.18326085942432924 
-		12 0.073579006445251449
-		4 3 0.23559929430484772 4 0.44763866066932678 11 0.19974060356616974 
-		12 0.11702144145965576
-		4 3 0.18425269150357407 4 0.39566644436618026 11 0.23544670290579345 
-		12 0.18463416122445223
-		4 3 0.13577477431632914 4 0.30740823883700014 11 0.2861371891776146 
-		12 0.27067979766905609
-		4 3 0.062333103501547513 4 0.24618905874412156 11 0.36025023594591854 
-		12 0.33122760180841238
-		4 3 0.31360342864987678 4 0.46503394495670536 11 0.13517966765776523 
-		12 0.086182958735652571
-		4 3 0.26559853949544637 4 0.43254748631339501 11 0.1648584777840745 
-		12 0.13699549640708411
-		4 3 0.21396200358867645 4 0.35741207003593445 11 0.21524375677108765 
-		12 0.21338216960430145
-		4 3 0.30986496575277322 4 0.4534828629085208 11 0.12396429386761565 
-		12 0.11268787747109027
-		4 3 0.27179369330406189 4 0.39023423194885254 11 0.1589379757642746 
-		12 0.17903409898281097
-		4 3 0.33197527629173879 4 0.46213474181093661 11 0.098008698254694077 
-		12 0.10788128364263053
-		4 3 0.31557184457778931 4 0.41451132297515869 11 0.10054169595241547 
-		12 0.16937513649463654
-		4 3 0.34702068308725442 4 0.469336983044915 11 0.066178380949956317 
-		12 0.1174639529178742
-		4 3 0.32158389208340804 4 0.40163272020768048 12 0.1642786239940133 
-		13 0.11250476371489818
-		4 3 0.32429999354705208 4 0.44747081732355665 12 0.1250019082799696 
-		13 0.10322728084942162
-		4 3 0.30650797486305237 4 0.38661783933639526 12 0.1590295284986496 
-		13 0.14784465730190277
-		4 3 0.30585184237581725 4 0.43164720488120312 12 0.13435569205350142 
-		13 0.12814526068947821
-		4 3 0.30370029807090759 4 0.38422217965126038 12 0.16018921136856079 
-		13 0.15188831090927124
-		4 3 0.32405584567702045 4 0.39757382277289299 12 0.16023498534806094 
-		13 0.11813534620202562
-		4 3 0.35205615091407522 4 0.48880750669252138 12 0.093247884411333262 
-		13 0.065888457982070117
-		4 3 0.35970092087761252 4 0.49040970571644382 11 0.069871061070792828 
-		12 0.080018312335150776
-		4 3 0.37846952817763957 4 0.49108109061077643 11 0.073991000927951189 
-		12 0.0564583802836328
-		4 3 0.35594719913562534 4 0.48479438189263924 11 0.087159537428316003 
-		12 0.072098881543419369
-		4 3 0.38439002633094788 4 0.48644235730171204 11 0.079774163663387299 
-		12 0.049393452703952789
-		4 3 0.40668344952184837 4 0.48462653701707575 11 0.07765316304921914 
-		12 0.031036850411856737
-		4 3 0.3759517739704209 4 0.48102540673735389 11 0.093568326785570505 
-		12 0.04945449250665479
-		4 3 0.38933393576741554 4 0.48819715057423607 11 0.091615170752341879 
-		12 0.030853742906006478
-		4 3 0.36824599319971346 4 0.51332873679692381 7 0.02710002318508949 
-		11 0.091325246818273295
-		4 3 0.34184786295315778 4 0.5028610769339531 11 0.12130921943512686 
-		12 0.033981840677762325
-		4 3 0.30742351308659976 4 0.54865338359850324 7 0.025955597857304585 
-		11 0.11796750545759239
-		4 3 0.24998855963332295 4 0.5907835452375344 7 0.04827954692065041 
-		11 0.11094834820849223
-		4 3 0.2223544716835022 4 0.58605325222015381 5 0.035263597965240479 
-		11 0.15632867813110352
-		4 3 0.17653163040476486 4 0.64165712359036697 7 0.039032579049953504 
-		11 0.14277866695491473
-		4 3 0.1318074345247619 4 0.67768366659470647 7 0.060028993935040992 
-		11 0.13047990494549061
-		4 3 0.091950864969951876 4 0.64528877504600257 5 0.11795224425125486 
-		11 0.14480811573279076
-		4 3 0.067627987747967425 4 0.67927061499252006 5 0.13727016542449347 
-		11 0.11583123183501912
-		4 3 0.047974367588281025 4 0.70397497534705278 5 0.1575036227238108 
-		11 0.09054703434085537
-		4 3 0.021515220884573926 4 0.66543067988970905 5 0.2404516691070423 
-		11 0.072602430118674718
-		4 3 0.015594720782359239 4 0.6762798403342074 5 0.26102083824194655 
-		11 0.047104600641486791
-		4 3 0.02209506390704833 4 0.6604257287497235 5 0.2699168349608484 
-		7 0.047562372382379814
-		4 4 0.61812771115047882 5 0.3319295088901032 6 0.041947052390604915 
-		11 0.0079957275688130949
-		4 4 0.60984207165177462 5 0.34244296496876553 6 0.039963380135016012 
-		7 0.0077515832444437919
-		4 3 0.015960937514537362 4 0.59049362494138646 5 0.34383154235623353 
-		6 0.049713895187842617
-		4 4 0.61492331267621636 5 0.31625849744906875 6 0.054459450171781942 
-		11 0.014358739702932995
-		4 3 0.030106050276818588 4 0.64365606181283175 5 0.21557946061459543 
-		11 0.11065842729575429
-		4 3 0.1173113619479943 4 0.59940488932743341 5 0.098451214982605423 
-		11 0.1848325337419669
-		4 3 0.25717556955619847 4 0.5327534774831213 11 0.17311360264408593 
-		12 0.036957350316594362
-		4 3 0.34027618676835575 4 0.47917906163899693 11 0.12399481421701333 
-		12 0.056549937375633977
-		4 3 0.34529641270637512 4 0.4770885705947876 11 0.10377661138772964 
-		12 0.073838405311107635
-		4 3 0.017944609646063616 4 0.20149537808357526 11 0.41193255551942126 
-		12 0.36862745675093983
-		4 4 0.15216296797869377 11 0.44971388243351962 12 0.39372855131530349 
-		13 0.0043945982724830635
-		4 3 0.0054322116674806065 4 0.25322347289827946 11 0.43755244189984066 
-		12 0.30379187353439924
-		4 4 0.094346531174827983 11 0.47719538434033926 12 0.41364157392476486 
-		13 0.014816510560067886
-		4 4 0.18916610138761669 5 0.0069123372437701466 11 0.47310597343373728 
-		12 0.33081558793487587
-		4 4 0.30333408600340006 5 0.035477224605242816 11 0.43854430154508239 
-		12 0.22264438784627472
-		4 4 0.11190966662646767 5 0.027969787261986193 11 0.50078583416622291 
-		12 0.35933471194532324
-		1 4 0.23256275404338173;
-	setAttr ".wl[583:720].w"
-		3 5 0.060578317352806291 11 0.46370641088048237 12 0.24315251772332963
-		4 4 0.048493174960557092 5 0.046326393297278605 11 0.51749446128472343 
-		12 0.38768597045744091
-		4 4 0.12922865152359009 5 0.10554665327072144 11 0.49378195405006409 
-		12 0.27144274115562439
-		4 4 0.022812238430482565 5 0.044129093150459278 11 0.52053100937202779 
-		12 0.41252765904703037
-		4 4 0.053299761514369229 5 0.10389868015201867 11 0.5116960330054755 
-		12 0.33110552532813659
-		4 4 0.03193713280699105 5 0.022186617802382607 11 0.52190433766161637 
-		12 0.42397191172900994
-		4 4 0.043320360717915729 5 0.084870679585809267 11 0.51821165311687345 
-		12 0.35359730657940158
-		4 4 0.062256810599611918 11 0.51702142821109986 12 0.40619517204937877 
-		13 0.014526589139909448
-		4 4 0.083710992717243568 5 0.038193331022411535 11 0.52524603587193863 
-		12 0.35284964038840622
-		4 4 0.10217441082730613 11 0.50836957542610417 12 0.37366292646209187 
-		13 0.015793087284497843
-		4 4 0.14224460416322024 5 0.0092011902373029149 11 0.52185856178147072 
-		12 0.32669564381800609
-		4 3 0.017074845604040878 4 0.15301747506098839 11 0.49460592497433775 
-		12 0.33530175436063292
-		4 3 0.028168155352609973 4 0.19752803775994543 11 0.49506370063046612 
-		12 0.27924010625697848
-		4 3 0.072968639977042671 4 0.20958267308460676 11 0.46260777460491487 
-		12 0.25484091233343564
-		4 3 0.10041962563991547 4 0.25275042653083801 11 0.46434730291366577 
-		12 0.18248264491558075
-		4 3 0.19851986915975905 4 0.27493706140714091 11 0.44676890636407651 
-		12 0.079774163069023463
-		4 3 0.22269016421329169 4 0.30673685555630603 11 0.43524834351521602 
-		12 0.03532463671518625
-		4 3 0.301258864824277 4 0.32613107865798363 11 0.36346990208579139 
-		12 0.0091401544319480131
-		4 2 0.0043183034004381634 3 0.30220493477263066 4 0.34021514432364514 
-		11 0.35326161750328605
-		4 2 0.012924391920764654 3 0.35324636496506295 4 0.35237658417645751 
-		11 0.28145265893771493
-		4 2 0.0070801862375459027 3 0.34406042483516514 4 0.3594415228006414 
-		11 0.2894178661266476
-		4 2 0.018097199364772443 3 0.38443579983386544 4 0.3673304292013464 
-		11 0.23013657160001566
-		4 2 0.010116731842204294 3 0.36946669565017054 4 0.37306782950710349 
-		11 0.24734874300052173
-		4 3 0.40949111871800481 4 0.38051423146937613 7 0.031830318034959448 
-		11 0.17816433177765956
-		4 3 0.38641947507858276 4 0.38330662250518799 7 0.035049974918365479 
-		11 0.19522392749786377
-		4 3 0.41484702251623606 4 0.38110933275683723 7 0.17093156532841272 
-		11 0.033112079398514023
-		4 3 0.39034104056402263 4 0.38443579983386544 7 0.18858624854247086 
-		11 0.036636911059641009
-		4 2 0.022415504193536998 3 0.39711604114049737 4 0.36797130656199611 
-		7 0.21249714810396952
-		4 2 0.01268024742603302 3 0.37871366739273071 4 0.37511253356933594 
-		7 0.23349355161190033
-		4 2 0.018387121839989251 3 0.37416648376888523 4 0.35509269966623019 
-		7 0.25235369472489533
-		4 2 0.010299839924370349 3 0.35904478725846567 4 0.36240178042872245 
-		7 0.26825359238844149
-		4 2 0.013427939315989387 3 0.33577478057062171 4 0.3296559167267975 
-		7 0.32114136338659138
-		4 2 0.0073548486038682651 3 0.32465094554692703 4 0.342839720259698 
-		7 0.32515448558950671
-		4 3 0.25944915703813537 4 0.27579155872529254 7 0.41474020944617923 
-		8 0.050019074790392908
-		4 3 0.25468832349288584 4 0.30646219963752552 7 0.40402838738273228 
-		8 0.034821089486856346
-		4 3 0.11468681033467359 4 0.18916610024248137 7 0.43552300658466669 
-		8 0.26062408283817828
-		4 3 0.12472724076563685 4 0.24214541731666461 7 0.43851378233348004 
-		8 0.19461355958421855
-		4 4 0.12608529627323151 7 0.4757457971572876 8 0.35820552706718445 
-		9 0.039963379502296448
-		4 3 0.037903410157252293 4 0.18397802457172469 7 0.47350270438013048 
-		8 0.30461586089089254
-		4 4 0.069626919406451881 7 0.4683909381300887 8 0.38089570119309646 
-		9 0.081086441270363019
-		4 4 0.13438621013179933 7 0.49860378542612732 8 0.35071336831100247 
-		9 0.016296636131070897
-		4 4 0.042236973072256594 7 0.47283131412600704 8 0.40677500225724655 
-		9 0.078156710544489819
-		4 4 0.099794000666012989 7 0.50708782814560782 8 0.37766078220026789 
-		9 0.015457388988111324
-		4 4 0.029343099057892688 7 0.47739375704661957 8 0.43012131221863581 
-		9 0.063141831676851917
-		4 4 0.075257496026907997 7 0.51172656488062063 8 0.40117493794900283 
-		9 0.011841001143468559
-		4 4 0.020431829350026687 7 0.4818646546955172 8 0.44899671684396075 
-		9 0.048706799110495309
-		4 4 0.051544974241248022 7 0.51827268537591231 8 0.42149995736871015 
-		9 0.0086823830141295136
-		4 4 0.012848096576613739 7 0.48741893734753944 8 0.46407263304110513 
-		9 0.035660333034741698
-		4 4 0.02859540717461553 5 0.01495384177559834 7 0.5212023965899415 
-		8 0.43524835445984467
-		4 4 0.008529793677641671 7 0.49283589125958577 8 0.47356374218376102 
-		9 0.025070572879011644
-		4 4 0.0028381780126513862 7 0.47209887707398773 8 0.46984054653773799 
-		9 0.055222398375622962
-		4 4 0.0015716792465772893 7 0.47992676239499926 8 0.47869077068523325 
-		9 0.039810787673190212
-		4 4 0.0014190890502698787 7 0.48529792317836795 8 0.48409247883036188 
-		9 0.029190508941000299
-		4 4 0.0028992142366502487 7 0.4872663448444482 8 0.48520637846401127 
-		9 0.024628062454890257
-		4 4 0.0075379567063987921 7 0.48632027996893568 8 0.48149844309014656 
-		9 0.024643320234518998
-		4 3 0.023834591687033713 7 0.48355841546587941 8 0.46947431476884649 
-		9 0.023132678078240383
-		4 3 0.083573663301275358 4 0.04815747306044163 7 0.44753185748181973 
-		8 0.42073700615646331
-		4 3 0.1639429343040506 4 0.11888303696277019 7 0.37346455733079131 
-		8 0.34370947140238783
-		4 3 0.18574807047843933 4 0.20138856768608093 7 0.35922789573669434 
-		8 0.2536354660987854
-		4 3 0.24234378698980491 4 0.21739529397182605 7 0.2762798410099721 
-		8 0.26398107802839693
-		4 3 0.26030365020489171 4 0.29660487616963499 7 0.26652932564212867 
-		8 0.1765621479833446
-		4 3 0.26620888313339824 4 0.35866331519688194 7 0.25316243986543358 
-		8 0.12196536180428622
-		4 3 0.32542916162523144 4 0.36057068823067284 7 0.19006637662451337 
-		8 0.12393377351958235
-		4 3 0.32492560390327574 4 0.40805676883501385 7 0.18246738748600622 
-		8 0.084550239775704139
-		4 3 0.31514457337773699 4 0.44727245639670576 7 0.18002593785563017 
-		8 0.057557032369927055
-		4 3 0.36664378369864981 4 0.43195238387620161 7 0.13766689495990503 
-		8 0.063736937465243504
-		4 3 0.35391774773597717 4 0.4607919454574585 7 0.13939116895198822 
-		8 0.045899137854576111
-		4 3 0.33298237248078494 4 0.49504845014004406 7 0.14102387901103092 
-		8 0.030945298368139883
-		4 3 0.3813076913356781 4 0.46240940690040588 7 0.11665522307157516 
-		8 0.039627678692340851
-		4 3 0.36070802471872399 4 0.49031814476178825 7 0.12097352630483428 
-		8 0.028000304214653521
-		4 3 0.32307926241598062 4 0.53170061804708901 7 0.12756543027788031 
-		8 0.017654689259050088
-		4 3 0.37244221359989299 4 0.4824597510558008 7 0.11493094946296355 
-		8 0.030167085881342631
-		4 3 0.342107260452648 4 0.51822691287092448 7 0.12053101307753637 
-		8 0.019134813598891121
-		4 2 0.0045166704383057497 3 0.30725565266557359 4 0.55736630635926232 
-		7 0.13086137053685848
-		4 3 0.35643548702839167 4 0.50070954674842516 7 0.12109560090180191 
-		8 0.02175936532138123
-		4 2 0.011902037220752318 3 0.32176700623982685 4 0.53633934908771097 
-		7 0.12999160745170982
-		4 2 0.016296635645393312 3 0.2920881986134865 4 0.55320057986227289 
-		7 0.13841458587884736
-		4 2 0.029983979277014346 3 0.32973221558578714 4 0.5056229327921371 
-		7 0.13466087234506147
-		4 2 0.039673459523794419 3 0.29674220637869475 4 0.52098877208286476 
-		7 0.14259556201464613
-		4 2 0.049927521311016673 3 0.29803922661379267 4 0.50867473889635972 
-		7 0.14335851317883092
-		4 2 0.094102388007140422 3 0.29040970749237299 4 0.46845196630540564 
-		7 0.14703593819508096
-		4 2 0.12019531428813934 3 0.2846570611000061 4 0.44798961281776428 
-		7 0.14715801179409027
-		4 2 0.14665445903918831 3 0.31644160026969909 4 0.42087433369270466 
-		7 0.11602960699840795
-		4 2 0.25546655058860779 3 0.24905775487422943 4 0.35779353976249695 
-		7 0.13768215477466583
-		4 2 0.29021134540123722 3 0.27644770925569967 4 0.32503240816246853 
-		7 0.10830853718059455
-		4 2 0.31389333862384144 3 0.32925917717042036 4 0.31183337235947334 
-		7 0.045014111846264845
-		4 2 0.47562371975744189 3 0.21499961294234377 4 0.21744106385944689 
-		7 0.091935603440767469
-		4 2 0.48204776465129939 3 0.26994734901954476 4 0.21272602598098656 
-		7 0.03527886034816928
-		4 2 0.402777141374009 3 0.3304188598754832 4 0.23064011679053481 
-		11 0.036163881959973006
-		4 2 0.65395589509855667 3 0.19957274756131921 4 0.12582590037470406 
-		7 0.020645456965420125
-		4 2 0.56475167204249643 3 0.26216524253416262 4 0.1510948355996273 
-		11 0.021988249823713679
-		4 2 0.49227130046284717 3 0.30630960832305543 4 0.1784695224577969 
-		11 0.022949568756300442
-		4 0 0.02699320904363155 2 0.7102464318420405 3 0.17752346098849336 
-		4 0.085236898125834612
-		4 0 0.031708247487124093 2 0.64412908786342915 3 0.2144960729107846 
-		4 0.10966659173866225
-		4 0 0.038956285103504136 2 0.60289920274763109 3 0.23027390584757784 
-		4 0.12787060630128691
-		4 0 0.074479287965608987 2 0.76079957260192232 3 0.11168078125117754 
-		4 0.05304035818129111
-		4 0 0.08410772931896833 2 0.72448309434899971 3 0.12451362235884733 
-		4 0.06689555397318464
-		4 0 0.097093159640427515 2 0.6968947804770198 3 0.1289539962028115 
-		4 0.077058063679741259
-		4 0 0.14811933150976397 1 0.03703364757473504 2 0.7703974900424293 
-		3 0.04444953087307163
-		4 0 0.16185244495806428 1 0.040466925936682219 2 0.74871442749723427 
-		3 0.048966201608019282
-		4 0 0.17325093303902644 1 0.043305103865026409 2 0.73157854795847022 
-		3 0.051865415137476868
-		4 0 0.23622492021757621 1 0.05905241535711777 2 0.69170671894691904 
-		3 0.013015945478387025
-		4 0 0.2504463251779897 1 0.062607766597146536 2 0.672800794380921 
-		3 0.014145113843942743
-		4 0 0.26250095128783685 1 0.065629052519363393 2 0.65764858727184583 
-		3 0.014221408920953933
-		4 0 0.33759060706416044 1 0.08439765176604011 2 0.57499045481666733 
-		3 0.0030212863531320928
-		4 0 0.35030136319804817 1 0.087571526102158487 2 0.5592431554955134 
-		3 0.0028839552042799919
-		4 0 0.35898376163112311 1 0.089738311013110972 2 0.54856182140945975 
-		3 0.0027161059463062008
-		3 0 0.44589912891387939 1 0.1114824116230011 2 0.44261845946311951
-		3 0 0.45413902063564193 1 0.11354238455338489 2 0.43231859481097312
-		3 0 0.54834820474231849 1 0.13708705118557962 2 0.31456474407210183
-		3 0 0.55558099018278684 1 0.13888761815093809 2 0.30553139166627502
-		3 0 0.64243533141718301 1 0.16061646224905438 2 0.19694820633376259
-		3 0 0.64821851253509521 1 0.16206607222557068 2 0.18971541523933411
-		3 0 0.71967650532240435 1 0.17991912633060106 2 0.10040436834699465
-		3 0 0.72379644342801963 1 0.18095674025170669 2 0.095246816320273639
-		3 0 0.77186236465387448 1 0.19296559116346862 2 0.035172044182656882
-		3 0 0.77419699392016228 1 0.1935454337827181 2 0.032257572297119681
-		3 0 0.7952391853178733 1 0.19880979632946832 2 0.0059510183526583806
-		3 0 0.79575799191143948 1 0.19894712737222767 2 0.0052948807163329271
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		1 0 0.8;
-	setAttr ".wl[720:891].w"
-		1 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		3 0 0.79491873372164523 1 0.19873351302892373 2 0.0063477532494311019
-		3 0 0.79543755253273274 1 0.19885557343602234 2 0.0057068740312449786
-		3 0 0.77433432590839124 1 0.19359121087177117 2 0.032074463219837535
-		3 0 0.77631799776200583 1 0.19407949944050146 2 0.029602502797492724
-		3 0 0.73362325528825445 1 0.18341344321648115 2 0.082963301495264444
-		3 0 0.73781948731974145 1 0.18445105713269816 2 0.077729455547560333
-		3 0 0.67624933535232157 1 0.1690699632327253 2 0.15468070141495319
-		3 0 0.6830090778617699 1 0.17074845476823367 2 0.14624246736999649
-		3 0 0.68732738494873047 1 0.17183184623718262 2 0.14084076881408691
-		3 0 0.61487754031650843 1 0.15371938507912711 2 0.23140307460436446
-		3 0 0.62093538045883179 1 0.15523003041744232 2 0.22383458912372589
-		3 0 0.53322652578831353 1 0.13330281674998329 2 0.33347065746170323
-		3 0 0.54378575896897552 1 0.13594262504492141 2 0.32027161598610304
-		3 0 0.44711985850989922 1 0.11178759402194921 2 0.44109254746815152
-		3 0 0.45935759290574185 1 0.11485465701561165 2 0.42578775007864644
-		3 0 0.36903944336593564 1 0.092256046144246706 2 0.5387045104898176
-		3 0 0.3766384506964337 1 0.094163427371459316 2 0.52919812193210691
-		4 0 0.29208820106174144 1 0.073014420871152799 2 0.63178453770237153 
-		3 0.003112840364734258
-		4 0 0.2969100514023944 1 0.074219883455967875 2 0.62581826072321811 
-		3 0.0030518044184197316
-		4 0 0.21532004610415451 1 0.053833829948512754 2 0.71699093236514233 
-		3 0.013855191582190425
-		4 0 0.22096589166491126 1 0.055237658218969296 2 0.7104753242610482 
-		3 0.013321125855071236
-		4 0 0.14647135520465482 1 0.036621653498528806 2 0.76350041234680599 
-		3 0.053406578950010435
-		4 0 0.15014878195056286 1 0.037537195487640715 2 0.75945676787675853 
-		3 0.052857254685037859
-		4 0 0.085984587028737458 2 0.72973220996758181 3 0.14189363910337061 
-		4 0.042389563900310068
-		4 0 0.089936673976245052 2 0.73093766246340297 3 0.14026093535222461 
-		8 0.03886472820812735
-		4 2 0.56827648399207131 3 0.22584878665446892 4 0.1505302539273064 
-		8 0.055344475426153387
-		4 2 0.58023957452864883 3 0.22238498180558966 4 0.13562218390181788 
-		8 0.061753259763943635
-		4 2 0.37947660967317676 3 0.28068971843041268 4 0.27370107377842867 
-		8 0.066132598117981833
-		4 2 0.39383535696934113 3 0.27676814175915398 4 0.24692148908403166 
-		8 0.082475012187473204
-		4 2 0.23588922619819641 3 0.32433050870895386 4 0.35957884788513184 
-		8 0.080201417207717896
-		4 2 0.2513771336423074 3 0.32005798578219125 4 0.32443731781514495 
-		8 0.10412756276035634
-		4 2 0.12567330803220489 3 0.36948194824545122 4 0.40398260650051676 
-		8 0.10086213722182708
-		4 2 0.13817043396576592 3 0.36258488353215329 4 0.36870374726200478 
-		8 0.13054093524007596
-		4 3 0.38637369583268688 4 0.41783779548229427 8 0.11963073075092784 
-		9 0.076157777934090953
-		4 3 0.38132295864797289 4 0.38533607986575541 8 0.14988936818888862 
-		9 0.083451593297383039
-		4 3 0.3946135581342346 4 0.41725795839342539 8 0.10826276081408917 
-		9 0.079865722658250884
-		4 3 0.36694896221160889 4 0.37151139974594116 8 0.1432822197675705 
-		9 0.11825741827487946
-		4 3 0.40923171625686117 4 0.4239108797325063 7 0.073258562784514383 
-		8 0.093598841226118182
-		4 3 0.36926833070269471 4 0.37163347282732628 8 0.1395742754606476 
-		9 0.11952392100933135
-		4 3 0.40132753256939446 4 0.41307697931161463 7 0.098832684720536607 
-		8 0.086762803398454297
-		4 3 0.38501563381392034 4 0.37062638721893437 8 0.14251926435143303 
-		9 0.1018387146157122
-		4 3 0.37277791459527482 4 0.39346913089557189 7 0.13809414413711643 
-		8 0.095658810372036857
-		4 3 0.36806286204001742 4 0.34839398447559738 7 0.12347600885054488 
-		8 0.16006714463384028
-		4 3 0.31232166290283203 4 0.29732203483581543 7 0.19128710031509399 
-		8 0.19906920194625854
-		4 3 0.39295033205971619 4 0.4401617413783333 7 0.11175707894201695 
-		8 0.055130847619933601
-		4 3 0.40071717651034106 4 0.44202334512068603 7 0.099794002245999908 
-		8 0.057465476122973043
-		4 3 0.39137864112854004 4 0.460105299949646 7 0.10853742063045502 
-		8 0.039978638291358948
-		4 3 0.39865720569086971 4 0.44390020105168382 7 0.090104528442803977 
-		8 0.067338064814642551
-		4 3 0.38968490828415547 4 0.45677881582120777 7 0.10875104910226448 
-		8 0.044785226792372262
-		4 3 0.37703517641179529 4 0.47347218503761568 7 0.11631952399491555 
-		8 0.033173114555673518
-		4 3 0.38306248045316904 4 0.45667201110470301 7 0.1161364163602277 
-		8 0.044129092081900342
-		4 3 0.37566185277448483 4 0.46611735572008306 7 0.12640573178534009 
-		8 0.031815059720091965
-		4 3 0.36292057756251833 4 0.4834515985396482 7 0.13231096989255997 
-		8 0.021316854005273472
-		4 2 0.074998094514040728 3 0.36252384837681279 4 0.43349354813257535 
-		7 0.12898450897657113
-		4 2 0.071442740304551736 3 0.35413138133678979 4 0.43840695734044782 
-		7 0.13601892101821067
-		4 2 0.078233003616333008 3 0.32707712054252625 4 0.45641261339187622 
-		7 0.13827726244926453
-		4 2 0.17140460142049641 3 0.33043411620284702 4 0.37351033369831987 
-		7 0.12465094867833665
-		4 2 0.18593117317659894 3 0.30423438095697192 4 0.38197910216481834 
-		7 0.12785534370161081
-		4 2 0.21118485927581787 3 0.26330968737602234 4 0.38500037789344788 
-		7 0.14050507545471191
-		4 2 0.38367283630127336 3 0.25017166324087725 4 0.27306020463302882 
-		7 0.093095295824820512
-		4 2 0.40878919680690462 3 0.20738536583003475 4 0.26988632090135634 
-		7 0.11393911646170429
-		4 2 0.45125504991967191 3 0.19014267481757197 4 0.24480049129724135 
-		7 0.11380178396551471
-		4 2 0.63656062362015708 3 0.13315022090934381 4 0.14851606002834483 
-		7 0.08177309544215422
-		4 2 0.6578011708796373 3 0.12419318032840432 4 0.13516441390408318 
-		7 0.082841234887875162
-		4 2 0.66385900479660176 3 0.14813458809156277 4 0.12167543827239097 
-		7 0.066330968839444449
-		4 0 0.026871137020686973 2 0.84292363178442831 3 0.074402987125482559 
-		4 0.055802244069402172
-		4 0 0.024124513682456331 2 0.83044175128231845 3 0.091737238160667312 
-		4 0.053696496874557888
-		4 0 0.024185549467802048 2 0.78550392389297485 3 0.12857252359390259 
-		4 0.061738003045320511
-		4 0 0.063279166228331934 2 0.87475394387958627 3 0.044556345375661319 
-		4 0.017410544516420507
-		4 0 0.062989243900142933 2 0.84922560125576863 3 0.064011597693247296 
-		4 0.023773557150841212
-		4 0 0.0671091762764226 2 0.80546273301286131 3 0.089967192895099385 
-		4 0.037460897815616762
-		4 0 0.11845579108647808 1 0.029617762468920672 2 0.82897687730357872 
-		3 0.022949569141022575
-		4 0 0.12443732539808745 1 0.031113146046808805 2 0.81307697750484742 
-		3 0.031372551050256291
-		4 0 0.13484397430089134 1 0.033707178877985633 2 0.79232471590992271 
-		3 0.039124130911200261
-		4 0 0.1919585049741851 1 0.047989626243546274 2 0.75155259368605365 
-		3 0.008499275096215007
-		4 0 0.20437933599752997 1 0.05110246339394927 2 0.73430991514730226 
-		3 0.010208285461218495
-		4 0 0.21991301704343938 1 0.054978254260859845 2 0.71352713104012577 
-		3 0.011581597655575017
-		4 0 0.28616770342385439 1 0.071549555250292343 2 0.64005492418858656 
-		3 0.0022278171372667062
-		4 0 0.30328831952245711 1 0.075822079880614277 2 0.618387120934204 
-		3 0.0025024796627246492
-		4 0 0.3213245003790724 1 0.080323495700167571 2 0.5955290848448952 
-		3 0.0028229190758647963
-		3 0 0.3951933921099694 1 0.098802162724701131 2 0.5060044451653295
-		3 0 0.41448080539703369 1 0.10362401604652405 2 0.48189517855644226
-		3 0 0.43193712508725279 1 0.1079880959690504 2 0.46007477894369675
-		3 0 0.51624321937561035 1 0.12906080484390259 2 0.35469597578048706
-		3 0 0.5347524205632147 1 0.13369954923243002 2 0.33154803020435525
-		3 0 0.61409933290033536 1 0.15352101852776137 2 0.23237964857190324
-		3 0 0.63056381435882491 1 0.15765621237922348 2 0.21177997326195161
-		3 0 0.69788662499527265 1 0.17447165624881816 2 0.12764171875590924
-		3 0 0.71070420212519014 1 0.17767605053129754 2 0.11161974734351227
-		3 0 0.75910582137756333 1 0.18977645534439083 2 0.051117723278045889
-		3 0 0.7666742944470476 1 0.19166857361176187 2 0.041657131941190584
-		3 0 0.79147020677516566 1 0.19786373699663592 2 0.010666056228198351
-		3 0 0.79386587318640078 1 0.1984740976912629 2 0.0076600291223363377
-		3 0 0.79911497666529574 1 0.19977111477203605 2 0.0011139085626682562
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2;
-	setAttr ".wl[892:1074].w"
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		3 0 0.79395742703149896 1 0.19848935675787471 2 0.0075532162106263677
-		3 0 0.79438467979166261 1 0.19859616994791565 2 0.0070191502604217805
-		3 0 0.77024490788943933 1 0.19256885636700477 2 0.037186235743555958
-		3 0 0.77219806375656874 1 0.19304188654478147 2 0.03476004969864973
-		3 0 0.72446784095718864 1 0.18110933084448169 2 0.094422828198329659
-		3 0 0.72896925422640879 1 0.18223849885945026 2 0.088792246914140976
-		3 0 0.66059357912232852 1 0.1651483947805821 2 0.17425802609708943
-		3 0 0.66845197481590479 1 0.16711680840129864 2 0.16443121678279662
-		3 0 0.58396275591739288 1 0.14599833327526848 2 0.27003891080733866
-		3 0 0.59421682357788086 1 0.14854657649993896 2 0.25723659992218018
-		3 0 0.60411993848920054 1 0.15103379931945207 2 0.24484626219134742
-		3 0 0.50682841221009456 1 0.12671091774967558 2 0.36646067004022986
-		3 0 0.51653315176168535 1 0.12913710263780065 2 0.354329745600514
-		3 0 0.42093537983490886 1 0.10522621556442334 2 0.47383840460066784
-		3 0 0.42999923229217529 1 0.10749980807304382 2 0.46250095963478088
-		3 0 0.34563211379122988 1 0.08641184314515836 2 0.5679560430636118
-		3 0 0.35622185999485639 1 0.089066909090681504 2 0.55471123091446206
-		4 0 0.26906234339184992 1 0.067261771150652447 2 0.66150910432344667 
-		3 0.0021667811340510511
-		4 0 0.28239872670287125 1 0.070603496372931923 2 0.64464788758438607 
-		3 0.0023498893398108001
-		4 0 0.19539177526938789 1 0.048844129120060031 2 0.74636453807185155 
-		3 0.0093995575387006113
-		4 0 0.20766003023752883 1 0.051911192862191188 2 0.72964064839998855 
-		3 0.010788128500291427
-		4 0 0.12918287467515888 1 0.032288089274286891 2 0.80019837319777021 
-		3 0.038330662852784012
-		4 0 0.1392080619274669 1 0.034805830179089718 2 0.78107880673096919 
-		3 0.044907301162474218
-		4 0 0.071107044021334012 2 0.76092164858145661 3 0.11781490462480219 
-		4 0.050156402772407203
-		4 0 0.079438471487737763 2 0.74320591603526354 3 0.12990005507916294 
-		4 0.047455557397835815
-		4 2 0.57714199804834276 3 0.22493323599944548 4 0.15855649054588195 
-		8 0.039368275406329797
-		4 2 0.57293050414080726 3 0.22630655344004644 4 0.15762568716656999 
-		8 0.043137255252576334
-		4 2 0.34305333068807925 3 0.29234760128415821 4 0.29042496411725988 
-		7 0.074174103910502678
-		4 2 0.36398869617287555 3 0.29069962989278275 4 0.29030290137863568 
-		7 0.055008772555706006
-		4 2 0.18489356890003589 3 0.33258564271288044 4 0.37979705273500242 
-		7 0.10272373565208125
-		4 2 0.21159685832862768 3 0.33221941691310081 4 0.3779507223077011 
-		7 0.078233002450570424
-		4 2 0.087602042314425421 3 0.36591133747928839 4 0.43117419206480823 
-		7 0.11531242814147791
-		4 2 0.10740825453841496 3 0.37407493312601048 4 0.42833599129068856 
-		7 0.09018082104488595
-		4 3 0.39209582817411681 4 0.44681467940189423 7 0.092317080612226113 
-		8 0.068772411811762871
-		4 2 0.17050432049865247 3 0.33485922965837783 4 0.3779201890063329 
-		7 0.11671626083663689
-		4 2 0.33664453029632568 3 0.29254597425460815 4 0.2848401665687561 
-		7 0.085969328880310059
-		4 2 0.35118639207492475 3 0.28239872841239921 4 0.27231249010330072 
-		7 0.094102389409375264
-		4 2 0.59220264797874345 3 0.21849393274837162 4 0.15628289768852188 
-		8 0.03302052158436309
-		4 2 0.59884030742273309 3 0.20097658412487404 4 0.14961470942226629 
-		7 0.050568399030126616
-		4 2 0.62905317310596565 3 0.16377508579278333 4 0.14836347047849197 
-		7 0.058808270622759048
-		4 0 0.050858319563542601 2 0.7979400276830797 3 0.096955829813418243 
-		4 0.054245822939959512
-		4 0 0.039566644420474271 2 0.81799038092770537 3 0.08397039958768486 
-		4 0.058472575064135529
-		4 0 0.032013427585413409 2 0.83208972525630054 3 0.074860759358334389 
-		4 0.06103608779995176
-		4 0 0.087922485320316351 1 0.021972991935405729 2 0.85662622855280024 
-		3 0.033478294191477714
-		4 0 0.0765697731141564 1 0.019134813884022061 2 0.87101548747901714 
-		3 0.033279925522804399
-		4 0 0.067978941537243695 1 0.016998550081612076 2 0.87934691532838083 
-		3 0.035675593052763424
-		4 0 0.13556115607018157 1 0.033890289017545393 2 0.81795986182532932 
-		3 0.01258869308694382
-		4 0 0.12484932259743262 1 0.031219960044081251 2 0.82996871174234454 
-		3 0.013962005616141625
-		4 0 0.1186083758855697 1 0.02964827927419075 2 0.83485160858619134 
-		3 0.016891736254048297
-		4 0 0.19177538763765542 1 0.047943846909413855 2 0.75553520926106454 
-		3 0.0047455561918662023
-		4 0 0.18507668617281467 1 0.046265356845888304 2 0.76316470902814149 
-		3 0.0054932479531555169
-		4 0 0.18500037723919852 1 0.046250094309799629 2 0.76202029947868921 
-		3 0.0067292289723126135
-		4 0 0.26372167848766409 1 0.065934234319236715 2 0.66884870302598454 
-		3 0.001495384167114696
-		4 0 0.26471351893078521 1 0.066178379732696302 2 0.66741434995015314 
-		3 0.0016937513863652936
-		4 0 0.27249562746670464 1 0.068116277472143133 2 0.65745019928027182 
-		3 0.0019378957808804456
-		3 0 0.35327687596323432 1 0.088319218990808579 2 0.55840390504595705
-		3 0 0.36212710355506322 1 0.090531775888765806 2 0.5473411205561709
-		3 0 0.37677577980106575 1 0.094193944950266437 2 0.52903027524866775
-		3 0 0.45940336927327041 1 0.11485465701561165 2 0.42574197371111788
-		3 0 0.4756542302473119 1 0.11891355756182798 2 0.40543221219086012
-		3 0 0.49556725478817143 1 0.12388799899983408 2 0.38054474621199452
-		3 0 0.57724879451844713 1 0.14430456923530791 2 0.27844663624624499
-		3 0 0.59536125050071631 1 0.14885175671731701 2 0.2557869927819667
-		3 0 0.66851300997306429 1 0.16713206719058851 2 0.16435492283634726
-		3 0 0.68313114817245091 1 0.17077897234590392 2 0.14608987948164523
-		3 0 0.74024567230620719 1 0.18506141807655177 2 0.074692909617241107
-		3 0 0.74991989135742188 1 0.18748760223388672 2 0.062592506408691406
-		3 0 0.78397802746345047 1 0.19600213626022334 2 0.020019836276326263
-		3 0 0.78803692706974648 1 0.19700923176743662 2 0.014953841162816934
-		3 0 0.7978789958697925 1 0.19946593427010967 2 0.0026550698600978891
-		3 0 0.79856565180282568 1 0.19963378355593003 2 0.0018005646412442254
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		3 0 0.79398794497992176 1 0.19848935685030353 2 0.007522698169774667
-		3 0 0.7937895777612255 1 0.1984435797429821 2 0.0077668424957924535
-		3 0 0.76824597501113334 1 0.19206530844994948 2 0.039688716538917215
-		3 0 0.76888685559235304 1 0.19221789920086527 2 0.038895245206781719
-		3 0 0.71731136091615677 1 0.17932402553188725 2 0.10336461355195602
-		3 0 0.7205004906803516 1 0.18013275206484652 2 0.099366757254801902
-		3 0 0.64608224171645168 1 0.16153200452125085 2 0.19238575376229744
-		3 0 0.65304035921454973 1 0.16325627510631494 2 0.18370336567913539
-		3 0 0.56168459171996732 1 0.14041351853568795 2 0.29790188974434467
-		3 0 0.57282369475329376 1 0.14320592368832344 2 0.28397038155838278
-		3 0 0.47060349232998866 1 0.11764705838525996 2 0.41174944928475132
-		3 0 0.48575570817473745 1 0.12143129764920996 2 0.39281299417605253
-		3 0 0.49941253662109375 1 0.12486457824707031 2 0.37572288513183594
-		3 0 0.39879454370720813 1 0.099702450624181344 2 0.5015030056686105
-		3 0 0.413092243281238 1 0.10328831960891725 2 0.48361943710984479
-		3 0 0.31631952052832363 1 0.079072250737663344 2 0.60460822873401299
-		3 0 0.33235674601261694 1 0.083100630594780581 2 0.58454262339260243
-		4 0 0.23686580696348433 1 0.059220266438190887 2 0.70069427293314379 
-		3 0.003219653665180987
-		4 0 0.25329977415483318 1 0.063324943538708295 2 0.6808117666140856 
-		3 0.002563515692372894
-		4 0 0.16432439990140163 1 0.041077285278152284 2 0.78368811412707517 
-		3 0.010910200693370948
-		4 0 0.17944610152290408 1 0.044861525380726019 2 0.76604867124194032 
-		3 0.0096437018544295837;
-	setAttr ".wl[1075:1166].w"
-		4 0 0.10109101773798243 1 0.025268939737308142 2 0.83852903316948679 
-		3 0.035111009355222614
-		4 0 0.11631952269494356 1 0.029083695371015725 2 0.820340278820471 
-		3 0.034256503113569703
-		4 0 0.061249714572912881 2 0.78126192383938253 3 0.10514991769622981 
-		4 0.052338443891474767
-		4 0 0.14929427359461506 1 0.037323568398653764 2 0.80158693419532501 
-		3 0.011795223811406141
-		4 0 0.2200045696226082 1 0.054993513011254026 2 0.72117190293783962 
-		3 0.003830014428298203
-		4 0 0.20413518957286389 1 0.051041426787566034 2 0.74058137565401838 
-		3 0.0042420079855516523
-		4 0 0.29880216919473906 1 0.07470817169326753 2 0.62546730463824973 
-		3 0.0010223544737436529
-		4 0 0.28245976679069362 1 0.07061875639495413 2 0.64571601408002255 
-		3 0.001205462734329716
-		4 0 0.26990158013064947 1 0.067475395032662366 2 0.66126497185563016 
-		3 0.0013580529810580091
-		3 0 0.36742199562257516 1 0.091859313603023102 2 0.54071869077440171
-		3 0 0.35625237757343614 1 0.089066909090681504 2 0.55468071333588231
-		3 0 0.35133897211137499 1 0.08783092833069181 2 0.56083009955793317
-		3 0 0.44783703493707705 1 0.11195544403691837 2 0.44020752102600458
-		3 0 0.44504463672637939 1 0.1112535297870636 2 0.44370183348655701
-		3 0 0.44892042206346361 1 0.1122301055158659 2 0.43884947242067052
-		3 0 0.54615092277526855 1 0.13655298948287964 2 0.31729608774185181
-		3 0 0.55135423766604419 1 0.13785000350847845 2 0.31079575882547733
-		3 0 0.56206607818603516 1 0.14052033424377441 2 0.29741358757019043
-		3 0 0.64609750050596892 1 0.16153200452125085 2 0.19237049497278019
-		3 0 0.65575646376972707 1 0.16394293063964052 2 0.18030060559063246
-		3 0 0.72402532526907304 1 0.18100251661991737 2 0.09497215811100955
-		3 0 0.73131914036451495 1 0.18283359978845118 2 0.08584725984703391
-		3 0 0.7759365237073762 1 0.1939879456240102 2 0.030075530668613633
-		3 0 0.77981231418031327 1 0.19494926384791925 2 0.025238421971767528
-		3 0 0.79649042489759303 1 0.19913023561887266 2 0.0043793394835342503
-		3 0 0.79717708097990303 1 0.19929808494226359 2 0.0035248340778334187
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		2 0 0.8 1 0.2
-		3 0 0.79519340821153239 1 0.19879453735574004 2 0.0060120544327275103
-		3 0 0.79450675195731468 1 0.19862668798932867 2 0.0068665600533565898
-		3 0 0.77021438744158732 1 0.19255359686039683 2 0.037232015698015868
-		3 0 0.76868848847316973 1 0.19217212211829243 2 0.039139389408537902
-		3 0 0.71606011799112224 1 0.17901884419513145 2 0.10492103781374629
-		3 0 0.71555657260949279 1 0.17889677254701811 2 0.10554665484348916
-		3 0 0.63855953927515563 1 0.15963988481878891 2 0.20180057590605543
-		3 0 0.64084839820861816 1 0.16021972894668579 2 0.19893187284469604
-		3 0 0.54670023918151855 1 0.13667505979537964 2 0.31662470102310181
-		3 0 0.55226976502343661 1 0.13806362655853668 2 0.30966660841802668
-		3 0 0.45700769935536834 1 0.11425955423325965 2 0.42873274641137205
-		3 0 0.38258944801719641 1 0.095643547307147164 2 0.5217670046756564
-		3 0 0.64022277831699281 1 0.16006713867087455 2 0.19971008301213261
-		3 0 0.71885251998901367 1 0.17972075939178467 2 0.10142672061920166
-		3 0 0.77268635075261671 1 0.19317921708257174 2 0.034134432164811608
-		3 0 0.79586480491500267 1 0.19896238653155965 2 0.0051728085534377211
-		4 4 0.004592965807695519 7 0.4632333799998119 8 0.45860990732430046 
-		9 0.073563746868192115
-		4 4 0.0067902649784415334 7 0.45412376544164668 8 0.444312185255956 
-		9 0.094773784323955793
-		4 4 0.0110627907530318 7 0.44527352312394303 8 0.42433813649017316 
-		9 0.11932554963285201
-		4 4 0.02339208195781952 7 0.4364232849008825 8 0.39914549586610482 
-		9 0.14103913727519327
-		4 4 0.054474708707532078 7 0.438147553021974 8 0.37575340970891358 
-		9 0.13162432856158035
-		4 3 0.1129320197770895 4 0.11926451414275552 7 0.45145342090318663 
-		8 0.3163500451769683
-		4 3 0.26420995789922741 4 0.2209658937228165 7 0.42171359376395934 
-		8 0.093110554613996699
-		4 2 0.021164262785562851 3 0.35378042061131681 4 0.30342564156330548 
-		7 0.32162967503981482
-		4 2 0.028366521000862122 3 0.39433890581130981 4 0.33951324224472046 
-		7 0.2377813309431076
-		4 2 0.034149690953646734 3 0.42140840856122364 4 0.35291066239907348 
-		7 0.19153123808605615
-		4 2 0.037338827222647079 3 0.44420537849000147 4 0.36694896631258317 
-		7 0.1515068279747683
-		4 2 0.034851607065095033 3 0.43686580820704179 4 0.36777293819104484 
-		11 0.16050964653681832
-		4 2 0.027817196936777255 3 0.40288394389388005 4 0.35481804344938661 
-		11 0.21448081571995603
-		4 2 0.020340277223032891 3 0.36484322563482269 4 0.33684290020090735 
-		11 0.27797359694123708
-		4 3 0.29794767165987562 4 0.29265278250739596 11 0.36957349960237557 
-		12 0.0398260462303529
-		4 3 0.15741206940132482 4 0.21132219152632642 11 0.42075226337838567 
-		12 0.21051347569396311
-		4 3 0.047821775791373491 4 0.1508659444878391 11 0.4687876771209788 
-		12 0.33252460259980859
-		4 4 0.097230486934000576 11 0.4862897712226576 12 0.37914091489889068 
-		13 0.037338826944451134
-		4 4 0.052750437272702816 11 0.47971313119575831 12 0.40141909417318344 
-		13 0.066117337358355427
-		4 4 0.02809185865384551 11 0.48349737400565485 12 0.42964827374147962 
-		13 0.058762493599020041
-		4 4 0.01396200530406648 11 0.49210345882578788 12 0.45139238364452233 
-		13 0.042542152225623332
-		4 5 0.0089265278739435634 11 0.50135041964111393 12 0.45981536857164768 
-		13 0.029907683913294805
-		4 4 0.012619211491243681 11 0.50875104089618062 12 0.45693141775215829 
-		13 0.021698329860417441
-		4 4 0.039612418501384646 11 0.50206760775431147 12 0.44084839452780877 
-		13 0.017471579216495146
-		4 4 0.45687037365980165 5 0.31940185785739228 6 0.18504614990170187 
-		11 0.038681618581104138;
-	setAttr -s 15 ".pm";
+	setAttr ".wl[0:160].w"
+		1 0 1
+		4 5 0.45931181996035308 6 0.023270009432286163 7 0.49877164511042305 
+		8 0.018646525496937714
+		1 0 1
+		4 4 0.0030670634397977239 5 0.64194703924169005 6 0.13830778179851547 
+		10 0.21667811551999683
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		3 5 0.57715725468727008 6 0.061036087117820326 7 0.36180665819490954
+		4 5 0.44032959339167754 6 0.011108568238232731 7 0.53607995765872185 
+		8 0.012481880711367858
+		4 5 0.31696038840483143 6 0.003189135515522217 7 0.60386054569093883 
+		8 0.075989930388707577
+		4 4 0.0024872205483138748 5 0.62452125040389506 6 0.13676661141523361 
+		7 0.23622491763255743
+		4 4 0.0059662778708412219 5 0.65729761980675783 6 0.14552529345951426 
+		7 0.19121080886288669
+		4 5 0.45152970475659215 6 0.018204012614428808 7 0.50649272640805354 
+		8 0.023773556220925508
+		4 5 0.58144502857140212 6 0.082368201126691312 7 0.33362325466683268 
+		8 0.0025635156350738543
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		4 5 0.51461052223616532 6 0.043839170957218489 10 0.43387501866160866 
+		11 0.0076752881450075344
+		4 5 0.46103607964185889 6 0.012558175075452191 10 0.51851683130697113 
+		11 0.0078889139757177696
+		4 4 0.0090180824068433682 5 0.66118867929399294 6 0.067612724279199052 
+		10 0.26218051401996462
+		4 5 0.47820250046052737 6 0.013626306558865891 10 0.50145722322881903 
+		11 0.0067139697517877676
+		4 4 0.0028839551720492808 5 0.63041121516166532 6 0.043167774146785139 
+		10 0.32353705551950024
+		4 5 0.40250246742268636 6 0.0041351950657413606 10 0.5725490312219832 
+		11 0.020813306289589068
+		4 5 0.58780802459541759 6 0.028397041003626885 10 0.38228429120363777 
+		11 0.001510643197317764
+		4 5 0.42168307481107659 6 0.003982604963632042 10 0.55515372985805533 
+		11 0.019180590367235854
+		4 5 0.56554513155785968 6 0.018661783673577629 10 0.41376363489315848 
+		11 0.0020294498754042105
+		4 5 0.43408864696129351 6 0.0039520868994741823 10 0.53858244368938502 
+		11 0.02337682244984729
+		4 5 0.58292515633010022 6 0.016937515216618015 10 0.3973601863950168 
+		11 0.0027771420582649751
+		4 5 0.50307470021270284 6 0.003631647171672487 10 0.48451971488820694 
+		11 0.0087739377274175332
+		4 5 0.65165178344428054 6 0.01583886479615268 10 0.33112078080188401 
+		11 0.0013885709576827725
+		4 5 0.63382924916474226 6 0.0032654307527987605 10 0.36166933928350248 
+		11 0.0012359807989565403
+		3 5 0.74450294915488635 6 0.010879682194595897 10 0.24461736865051775
+		4 4 0.0050507363124739947 5 0.75999084582582577 6 0.0019836727805245817 
+		10 0.23297474508117563
+		4 4 0.004623483754498346 5 0.84596017934850909 6 0.0086671242254364959 
+		10 0.14074921267155602
+		4 4 0.011810483435703057 5 0.85600060403905942 6 0.0016937514336881608 
+		10 0.13049516109154943
+		4 4 0.0065156026130606549 5 0.89477378567453703 6 0.0034027618988086471 
+		10 0.095307849813593748
+		3 4 0.029373617131529334 5 0.92417792228178497 10 0.046448460586685711
+		4 4 0.016067750684633033 5 0.94894331295951739 6 0.0036926832826649075 
+		10 0.031296253073184621
+		4 4 0.045288777555052458 5 0.93966582728567749 6 0.0016174562747288343 
+		10 0.013427938884541265
+		4 4 0.021164262608166052 5 0.95683222741773666 6 0.0048065921157414314 
+		10 0.01719691785835591
+		4 4 0.063233391628291308 5 0.92726023732237961 6 0.0048828870967568289 
+		10 0.0046234839525722705
+		4 4 0.036179140698721204 5 0.95008773894633369 6 0.0069428552879685548 
+		10 0.0067902650669765131
+		4 4 0.077744715603603798 5 0.91061265082174925 6 0.0082551306843978746 
+		10 0.0033875028902490413
+		4 4 0.043137257261311374 5 0.94332798970848297 6 0.0087739380665292424 
+		10 0.0047608149636764532
+		4 4 0.084489204107535826 5 0.90634012348904303 6 0.0068207830285943807 
+		10 0.0023498893748268804
+		4 4 0.043961241595663642 5 0.94491493173922447 6 0.008316166652462445 
+		10 0.0028076600126494093
+		4 4 0.072037846218988441 5 0.92243838782739929 6 0.0041504539761948369 
+		10 0.0013733119774174093
+		4 4 0.037476160103388279 5 0.95408560045077984 6 0.0063935304864427651 
+		10 0.0020447089593890783
+		3 4 0.058106354719701915 5 0.93287556320940446 7 0.0090180820708936228
+		4 4 0.025436789460694515 5 0.96261539585257982 6 0.0036621653498528804 
+		7 0.0082856493368727909
+		3 4 0.03981078892452837 5 0.9274738672834526 7 0.032715343792019062
+		3 4 0.021606774799462644 5 0.94857709716468031 7 0.029816128035857082
+		3 4 0.027649348241192404 5 0.85471885281981541 7 0.11763179893899225
+		4 4 0.010116731554835107 5 0.8932021089730382 6 0.0018616006354216365 
+		7 0.094819558836705092
+		3 4 0.015243763416412096 5 0.77454795040195334 7 0.21020828618163456
+		4 4 0.0078736555241824321 5 0.81049820140511197 6 0.0019531548587119214 
+		7 0.17967498821199371
+		4 4 0.0074464026110365733 5 0.66044097492971443 7 0.32721447624661776 
+		8 0.0048981462126313378
+		4 4 0.0046082247050748086 5 0.71143664370639903 6 0.0018768597308748394 
+		7 0.28207827185765133
+		4 4 0.00157167924950477 5 0.48662546107094223 7 0.48781567641598295 
+		8 0.02398718326357013
+		4 5 0.60773633538036975 6 0.0025482565986037044 7 0.38492407525478972 
+		8 0.0047913327662369052
+		3 5 0.37436484314294943 7 0.57325093443409902 8 0.052384222422951619
+		4 5 0.51125353741402502 6 0.0027161059058330682 7 0.46939802322806146 
+		8 0.016632333452080532
+		3 5 0.30368504606973484 7 0.61359579742541459 8 0.082719156504850608
+		4 5 0.40332647913915842 6 0.0023498893573188403 7 0.55519950053766676 
+		8 0.039124130965856041
+		3 5 0.20698863884772775 7 0.64998855143751355 8 0.1430228097147587
+		4 5 0.37990387460422786 6 0.0033569847445835835 7 0.56989394397701998 
+		8 0.046845196674168553
+		3 5 0.24087892293275204 7 0.64437323328574569 8 0.11474784378150221
+		4 5 0.33302816066274465 6 0.002319371280236013 7 0.60103760918339022 
+		8 0.06361485887362911
+		3 5 0.18310827016830444 7 0.65297931432723999 8 0.16391241550445557
+		4 5 0.30199131228965098 6 0.0017700465313622423 7 0.62172883459493133 
+		8 0.07450980658405551
+		3 5 0.21698328529323213 7 0.64318304295565121 8 0.13983367175111663
+		4 5 0.36513313345033843 6 0.0032349126142317305 7 0.59731441235558158 
+		8 0.034317541579848274
+		3 5 0.11645685968143388 7 0.62609291543135726 8 0.25745022488720881
+		3 5 0.12288090952875941 7 0.61895169672226003 8 0.25816739374898057
+		3 5 0.13444724278309217 7 0.62363622714173117 8 0.24191653007517666
+		3 5 0.060028993040539269 7 0.49420920382595956 8 0.44576180313350111
+		3 5 0.07608148455619812 7 0.53191423416137695 8 0.39200428128242493
+		3 5 0.10614175586719266 7 0.54380102180989875 8 0.35005722232290853
+		3 5 0.17665370335142921 7 0.62677957495390102 8 0.19656672169466977
+		3 5 0.15217823016909107 7 0.59874875245613979 8 0.24907301737476911
+		3 5 0.23643853908123763 7 0.61657129799468369 8 0.14699016292407865
+		3 5 0.2368963211774826 7 0.61414510011672974 8 0.14895857870578766
+		3 5 0.29140153527259827 7 0.59729915857315063 8 0.1112993061542511
+		4 5 0.47318226980384942 6 0.010009918548351499 7 0.49289692366303745 
+		8 0.023910887984761743
+		4 5 0.59783321410242973 6 0.06306553609995566 7 0.33545434357788995 
+		8 0.0036469062197246604
+		4 4 0.0010986496070022585 5 0.42424659126195846 7 0.52103455330341741 
+		8 0.053620205827621906
+		4 5 0.54906539549446243 6 0.0069886318285453403 7 0.42758830167218742 
+		8 0.016357671004804814
+		4 5 0.64977491476839566 6 0.021377889628605873 7 0.32346076059423129 
+		8 0.0053864350087671842
+		3 5 0.74847028409033167 6 0.0536507203086996 7 0.19787899560096872
+		3 5 0.66608683269957203 6 0.14459448621885521 7 0.18931868108157274
+		4 4 0.0035858701323652517 5 0.66306555039575721 7 0.32693979029913972 
+		8 0.0064087891727378967
+		4 4 0.003250171598916737 5 0.74125276529079187 6 0.0058594642910048218 
+		7 0.2496375988192866
+		4 4 0.0019531547823131989 5 0.83152513844261267 6 0.014343480432612556 
+		7 0.15217822634246156
+		4 4 0.0011902036838332384 5 0.908873122613158 6 0.028213930682652155 
+		7 0.061722743020356657
+		3 5 0.80119020343713609 6 0.11032272957505829 7 0.088487066987805563
+		3 4 0.013656825030696765 5 0.84074158729227766 7 0.14560158767702561
+		4 4 0.012085145221190504 5 0.89372091611468274 6 0.0017395284788077241 
+		7 0.09245441018531908
+		4 4 0.011062790680910612 5 0.94947737809075927 6 0.0033569848289973468 
+		7 0.036102846399332755
+		4 4 0.011001754526510475 5 0.96859693301702643 6 0.0053253988611386182 
+		7 0.015075913595324583
+		4 4 0.0015106431522970889 5 0.9251392391088914 6 0.042740519661958715 
+		7 0.030609598076852804
+		3 4 0.02940413580430476 5 0.92675669209528122 7 0.043839172100413971
+		3 4 0.027069505404939895 5 0.95732051490739178 7 0.015609979687668307
+		3 4 0.026489661587100245 5 0.96771191018530878 7 0.005798428227591068
+		3 4 0.024048218721961726 5 0.97325093437842713 7 0.0027008468996111835
+		4 4 0.0090485995180565049 5 0.97878996011174857 6 0.0058747235112312285 
+		7 0.0062867168589637486
+		3 4 0.046540016935774607 5 0.94757000076980791 7 0.0058899822944174568
+		3 4 0.044495307520316711 5 0.95396353124730482 7 0.0015411612323784532
+		2 4 0.041962311297093498 5 0.95803768870290651
+		2 4 0.040924696894744129 5 0.95907530310525591
+		2 4 0.021911956859647263 5 0.97808804314035269
+		2 4 0.084031435371382093 5 0.91596856462861787
+		2 4 0.078553445051957327 5 0.92144655494804262
+		2 4 0.076035705922970001 5 0.92396429407702996
+		2 4 0.076188298350223851 5 0.92381170164977611
+		2 4 0.042648967514369515 5 0.95735103248563047
+		2 4 0.15609979629516602 5 0.84390020370483398
+		2 4 0.15120165275337774 5 0.84879834724662229
+		2 4 0.15379567215151083 5 0.8462043278484892
+		2 4 0.15695430104502586 5 0.84304569895497417
+		2 4 0.077897310256958008 5 0.92210268974304199
+		2 4 0.25719082355499268 5 0.74280917644500732
+		2 4 0.26269932798447226 5 0.73730067201552774
+		2 4 0.26170748472213745 5 0.73829251527786255
+		2 4 0.26532387733459473 5 0.73467612266540527
+		2 4 0.15890746055405527 5 0.84109253944594475
+		2 4 0.37669946620763939 5 0.62330053379236061
+		2 4 0.38562599973756073 5 0.61437400026243927
+		2 4 0.39064621925354004 5 0.60935378074645996
+		3 4 0.39571222478657858 5 0.59421682081084315 10 0.010070954402578276
+		3 4 0.26965743830688876 5 0.7199053905140731 10 0.010437171179038095
+		2 4 0.51488518714904785 5 0.48511481285095215
+		2 4 0.5230334997177124 5 0.4769665002822876
+		3 4 0.53080034552589261 5 0.45978483814625909 10 0.0094148163278483764
+		3 4 0.55230028260201636 5 0.42519266046870741 10 0.02250705692927624
+		3 4 0.42873275040425685 5 0.54744791678647742 10 0.023819332809265705
+		2 4 0.65294879674911499 5 0.34705120325088501
+		4 3 0.0019226367325724731 4 0.67151903199308927 5 0.31786068844703957 
+		10 0.0086976428272986586
+		4 3 0.0034027618702870263 4 0.68432134150880863 5 0.29399558799110032 
+		10 0.018280308629804145
+		4 3 0.005233844761676508 4 0.69594872257094353 5 0.27116808396267922 
+		10 0.027649348704700726
+		3 4 0.56084535834654103 5 0.40401311504801762 10 0.03514152660544137
+		4 3 0.031860839694219975 4 0.761776152110756 5 0.19952696636142941 
+		10 0.0068360418335945972
+		4 3 0.039612420309089708 4 0.77000076367520576 5 0.17691309931319588 
+		10 0.013473716702508631
+		4 3 0.048187989382535296 4 0.77674525397460714 5 0.15527580562773491 
+		10 0.019790951015122599
+		4 3 0.054627298393015403 4 0.78054474475811664 5 0.13833829528643812 
+		10 0.026489661562429826
+		4 3 0.0067292289472442816 4 0.70360875752222085 5 0.25212481840996609 
+		10 0.037537195120568717
+		4 3 0.12137026113699635 4 0.78431372373711838 5 0.085770963024888874 
+		10 0.0085450521009964482
+		4 3 0.13870451099740874 4 0.77871365733031139 5 0.07057298099704705 
+		10 0.012008850675232861
+		4 3 0.14953841519699571 4 0.77425803051948972 5 0.060410467057850588 
+		10 0.015793087225664006
+		4 3 0.13720913538059148 4 0.77926297737500771 5 0.060868238528107965 
+		10 0.022659648716292873
+		4 3 0.057053484660239719 4 0.78175021091569452 5 0.12635995588853907 
+		10 0.034836348535526716
+		3 3 0.26945907065732688 4 0.6997634817363938 5 0.025635156959540842;
+	setAttr ".wl[160:383].w"
+		1 10 0.0051422906467385402
+		4 3 0.27302969099599655 4 0.69716943836163903 5 0.022827497251747347 
+		10 0.0069733733906171052
+		4 3 0.27841613059660963 4 0.69320208738076428 5 0.019485771910101927 
+		10 0.0088960101125241647
+		4 3 0.27490654587745667 4 0.69579613208770752 5 0.017364766448736191 
+		10 0.011932555586099625
+		4 3 0.13356222013291388 4 0.7805752637896648 5 0.055390249112393722 
+		10 0.030472266965027646
+		4 2 0.003448538974347009 3 0.43086901638160402 4 0.56377506689275081 
+		5 0.0019073777512981244
+		4 2 0.0046387425205104953 3 0.44065003304713074 4 0.55353627978078213 
+		5 0.0011749446515766713
+		3 2 0.0057526513231397928 3 0.44852368749680699 4 0.54572366118005322
+		4 2 0.00451667049824805 3 0.43971923167706162 4 0.55468070726598895 
+		10 0.0010833905587013903
+		4 3 0.28111696086199789 4 0.69118791432387428 5 0.013138017543751648 
+		10 0.014557107270376157
+		3 2 0.053116656444097632 3 0.55741208376428419 4 0.38947125979161812
+		3 2 0.059021897174254823 3 0.56304263649104058 4 0.37793546633470454
+		3 2 0.057557030654593846 3 0.561699858878555 4 0.38074311046685116
+		3 2 0.029449912610927019 3 0.52466620480640436 4 0.44588388258266864
+		4 2 0.0019378958115621495 3 0.41528955769142589 4 0.57990385033501446 
+		10 0.0028686961619975126
+		3 2 0.16791027534141725 3 0.59626155203191111 4 0.23582817262667161
+		3 2 0.16461432979660243 3 0.59638361345578395 4 0.23900205674761366
+		3 2 0.34335851413489493 3 0.54668497631933555 4 0.10995650954576947
+		3 2 0.33783473809432824 3 0.54918746912805427 4 0.11297779277761744
+		4 1 0.024063477247835179 2 0.54624247449218766 3 0.40871289296315444 
+		4 0.020981155296822721
+		4 1 0.019668879024067668 2 0.53498131136406457 3 0.42026397664149101 
+		4 0.025085832970376747
+		3 1 0.14854657871345547 2 0.62159151765095466 3 0.22986190363558984
+		3 1 0.12944228947162628 2 0.62160676717758179 3 0.24895094335079193
+		3 1 0.37935454218617892 2 0.53977263778109308 3 0.080872820032728013
+		3 1 0.34352636337280273 2 0.55890744924545288 3 0.097566187381744385
+		4 0 0.028290227450759535 1 0.62252230321786794 2 0.34522012358373205 
+		3 0.0039673457476405299
+		4 0 0.019058517951959127 1 0.5974364826670584 2 0.37468528433501014 
+		3 0.008819715045972322
+		3 0 0.16554513080283609 1 0.69744412012564783 2 0.13701074907151611
+		3 0 0.148363468820401 1 0.69846646937032841 2 0.15317006180927065
+		3 0 0.40016785711237629 1 0.58692300975609213 2 0.012909133131531624
+		3 0 0.38287936571391207 1 0.59963379615078327 2 0.017486838135304727
+		2 0 0.63820858711625894 1 0.36179141288374106
+		2 0 0.62017244100570679 1 0.37982755899429321
+		2 0 0.84263371165642575 1 0.15736628834357427
+		2 0 0.82462805509567261 1 0.17537194490432739
+		2 0 0.97450217347132528 1 0.025497826528674734
+		2 0 0.96528572563294857 1 0.034714274367051379
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		2 0 0.9676966522977255 1 0.032303347702274506
+		2 0 0.95584039099811779 1 0.044159609001882205
+		2 0 0.85731288365462077 1 0.14268711634537926
+		2 0 0.83987182378768921 1 0.16012817621231079
+		2 0 0.69739834375982457 1 0.30260165624017549
+		2 0 0.67882812023162842 1 0.32117187976837158
+		2 0 0.51226061582565308 1 0.48773938417434692
+		2 0 0.49674218893051147 1 0.50325781106948853
+		3 0 0.31400015365332079 1 0.64382390968829561 2 0.042175936658383595
+		3 0 0.30870526339027443 1 0.64678417190646742 2 0.044510564703258169
+		3 0 0.13864347132081581 1 0.6983443990596474 2 0.16301212961953684
+		3 0 0.13943694324140335 1 0.69837491663731766 2 0.16218814012127905
+		4 0 0.032089722606901919 1 0.6305943366361535 2 0.33463035280370534 
+		3 0.0026855879532392307
+		4 0 0.032913710791726343 1 0.63221180188758286 2 0.33241778480561862 
+		3 0.0024567025150722026
+		3 1 0.44899672102556853 2 0.49796292000277742 3 0.053040358971654031
+		3 1 0.44710459638976163 2 0.49916838855790513 3 0.053727015052333252
+		3 1 0.43930724263191223 2 0.50411230325698853 3 0.056580454111099243
+		4 0 0.027679865896256151 1 0.6211184795645035 2 0.34699016453987752 
+		3 0.0042114899993628361
+		3 1 0.24896619472008363 2 0.59996948838324882 3 0.15106431689666758
+		3 1 0.24411383271217346 2 0.60163271427154541 3 0.15425345301628113
+		3 1 0.098863200826394576 2 0.617242703098695 3 0.2838940960749104
+		3 1 0.094026092662435293 2 0.61593041509649105 3 0.29004349224107367
+		4 1 0.016937514735502163 2 0.52697032591892345 3 0.4280155591144868 
+		4 0.02807660023108758
+		4 1 0.015243763444805818 2 0.5214312789164024 3 0.4331426121251869 
+		4 0.030182345513604852
+		3 2 0.35455863347058619 3 0.54145113596874717 4 0.10399023056066667
+		3 2 0.34876022002667351 3 0.5441824834360367 4 0.10705729653728974
+		3 2 0.19386588037014008 3 0.59397268295288086 4 0.21216143667697906
+		3 2 0.19131761789321899 3 0.59430837631225586 4 0.21437400579452515
+		3 2 0.081956207752227783 3 0.57917141914367676 4 0.33887237310409546
+		3 2 0.079209579837179481 3 0.57761501405216731 4 0.34317540611065317
+		3 2 0.019470512286707393 3 0.5024643390636343 4 0.47806514864965832
+		3 2 0.017517358064651489 3 0.49706262350082397 4 0.48542001843452454
+		4 3 0.37033646169256501 4 0.61986724631800105 5 0.0035858700355168027 
+		7 0.0062104219539171838
+		4 3 0.36157777139368069 4 0.62728314262750429 5 0.0029755092061191477 
+		7 0.0081635767726959928
+		4 3 0.22751201138336929 4 0.72901503466592088 5 0.017761501984857906 
+		7 0.02571145196585194
+		4 3 0.21860075078383367 4 0.73485923087171923 5 0.013931486807508345 
+		7 0.03260853153693874
+		4 3 0.11558709379722992 4 0.78571755279390187 5 0.046631571252879284 
+		7 0.052063782155988975
+		4 3 0.11204699677333974 4 0.78646524518278049 5 0.037109942073597212 
+		7 0.064377815970282609
+		4 3 0.038666360080242157 4 0.76911574602127075 5 0.11001754552125931 
+		7 0.082200348377227783
+		4 3 0.037399860986325792 4 0.76789502287184763 5 0.092149232905191822 
+		7 0.1025558832366348
+		4 3 0.0034637980189387869 4 0.68480963487489799 5 0.19880980535582596 
+		7 0.11291676175033731
+		4 3 0.003158617473782324 4 0.68249027665780582 5 0.17090104205971995 
+		7 0.14345006380869191
+		3 4 0.55841917631654703 5 0.29951933472632369 7 0.14206148895712925
+		3 4 0.55671017532482481 5 0.2603494188137439 7 0.18294040586143126
+		3 4 0.4771496128611209 5 0.36562142320903274 7 0.15722896392984634
+		3 4 0.48163577914237976 5 0.31540396809577942 7 0.20296025276184082
+		3 4 0.34962996319487744 5 0.46617838045688897 7 0.18419165634823356
+		3 4 0.36255437135696411 5 0.3971312940120697 7 0.24031433463096619
+		3 4 0.24908827616405899 5 0.54395360565116413 7 0.20695811818477688
+		3 4 0.26240938901901245 5 0.46256199479103088 7 0.27502861618995667
+		3 4 0.1633325641850745 5 0.60840772675860333 7 0.22825970905632215
+		3 4 0.18171969056129456 5 0.51174181699752808 7 0.30653849244117737
+		3 4 0.092072940676860948 5 0.65693139540455192 7 0.25099566391858708
+		3 4 0.11381703936245145 5 0.54888228517464233 7 0.33730067546290621
+		4 4 0.050385289609782086 5 0.67335010531227024 7 0.27475396188907131 
+		8 0.0015106431888763873
+		4 4 0.063843750637875937 5 0.55564201900170174 7 0.37927824956434353 
+		8 0.0012359807960787982
+		4 4 0.031235217989915576 5 0.6046082366172072 7 0.35428395801357188 
+		8 0.0098725873793054607
+		4 4 0.035248339077695257 5 0.5006027207693009 7 0.45027848952372052 
+		8 0.013870450629283347
+		4 4 0.018158236619969289 5 0.46820783876743821 7 0.47742426662197857 
+		8 0.036209657990613903
+		4 4 0.023895627949160891 5 0.44290836160564701 7 0.50214390263223985 
+		8 0.031052107812952361
+		4 4 0.0057984281519881707 5 0.30231173953817791 7 0.5806668233120148 
+		8 0.11122300899781913
+		4 4 0.0076600291223363377 5 0.2676432476857678 7 0.59499503207151605 
+		8 0.12970169112037988
+		4 5 0.14515907599432548 7 0.52254520179967079 8 0.33118181364333527 
+		9 0.0011139085626682562
+		4 5 0.18896772999953387 7 0.43895627985441754 8 0.34317540291458326 
+		9 0.028900587231465366
+		4 5 0.11400015172548945 7 0.13635462839982074 8 0.73992522293527663 
+		9 0.009719996939413179
+		4 5 0.12329289970328733 7 0.059174485063742954 8 0.73012893848025096 
+		9 0.087403676752718706
+		4 5 0.0089265273418810531 7 0.066132595900713756 8 0.90431067969584933 
+		9 0.020630197061555909
+		4 5 0.0025177385601963076 7 0.010528725353754927 8 0.83857480934049045 
+		9 0.14837872674555827
+		4 5 0.0068207828729618288 7 0.081803618109334994 8 0.89730678066792346 
+		9 0.014068818349779749
+		3 7 0.010803387812250315 8 0.83358510755108517 9 0.15561150463666454
+		4 5 0.0092622264788382383 7 0.10133516741294801 8 0.87492179463188258 
+		9 0.014480811476331151
+		3 7 0.012970169207706918 8 0.81272602913899938 9 0.17430380165329373
+		4 5 0.017090105045562114 7 0.16028076902894803 8 0.81049820291478258 
+		9 0.012130923010707329
+		4 5 0.0035095749324638298 7 0.029678796478656969 8 0.80677500980588346 
+		9 0.16003661878299574
+		4 5 0.024933241516723461 7 0.22084382361508387 8 0.74258030083330606 
+		9 0.011642634034886683
+		4 5 0.013885710647063529 7 0.080384531624327071 8 0.77830167074318357 
+		9 0.12742808698542579
+		4 5 0.054581523526168914 7 0.36963454284779473 8 0.57062638417091538 
+		9 0.0051575494551209904
+		4 5 0.038696882104443053 7 0.16545357118274218 8 0.69237811662961024 
+		9 0.10347143008320463
+		4 4 0.0034943160094619776 5 0.098130769913398225 7 0.45938810652658796 
+		8 0.43898680755055181
+		4 5 0.065613793301993406 7 0.21098650130589311 8 0.60698862692679845 
+		9 0.11641107846531505
+		4 4 0.029892424288535998 5 0.19993896894122828 7 0.42960250617714135 
+		8 0.34056610059309433
+		4 4 0.032120242714881897 5 0.18799115717411041 7 0.36330205202102661 
+		8 0.41658654808998108
+		1 4 0.080262452363967896;
+	setAttr ".wl[383:528].w"
+		3 5 0.32794690132141113 7 0.36887159943580627 8 0.2229190468788147
+		4 4 0.13105973601341248 5 0.31006333231925964 7 0.28780040144920349 
+		8 0.27107653021812439
+		4 4 0.19494926929473877 5 0.44783702492713928 7 0.24666209518909454 
+		8 0.1105516105890274
+		4 4 0.28670176650060886 5 0.39877927006200498 7 0.19021896876231603 
+		8 0.12429999467507008
+		4 4 0.31012436978611624 5 0.55187303239012542 7 0.11557183500805374 
+		8 0.022430762815704663
+		4 4 0.45491721378793543 5 0.40531014641169189 7 0.10003814659941669 
+		8 0.039734493200956039
+		4 4 0.38312350927578626 5 0.58034639375048314 7 0.035202562095918016 
+		8 0.0013275348778125982
+		3 4 0.53073930938072245 5 0.44992751050713475 7 0.019333180112142787
+		3 4 0.49764248972071623 5 0.49877164011686215 7 0.0035858701624216682
+		3 4 0.64762341538884705 5 0.34998091819010518 7 0.0023956664210478015
+		2 4 0.55963988779902119 5 0.44036011220097876
+		2 4 0.69443809986114502 5 0.30556190013885498
+		2 4 0.55843442678451538 5 0.44156557321548462
+		2 4 0.75211719417222755 5 0.24788280582777245
+		2 4 0.55384147167205811 5 0.44615852832794189
+		2 4 0.72532234414451291 5 0.27467765585548709
+		3 4 0.46010528698732617 5 0.53804837141561956 10 0.001846341597054309
+		2 4 0.62896162271499634 5 0.37103837728500366
+		3 4 0.3579156154083552 5 0.62543679215664849 10 0.016647592434996254
+		3 4 0.47658502434176359 5 0.50688945586192202 10 0.016525519796314392
+		4 4 0.24565499351787515 5 0.67829404413690719 10 0.074265656832353713 
+		11 0.0017853055128639692
+		4 4 0.37061113050093664 5 0.53946745295176757 10 0.0780804155802719 
+		11 0.011841000967023892
+		4 4 0.14003203470182335 5 0.5765621522528902 10 0.25737392279159094 
+		11 0.026031890253695521
+		4 4 0.21545739632440652 5 0.48871595031556447 10 0.22592507471088374 
+		11 0.069901578649145202
+		4 4 0.055237658321857452 5 0.40856030583381653 10 0.44484627246856689 
+		11 0.091355763375759125
+		4 4 0.077027545527034183 5 0.36005187571126035 10 0.38957808002200844 
+		11 0.17334249873969701
+		4 4 0.012710764814752865 5 0.24069580077088176 10 0.55748837355541625 
+		11 0.18910506085894913
+		4 4 0.024750133838038143 5 0.23126573731415492 10 0.48184939949671152 
+		11 0.2621347293510955
+		4 4 0.0025940336964676586 5 0.13292133678153711 10 0.55716794184384555 
+		11 0.30731668767814968
+		4 4 0.0043183034326120312 5 0.10897993306534359 10 0.49686425970575238 
+		11 0.38983750379629201
+		3 5 0.07656977268628945 10 0.51999693721535101 11 0.40343329009835949
+		3 5 0.063385979285627295 10 0.47145799504902952 11 0.4651560256653432
+		3 5 0.053437096130793844 10 0.47521171858928574 11 0.47135118527992043
+		3 5 0.046829940284190782 10 0.43976501940980611 11 0.51340504030600309
+		3 5 0.047058824274469821 10 0.45339131186384218 11 0.49954986386168798
+		3 5 0.036987872033949855 10 0.39095140668604988 11 0.57206072128000029
+		3 5 0.044464788337093851 10 0.43730830168780011 11 0.51822690997510601
+		3 5 0.034027617044438234 10 0.37007703963581057 11 0.59589534331975125
+		3 5 0.065018692575812914 10 0.47725642794198753 11 0.45772487948219953
+		3 5 0.041000990837782893 10 0.35071336177845713 11 0.60828564738376001
+		3 5 0.11792172315833385 10 0.54631876131417212 11 0.335759515527494
+		3 5 0.087800413370132446 10 0.44232851266860962 11 0.46987107396125793
+		3 5 0.14985884949354603 10 0.58573282637794055 11 0.26440832412851339
+		3 5 0.10679789712129456 10 0.52834362185257389 11 0.3648584810261315
+		3 5 0.20788891613483429 10 0.59353017807006836 11 0.19858090579509735
+		3 5 0.19214160167748923 10 0.60000000596046432 11 0.20785839236204648
+		4 4 0.0046997788262514379 5 0.33638513683464155 10 0.56322575612113757 
+		11 0.095689328217969494
+		4 4 0.005615320077595562 5 0.29835966340586417 10 0.56694895240272936 
+		11 0.1290760641138109
+		4 4 0.013199053901419847 5 0.50411231076884733 10 0.44805065465048932 
+		11 0.034637980679243514
+		4 4 0.018616007814332914 5 0.4942244635357006 10 0.44983596028607303 
+		11 0.037323568363893479
+		4 4 0.025268940678649519 5 0.64486153014703429 10 0.31911191879214212 
+		11 0.01075761038217413
+		4 4 0.025650415043990005 5 0.59314869619042487 10 0.36836805184921517 
+		11 0.012832836916369933
+		4 4 0.036118105962117071 5 0.72799267215263297 10 0.23363088658827724 
+		11 0.002258335296972704
+		4 4 0.037949186101177229 5 0.66404212015898612 10 0.29338520983893579 
+		11 0.00462348390090081
+		3 4 0.059876400754316148 5 0.74174105844743154 10 0.19838254079825229
+		3 4 0.058304723569395853 5 0.68348211304650497 10 0.25821316338409916
+		3 4 0.11430533400632939 5 0.70020599216529722 10 0.18548867382837345
+		3 4 0.10730144541414746 5 0.64911879076240642 10 0.24357976382344609
+		3 4 0.20259402994206593 5 0.62928206666234232 10 0.16812390339559172
+		3 4 0.18835736530486696 5 0.58947127179099212 10 0.22217136290414091
+		3 4 0.31149766777448856 5 0.53972686945578074 10 0.14877546276973078
+		3 4 0.29193559288978577 5 0.51091784238815308 10 0.19714656472206116
+		3 4 0.44573128887610569 5 0.42803082507894674 10 0.12623788604494759
+		3 4 0.42488747202027632 5 0.40654610981723505 10 0.16856641816248866
+		3 4 0.54604411125183105 5 0.34079498052597046 10 0.11316090822219849
+		3 4 0.51940184057650207 5 0.32727550972587599 10 0.15332264969762191
+		4 3 0.0038605325416618953 4 0.68758678484306679 5 0.21882963195827065 
+		10 0.089723050657000661
+		4 3 0.0013122758956429521 4 0.66453040295985455 5 0.2108796855567365 
+		10 0.123277635587766
+		4 3 0.047364003250539258 4 0.77618067300050453 5 0.11232165824887666 
+		10 0.064133665500079609
+		4 3 0.036697947309120314 4 0.76719309614285291 5 0.10679789871270728 
+		10 0.089311057835319438
+		4 3 0.1224994264077502 4 0.78400854796155262 5 0.050995650682679368 
+		10 0.042496374948017765
+		4 3 0.12889295960470618 4 0.78211642185728725 5 0.036499582638959395 
+		10 0.05249103589904721
+		4 3 0.26631569713550229 4 0.70205235088959883 5 0.010833905949254114 
+		10 0.02079804602564473
+		4 3 0.054581522331593309 4 0.78051423154196631 5 0.11825741695324983 
+		10 0.046646829173190567
+		4 3 0.0061341269124443407 4 0.70069427570657661 5 0.22714581008008056 
+		10 0.066025787300898559
+		4 3 0.0071107039869782703 4 0.70536355029389697 5 0.2379034089559123 
+		10 0.04962233676321251
+		3 4 0.56235599098834399 5 0.35321584080743906 10 0.084428168204216891
+		3 4 0.567864498789031 5 0.36809338510384354 10 0.06404211610712543
+		3 4 0.5668116254121931 5 0.38477149892428142 10 0.048416875663525427
+		3 4 0.47040513157844543 5 0.45746546983718872 10 0.072129398584365845
+		3 4 0.45169756153000562 5 0.49224079021990885 10 0.056061648250085472
+		3 4 0.44553291133742168 5 0.514427415811607 10 0.040039672850971327
+		3 4 0.31454946887755092 5 0.61951629922875096 10 0.065934231893698153
+		3 4 0.30730144334217324 5 0.64634164595386556 10 0.046356910703961203
+		3 4 0.29155411718954277 5 0.68169681821267125 10 0.026749064597786011
+		3 4 0.18434424354984902 5 0.76467536455624985 10 0.050980391893901085
+		3 4 0.17651637128668762 5 0.79411001048753049 10 0.029373618225781856
+		3 4 0.1637903480902469 5 0.82568092615151556 10 0.010528725758237567
+		3 4 0.09439230675104146 5 0.8745708432995869 10 0.031036849949371628
+		3 4 0.085648889013119039 5 0.90380712636075211 10 0.010543984626128882
+		2 4 0.081406884501925736 5 0.91859311549807421
+		3 4 0.04525825724302996 5 0.94088655096832119 10 0.013855191788648868
+		3 4 0.044220645598424306 5 0.9540093078372438 10 0.0017700465643319288
+		2 4 0.043793390946909143 5 0.95620660905309085
+		3 4 0.025452049709830941 5 0.96559090411430215 10 0.0089570461758668608
+		3 4 0.024475471706006606 5 0.97180132700407884 10 0.0037232012899145305
+		3 4 0.02363622495608619 5 0.97479209583246629 10 0.0015716792114475215
+		4 4 0.0088502327515990586 5 0.97697413559102642 6 0.0054016937828725289 
+		10 0.008773937874502126
+		4 4 0.0085908296686819825 5 0.98133821552004707 6 0.0062714583112230072 
+		10 0.0037994965000479265
+		4 4 0.0072785537046695624 5 0.98464942368190744 6 0.0070191500986287259 
+		7 0.0010528725147943088
+		3 5 0.94396887231683391 6 0.0497749288380743 10 0.0062561988450917658
+		3 5 0.95185778508450414 6 0.046509499607522861 7 0.0016327153079730707
+		3 5 0.94268711352638579 6 0.046723124597136623 7 0.010589761876477638
+		3 5 0.82256809654754326 6 0.17470053860671772 7 0.0027313648457389888
+		3 5 0.81542687165261196 6 0.17267109148134407 7 0.011902036866043974
+		3 5 0.80399786826969777 6 0.1534904975184016 7 0.042511634211900573
+		4 4 0.0019226367952432989 5 0.68461127396163635 6 0.30104524471929994 
+		7 0.012420844523820387
+		4 4 0.0016632334246905775 5 0.68929578462622199 6 0.26736859103420063 
+		7 0.041672390914886885
+		4 4 0.0013275348679216929 5 0.68976883169205605 6 0.21869229664458351 
+		7 0.09021133679543876
+		4 4 0.0036011291701357152 5 0.63311207353427268 6 0.3200427296758096 
+		7 0.043244067619782008
+		4 4 0.0053864348783379647 5 0.64730297524435532 6 0.27551689320613748 
+		7 0.071793696671169249
+		4 4 0.0027771420737834661 5 0.63797970675891258 6 0.19278248273860257 
+		7 0.16646066842870141
+		4 4 0.0059662778708412219 5 0.64504463321587524 6 0.26028839093077694 
+		7 0.088700697982506613
+		4 4 0.0056763562446932947 5 0.65003431993597383 6 0.21680018689409228 
+		7 0.12748913692524061
+		4 4 0.0064393070380047096 5 0.65073625203253294 6 0.24476996790636896 
+		7 0.098054473023093447
+		4 4 0.0067139697455348962 5 0.65720606951947269 6 0.19926756954455399 
+		7 0.13681239119043856
+		4 4 0.0042877854067672229 5 0.63015181148968169 6 0.31168079535872151 
+		7 0.053879607744829583
+		4 4 0.0036469061110383891 5 0.63137254997010472 6 0.29832913478345929 
+		7 0.066651409135397632
+		4 4 0.004135195073443761 5 0.62371252573179026 6 0.35532157818999338 
+		7 0.016830701004772609
+		4 4 0.0046692607493107191 5 0.62607765868296206 6 0.34340429673823475 
+		7 0.02584878382949253
+		4 4 0.0040436409516631617 5 0.62456701906353751 6 0.36629282677691227 
+		7 0.0050965132078870283
+		4 4 0.003463798060875661 5 0.62285800426801541 6 0.36517892248584383 
+		7 0.0084992751852651354
+		4 4 0.0031586175855666128 5 0.62302584514973847 6 0.36052492873704056 
+		10 0.013290608527654414
+		4 4 0.0034332798548131465 5 0.62403296131199848 6 0.35901426525035185 
+		10 0.013519493582836602
+		4 4 0.0031891355511635836 5 0.62862592452562982 6 0.32800793395744127 
+		10 0.040177005965765289
+		4 4 0.0033569848196180396 5 0.62946516334029401 6 0.32367438108071162 
+		10 0.043503470759376391
+		4 4 0.004684520071821326 5 0.64176394168997786 6 0.27574578620971762 
+		10 0.077805752028483249
+		4 4 0.0077363242245792755 5 0.65908293995424727 6 0.22880902566748171 
+		10 0.10437171015369179
+		4 4 0.0052338447909228954 5 0.65262836825687787 6 0.20315861891171541 
+		10 0.13897916804048388
+		4 4 0.0096742202107670695 5 0.67486076604303769 6 0.1636224962264882 
+		10 0.15184251751970709
+		4 4 0.0035095749259267373 5 0.64338139672458483 6 0.28445868796727986 
+		10 0.068650340382208672
+		4 4 0.00457770648693999 5 0.65102617780724781 6 0.22787822379759862 
+		10 0.11651789190821354
+		3 5 0.62548255920410156 6 0.1430685967206955 10 0.23144884407520294
+		4 5 0.54285496372197761 6 0.051728084587067208 10 0.39653620050002597 
+		11 0.0088807511909292057
+		3 5 0.69668115223469074 6 0.16997024670198926 10 0.13334860106332005
+		4 5 0.65271992555130165 6 0.089265280926732735 10 0.25664148152920035 
+		11 0.001373311992765367
+		4 5 0.57248800193209204 6 0.02746623902395965 10 0.38951703361910256 
+		11 0.010528725424845814
+		4 5 0.45050736590463869 6 0.0061036086663066053 10 0.50749980647117188 
+		11 0.035889218957882836
+		4 5 0.42252230998380186 6 0.012359808302706363 10 0.52739757741482762 
+		11 0.037720304298664201
+		4 5 0.73119706613455893 6 0.035736628217902446 10 0.23125048202492057 
+		11 0.0018158236226180496
+		4 5 0.63710993825043527 6 0.010116731795094589 10 0.34370947044207467 
+		11 0.0090638595123955033
+		4 5 0.52918286499085321 6 0.0029449913014876735 10 0.44322882248051448 
+		11 0.024643321227144601
+		4 4 0.0012970168690708129 5 0.44429692905303486 10 0.50328833181149912 
+		11 0.05111772226639523
+		3 5 0.31508354291568824 10 0.58347447465284097 11 0.10144198243147082
+		4 4 0.0036316472486183343 5 0.73463035399521848 10 0.2582436827060221 
+		11 0.0034943160501411702
+		1 4 0.0043030442820696123;
+	setAttr ".wl[528:680].w"
+		3 5 0.66569008116948625 10 0.3222858092763618 11 0.0077210652720823532
+		4 4 0.0061036088027328905 5 0.583138768249294 10 0.39201954299226061 
+		11 0.018738079955712555
+		4 4 0.0074921798776996342 5 0.53043412421223535 10 0.43160142891665787 
+		11 0.030472266993407156
+		4 4 0.0032349125539767889 5 0.37407492580993768 10 0.54232089246874127 
+		11 0.080369269167344271
+		4 4 0.014221408503745276 5 0.77000076116528893 10 0.21385519355900023 
+		11 0.001922636771965563
+		4 4 0.015426871593085329 5 0.72735179537515227 10 0.25409323349778395 
+		11 0.003128099533978447
+		4 4 0.018234530752512648 5 0.67215992084398746 10 0.30147248983851849 
+		11 0.0081330585649814421
+		3 4 0.032211794489270612 5 0.80282292357614871 10 0.16496528193458074
+		3 4 0.033371481422866112 5 0.76838330983401637 10 0.19824520874311757
+		3 4 0.054459447483658295 5 0.82647440662488025 10 0.11906614589146144
+		3 4 0.056366828388847941 5 0.79029525798364086 10 0.15333791362751115
+		3 4 0.10379187172341156 5 0.78611428716949061 10 0.11009384110709788
+		3 4 0.1158007151201314 5 0.74152743263894738 10 0.14267185224092116
+		3 4 0.20143434255246562 5 0.69868009761959238 10 0.09988555982794195
+		3 4 0.20921645191956914 5 0.66207369154911311 10 0.12870985653131772
+		3 4 0.32491033785178752 5 0.58838789778369815 10 0.08670176436451428
+		3 4 0.32617684469721814 5 0.56127260860936479 10 0.11255054669341713
+		3 4 0.46456091903804364 5 0.44066529809437249 10 0.094773782867583894
+		3 4 0.19435416306819142 5 0.7307545597162437 10 0.074891277215564822
+		3 4 0.10209811554922249 5 0.81664759529119435 10 0.081254289159583215
+		3 4 0.10041962676219225 5 0.84463263501933927 10 0.054947738218468482
+		3 4 0.054413671117664507 5 0.85769436506978958 10 0.087891963812545881
+		3 4 0.053177691996097565 5 0.88676279783248901 10 0.060059510171413422
+		3 4 0.050064850971585889 5 0.91457999434009196 10 0.035355154688322205
+		3 4 0.030945297676458556 5 0.87985045701098208 10 0.089204245312559369
+		3 4 0.029922942424189768 5 0.91171129765407533 10 0.058365759921734928
+		3 4 0.026565957666006175 5 0.94494544931717894 10 0.028488593016814851
+		3 4 0.01336690294186477 5 0.88542000872736781 10 0.10121308833076742
+		4 4 0.011520561571707978 5 0.92472724577979315 6 0.0024872205274662335 
+		10 0.06126497212103265
+		4 4 0.0094911119262992994 5 0.96375982360286938 6 0.00389105051842877 
+		10 0.022858013952402632
+		4 4 0.0024567024830404482 5 0.87804989514461673 6 0.015732051537269781 
+		10 0.10376135083507314
+		3 5 0.92611581432117451 6 0.031006332602375494 10 0.042877853076449979
+		3 5 0.94042877766516242 6 0.043091478966505621 10 0.016479743368331919
+		3 5 0.82201876093489146 6 0.11752499157618712 10 0.06045624748892145
+		3 5 0.81695277259641119 6 0.15927367060700123 10 0.023773556796587603
+		3 5 0.81589990094397313 6 0.17665369644152285 10 0.0074464026145040748
+		4 4 0.0028381780972356833 5 0.69921416662869473 6 0.27016097546231865 
+		10 0.027786679811750967
+		4 4 0.0019378957736612213 5 0.68680858372195419 6 0.30322727455096105 
+		10 0.0080262459534235098
+		4 4 0.0018616007203754229 5 0.68874647061272931 6 0.30713359336676765 
+		7 0.0022583353001275623
+		4 4 0.0029297322989819854 5 0.62687112944246226 6 0.35767148110876029 
+		10 0.012527657149795443
+		4 4 0.0029602501783461735 5 0.62706951827114621 6 0.36749827006137303 
+		10 0.0024719614891344334
+		4 4 0.0030365453857226208 5 0.62470436692537723 6 0.35837337716792439 
+		7 0.013885710520975788
+		4 4 0.0041657130913303709 5 0.63935301871945427 6 0.32555123238888328 
+		10 0.030930035800332118
+		4 4 0.0016479743844118593 5 0.68844128488538481 6 0.24983597104239055 
+		10 0.060074769687812779
+		3 5 0.79020370819129893 6 0.073884183329735328 10 0.13591210847896579
+		4 4 0.0028686961212543698 5 0.8245212451080256 6 0.0086976429609537925 
+		10 0.16391241580976623
+		4 4 0.013916228063750742 5 0.82075226880204133 10 0.16408026333023046 
+		11 0.0012512398039775886
+		3 4 0.03164721303915391 5 0.84049744040144569 10 0.12785534655940045
+		3 5 0.2554055192381966 10 0.60311282579768932 11 0.14148165496411405
+		3 5 0.1907530334816287 10 0.619073767038398 11 0.1901731994799733
+		3 5 0.26448461807496276 10 0.60979629471594532 11 0.12571908720909189
+		3 5 0.16813915967941284 10 0.60964369773864746 11 0.2222171425819397
+		3 5 0.24933241307735443 10 0.61327534914016724 11 0.13739223778247833
+		4 5 0.41409934106971208 6 0.014282444678204343 10 0.53986418951125692 
+		11 0.031754024740826663
+		4 5 0.22746624015451788 6 0.0010833905526474738 10 0.62854963438588951 
+		11 0.1429007349069451
+		4 5 0.40340276500649991 6 0.0082856489047425149 10 0.56565193846984363 
+		11 0.022659647618913897
+		3 5 0.16092164334888329 10 0.65102616992514817 11 0.18805218672596852
+		4 5 0.35248338675557483 6 0.0021515220563758991 10 0.6115205797127552 
+		11 0.033844511475294083
+		3 5 0.14836347324197699 10 0.64582283267114804 11 0.20581369408687494
+		4 5 0.27312122891567397 6 0.0011444266049481699 10 0.63506523699637785 
+		11 0.090669107483000042
+		3 5 0.14961471109434102 10 0.63831539864287967 11 0.21206989026277931
+		4 5 0.26652932700736498 6 0.0011291676427024457 10 0.63326467351540039 
+		11 0.099076831834532211
+		3 5 0.18417639755939844 10 0.65146868450241269 11 0.16435491793818893
+		3 5 0.29155413185221352 10 0.62650491674259057 11 0.08194095140519593
+		3 5 0.23761349134485399 10 0.64618905324307241 11 0.11619745541207359
+		4 5 0.38986800557990536 6 0.0011291675753988121 10 0.56838331356990079 
+		11 0.040619513274795085
+		4 4 0.0040436409799076674 5 0.38677042200400391 10 0.56559091042627752 
+		11 0.043595026589810952
+		4 4 0.0011444266433180621 5 0.55396354262945668 10 0.43636223724619744 
+		11 0.0085297934810279336
+		4 4 0.014724956312320351 5 0.62667276255182836 10 0.35368887594669191 
+		11 0.0049134051891591944
+		3 4 0.0070038911578488242 5 0.67803465120246786 10 0.31496145763968331
+		3 4 0.045548181471807718 5 0.76525520423142013 10 0.18919661429677218
+		3 4 0.023437858326371262 5 0.80639352817516119 10 0.1701686134984676
+		3 4 0.10206759721040726 5 0.82804608345031738 10 0.06988631933927536
+		3 4 0.052414741562361797 5 0.88714427086392145 10 0.060440987573716742
+		3 4 0.14543374018216262 5 0.83659113232596904 10 0.017975127491868356
+		3 4 0.088090330526400973 5 0.89449912476260052 10 0.017410544710998507
+		3 4 0.2143587401678908 5 0.7835507738994304 10 0.0020904859326787823
+		4 4 0.11606012155048413 5 0.87832455845559509 6 0.0017242694546550201 
+		10 0.0038910505392657532
+		4 4 0.2382391051895334 5 0.75666438159071336 6 0.0037842373607748854 
+		10 0.0013122758589783877
+		4 4 0.15132372151745355 5 0.8402075210595854 6 0.0062714582601164385 
+		10 0.0021972991628446577
+		4 4 0.24870680249416569 5 0.74634927441706023 6 0.0036774242728227526 
+		10 0.0012664988159514043
+		4 4 0.15571831308142614 5 0.83608759208755012 6 0.0060730907686172382 
+		10 0.0021210040624065228
+		2 4 0.24342716867585229 5 0.75657283132414777
+		3 4 0.13202105379557041 5 0.86659037522088267 6 0.0013885709835469219
+		3 4 0.20767529173407048 5 0.78113984552400284 7 0.011184862741926649
+		3 4 0.11396963202380404 5 0.87902647666179801 7 0.0070038913143979911
+		3 4 0.15649652714277099 5 0.80146486761368618 7 0.042038605243542866
+		3 4 0.096620126118956123 5 0.85856412561887319 7 0.044815748262170725
+		4 4 0.11062791257734457 5 0.75812924314219798 7 0.12915235826990201 
+		8 0.0020904860105554523
+		3 4 0.056565193636262605 5 0.81860074941513694 7 0.1248340569486005
+		4 4 0.066620885581289771 5 0.59249257379219789 7 0.31667047385122099 
+		8 0.024216066775291412
+		4 4 0.028213930590685211 5 0.71418325430286933 7 0.25304036743379271 
+		8 0.0045624476726528335
+		4 4 0.020965897015464984 5 0.37950713290662613 7 0.52053101034159244 
+		8 0.078995959736316498
+		4 4 0.012130922649177651 5 0.5044632558752441 7 0.44875258249114508 
+		8 0.034653238984433225
+		4 4 0.0048676282892767828 5 0.25197223204332936 7 0.61399252137530624 
+		8 0.12916761829208759
+		4 4 0.0032654306927356654 5 0.31786069347956381 7 0.59839779277890404 
+		8 0.080476083048796471
+		4 4 0.001251239752704044 5 0.16589608224555197 7 0.6077210696583436 
+		8 0.22513160834340035
+		3 5 0.23907835781574249 7 0.64092469215393066 8 0.11999695003032684
+		3 5 0.10760661959648132 7 0.57421225309371948 8 0.31818112730979919
+		3 5 0.19142443226910283 7 0.64586860903901766 8 0.16270695869187948
+		3 5 0.085297935346498599 7 0.55138475113648733 8 0.36331731351701402
+		3 5 0.16144045178414737 7 0.64597543018983095 8 0.19258411802602166
+		3 5 0.06033417052649262 7 0.50305943369337902 8 0.43660639578012833
+		3 5 0.13546960257693533 7 0.62983138307677777 8 0.23469901434628687
+		3 5 0.053360802184060259 7 0.47937742768558539 8 0.46726177013035436
+		3 5 0.037170976400375366 7 0.38902875781059265 8 0.57380026578903198
+		3 5 0.031052109895158518 7 0.3387655431363355 8 0.63018234696850595
+		3 5 0.028961623249361048 7 0.32191959203362236 8 0.64911878471701656
+		3 5 0.034027618058540265 7 0.3206073105448356 8 0.64536507139662413
+		3 5 0.091554135084152222 7 0.3655451238155365 8 0.54290074110031128
+		3 5 0.11883726059524163 7 0.52443731221882484 8 0.35672542718593347
+		4 4 0.0015564202425225931 5 0.24005493667009947 7 0.5938963926027776 
+		8 0.16449225048460031
+		4 4 0.0085297936617536908 5 0.42235446920293129 7 0.50890363400214089 
+		8 0.0602121031331741
+		4 4 0.0030975813902172715 5 0.37219806855664234 7 0.54682229994524445 
+		8 0.077882050107895923
+		4 4 0.021057451418418735 5 0.6134432038182438 7 0.35231554967576423 
+		8 0.01318379508757324
+		4 4 0.01065079767764026 5 0.57300680502220291 7 0.39540701846792442 
+		8 0.02093537883223253
+		4 4 0.0059967957000047947 5 0.58855573980173503 7 0.38847943254025086 
+		8 0.016968031958009319
+		4 4 0.026169222274759218 5 0.73496605163617612 7 0.23675898103349113 
+		8 0.0021057450555735627
+		4 4 0.015884641713266017 5 0.74666971698406348 7 0.23540093234899434 
+		8 0.0020447089536762275
+		4 4 0.014267185344161461 5 0.77213702644435711 7 0.21158159737223467 
+		8 0.0020141908392467046
+		3 4 0.036560617659692596 5 0.82874799392184606 7 0.13469138841846129
+		3 4 0.033066298935809355 5 0.8594644101689175 7 0.10746929089527313
+		3 4 0.03186083898207473 5 0.88929579985708374 7 0.078843361160841563
+		3 4 0.063141828383748877 5 0.86140230711095611 7 0.075455864505295026
+		3 4 0.056198977562028664 5 0.89523155497645834 7 0.048569467461512993
+		3 4 0.051148242676836521 5 0.92515449682077955 7 0.023697260502383927
+		3 4 0.11323719879277948 5 0.84190127724703323 7 0.044861523960187319
+		3 4 0.10067902280362645 5 0.87739376252754564 7 0.021927214668827921
+		3 4 0.090302890725718066 5 0.90533302907584057 7 0.0043640801984414059
+		3 4 0.18953230624026979 5 0.78771649323931903 7 0.022751200520411123
+		3 4 0.17401388384782085 5 0.82049286823995149 7 0.00549324791222763
+		2 4 0.16417181491851807 5 0.83582818508148193
+		3 4 0.28476387898841232 5 0.70890362655156014 7 0.0063324944600275414
+		2 4 0.27318227291107178 5 0.72681772708892822
+		2 4 0.26326390316295911 5 0.73673609683704089
+		2 4 0.40205997228622437 5 0.59794002771377563
+		2 4 0.39035630226135254 5 0.60964369773864746
+		2 4 0.38269627094268799 5 0.61730372905731201
+		2 4 0.5224689245223999 5 0.4775310754776001
+		2 4 0.51204699277877808 5 0.48795300722122192
+		2 4 0.50414282083511353 5 0.49585717916488647
+		2 4 0.63390554886774864 5 0.36609445113225136
+		2 4 0.62766460693882087 5 0.37233539306117913
+		2 4 0.64074158668518066 5 0.35925841331481934
+		3 3 0.014007782485292577 4 0.72927444765749694 5 0.25671776985721045
+		3 3 0.018402381451503344 4 0.73992522913725844 5 0.24167238941123825
+		3 3 0.023498894602993699 4 0.7503623948425755 5 0.2261387105544308
+		3 3 0.072846570749131687 4 0.78696878523309799 5 0.14018464401777039
+		3 3 0.084336616727237523 4 0.78922713390907007 5 0.12643624936369247
+		4 3 0.10408178523030533 4 0.78776226960565399 5 0.1035172025949284 
+		10 0.0046387425691123575
+		3 3 0.19099717834226695 4 0.7525597018453557 5 0.056443119812377401
+		4 3 0.21289387414709532 4 0.73853665831021809 5 0.046097505987939678 
+		10 0.0024719615547469497
+		4 3 0.24466315729770516 4 0.71738765652949377 5 0.033951322546634806 
+		10 0.0039978636261662681;
+	setAttr ".wl[681:896].w"
+		3 3 0.36098268123833444 4 0.62836652116337999 5 0.010650797598285635
+		3 3 0.38930341293189769 4 0.60433357475620175 5 0.0063630123119004026
+		4 2 0.0018616006315206974 3 0.41403829174174822 4 0.58066682777351664 
+		5 0.0034332798532144011
+		3 2 0.026916915701237967 3 0.51970702700153193 4 0.45337605729723007
+		3 2 0.036713206645593292 3 0.53694971415958237 4 0.42633707919482439
+		3 2 0.046524759555327741 3 0.55016404595287161 4 0.40331119449180064
+		3 2 0.13076981902122498 3 0.59464406967163086 4 0.27458611130714417
+		3 2 0.14876019511341468 3 0.59626154314692192 4 0.25497826173966343
+		3 2 0.16241702195380595 3 0.5964293987090975 4 0.24115357933709652
+		3 2 0.32085145715070729 3 0.55660333322746058 4 0.12254520962183213
+		3 2 0.33812465508003559 3 0.54905014002956132 4 0.11282520489040304
+		4 1 0.018905928957091256 2 0.53287555474580162 3 0.42233921434686827 
+		4 0.025879301950238891
+		4 1 0.023605705466696457 2 0.54514382645059145 3 0.40987257928035919 
+		4 0.02137788880235288
+		3 1 0.13824674487113953 2 0.62182039022445679 3 0.23993286490440369
+		3 1 0.15078965054138974 2 0.62148470612592555 3 0.22772564333268469
+		3 1 0.36789500713348389 2 0.54607462882995605 3 0.086030364036560059
+		3 1 0.38603800535202026 2 0.53600364923477173 3 0.077958345413208008
+		4 0 0.02517738597457736 1 0.61504537640429346 2 0.35449761597972163 
+		3 0.0052796216414076206
+		4 0 0.030365452930095918 1 0.62703899251807416 2 0.33936064202798061 
+		3 0.0032349125238493193
+		3 0 0.15564201540288305 1 0.69820706996013127 2 0.14615091463698573
+		3 0 0.16830701137504014 1 0.69715418509108384 2 0.13453880353387604
+		3 0 0.38388648843701828 1 0.59890133477133523 2 0.017212176791646574
+		3 0 0.40085450374783721 1 0.58640421256056352 2 0.012741283691599272
+		2 0 0.62182039022445679 1 0.37817960977554321
+		2 0 0.63707941770553589 1 0.36292058229446411
+		2 0 0.8299839743967049 1 0.17001602560329512
+		2 0 0.84188601845842548 1 0.15811398154157455
+		2 0 0.96858167287490637 1 0.031418327125093612
+		2 0 0.97370870553586319 1 0.026291294464136753
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		2 0 0.98027008406717298 1 0.019729915932827011
+		2 0 0.9743038055784059 1 0.025696194421594081
+		2 0 0.87669183783289428 1 0.12330816216710572
+		2 0 0.86823834282514967 1 0.13176165717485036
+		2 0 0.71227588392126218 1 0.28772411607873788
+		2 0 0.70681315660476685 1 0.29318684339523315
+		2 0 0.51761655456970468 1 0.48238344543029532
+		2 0 0.51697565665768552 1 0.48302434334231448
+		3 0 0.30792706287124566 1 0.64721141316856701 2 0.044861523960187319
+		3 0 0.31271839258342382 1 0.64454108716749059 2 0.042740520249085576
+		3 0 0.12759594239008598 1 0.69752041406868659 2 0.17488364354122748
+		3 0 0.13414205410864868 1 0.69810025843828538 2 0.16775768745306599
+		4 0 0.025482566493230177 1 0.61577783724758628 2 0.35359730575611875 
+		3 0.005142290503064602
+		4 0 0.029526207664809675 1 0.62526893761304436 2 0.34169527967855168 
+		3 0.0035095750435944068
+		3 1 0.41701380845107849 2 0.51786069132906609 3 0.065125500219855456
+		3 1 0.43643852418007667 2 0.50591289243231874 3 0.057648583387604604
+		3 1 0.21351950188755248 2 0.61087966875552635 3 0.17560082935692115
+		3 1 0.23334096372127533 2 0.60514229536056519 3 0.16151674091815948
+		3 1 0.24614327779198769 2 0.60094605980893878 3 0.1529106623990735
+		3 1 0.087098495469964968 2 0.61368734558950877 3 0.29921415894052622
+		3 1 0.095826655626296997 2 0.61644923686981201 3 0.28772410750389099
+		4 1 0.010971237178356148 2 0.50505835758630857 3 0.44747082232443286 
+		4 0.036499582910902481
+		4 1 0.016113527539352673 2 0.52429999288208762 3 0.43050278355747268 
+		4 0.029083696021086992
+		3 2 0.32399481776352834 3 0.555260543191884 4 0.1207446390445876
+		3 2 0.35095751024069255 3 0.54316013646751538 4 0.10588235329179202
+		3 2 0.17930877475900611 3 0.59555960588991053 4 0.22513161935108333
+		3 2 0.19157702016200157 3 0.59427786758956114 4 0.2141451122484373
+		3 2 0.07579156067812115 3 0.57557028960861478 4 0.34863814971326401
+		3 2 0.080643928940266896 3 0.57843899295897039 4 0.34091707810076266
+		3 2 0.016113527479325103 3 0.49288166670981792 4 0.49100480581085693
+		3 2 0.019165332176054477 3 0.50162507878779716 4 0.47920958903614841
+		4 3 0.36215762754229641 4 0.62679484016464848 5 0.0065918977218229341 
+		7 0.0044556345712321683
+		4 3 0.37065689651200484 4 0.61959258855603372 5 0.0046997786030239285 
+		7 0.0050507363289375206
+		4 3 0.21675441234290929 4 0.73606469166447541 5 0.03007553223717483 
+		7 0.017105363755440511
+		4 3 0.22636758986008701 4 0.72977798225647605 5 0.023102158379340341 
+		7 0.02075226950409657
+		4 3 0.10611123394013879 4 0.78748761140764478 5 0.073380632821831243 
+		7 0.033020521830385147
+		4 3 0.11453422244291173 4 0.78594643463154457 5 0.058335241364950247 
+		7 0.041184101560593406
+		4 3 0.032639049236767359 4 0.76272219987751688 5 0.1539177608036828 
+		7 0.050720990082032902
+		4 3 0.037628746681762935 4 0.76810864877457952 5 0.12976272114151594 
+		7 0.06449988340214155
+		4 3 0.0013885710249295629 4 0.66559852734800695 5 0.26375219846120385 
+		7 0.069260703165859694
+		4 3 0.0029297322253117875 4 0.68072021514713921 5 0.22815290263409094 
+		7 0.088197149993458013
+		3 4 0.52874036218942289 5 0.38509194210445707 7 0.086167695706120012
+		3 4 0.55008774585956521 5 0.33995574459466527 7 0.10995650954576947
+		3 4 0.4322423073071413 5 0.47241932505681605 7 0.095338367636042587
+		3 4 0.45624475991361202 5 0.42151522008306952 7 0.12224002000331849
+		3 4 0.29813078267969773 5 0.59098190509514437 7 0.11088731222515785
+		3 4 0.33118181927231222 5 0.52751963544607705 7 0.1412985452816107
+		3 4 0.18004119664492005 5 0.69597924792735655 7 0.12397955542772346
+		3 4 0.22401770126872364 5 0.61841763908915637 7 0.15756465964211999
+		3 4 0.093720911536799192 5 0.76847486542947796 7 0.13780422303372289
+		3 4 0.12750439535832994 5 0.69625390613457427 7 0.17624169850709584
+		3 4 0.046616311595406627 5 0.79653619829711098 7 0.15684749010748242
+		3 4 0.063172346431635024 5 0.74465553288186637 7 0.19217212068649855
+		4 4 0.036087587509385857 5 0.72620737620276155 7 0.23581291757134062 
+		8 0.001892118716511986
+		3 4 0.073975741863250732 5 0.82055389881134033 7 0.10547035932540894
+		3 4 0.15107957681090586 5 0.75289539800073058 7 0.096025025188363519
+		3 4 0.12913709878921509 5 0.80079346895217896 7 0.070069432258605957
+		3 4 0.25729763316141341 5 0.65648889052503634 7 0.086213476313550197
+		3 4 0.22908369855457994 5 0.70658426423990328 7 0.064332037205516737
+		3 4 0.20656138581573447 5 0.75028609949988834 7 0.043152514684377183
+		3 4 0.3550774534436491 5 0.58774699094326033 7 0.057175555613090595
+		3 4 0.32828259101194229 5 0.63189136275770486 7 0.0398260462303529
+		3 4 0.30785076606112327 5 0.67002365352493387 7 0.022125580413942806
+		3 4 0.45221638174113205 5 0.5118486228006115 7 0.035934995458256506
+		3 4 0.43099108659469398 5 0.54805827549143338 7 0.020950637913872583
+		3 4 0.41428244615501891 5 0.57869840368915282 7 0.0070191501558282896
+		3 4 0.56743723471148255 5 0.41338217489448659 7 0.01918059039403083
+		3 4 0.55069810459780377 5 0.44185549267673208 7 0.0074464027254641206
+		2 4 0.53759060688046789 5 0.46240939311953205
+		4 3 0.002059968015527353 4 0.67295338681879768 5 0.31723506181835726 
+		7 0.0077515833473177434
+		3 3 0.0011902036860501656 4 0.66340123402297113 5 0.33540856229097865
+		2 4 0.64615853566403791 5 0.35384146433596209
+		3 3 0.026260776494184093 4 0.75446707150799608 5 0.21927215199781983
+		3 3 0.018997482530828957 4 0.74114595187129184 5 0.23985656559787916
+		3 3 0.014755474595890048 4 0.73127336263454246 5 0.25397116276956749
+		3 3 0.071305411198896509 4 0.786633097727093 5 0.14206149107401048
+		3 3 0.063736937465243504 4 0.78446632039199538 5 0.15179674214276118
+		3 3 0.064789808803872695 4 0.78481727253781797 5 0.15039291865830928
+		3 3 0.16321049265838058 4 0.76772717905654353 5 0.06906232828507583
+		3 3 0.16287479809299713 4 0.76789502001121579 5 0.069230181895787057
+		3 3 0.1734340488910675 4 0.7622186541557312 5 0.064347296953201294
+		3 3 0.29782557432013457 4 0.67856871955363318 5 0.023605706126232247
+		3 3 0.31097886371771255 4 0.66839093841377006 5 0.020630197868517386
+		3 3 0.33302815570023853 4 0.65101090749873358 5 0.015960936801027881
+		3 2 0.0067902648772587013 3 0.45468833386183793 4 0.53852140126090342
+		3 2 0.011047531634570878 3 0.4749675598234695 4 0.51398490854195966
+		3 2 0.017853055082808975 3 0.49802395515880005 4 0.48412298975839096
+		3 2 0.068207830190658569 3 0.57047379016876221 4 0.36131837964057922
+		3 2 0.086808575886360165 3 0.58165865269811967 4 0.33153277141552012
+		3 2 0.10884260467322621 3 0.59005111895539697 4 0.30110627637137677
+		3 2 0.22124056188403723 3 0.58918135480312472 4 0.18957808331283804
+		3 2 0.25741970922678276 3 0.57976652055630862 4 0.1628137702169086
+		3 2 0.29176775925313353 3 0.56815442002509919 4 0.14007782072176728
+		4 1 0.0047608147863222768 2 0.47011521020796887 3 0.47449454223276544 
+		4 0.050629432772943447
+		4 1 0.01158159782815427 2 0.50763714218952294 3 0.44528877652196441 
+		4 0.035492483460358375
+		3 1 0.086366064203038329 2 0.61342793246039795 3 0.30020600333656366
+		3 1 0.1146562893392975 2 0.62026397987610149 3 0.26507973078460101
+		3 1 0.2846265435218811 2 0.58629739284515381 3 0.12907606363296509
+		3 1 0.33183794224745206 2 0.56476692662337646 3 0.10339513112917152
+		4 0 0.0082551304191553401 1 0.54995040805194506 2 0.42122529956453247 
+		3 0.020569161964367099
+		4 0 0.016556038959144384 1 0.58878461751983713 2 0.38391699242839239 
+		3 0.010742351092626123
+		3 0 0.10588235644733213 1 0.69333942294134399 2 0.20077822061132389
+		3 0 0.13269245426815071 1 0.6979934469164395 2 0.16931409881540985
+		3 0 0.31737239232790293 1 0.64190127617534809 2 0.040726331496749014
+		3 0 0.35416188242387597 1 0.61931793843608063 2 0.026520179140043235
+		2 0 0.56440068973304902 1 0.43559931026695103
+		2 0 0.59604792010641339 1 0.40395207989358661
+		2 0 0.78622109869451973 1 0.21377890130548033
+		2 0 0.81046768458091267 1 0.18953231541908727
+		2 0 0.94744793090173784 1 0.052552069098262176
+		2 0 0.95960937143099734 1 0.040390628569002662
+		1 0 1
+		2 0 0.9329060842625343 1 0.067093915737465648
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1;
+	setAttr ".wl[897:1096].w"
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		2 0 0.99049362937563878 1 0.0095063706243612087
+		2 0 0.98547341091420626 1 0.014526589085793684
+		2 0 0.89556725167583306 1 0.10443274832416696
+		2 0 0.88505379367499515 1 0.11494620632500485
+		2 0 0.72756542943613023 1 0.27243457056386977
+		2 0 0.71805906295776367 1 0.28194093704223633
+		2 0 0.5227283239364624 1 0.4772716760635376
+		2 0 0.51795224791907524 1 0.48204775208092476
+		3 0 0.30324254230669812 1 0.64975966717421141 2 0.046997790519090497
+		3 0 0.30383765810667596 1 0.64943921807944482 2 0.046723123813879205
+		3 0 0.11813534972273335 1 0.69614709460954516 2 0.18571755566772155
+		3 0 0.12184329512481831 1 0.69675744618114011 2 0.18139925869404164
+		4 0 0.018844891216685773 1 0.59674983827653449 2 0.37543296569210405 
+		3 0.0089723048146756988
+		4 0 0.021774623705257651 1 0.60575265143627421 2 0.36539253864729804 
+		3 0.007080186211170153
+		3 1 0.37805754227979138 2 0.54048979685075427 3 0.081452660869454296
+		3 1 0.39678033595114448 2 0.52985428974249527 3 0.073365374306360268
+		3 1 0.17360189039701551 2 0.61916534247501664 3 0.20723276712796787
+		3 1 0.19288929722042986 2 0.6157625730108448 3 0.19134812976872534
+		4 1 0.046753643332156536 2 0.58410010709268601 3 0.36101319141919902 
+		4 0.0081330581559583993
+		4 1 0.05780117750441275 2 0.59545280240598175 3 0.34203098195786119 
+		4 0.0047150381317442869
+		4 1 0.0693217352569023 2 0.60427253186231122 3 0.32407110257951355 
+		4 0.0023346303012729396
+		4 1 0.0023804074264150458 2 0.44823375553001538 3 0.48947891820910816 
+		4 0.059906918834461455
+		4 1 0.00404364101003514 2 0.46439307646960487 3 0.4785381824611703 
+		4 0.053025100059189693
+		3 2 0.2689250151652845 3 0.57615012788996289 4 0.15492485694475258
+		3 2 0.28194094544473131 3 0.57172502791062063 4 0.14633402664464792
+		3 2 0.1428549545152499 3 0.59591059100894361 4 0.26123445447580651
+		3 2 0.1561455703356032 3 0.59645991628676776 4 0.24739451337762902
+		3 2 0.05329976191148339 3 0.55759518923166995 4 0.3891050488568466
+		3 2 0.065690091274155121 3 0.56856642882749975 4 0.36574347989834516
+		3 2 0.0083619441765590725 3 0.46301976838098341 4 0.52861828744245754
+		3 2 0.012985427996925737 3 0.48244449990511823 4 0.50457007209795601
+		4 3 0.32330815779759892 4 0.65864041974244936 5 0.014084076915529485 
+		7 0.003967345544422211
+		4 3 0.3456778816280936 4 0.64052796214696028 5 0.0096131842359593513 
+		7 0.0041809719889867774
+		4 3 0.18261997197620602 4 0.75698482144268431 5 0.048432133550582825 
+		7 0.011963073030526865
+		4 3 0.20170901433971225 4 0.74557106645445714 5 0.038406956404350379 
+		7 0.014312962801480254
+		4 3 0.078980697710426567 4 0.78800641022610651 5 0.1113145628699183 
+		7 0.021698329193548686
+		4 3 0.094193942318518034 4 0.78861677205962999 5 0.090470738203428283 
+		7 0.026718547418423663
+		4 3 0.016891736096731749 4 0.73652247654029235 5 0.21495383417354211 
+		7 0.031631953189433841
+		4 3 0.023163195354294844 4 0.74911116437448311 5 0.18741130549592813 
+		7 0.040314334775293843
+		3 4 0.61843289096714726 5 0.339864200723622 7 0.041702908309230735
+		3 4 0.64058900595369572 5 0.30553138597530932 7 0.053879608070995004
+		3 4 0.4753948169775114 5 0.47396049080029312 7 0.050644692222195462
+		3 4 0.49842068552970886 5 0.43504998087882996 7 0.066529333591461182
+		3 4 0.3866025747865055 5 0.53833829554411328 7 0.075059129669381233
+		3 4 0.59313343629687798 5 0.37616541140901866 7 0.030701152294103376
+		4 3 0.010589761738402856 4 0.71892881929076324 5 0.246494235444771 
+		7 0.023987183526062841
+		4 3 0.0052643627933194343 4 0.69616234399773491 5 0.28245976606727546 
+		7 0.016113527141670036
+		4 3 0.062897688586117328 4 0.78416113730994941 5 0.13577477406342892 
+		7 0.017166400040504334
+		4 3 0.045029372522031742 4 0.77450216754202561 5 0.16856642271519032 
+		7 0.011902037220752318
+		4 3 0.032913711535068446 4 0.76304264297788305 5 0.19819943976028709 
+		7 0.0058442057267614773
+		4 3 0.13351644420162256 4 0.78059052512293536 5 0.078782326556016621 
+		7 0.007110704119425452
+		4 3 0.10312046656408377 4 0.78788433936554936 5 0.10528725182198875 
+		7 0.0037079422483781337
+		3 3 0.084779128432273865 4 0.78886091709136963 5 0.12635995447635651
+		4 3 0.22406347492449546 4 0.73128862482913204 5 0.043121998030057139 
+		7 0.0015259022163154018
+		3 3 0.19620050197540967 4 0.74903487043030748 5 0.054764627594282814
+		3 3 0.1751125305891037 4 0.7612726092338562 5 0.0636148601770401
+		3 3 0.33939117540912977 4 0.64568550056083174 5 0.014923324030038494
+		3 3 0.31439689563058248 4 0.66570533933894604 5 0.019897765030471505
+		3 3 0.29884793519467295 4 0.67779050363813054 5 0.023361561167196523
+		3 2 0.006851300957569419 3 0.45505454437024895 4 0.53809415467218169
+		4 2 0.0048981463506244036 3 0.44220645048988738 4 0.55120165169819502 
+		5 0.0016937514612931678
+		4 2 0.0048218510114153923 3 0.4417029108529309 4 0.55175096862840711 
+		5 0.0017242695072466436
+		3 2 0.04715037700850376 3 0.55089646372610157 4 0.40195315926539466
+		3 2 0.048004884809310193 3 0.55188829323524569 4 0.40010682195544417
+		3 2 0.05490196103266641 3 0.55919736415446786 4 0.38590067481286572
+		3 2 0.15091173125935001 3 0.59633784597608674 4 0.25275042276456322
+		3 2 0.1647211413168567 3 0.59638361345578395 4 0.23889524522735939
+		3 2 0.18884565217562993 3 0.59461356095393836 4 0.21654078687043171
+		3 2 0.34453344345092773 3 0.54613566398620605 4 0.10933089256286621
+		3 2 0.38063631028885114 3 0.52857250762838881 4 0.090791182082760061
+		3 2 0.42581826765699882 3 0.50420385974797499 4 0.069977872595026136
+		4 1 0.039642937555244076 2 0.57482260572691002 3 0.374425888758946 
+		4 0.0111085679588999
+		4 1 0.059830624972376102 2 0.59719235066487475 3 0.3387502750399306 
+		4 0.0042267493228184717
+		3 1 0.19467459038869767 2 0.61538110329565099 3 0.18994430631565135
+		3 1 0.23640802150356738 2 0.60416572385779432 3 0.15942625463863827
+		3 1 0.45430686900650386 2 0.49456015044987145 3 0.051132980543624681
+		4 0 0.0026703287423921261 1 0.50270847792566931 2 0.45999847311065961 
+		3 0.034622720221278956
+		3 0 0.058777753044747735 1 0.66715496529953566 2 0.27406728165571659
+		3 0 0.079942016602426516 1 0.68264286692972675 2 0.23741511646784669
+		3 0 0.24228274280690976 1 0.67803464804512303 2 0.079682609147967196
+		3 0 0.27850766932563226 1 0.66237888252813804 2 0.05911344814622968
+		2 0 0.49774928397687423 1 0.50225071602312577
+		2 0 0.53072404861450195 1 0.46927595138549805
+		2 0 0.73241778410726144 1 0.26758221589273856
+		2 0 0.7598992955714674 1 0.2401007044285326
+		2 0 0.91580071794392814 1 0.084199282056071814
+		2 0 0.70402073860168457 1 0.29597926139831543
+		2 0 0.89610131597745379 1 0.10389868402254621
+		2 0 0.9950102996917578 1 0.0049897003082422491
+		2 0 0.99893186848488846 1 0.0010681315151114933
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		2 0 0.99539177543762569 1 0.0046082245623743322
+		2 0 0.9266193647178913 1 0.073380635282108711
+		2 0 0.90952926196508654 1 0.0904707380349134
+		2 0 0.76597237586975098 1 0.23402762413024902
+		2 0 0.74352636168975716 1 0.25647363831024284
+		2 0 0.55602349507878701 1 0.44397650492121293
+		2 0 0.53513389825820923 1 0.46486610174179077
+		3 0 0.32399482138445268 1 0.63805599209025488 2 0.037949186525292444
+		3 0 0.30933089331775837 1 0.64643320109980262 2 0.044235905582439013
+		3 0 0.1214007836893376 1 0.69669641621477341 2 0.18190280009588897
+		3 0 0.11729610141062888 1 0.69599450671664642 2 0.18670939187272476
+		4 0 0.016357670997187681 1 0.58806745500295321 2 0.38466467342841915 
+		3 0.010910200571439958
+		4 0 0.017044328121385857 1 0.59058517107631048 2 0.38202488351236119 
+		3 0.010345617289942471
+		3 1 0.3498435966647207 2 0.55565727585043423 3 0.094499127484845041
+		3 1 0.36247806390829146 2 0.54900435548259485 3 0.088517580609113702
+		3 1 0.14117647707462311 2 0.62180513143539429 3 0.2370183914899826
+		3 1 0.15635919570922852 2 0.62110322713851929 3 0.2225375771522522
+		4 1 0.026504921338621777 2 0.55170519290260434 3 0.40276188483532654 
+		4 0.019028000923447329
+		4 1 0.035721368056384463 2 0.56884108331606387 3 0.38234530775555919 
+		4 0.013092240871992459
+		3 2 0.37042801468288855 3 0.53373007375806347 4 0.095841911559047949
+		3 2 0.40436408224973142 3 0.51606011775180782 4 0.079575799998460706
+		4 1 0.0015106431663660497 2 0.43677425354013155 3 0.49681848252880029 
+		4 0.064896620764702123
+		3 2 0.22864118899825778 3 0.58751811347955807 4 0.18384069752218418
+		3 2 0.257511261962522 3 0.57973600297772887 4 0.1627527350597491
+		3 2 0.1029983959421874 3 0.58823530551265246 4 0.30876629854516019
+		3 2 0.12443732562987003 3 0.5936369940164461 4 0.28192568035368382
+		3 2 0.028534370874345846 3 0.52292667845400653 4 0.44853895067164767
+		3 2 0.0400244140621362 3 0.54175632384782546 4 0.41821926209003835
+		4 2 0.0011596856600987727 3 0.40361639725728204 4 0.59031051204904283 
+		5 0.0049134050335763787
+		4 2 0.0037232012370351352 3 0.43314259024098201 4 0.56110475866736942 
+		5 0.0020294498546134139
+		4 3 0.25564965016457358 4 0.70969711098353983 5 0.03167772965130973 
+		7 0.0029755092005768302
+		4 3 0.2935835664424381 4 0.68180363100387842 5 0.020950637367542137 
+		7 0.0036621651861413348
+		4 3 0.15870909378052775 4 0.76998549628072843 5 0.061493858637759594 
+		7 0.0098115513009842947
+		3 3 0.37117569739877421 4 0.61942474534265379 5 0.009399557258571974
+		3 2 0.018677043040728758 3 0.50029755290985645 4 0.4810254040494148
+		3 2 0.011276417485377679 3 0.47595942330706487 4 0.51276415920755747
+		3 2 0.082413980716779398 3 0.57940031393022051 4 0.33818570535300013
+		3 2 0.064835587102970188 3 0.56789500790599756 4 0.36726940499103228
+		3 2 0.052628366570819422 3 0.55690853128109785 4 0.39046310214808277
+		3 2 0.17381551343752405 3 0.59597162616337462 4 0.23021286039910135
+		3 2 0.15565727419171818 3 0.59645991628676776 4 0.24788280952151404
+		3 2 0.14807354962606581 3 0.59623102556970642 4 0.2556954248042278
+		3 2 0.31992064953086824 3 0.55698482522413661 4 0.1230945252449952
+		3 2 0.31396964192390442 3 0.55947202444076538 4 0.1265583336353302
+		3 2 0.32202640655676135 3 0.55609978073984057 4 0.12187381270339806
+		4 1 0.015945678487723627 2 0.52378117745491948 3 0.43099108097520983 
+		4 0.029282063082147036
+		4 1 0.019012742346556148 2 0.53319598932626067 3 0.42203403855595489 
+		4 0.025757229771228331
+		4 1 0.0264744037598715 2 0.55167467532385406 3 0.40280766120345196 
+		4 0.019043259712822468
+		3 1 0.14076447696632857 2 0.62180514070101289 3 0.23743038233265851
+		3 1 0.16256961226463318 2 0.62053865194320679 3 0.21689173579216003
+		3 1 0.37868315545742448 2 0.54013884872405005 3 0.081177995818525486
+		2 1 0.41139850633440178 2 0.52124816955995812;
+	setAttr ".wl[1096:1166].w"
+		1 3 0.067353324105640114
+		4 0 0.032043946230548306 1 0.63051804254119492 2 0.33473716425318484 
+		3 0.002700846975071977
+		3 0 0.043091480812580754 1 0.64951552654284495 2 0.30739299264457431
+		3 0 0.18509193979066699 1 0.69459067740156244 2 0.12031738280777063
+		3 0 0.21116960363342768 1 0.68842602801957764 2 0.10040436834699465
+		3 0 0.4345006480240462 1 0.55971618226788378 2 0.0057831697080699728
+		3 0 0.46579690392546863 1 0.53255512165328445 2 0.0016479744212469585
+		2 0 0.67475394383806153 1 0.32524605616193841
+		3 0 0.40416572551861435 1 0.58388645979466003 2 0.011947814686725672
+		2 0 0.64464789628982544 1 0.35535210371017456
+		2 0 0.8486762769323033 1 0.15132372306769673
+		2 0 0.87370108256189405 1 0.12629891743810598
+		2 0 0.97682154542513766 1 0.023178454574862326
+		2 0 0.98770122800300619 1 0.012298771996993833
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		1 0 1
+		2 0 0.96234073405729381 1 0.037659265942706154
+		2 0 0.94500648623329964 1 0.05499351376670035
+		2 0 0.82140840323877939 1 0.17859159676122063
+		2 0 0.7927367091178894 1 0.2072632908821106
+		2 0 0.61379414796829224 1 0.38620585203170776
+		2 0 0.58338292191573748 1 0.41661707808426257
+		3 0 0.37477683811573215 1 0.60535591502475039 2 0.019867246859517431
+		3 0 0.34677653535893554 1 0.62409399196242932 2 0.029129472678635103
+		3 0 0.14564735970426559 1 0.69848172815916354 2 0.15587091213657092
+		3 0 0.13099869890512975 1 0.69785611781692336 2 0.17114518327794695
+		4 0 0.01995880128873324 1 0.6003204500257906 2 0.37151139455598692 
+		3 0.00820935412948922
+		4 0 0.017288472986458046 1 0.59140916330951721 2 0.38115511409440395 
+		3 0.010147249609620766
+		3 1 0.34520485482804691 2 0.55805294874231592 3 0.096742196429637134
+		3 1 0.3428549740995841 2 0.55924313843814177 3 0.097901887462274073
+		3 1 0.12523078918457031 2 0.62134736776351929 3 0.2534218430519104
+		3 1 0.13012893691851105 2 0.62163729401882428 3 0.24823376906266464
+		4 1 0.016342413106549127 2 0.52506293235510793 3 0.4298008792422941 
+		4 0.028793775296048922
+		4 1 0.019806210025423057 2 0.53537804087764784 3 0.41986724890719074 
+		4 0.024948500189738348
+		3 2 0.34015411898838249 3 0.54814983639455961 4 0.11169604461705784
+		3 2 0.19967955350875854 3 0.59314870834350586 4 0.2071717381477356
+		3 1 0.12843519449234009 2 0.62156099081039429 3 0.25000381469726562
+		3 1 0.35664913324005254 2 0.55210191422776811 3 0.091248952532179295
+		4 0 0.024704356149142823 1 0.61380941676130973 2 0.35596246107420237 
+		3 0.0055237660153451421
+		3 0 0.1635767172701145 1 0.69764248437754861 2 0.13878079835233692
+		3 5 0.048187990280106556 7 0.44382390875917571 8 0.50798810096071778
+		3 5 0.070603498904485237 7 0.49298847823564285 8 0.4364080228598719
+		4 4 0.0031280995951571129 5 0.11573968478798254 7 0.53273822700430629 
+		8 0.34839398861255411
+		4 4 0.01390096953998054 5 0.20749217812882828 7 0.5159380570484936 
+		8 0.26266879528269754
+		4 4 0.040650035731680294 5 0.34288549040013377 7 0.46521704869102259 
+		8 0.15124742517716336
+		4 4 0.10266269819932206 5 0.50762188812808606 7 0.32658884172580271 
+		8 0.063126571946789112
+		4 4 0.18573280753792507 5 0.68984512932944753 7 0.11955443502468388 
+		8 0.0048676281079435028
+		3 4 0.24139771995845855 5 0.721461821772727 7 0.037140458268814409
+		3 4 0.32280459473926537 5 0.67026780943415443 7 0.0069275958265802573
+		2 4 0.34674602746963501 5 0.65325397253036499
+		3 4 0.39537651690770209 5 0.60294499062699469 6 0.0016784924653032562
+		2 4 0.3923247041605501 5 0.6076752958394499
+		3 4 0.32956436330148731 5 0.66858929504643316 10 0.0018463416520795766
+		3 4 0.24834057781227148 5 0.73040360484422595 10 0.021255817343502556
+		3 4 0.15034714341163635 5 0.77344930171966553 10 0.07620355486869812
+		4 4 0.085938808781027345 5 0.68599985017534792 10 0.22322423101257227 
+		11 0.0048371100310525246
+		4 4 0.030792705141143777 5 0.46425574153185373 10 0.46234836313224653 
+		11 0.042603190194755974
+		4 4 0.0065156024659085579 5 0.27695124851346603 10 0.61249714005976397 
+		11 0.10403600896086156
+		4 4 0.0017090104583986493 5 0.18905928801394734 10 0.62609291309897941 
+		11 0.18313878842867459
+		3 5 0.11779964627474809 10 0.5977416590024407 11 0.28445869472281116
+		3 5 0.090852217239919555 10 0.56700999389603723 11 0.34213778886404317
+		3 5 0.0823834582275354 10 0.5571984441131933 11 0.3604180976592713
+		3 5 0.09214923187534392 10 0.58429846971115207 11 0.32355229841350397
+		3 5 0.11409171095627116 10 0.60720224093202113 11 0.27870604811170768
+		4 4 0.010299839847630563 5 0.67859922765177971 6 0.11665522122463327 
+		10 0.1944457112759565;
+	setAttr -s 12 ".pm";
 	setAttr ".pm[0]" -type "matrix" 0 -0 -1 -0 0.99799027986901856 -0.063367194090933054 -0 0
 		 -0.063367194090933054 -0.99799027986901867 -0 0 -95.559524140488392 8.3529922361861715 -3.4314998759166221e-17 1;
 	setAttr ".pm[1]" -type "matrix" 0 -0 -1 -0 0.98220797016103401 0.18779644126591369 -0 -0
 		 0.18779644126591374 -0.98220797016103401 0 -0 -98.179537472967525 -16.686798167121658 4.3202194641745812e-16 1;
-	setAttr ".pm[2]" -type "matrix" 0 -0 -1 -0 0.99804167658749499 -0.062552472328609804 -0 0
+	setAttr ".pm[2]" -type "matrix" 0 -0 -1 -0 0.99176140629857179 0.12809884065314414 -0 -0
+		 0.1280988406531442 -0.99176140629857179 0 -0 -105.79112581470955 -10.312733827340182 2.4642770704620008e-16 1;
+	setAttr ".pm[3]" -type "matrix" 0 -0 -1 -0 0.99804167658749499 -0.062552472328609804 -0 0
 		 -0.062552472328609748 -0.99804167658749499 0 0 -112.93116808215187 11.337483986926584 1.2350709678255032e-16 1;
-	setAttr ".pm[3]" -type "matrix" 0 -7.8457562571503513e-06 -0.99999999996922206 -0
+	setAttr ".pm[4]" -type "matrix" 0 -7.8457562571503513e-06 -0.99999999996922206 -0
 		 0.98641974755132822 -0.16424396987138712 1.2886181543573101e-06 0 -0.16424396987644216 -0.98641974752096839 7.7392089065275019e-06 0
 		 -119.65995581271704 23.693152323860112 -0.00018589069810239194 1;
-	setAttr ".pm[4]" -type "matrix" -1.8369095133075878e-13 1.5897534116537124e-11 -1 -0
+	setAttr ".pm[5]" -type "matrix" -1.8369095133075878e-13 1.5897534116537124e-11 -1 -0
 		 0.98439676970875678 -0.17596306370077874 -2.9782035882479106e-12 0 -0.17596306370077869 -0.984396769708757 -1.5617158413075801e-11 0
 		 -138.80815577827528 25.345680206388408 4.2901809001282565e-10 1;
-	setAttr ".pm[5]" -type "matrix" -6.6158600073637137e-12 1.4456684603152542e-11 -1 -0
+	setAttr ".pm[6]" -type "matrix" -6.6158600073637137e-12 1.4456684603152542e-11 -1 -0
 		 0.97116051578906692 0.23842661884175731 -2.9782035882479102e-12 -0 0.23842661884175742 -0.97116051578906704 -1.5617158413075794e-11 -0
 		 -148.02413413726134 -37.954183218738514 4.2901649057184837e-10 1;
-	setAttr ".pm[6]" -type "matrix" -6.1294451675869628e-12 1.7098227304699728e-06 -0.99999999999853828 -0
-		 0.97858030038111177 0.20586547963631138 3.5198747834748905e-07 -0 0.20586547963661239 -0.97858030037968147 -1.6732001030229328e-06 -0
-		 -154.31633419745555 -32.819682332318422 -5.6114928351548255e-05 1;
 	setAttr ".pm[7]" -type "matrix" 0.98722325285369872 -0.045885930500282487 0.15259334981277803 -0
 		 -0.15258975017460899 0.0036018072449419116 0.98828305415312145 0 -0.045897899370362635 -0.99894019258747058 -0.0034459348070639737 -0
 		 20.834526686610335 -2.1993972353802893 -144.81073304490477 1;
@@ -10272,34 +11114,60 @@ createNode skinCluster -n "Cape_skinCluster";
 	setAttr ".pm[9]" -type "matrix" 0.60649254765415761 -0.029307966917277328 0.79454882336779309 -0
 		 -0.79463176670251312 -0.056235375135710391 0.60448154473944782 0 0.026965626030396646 -0.99798728732310105 -0.057395377464279113 -0
 		 93.385259004106871 6.0267579735113301 -101.69680888390984 1;
-	setAttr ".pm[10]" -type "matrix" 0.57603356970603792 -0.032592100671480384 0.81677602899787549 -0
-		 -0.81709064454000024 -0.051578494511193569 0.57419729841681255 0 0.023413781773248536 -0.99813697150129577 -0.056341644857918552 -0
-		 87.916189004096807 5.4729235446178093 -98.116150068235257 1;
-	setAttr ".pm[11]" -type "matrix" 0.98722325285135626 -0.045885930531461817 0.15259334981855666 -0
+	setAttr ".pm[10]" -type "matrix" 0.98722325285135626 -0.045885930531461817 0.15259334981855666 -0
 		 0.15258975018048893 -0.0036018072452173393 -0.98828305415221207 0 0.04589789940119781 0.99894019258603728 0.0034459348118278778 -0
 		 -20.834547706916286 2.1994343628065227 144.81067317362968 1;
-	setAttr ".pm[12]" -type "matrix" 0.57603356970190278 -0.032592100702963533 0.81677602899953605 -0
+	setAttr ".pm[11]" -type "matrix" 0.57603356970190278 -0.032592100702963533 0.81677602899953605 -0
 		 0.81709064454343117 0.051578494510997296 -0.57419729841194778 0 -0.023413781755254815 0.99813697150027758 0.056341644883428618 -0
 		 -106.42986716562406 -5.4728614336200669 98.115865171166732 1;
-	setAttr ".pm[13]" -type "matrix" 0.60649254765026672 -0.029307966948783556 0.79454882336960109 -0
-		 0.79463176670612568 0.056235375135533672 -0.60448154473471494 0 -0.026965626011451624 0.99798728732218578 0.057395377489094838 -0
-		 -93.385000898837362 -6.0267045524860139 101.69661493443279 1;
-	setAttr ".pm[14]" -type "matrix" 0.57603356970190256 -0.03259210070296354 0.81677602899953583 -0
-		 0.81709064454343094 0.051578494510997296 -0.57419729841194755 0 -0.023413781755254808 0.99813697150027769 0.056341644883428611 -0
-		 -87.916071312962941 -5.4728818388958604 98.116066736292908 1;
 	setAttr ".gm" -type "matrix" 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1;
-	setAttr -s 15 ".ma";
-	setAttr -s 15 ".dpf[0:14]"  4 4 4 4 4 4 4 4 4 4 4 4 4 4 4;
-	setAttr -s 15 ".lw";
-	setAttr -s 15 ".lw";
+	setAttr -s 12 ".ma";
+	setAttr -s 12 ".dpf[0:11]"  4 4 4 4 4 4 4 4 4 4 4 4;
+	setAttr -s 12 ".lw";
+	setAttr -s 12 ".lw";
 	setAttr ".mi" 5;
 	setAttr ".ucm" yes;
-	setAttr -s 15 ".ifcl";
-	setAttr -s 15 ".ifcl";
+	setAttr -s 12 ".ifcl";
+	setAttr -s 12 ".ifcl";
+createNode phong -n "skeldarTexture_MainHero_Cape";
+	rename -uid "24C104CC-48FF-1142-9F73-24A9D291D3B6";
+	addAttr -ci true -sn "skeldarTexture" -ln "skeldarTexture" -dt "string";
+	setAttr ".dc" 1;
+	setAttr ".sc" -type "float3" 0.2 0.2 0.2 ;
+	setAttr ".rfl" 0;
+	setAttr ".skeldarTexture" -type "string" "MainHero/MainHero_Cape_Color.jpg";
+createNode file -n "MainHero_Cape_color";
+	rename -uid "C51EC283-4CAF-399D-F583-EBBB6625FEF0";
+	addAttr -ci true -sn "skeldarAssetImage" -ln "skeldarAssetImage" -dt "string";
+	setAttr ".ftn" -type "string" "MainHero/MainHero_Cape_Color.jpg";
+	setAttr ".cs" -type "string" "sRGB";
+	setAttr ".ifr" yes;
+	setAttr ".skeldarAssetImage" -type "string" "MainHero/MainHero_Cape_Color.jpg";
+createNode place2dTexture -n "MainHero_Cape_color_place2d";
+	rename -uid "28F1BDE9-4747-C2D4-B5D2-3AA24B6BB478";
+createNode shadingEngine -n "skeldarTexture_MainHero_CapeSG";
+	rename -uid "7B742BF4-47B7-AFCF-FA02-20AFB1BA0B55";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo1";
+	rename -uid "88F1ADE3-42FD-16E1-C1C3-84B13B45FB9D";
+createNode file -n "MainHero_Cape_normal";
+	rename -uid "11906DA8-4F53-0DD3-C7B0-E5A3FEE0A820";
+	addAttr -ci true -sn "skeldarAssetImage" -ln "skeldarAssetImage" -dt "string";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "MainHero/MainHero_Cape_Normal.jpg";
+	setAttr ".cs" -type "string" "Raw";
+	setAttr ".ifr" yes;
+	setAttr ".skeldarAssetImage" -type "string" "MainHero/MainHero_Cape_Normal.jpg";
+createNode place2dTexture -n "MainHero_Cape_normal_place2d";
+	rename -uid "D6CE682A-4ACD-95E2-04A4-608F85850D70";
+createNode bump2d -n "MainHero_Cape_bump";
+	rename -uid "608BDE84-40B4-8D8E-14EB-24A4B632F03A";
+	setAttr ".bi" 1;
 createNode dagPose -n "bindPose1";
-	rename -uid "2022C4B1-420C-581C-EEF9-D0A18F72736C";
-	setAttr -s 207 ".wm";
-	setAttr -s 207 ".xm";
+	rename -uid "14244108-488B-BC38-7DC4-078F0428D089";
+	setAttr -s 288 ".wm";
+	setAttr -s 288 ".xm";
 	setAttr ".xm[0]" -type "matrix" "xform" 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 		 0 0 0 0 0 0 0 0 0 0 1 -0.70710678118654757 0 0 0.70710678118654757 1 1 1 no;
 	setAttr ".xm[1]" -type "matrix" "xform" 1 1 1 -1.5707963267948966 -1.5073866484408736
@@ -10335,759 +11203,1083 @@ createNode dagPose -n "bindPose1";
 		 -3.5198750386794149e-07 0.20734807648447118 0 4.9129710197448446 -4.9737991503207013e-14
 		 2.0180004314720307e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
 		 1 no;
-	setAttr ".xm[10]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000002 0.99999999999999944 2.8494871086844684
+	setAttr ".xm[10]" -type "matrix" "xform" 1.0000000136636242 1.0000004608136666 0.99999993036315427 1.0404163033987612
+		 -0.18447807377468742 -3.0913798887770025 0 0.056088574230670929 -7.7651424407958984
+		 8.5086374282836914 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+		 0.99999999999999978 1 no;
+	setAttr ".xm[11]" -type "matrix" "xform" 0.99999958505380826 0.99999980151271572
+		 1.0000005199860165 -0.21965192169800699 0.12956107761832006 0.10217566133211715 0 8.063633918762207
+		 -0.00010087896953336895 2.3223071821121266e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 0.99999998633637599 0.99999953918654583 1.0000000696368505 no;
+	setAttr ".xm[12]" -type "matrix" "xform" 1.0000003991821611 0.99999983449276975 0.99999925864865846 -0.17569205407035354
+		 0.12029329794141412 -0.013046419392893843 0 7.9704608917236328 4.8094818339450285e-05
+		 -7.4182394200761337e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000004149463639
+		 1.0000001984873237 0.99999948001425387 no;
+	setAttr ".xm[13]" -type "matrix" "xform" 1.0000002881431016 0.99999953782604278 1.0000007445472827 -0.12257484300043199
+		 -0.02755037686111032 -0.038010812404419107 0 7.8967013359069824 -4.2354731704108417e-06
+		 -2.8776928502338706e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999960081799821
+		 1.0000001655072577 1.0000007413518912 no;
+	setAttr ".xm[14]" -type "matrix" "xform" 0.99999964467575486 1.0000000942569844 0.99999911415453835 -0.09230468157767216
+		 -0.055524335436134227 0.03631828446061066 0 3.8157947063446045 -3.3458149118814617e-05
+		 -9.7407728389953263e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999971185698144
+		 1.0000004621741707 0.99999925545327162 no;
+	setAttr ".xm[15]" -type "matrix" "xform" 0.99999980683837986 1.0000000633689805 1.0000002455934951 -0.11469450417705483
+		 0.023057791455009604 -0.25226821438801383 0 3.2940549850463867 9.2470172603498213e-06
+		 7.0834298639965709e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000003553243715
+		 0.99999990574302444 1.0000008858462464 no;
+	setAttr ".xm[16]" -type "matrix" "xform" 1.0000002089691349 1.0000002789493001 0.99999984774004602 0.86793791071419202
+		 -0.10900223060853179 -3.1114397793971413 0 -1.626895546913147 -10.453054428100586
+		 7.5823135375976562 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+		 0.99999999999999978 1 no;
+	setAttr ".xm[17]" -type "matrix" "xform" 1.0000000853686615 0.99999977959627095 0.99999963560984673 0.024422175684729593
+		 0.092725676808059196 0.089504549736550074 0 7.8768229484558105 -5.217882790020667e-05
+		 2.989423464327956e-08 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999979103090875
+		 0.99999972105077772 1.0000001522599771 no;
+	setAttr ".xm[18]" -type "matrix" "xform" 0.99999972968543871 0.99999998376449262
+		 0.99999999868625478 -0.025249149877274276 0.076471357858729327 0.014684257126258083 0 7.9874024391174316
+		 4.3432225993456086e-07 -3.4611461160238832e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 0.99999991463134585 1.0000002204037777 1.0000003643902859 no;
+	setAttr ".xm[19]" -type "matrix" "xform" 0.99999988155606456 0.99999975296240451
+		 1.0000008863483389 -0.055833533479365052 0.00439424943866926 -0.027620379087787771 0 7.9964981079101562
+		 -6.2620216340292245e-05 2.1725551050622016e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 1.0000002703146345 1.0000000162355076 1.0000000013137453 no;
+	setAttr ".xm[20]" -type "matrix" "xform" 1.000000213024886 1.0000002117910964 0.99999969342286921 -0.060098524979908086
+		 -0.025310522266742144 -0.016474297264294616 0 3.9977571964263916 4.8557652917224914e-05
+		 2.2929029000806622e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000001184439495
+		 1.0000002470376566 0.99999911365244665 no;
+	setAttr ".xm[21]" -type "matrix" "xform" 1.0000000129847288 1.0000002067777423 0.99999972107751112 -0.075543091079464053
+		 -0.02732325184275014 -0.016437419143535751 0 3.904865026473999 -1.7536332279632916e-06
+		 -6.5503363657626323e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999978697515945
+		 0.99999978820894841 1.0000003065772247 no;
+	setAttr ".xm[22]" -type "matrix" "xform" 0.99999963305299555 0.99999951633173412
+		 1.0000000672388516 -0.095961149524460387 -0.0080342534875489802 0.047682613547363452 0 3.8179202079772949
+		 -5.1512070058379322e-05 -7.1929125624592416e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 0.99999998701527137 0.99999979322230048 1.0000002789225666 no;
+	setAttr ".xm[23]" -type "matrix" "xform" 1.0000000861384413 1.0000005189582999 1.0000000918540259 -0.13265571783582605
+		 -0.014051365353516358 -0.14566438505587062 0 3.259160041809082 5.3730229410575703e-05
+		 1.3024488907831255e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000003669471391
+		 1.0000004836684999 0.99999993276115295 no;
+	setAttr ".xm[24]" -type "matrix" "xform" 0.99999967639587672 0.99999976690346493
+		 1.0000004765217656 0.66175943505796342 -0.059814595544739411 -3.1396075826776992 0 -1.8284416198730469
+		 -12.733335494995117 5.7649660110473633 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+		 0.99999999999999978 1 no;
+	setAttr ".xm[25]" -type "matrix" "xform" 1.0000004758979857 1.0000004378477123 0.99999951517785768 -0.034925172702490161
+		 0.079194074282414623 0.12982146916249254 0 7.8899955749511719 3.8230373320402578e-05
+		 -3.9594565350853372e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000003236042281
+		 1.0000002330965894 0.99999952347846144 no;
+	setAttr ".xm[26]" -type "matrix" "xform" 0.99999960978914959 0.9999992944887891 0.99999989622629437 -0.041808469235856509
+		 0.047325973619267027 0.015113867503031229 0 7.9601383209228516 -0.00010057457984657958
+		 -1.0651987395249307e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.9999995241022408
+		 0.99999956215247943 1.0000004848223774 no;
+	setAttr ".xm[27]" -type "matrix" "xform" 1.0000004517183361 1.0000004706656143 1.0000002211961432 -0.041563937210172978
+		 -0.0016262379360561568 -0.043243268491253158 0 7.966033935546875 0.00011457497021183372
+		 8.6721729530836456e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000003902110026
+		 1.0000007055117086 1.0000001037737163 no;
+	setAttr ".xm[28]" -type "matrix" "xform" 1.000000132412397 1.0000003663556953 0.99999932352182386 -0.034585460346460151
+		 -0.015953428475660801 -0.032056608211448276 0 3.8977425098419189 -9.9935903563164175e-05
+		 7.5752927841676865e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999954828186799
+		 0.99999952933460723 0.99999977880390578 no;
+	setAttr ".xm[29]" -type "matrix" "xform" 0.9999995153462814 0.99999964354677284 1.0000010026703099 -0.043130735761930973
+		 -0.017396824960693592 0.0064907652503066269 0 3.8001785278320312 9.4749317213427275e-05
+		 -3.3255398648179835e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999986758762049
+		 0.99999963364443889 1.0000006764786338 no;
+	setAttr ".xm[30]" -type "matrix" "xform" 1.000000509816666 0.99999970176864683 0.99999922381349093 -0.05781286036134773
+		 -0.038767253742460581 -0.14155570143859264 0 3.2524940967559814 -3.8756097637815401e-05
+		 6.6203961068822537e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000004846539534
+		 1.0000003564533542 0.99999899733069542 no;
+	setAttr ".xm[31]" -type "matrix" "xform" 1.0000002366126879 0.99999983879954502 0.99999998113744559 0.30508947875031639
+		 -0.0095128938116177553 3.1256851359179625 0 -2.6397631168365479 -14.457218170166016
+		 3.3344323635101318 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+		 0.99999999999999978 1 no;
+	setAttr ".xm[32]" -type "matrix" "xform" 0.99999933725312096 1.0000002082540969 0.99999963288931493 0.00091940472529811429
+		 0.015706206650910489 0.13357090983935876 0 7.5831394195556641 8.0279160101781599e-06
+		 9.0241519501432776e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999976338736807
+		 1.000000161200481 1.0000000188625549 no;
+	setAttr ".xm[33]" -type "matrix" "xform" 1.000000438864868 0.99999997866173773 1.0000000046860582 -0.00020287912444583544
+		 0.031163142171324092 0.065968303652569699 0 7.508265495300293 5.3563911933451891e-05
+		 -9.1907886599074118e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000006627473184
+		 0.99999979174594655 1.0000003671108197 no;
+	setAttr ".xm[34]" -type "matrix" "xform" 0.99999946332192391 1.0000000113062715 0.99999993975579071 -0.00047221101264179304
+		 -0.0070158589771446974 -0.033521307288404127 0 7.4320716857910156 -5.6038734328467399e-05
+		 6.6959573814528994e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999956113532462
+		 1.0000000213382627 0.99999999531394179 no;
+	setAttr ".xm[35]" -type "matrix" "xform" 1.000000972127137 0.99999953045168122 1.0000001381091332 -0.00043015396791162966
+		 -0.017426036430759146 0.01924514180534441 0 3.5872504711151123 -3.751937038032338e-05
+		 -8.4412722571869381e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000005366783642
+		 0.99999998869372864 1.000000060244213 no;
+	setAttr ".xm[36]" -type "matrix" "xform" 0.99999931372086326 1.0000005619515235 1.000000771964596 0.00032629952175497505
+		 -0.016159130763561794 -0.12478818836722358 0 3.0781605243682861 3.509807720547542e-05
+		 5.927326583332615e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902787380801
+		 1.0000004695485392 0.99999986189088585 no;
+	setAttr ".xm[37]" -type "matrix" "xform" 1.0000004912322458 1.0000000774821109 1.0000002923980276 -0.00031637849383656254
+		 0.010065608791727026 -3.1349818289996114 0 -3.2649507522583008 -15.080120086669922
+		 0.04471781849861145 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+		 0.99999999999999978 1 no;
+	setAttr ".xm[38]" -type "matrix" "xform" 0.99999929986874558 0.99999954129372837
+		 0.99999978308004711 -0.0012341964785451533 -0.013143541884371985 0.1062314907337025 0 7.1878533363342285
+		 -6.5408603404648602e-05 6.0375023167580366e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 0.99999950876799559 0.99999992251789505 0.99999970760205792 no;
+	setAttr ".xm[39]" -type "matrix" "xform" 1.0000006122946239 1.0000007291133415 0.99999993635802931 -0.00012624183385466568
+		 -0.004375280534279543 0.066812869332096528 0 7.1769146919250488 8.690755203133449e-05
+		 3.4712326169028529e-07 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000007001317446
+		 1.0000004587064821 1.00000021692 no;
+	setAttr ".xm[40]" -type "matrix" "xform" 0.99999938431201751 0.9999998981096786 0.99999949762359208 7.6023424723175941e-05
+		 0.00062337259752255321 -0.0268137577895728 0 7.1821079254150391 -5.6060049246298149e-05
+		 4.4236230678507127e-07 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999938770575103
+		 0.99999927088719009 1.0000000636419748 no;
+	setAttr ".xm[41]" -type "matrix" "xform" 0.99999981615442102 0.99999944881175862
+		 1.0000003174218124 3.4579154215691096e-05 0.0063243123049306514 -0.03426556718279055 0 3.5947635173797607
+		 5.2269097068347037e-05 5.5388909458997659e-08 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 1.0000006156883616 1.0000001018903317 1.0000005023766603 no;
+	setAttr ".xm[42]" -type "matrix" "xform" 1.0000008720957649 0.99999981197730925 1.0000006176538117 -5.7324508237774215e-05
+		 0.010279702888481863 -0.03390026656583537 0 3.5913500785827637 -3.4510801924625412e-05
+		 -1.4929982583566925e-08 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000001838456127
+		 1.0000005511885453 0.99999968257828842 no;
+	setAttr ".xm[43]" -type "matrix" "xform" 0.99999919844786744 1.0000006041441398 0.99999967388745148 -0.00013647129720274249
+		 0.0071543686942295744 -0.028388836449252636 0 3.5071897506713867 1.2338877240836155e-05
+		 5.4095767154649366e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999912790499557
+		 1.0000001880227261 0.99999938234656982 no;
+	setAttr ".xm[44]" -type "matrix" "xform" 1.0000005616685672 0.99999978851823934 0.99999944120668194 -5.7433086771795543e-05
+		 0.0056101124065075329 0.014778671368716956 0 3.4312288761138916 -7.8123339335434139e-06
+		 -6.8073818511038553e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.000000801552775
+		 0.99999939585622521 1.0000003261126549 no;
+	setAttr ".xm[45]" -type "matrix" "xform" 0.99999952105123846 0.999999698176257 1.0000004372974778 2.6323984840608497e-05
+		 -0.026872836064100323 -0.068508076260551165 0 2.9122483730316162 -4.4026514842698816e-06
+		 1.7287777609453769e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999943833174831
+		 1.0000002114818054 1.0000005587936303 no;
+	setAttr ".xm[46]" -type "matrix" "xform" 1.0000002366126877 0.99999983879954513 0.99999998113744581 -0.30508947951153198
+		 0.0095129416579632607 3.1256851359107216 0 -2.6397628784179688 -14.457218170166016
+		 -3.3344326019287109 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+		 0.99999999999999978 1 no;
+	setAttr ".xm[47]" -type "matrix" "xform" 0.99999933725312096 1.0000002082540966 0.99999963288931504 -0.00091940472529805238
+		 -0.015706206650910565 0.13357090983935882 0 7.5831394195556641 8.0279160101781599e-06
+		 -9.0241519501432776e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999976338736829
+		 1.000000161200481 1.0000000188625546 no;
+	setAttr ".xm[48]" -type "matrix" "xform" 1.0000004388648682 0.99999997866173784 1.0000000046860582 0.00020287912444680301
+		 -0.031163142171324137 0.065968303652569685 0 7.508265495300293 5.3563911933451891e-05
+		 9.1907886599074118e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000006627473184
+		 0.99999979174594678 1.0000003671108197 no;
+	setAttr ".xm[49]" -type "matrix" "xform" 0.99999946332192413 1.0000000113062715 0.99999993975579082 0.0004722110126410141
+		 0.0070158589771446705 -0.033521307288404148 0 7.4320716857910156 -5.6038734328467399e-05
+		 -6.6959573814528994e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.9999995611353244
+		 1.0000000213382627 0.99999999531394179 no;
+	setAttr ".xm[50]" -type "matrix" "xform" 1.000000972127137 0.999999530451681 1.000000138109133 0.00043015396791165139
+		 0.017426036430759177 0.019245141805344441 0 3.5872504711151123 -3.751937038032338e-05
+		 8.4412722571869381e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.000000536678364
+		 0.99999998869372864 1.0000000602442127 no;
+	setAttr ".xm[51]" -type "matrix" "xform" 0.99999931372086337 1.0000005619515235 1.0000007719645962 -0.00032629952175502569
+		 0.016159130763561822 -0.12478818836722359 0 3.0781605243682861 3.509807720547542e-05
+		 -5.927326583332615e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902787380801
+		 1.0000004695485394 0.99999986189088608 no;
+	setAttr ".xm[52]" -type "matrix" "xform" 0.9999996763958765 0.99999976690346493 1.0000004765217654 -0.66175943496280254
+		 0.059814643397044835 -3.1396075826720109 0 -1.8284412622451782 -12.733335494995117
+		 -5.7649664878845215 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+		 0.99999999999999978 1 no;
+	setAttr ".xm[53]" -type "matrix" "xform" 1.0000004758979857 1.0000004378477123 0.99999951517785757 0.034925172702489821
+		 -0.07919407428241422 0.12982146916249265 0 7.8899955749511719 3.8230373320402578e-05
+		 3.9594565350853372e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000003236042283
+		 1.0000002330965894 0.99999952347846166 no;
+	setAttr ".xm[54]" -type "matrix" "xform" 0.99999960978914937 0.99999929448878921
+		 0.99999989622629448 0.0418084692358568 -0.047325973619267159 0.015113867503030976 0 7.9601383209228516
+		 -0.00010057457984657958 1.0651987395249307e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 0.9999995241022408 0.99999956215247943 1.0000004848223776 no;
+	setAttr ".xm[55]" -type "matrix" "xform" 1.0000004517183361 1.000000470665614 1.000000221196143 0.041563937210173325
+		 0.0016262379360563238 -0.043243268491252831 0 7.966033935546875 0.00011457497021183372
+		 -8.6721729530836456e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000003902110028
+		 1.0000007055117086 1.0000001037737163 no;
+	setAttr ".xm[56]" -type "matrix" "xform" 1.0000001324123968 1.0000003663556951 0.99999932352182375 0.034585460346459901
+		 0.015953428475660555 -0.03205660821144838 0 3.8977425098419189 -9.9935903563164175e-05
+		 -7.5752927841676865e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999954828186799
+		 0.99999952933460745 0.999999778803906 no;
+	setAttr ".xm[57]" -type "matrix" "xform" 0.99999951534628151 0.99999964354677306
+		 1.0000010026703101 0.043130735761930654 0.01739682496069362 0.0064907652503066685 0 3.8001785278320312
+		 9.4749317213427275e-05 3.3255398648179835e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 0.99999986758762072 0.99999963364443911 1.0000006764786338 no;
+	setAttr ".xm[58]" -type "matrix" "xform" 1.0000005098166658 0.99999970176864617 0.99999922381349071 0.057812860361347806
+		 0.038767253742460213 -0.14155570143859289 0 3.2524940967559814 -3.8756097637815401e-05
+		 -6.6203961068822537e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000004846539534
+		 1.0000003564533539 0.99999899733069519 no;
+	setAttr ".xm[59]" -type "matrix" "xform" 1.0000002089691351 1.0000002789493001 0.99999984774004569 -0.86793790926290948
+		 0.10900227843917977 -3.1114397792392614 0 -1.6268950700759888 -10.453054428100586
+		 -7.5823135375976562 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+		 0.99999999999999978 1 no;
+	setAttr ".xm[60]" -type "matrix" "xform" 1.0000000853686617 0.99999977959627107 0.99999963560984695 -0.024422175684729836
+		 -0.092725676808059113 0.089504549736550337 0 7.8768229484558105 -5.217882790020667e-05
+		 -2.989423464327956e-08 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999979103090852
+		 0.99999972105077772 1.0000001522599775 no;
+	setAttr ".xm[61]" -type "matrix" "xform" 0.99999972968543882 0.9999999837644924 0.99999999868625478 0.025249149877274203
+		 -0.076471357858729425 0.014684257126257828 0 7.9874024391174316 4.3432225993456086e-07
+		 3.4611461160238832e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999991463134563
+		 1.0000002204037775 1.0000003643902857 no;
+	setAttr ".xm[62]" -type "matrix" "xform" 0.99999988155606467 0.99999975296240451
+		 1.0000008863483389 0.055833533479364934 -0.0043942494386692461 -0.027620379087787854 0 7.9964981079101562
+		 -6.2620216340292245e-05 -2.1725551050622016e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 1.0000002703146342 1.0000000162355078 1.0000000013137453 no;
+	setAttr ".xm[63]" -type "matrix" "xform" 1.000000213024886 1.0000002117910964 0.99999969342286932 0.060098524979907406
+		 0.025310522266742075 -0.016474297264295116 0 3.9977571964263916 4.8557652917224914e-05
+		 -2.2929029000806622e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000001184439493
+		 1.0000002470376566 0.99999911365244665 no;
+	setAttr ".xm[64]" -type "matrix" "xform" 1.0000000129847293 1.0000002067777425 0.99999972107751134 0.075543091079464969
+		 0.027323251842750231 -0.016437419143535265 0 3.904865026473999 -1.7536332279632916e-06
+		 6.5503363657626323e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999978697515945
+		 0.99999978820894841 1.0000003065772247 no;
+	setAttr ".xm[65]" -type "matrix" "xform" 0.99999963305299544 0.99999951633173434
+		 1.0000000672388514 0.095961149524460332 0.0080342534875491121 0.047682613547363487 0 3.8179202079772949
+		 -5.1512070058379322e-05 7.1929125624592416e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 0.99999998701527093 0.99999979322230026 1.0000002789225664 no;
+	setAttr ".xm[66]" -type "matrix" "xform" 1.0000000861384413 1.0000005189582999 1.0000000918540259 0.1326557178358263
+		 0.014051365353515777 -0.14566438505587093 0 3.259160041809082 5.3730229410575703e-05
+		 -1.3024488907831255e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000003669471391
+		 1.0000004836684997 0.99999993276115318 no;
+	setAttr ".xm[67]" -type "matrix" "xform" 1.0000000136636245 1.0000004608136668 0.9999999303631546 -1.0404163009555116
+		 0.18447812156677415 -3.091379888328829 0 0.056088980287313461 -7.7651424407958984
+		 -8.5086374282836914 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+		 0.99999999999999978 1 no;
+	setAttr ".xm[68]" -type "matrix" "xform" 0.99999958505380804 0.99999980151271539
+		 1.0000005199860162 0.2196519216980059 -0.12956107761831989 0.10217566133211718 0 8.063633918762207
+		 -0.00010087896953336895 -2.3223071821121266e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 0.99999998633637577 0.99999953918654561 1.0000000696368503 no;
+	setAttr ".xm[69]" -type "matrix" "xform" 1.0000003991821607 0.99999983449276997 0.99999925864865891 0.17569205407035463
+		 -0.12029329794141412 -0.013046419392893678 0 7.9704608917236328 4.8094818339450285e-05
+		 7.4182394200761337e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000004149463642
+		 1.0000001984873239 0.99999948001425409 no;
+	setAttr ".xm[70]" -type "matrix" "xform" 1.0000002881431018 0.99999953782604256 1.0000007445472823 0.12257484300043146
+		 0.027550376861110271 -0.038010812404419288 0 7.8967013359069824 -4.2354731704108417e-06
+		 2.8776928502338706e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999960081799866
+		 1.0000001655072575 1.0000007413518908 no;
+	setAttr ".xm[71]" -type "matrix" "xform" 0.99999964467575497 1.0000000942569844 0.99999911415453835 0.092304681577672562
+		 0.055524335436134158 0.036318284460610945 0 3.8157947063446045 -3.3458149118814617e-05
+		 9.7407728389953263e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999971185698122
+		 1.0000004621741709 0.99999925545327206 no;
+	setAttr ".xm[72]" -type "matrix" "xform" 0.99999980683837975 1.0000000633689805 1.0000002455934951 0.11469450417705455
+		 -0.023057791455009524 -0.25226821438801389 0 3.2940549850463867 9.2470172603498213e-06
+		 -7.0834298639965709e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000003553243713
+		 0.99999990574302444 1.0000008858462464 no;
+	setAttr ".xm[73]" -type "matrix" "xform" 0.99999987524831024 0.99999938806361166
+		 0.99999986916744499 1.1330931429552893 -0.26165970574975439 -3.0908537108674197 0 0.40133312344551086
+		 -5.0486783981323242 9.3080930709838867 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+		 0.99999999999999978 1 no;
+	setAttr ".xm[74]" -type "matrix" "xform" 1.0000005465041311 1.0000004567197771 1.0000001547249162 -0.23499626850048685
+		 0.24675412346529238 0.11807920743250075 0 7.980076789855957 2.5219926101271994e-05
+		 2.0608582417480648e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000001247517054
+		 1.0000006119367628 1.0000001308325721 no;
+	setAttr ".xm[75]" -type "matrix" "xform" 0.9999993725856493 1.0000002394943539 0.99999975026523991 -0.1995905037069565
+		 0.071894493525349532 -0.025184546627183401 0 7.9556937217712402 7.5323558121453971e-05
+		 -5.3387439038488083e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999945349616759
+		 0.9999995432804315 0.99999984527510777 no;
+	setAttr ".xm[76]" -type "matrix" "xform" 1.0000006882382815 0.99999930257938208 1.0000002525251399 -0.14584989311003874
+		 -0.00039646162219552847 -0.14971086740006478 0 7.970792293548584 -0.00010024957009591162
+		 -2.6810180315806065e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000006274147444
+		 0.99999976050570349 1.0000002497348224 no;
+	setAttr ".xm[77]" -type "matrix" "xform" 0.9999998357664408 1.0000004035362571 1.0000001691293925 -0.10297885317641078
+		 -0.0028388805712697041 -0.070861877599945541 0 3.8969640731811523 7.3300863732583821e-05
+		 1.1964578334300313e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999931176219214
+		 1.0000006974211044 0.99999974747492382 no;
+	setAttr ".xm[78]" -type "matrix" "xform" 0.99999971159214096 0.99999989489715324
+		 1.0000002761135318 -0.11956030731009409 -0.0043245176860607863 0.024712863637643939 0 3.8156657218933105
+		 -5.6635195505805314e-05 -5.892708486499032e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 1.0000001642335861 0.99999959646390579 0.99999983087063615 no;
+	setAttr ".xm[79]" -type "matrix" "xform" 0.99999963414018889 1.0000005062492905 0.99999986407075203 -0.16061210951209071
+		 -0.0050502122864079096 -0.20598857118832678 0 3.2756633758544922 4.7921792429406196e-05
+		 7.7031527325743809e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000002884079422
+		 1.0000001051028578 0.99999972388654446 no;
+	setAttr ".xm[80]" -type "matrix" "xform" 0.99999987524831047 0.99999938806361177
+		 0.9999998691674451 -1.1330931404428317 0.26165975354057086 -3.0908537102174862 0 0.40133357048034668
+		 -5.0486783981323242 -9.3080930709838867 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+		 0.99999999999999978 1 no;
+	setAttr ".xm[81]" -type "matrix" "xform" 1.0000005465041311 1.0000004567197773 1.0000001547249162 0.23499626850048738
+		 -0.24675412346529257 0.11807920743250039 0 7.980076789855957 2.5219926101271994e-05
+		 -2.0608582417480648e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000001247517052
+		 1.0000006119367626 1.0000001308325721 no;
+	setAttr ".xm[82]" -type "matrix" "xform" 0.99999937258564964 1.0000002394943535 0.99999975026524002 0.19959050370695605
+		 -0.071894493525349212 -0.025184546627183009 0 7.9556937217712402 7.5323558121453971e-05
+		 5.3387439038488083e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999945349616759
+		 0.99999954328043128 0.99999984527510777 no;
+	setAttr ".xm[83]" -type "matrix" "xform" 1.0000006882382815 0.99999930257938219 1.0000002525251399 0.14584989311003874
+		 0.00039646162219534806 -0.14971086740006481 0 7.970792293548584 -0.00010024957009591162
+		 2.6810180315806065e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000006274147439
+		 0.99999976050570394 1.0000002497348224 no;
+	setAttr ".xm[84]" -type "matrix" "xform" 0.99999983576644091 1.0000004035362569 1.0000001691293923 0.10297885317641069
+		 0.002838880571269734 -0.070861877599945527 0 3.8969640731811523 7.3300863732583821e-05
+		 -1.1964578334300313e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999931176219214
+		 1.0000006974211042 0.99999974747492382 no;
+	setAttr ".xm[85]" -type "matrix" "xform" 0.99999971159214096 0.99999989489715357
+		 1.0000002761135318 0.11956030731009411 0.0043245176860610066 0.024712863637644161 0 3.8156657218933105
+		 -5.6635195505805314e-05 5.892708486499032e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 1.0000001642335861 0.99999959646390602 0.99999983087063637 no;
+	setAttr ".xm[86]" -type "matrix" "xform" 0.999999634140189 1.0000005062492909 0.99999986407075248 0.16061210951209096
+		 0.0050502122864077726 -0.205988571188327 0 3.2756633758544922 4.7921792429406196e-05
+		 -7.7031527325743809e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000002884079422
+		 1.0000001051028575 0.99999972388654446 no;
+	setAttr ".xm[87]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000002 0.99999999999999944 2.8494871086844684
 		 1.4107710302056788 2.6725246597991861 0 5.5162687301636311 1.3147660493850672
 		 -1.4279042482376099 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999978 1 no;
-	setAttr ".xm[11]" -type "matrix" "xform" 1 0.99999999999999978 0.99999999999999967 -0.075700955616242127
+	setAttr ".xm[88]" -type "matrix" "xform" 1 0.99999999999999978 0.99999999999999967 -0.075700955616242127
 		 0.80336814696867653 -0.076070501056283102 0 17.809522628784187 1.6431300764452317e-14
 		 5.6843418860808015e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 0.99999999999999978 1.0000000000000007 no;
-	setAttr ".xm[12]" -type "matrix" "xform" 1.0000000000000002 1 1 -2.0122792321330962e-16
+	setAttr ".xm[89]" -type "matrix" "xform" 1.0000000000000002 1 1 -2.0122792321330962e-16
 		 6.2450045135165068e-17 -0.68030878144743478 0 27.771139144897504 1.3322676295501878e-14
 		 -1.1368683772161603e-13 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
 		 1.0000000000000004 no;
-	setAttr ".xm[13]" -type "matrix" "xform" 1.0000000000000004 1 1 0.022439294079822175
+	setAttr ".xm[90]" -type "matrix" "xform" 1.0000000000000004 1 1 0.022439294079822175
 		 -0.030151140935290543 0.034659238401632195 0 9.0836915969848633 -7.1054273576010019e-14
 		 9.9475983006414026e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 1 no;
-	setAttr ".xm[14]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000002 1.0000000000000002 0.022439294486885784
+	setAttr ".xm[91]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000002 1.0000000000000002 0.022439294486885784
 		 -0.030151008698346637 0.034659239879545549 0 18.167383193969734 -2.8421709430404007e-14
 		 7.1054273576010019e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 1 no;
-	setAttr ".xm[15]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000011 0.99999999999999956 -1.1828228767081526
+	setAttr ".xm[92]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000011 0.99999999999999956 -1.1828228767081526
 		 0.025716916543067354 0.032269676501439172 0 27.251073837280284 -2.1316282072803006e-14
 		 9.9475983006414026e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 1 no;
-	setAttr ".xm[16]" -type "matrix" "xform" 0.99999999999999978 0.99999999999999967
+	setAttr ".xm[93]" -type "matrix" "xform" 0.99999999999999978 0.99999999999999967
 		 0.99999999999999978 -0.074569197575235543 -0.0022820379734449945 -0.040463566458286797 0 3.3758335113525533
 		 -0.75357073545451669 -0.18286436796188354 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 0.99999999999999978 0.99999999999999889 1.0000000000000004 no;
-	setAttr ".xm[17]" -type "matrix" "xform" 1.0000000000000009 1 1.0000000000000004 1.1102230246251568e-16
+	setAttr ".xm[94]" -type "matrix" "xform" 1.0000000000000009 1 1.0000000000000004 1.1102230246251568e-16
 		 -5.551115123125779e-17 0.5510472548888049 0 6.0982089042663432 5.6843418860808015e-14
 		 1.4210854715202004e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000004 1.0000000000000002 no;
-	setAttr ".xm[18]" -type "matrix" "xform" 1.0000000000000002 1 1 1.1102230246251565e-16
+	setAttr ".xm[95]" -type "matrix" "xform" 1.0000000000000002 1 1 1.1102230246251565e-16
 		 2.4980018054066027e-16 0.36249110587625905 0 5.1690001487731934 -1.4210854715202004e-14
 		 4.2632564145606011e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999911
 		 1 0.99999999999999956 no;
-	setAttr ".xm[19]" -type "matrix" "xform" 1 0.99999999999999989 0.99999999999999967 4.4408920985006271e-16
+	setAttr ".xm[96]" -type "matrix" "xform" 1 0.99999999999999989 0.99999999999999967 4.4408920985006271e-16
 		 9.7144514654701197e-17 0.17453292469247375 0 2.4739999771118164 4.2632564145606011e-14
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 1 1 no;
-	setAttr ".xm[20]" -type "matrix" "xform" 0.99999999999999978 0.99999999999999989
+	setAttr ".xm[97]" -type "matrix" "xform" 0.99999999999999978 0.99999999999999989
 		 0.99999999999999989 1.1102230246251568e-16 1.1102230246251568e-16 6.9388939039072296e-17 0 0
 		 7.1054273576010019e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
 		 1.0000000000000004 no;
-	setAttr ".xm[21]" -type "matrix" "xform" 0.9999996316517169 0.99999981507862401 1.0000002528266176 -1.7409453364821168
+	setAttr ".xm[98]" -type "matrix" "xform" 0.9999996316517169 0.99999981507862401 1.0000002528266176 -1.7409453364821168
 		 0.0093664423370746243 -0.0062341522340832959 0 -0.026051871478557587 0.8372567892074585
 		 -0.13588717579841614 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000002 1.0000000000000002 no;
-	setAttr ".xm[22]" -type "matrix" "xform" 1.000000009650917 1.0000002839078339 1.0000006056330468 1.4607142444651497
+	setAttr ".xm[99]" -type "matrix" "xform" 1.000000009650917 1.0000002839078339 1.0000006056330468 1.4607142444651497
 		 0.018527703714381939 0.056854586160323684 0 0.02307400107383728 -1.2556303739547729
 		 0.20771951973438263 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000002 1.0000000000000002 no;
-	setAttr ".xm[23]" -type "matrix" "xform" 0.99999999999999989 1.0000000000000002 0.99999999999999967 2.7755575615628909e-16
-		 1.9428902930940242e-16 2.775557561562892e-17 0 0 7.1054273576010019e-15 0 0
-		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 1 1 no;
-	setAttr ".xm[24]" -type "matrix" "xform" 1.0000008389197823 1.00000003147498 1.0000008000115874 1.4521295356545496
+	setAttr ".xm[100]" -type "matrix" "xform" 0.99999999999999989 1.0000000000000002
+		 0.99999999999999967 2.7755575615628909e-16 1.9428902930940242e-16 2.775557561562892e-17 0 0
+		 7.1054273576010019e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
+		 1 1 no;
+	setAttr ".xm[101]" -type "matrix" "xform" 1.0000008389197823 1.00000003147498 1.0000008000115874 1.4521295356545496
 		 -0.0054920740258540268 -0.12677017567499557 0 -0.11467906087636948 -1.0599122047424316
 		 0.078904859721660614 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 0.99999999999999978 1.0000000000000004 no;
-	setAttr ".xm[25]" -type "matrix" "xform" 1.0000003950449767 1.0000000750726692 1.0000000362585935 -1.6969877075244761
+	setAttr ".xm[102]" -type "matrix" "xform" 1.0000003950449767 1.0000000750726692 1.0000000362585935 -1.6969877075244761
 		 0.014713472843873237 0.024770673537747243 0 0.22618305683135986 1.0043277740478516
 		 -0.17148947715759277 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 0.99999999999999978 1.0000000000000004 no;
-	setAttr ".xm[26]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000002 0.99999999999999989 5.5511151231257815e-17
+	setAttr ".xm[103]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000002 0.99999999999999989 5.5511151231257815e-17
 		 -0 2.7755575615628901e-17 0 0 -1.4210854715202004e-14 0 0 0 0 0 0 0 0 0 0 0
 		 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999911 1 0.99999999999999956 no;
-	setAttr ".xm[27]" -type "matrix" "xform" 0.99999990917698656 0.99999998719095429
+	setAttr ".xm[104]" -type "matrix" "xform" 0.99999990917698656 0.99999998719095429
 		 1.0000004534925364 1.5641145668482133 0.067896608331522959 -0.030594677852394038 0 0.024000829085707664
 		 -0.95245260000228882 0.17066174745559692 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 0.99999999999999978 1.0000000000000002 no;
-	setAttr ".xm[28]" -type "matrix" "xform" 0.99999968144438944 1.0000001289909664 1.0000001069018631 -1.6325643838951414
-		 -0.10050122053759425 -0.40696670970340787 0 0.7936587929725647 2.2543637752532959
-		 -0.40005671977996826 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
+	setAttr ".xm[105]" -type "matrix" "xform" 0.99999968144438944 1.0000001289909664
+		 1.0000001069018631 -1.6325643838951414 -0.10050122053759425 -0.40696670970340787 0 0.7936587929725647
+		 2.2543637752532959 -0.40005671977996826 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 0.99999999999999978 1.0000000000000002 no;
-	setAttr ".xm[29]" -type "matrix" "xform" 0.99999959643127334 1.0000001380230064 1.0000003098924723 1.6062074447785186
-		 -0.0039197405992290723 0.018557934088980009 0 3.0127959251403809 -1.1746264696121216
-		 -0.25765565037727356 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+	setAttr ".xm[106]" -type "matrix" "xform" 0.99999959643127334 1.0000001380230064
+		 1.0000003098924723 1.6062074447785186 -0.0039197405992290723 0.018557934088980009 0 3.0127959251403809
+		 -1.1746264696121216 -0.25765565037727356 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000004 1.0000000000000002 no;
-	setAttr ".xm[30]" -type "matrix" "xform" 1.0000000000000002 1 0.99999999999999944 -0.48466133745210704
+	setAttr ".xm[107]" -type "matrix" "xform" 1.0000000000000002 1 0.99999999999999944 -0.48466133745210704
 		 -0.3408227139232512 0.20683246463072913 0 3.3143784999847554 -0.30591726303099165
 		 2.3911108970642037 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999889 1.0000000000000004 no;
-	setAttr ".xm[31]" -type "matrix" "xform" 1.0000000000000002 1 1.0000000000000002 0.18311366302368809
+	setAttr ".xm[108]" -type "matrix" "xform" 1.0000000000000002 1 1.0000000000000002 0.18311366302368809
 		 0.010559986230106639 0.25889657159602564 0 4.9575676918029927 -0.14312039315700531
 		 -0.19884027540683746 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 1.0000000000000007 no;
-	setAttr ".xm[32]" -type "matrix" "xform" 1.0000000000000004 1 1 -5.5511151231257827e-17
+	setAttr ".xm[109]" -type "matrix" "xform" 1.0000000000000004 1 1 -5.5511151231257827e-17
 		 -0 0.37152822127820773 0 3.8159999847411825 1.8474111129762605e-13 6.3948846218409017e-14 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 1 0.99999999999999978 no;
-	setAttr ".xm[33]" -type "matrix" "xform" 1 1 1 0 -5.5511151231257827e-17 0.08581784014125636 0 2.0399999618530416
+	setAttr ".xm[110]" -type "matrix" "xform" 1 1 1 0 -5.5511151231257827e-17 0.08581784014125636 0 2.0399999618530416
 		 7.1054273576010019e-15 1.7763568394002505e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 0.99999999999999956 1 1 no;
-	setAttr ".xm[34]" -type "matrix" "xform" 0.99999999999999978 1 0.99999999999999978 0
+	setAttr ".xm[111]" -type "matrix" "xform" 0.99999999999999978 1 0.99999999999999978 0
 		 -5.5511151231257839e-17 3.4694469519536148e-17 0 -1.4210854715202004e-14 -7.1054273576010019e-15
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[35]" -type "matrix" "xform" 0.99999946480614721 1.0000001770959435 0.9999997508001981 -1.5609512298852535
-		 -0.042159402183274589 0.015204622239493829 0 -0.054713461548089981 0.71343755722045898
-		 -0.014652246609330177 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+	setAttr ".xm[112]" -type "matrix" "xform" 0.99999946480614721 1.0000001770959435
+		 0.9999997508001981 -1.5609512298852535 -0.042159402183274589 0.015204622239493829 0 -0.054713461548089981
+		 0.71343755722045898 -0.014652246609330177 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 1.0000000000000002 1 1.0000000000000002 no;
+	setAttr ".xm[113]" -type "matrix" "xform" 1.0000001428084215 0.99999988469054224
+		 1.0000003883697175 1.5596492166521927 0.0341006338599711 -0.026988945936961987 0 0.0004720540891867131
+		 -0.8191680908203125 0.026693591848015785 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1 1.0000000000000002 no;
-	setAttr ".xm[36]" -type "matrix" "xform" 1.0000001428084215 0.99999988469054224 1.0000003883697175 1.5596492166521927
-		 0.0341006338599711 -0.026988945936961987 0 0.0004720540891867131 -0.8191680908203125
-		 0.026693591848015785 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
-		 1 1.0000000000000002 no;
-	setAttr ".xm[37]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999978
+	setAttr ".xm[114]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999978
 		 1 -5.5511151231257839e-17 2.7755575615628926e-17 3.4694469519536154e-17 0 0
 		 0 -7.1054273576010019e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 1 1 no;
-	setAttr ".xm[38]" -type "matrix" "xform" 0.99999988946596841 0.999999454827179 1.0000007217093581 -1.4359692657740715
+	setAttr ".xm[115]" -type "matrix" "xform" 0.99999988946596841 0.999999454827179 1.0000007217093581 -1.4359692657740715
 		 -0.018836745539018821 -0.016266454339930087 0 0.20186616480350494 0.80776137113571167
 		 0.1402687132358551 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
 		 1.0000000000000002 1 no;
-	setAttr ".xm[39]" -type "matrix" "xform" 0.9999998587022888 1.0000002928037157 1.0000005095807429 1.5475661337456235
+	setAttr ".xm[116]" -type "matrix" "xform" 0.9999998587022888 1.0000002928037157 1.0000005095807429 1.5475661337456235
 		 0.029802952879196074 -0.15786395923333499 0 -0.18117344379425049 -0.95169156789779663
 		 0.05974341556429863 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
 		 1.0000000000000002 1 no;
-	setAttr ".xm[40]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000004 1 8.3266726846886704e-17
+	setAttr ".xm[117]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000004 1 8.3266726846886704e-17
 		 -5.5511151231257815e-17 -6.9388939039072268e-18 0 -2.8421709430404007e-14 1.4210854715202004e-14
 		 7.1054273576010019e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 0.99999999999999978 no;
-	setAttr ".xm[41]" -type "matrix" "xform" 1.0000001409490069 0.99999954102064292 0.99999961403560966 1.6406996076240148
-		 0.17690468103159296 0.10407747281150763 0 -0.31624341011047363 -1.1258573532104492
-		 -0.041761618107557297 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
+	setAttr ".xm[118]" -type "matrix" "xform" 1.0000001409490069 0.99999954102064292
+		 0.99999961403560966 1.6406996076240148 0.17690468103159296 0.10407747281150763 0 -0.31624341011047363
+		 -1.1258573532104492 -0.041761618107557297 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 0.99999999999999978 0.99999999999999956 1 no;
+	setAttr ".xm[119]" -type "matrix" "xform" 0.99999965600226426 1.0000004190616893
+		 0.99999977234468207 -1.2191081251906755 0.15038579510988906 -0.15626738683326372 0 0.66327989101409912
+		 1.2714208364486694 0.66612738370895386 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999956 1 no;
-	setAttr ".xm[42]" -type "matrix" "xform" 0.99999965600226426 1.0000004190616893 0.99999977234468207 -1.2191081251906755
-		 0.15038579510988906 -0.15626738683326372 0 0.66327989101409912 1.2714208364486694
-		 0.66612738370895386 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
-		 0.99999999999999956 1 no;
-	setAttr ".xm[43]" -type "matrix" "xform" 0.99999966214935876 1.0000002112316997 1.0000006635977112 1.6789820458871862
-		 0.064067227725963002 0.057698293663884778 0 2.1307656764984131 -0.93637555837631226
-		 -0.042818330228328705 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
-		 1 1.0000000000000007 no;
-	setAttr ".xm[44]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999989
+	setAttr ".xm[120]" -type "matrix" "xform" 0.99999966214935876 1.0000002112316997
+		 1.0000006635977112 1.6789820458871862 0.064067227725963002 0.057698293663884778 0 2.1307656764984131
+		 -0.93637555837631226 -0.042818330228328705 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 0.99999999999999978 1 1.0000000000000007 no;
+	setAttr ".xm[121]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999989
 		 0.99999999999999967 -0.23212590879105988 -0.20611149294555786 -0.027830380771128975 0 3.3743038177490234
 		 -0.54251688718794355 1.0917565822601283 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999889 1.0000000000000004 no;
-	setAttr ".xm[45]" -type "matrix" "xform" 1.0000000000000002 1 1.0000000000000004 0.1116285440033984
+	setAttr ".xm[122]" -type "matrix" "xform" 1.0000000000000002 1 1.0000000000000004 0.1116285440033984
 		 -0.0020409533590841928 0.51337956704180743 0 5.6455168724060023 -0.041624534875168706
 		 -0.020689174532893873 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000002 1.0000000000000004 no;
-	setAttr ".xm[46]" -type "matrix" "xform" 1.0000000000000002 1 1.0000000000000002 -5.5511151231257839e-17
+	setAttr ".xm[123]" -type "matrix" "xform" 1.0000000000000002 1 1.0000000000000002 -5.5511151231257839e-17
 		 1.3877787807814452e-16 0.33098423135410443 0 4.9770002365112447 -7.1054273576010019e-14
 		 -9.5923269327613525e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 0.99999999999999956 no;
-	setAttr ".xm[47]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000002 1 0
+	setAttr ".xm[124]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000002 1 0
 		 3.8857805861880474e-16 0.1600117814250466 0 2.265000104904189 3.5527136788005009e-14
 		 1.5987211554602254e-13 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 0.99999999999999978 no;
-	setAttr ".xm[48]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999944
+	setAttr ".xm[125]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999944
 		 0.99999999999999956 0 4.1633363423443385e-16 -1.110223024625157e-16 0 0 7.1054273576010019e-15
 		 -3.5527136788005009e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999978 1 no;
-	setAttr ".xm[49]" -type "matrix" "xform" 0.99999975306999345 0.99999963989934137
+	setAttr ".xm[126]" -type "matrix" "xform" 0.99999975306999345 0.99999963989934137
 		 1.0000007688403454 1.6192838575793556 -0.065981721150420058 -0.069194057761615912 0 -0.29134967923164368
 		 -0.83934855461120605 0.10798317939043045 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
 		 1.0000000000000007 1.0000000000000004 no;
-	setAttr ".xm[50]" -type "matrix" "xform" 0.99999919712436802 1.0000000820379971 1.0000006702841624 -1.5234293696932564
-		 -0.047647231760897135 -0.12346384849996439 0 -0.28514593839645386 0.95045852661132812
-		 0.12603393197059631 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
+	setAttr ".xm[127]" -type "matrix" "xform" 0.99999919712436802 1.0000000820379971
+		 1.0000006702841624 -1.5234293696932564 -0.047647231760897135 -0.12346384849996439 0 -0.28514593839645386
+		 0.95045852661132812 0.12603393197059631 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
 		 1.0000000000000007 1.0000000000000004 no;
-	setAttr ".xm[51]" -type "matrix" "xform" 1 1 0.99999999999999989 -1.1102230246251564e-16
+	setAttr ".xm[128]" -type "matrix" "xform" 1 1 0.99999999999999989 -1.1102230246251564e-16
 		 1.3877787807814457e-16 9.7144514654701185e-17 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 		 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 1 0.99999999999999978 no;
-	setAttr ".xm[52]" -type "matrix" "xform" 1.0000000264064073 0.9999999396013004 1.0000000435020089 -1.7339966232510031
+	setAttr ".xm[129]" -type "matrix" "xform" 1.0000000264064073 0.9999999396013004 1.0000000435020089 -1.7339966232510031
 		 -0.10392338356941043 -0.11966693973431904 0 0.32797184586524963 0.9215092658996582
 		 -0.085949592292308807 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1.0000000000000002 no;
-	setAttr ".xm[53]" -type "matrix" "xform" 0.99999932683657933 0.99999993039625046
+	setAttr ".xm[130]" -type "matrix" "xform" 0.99999932683657933 0.99999993039625046
 		 1.0000002070983376 1.5721648815870313 -0.014209383886978713 -0.16513384808834886 0 0.024140262976288795
 		 -1.0388995409011841 -0.060721941292285919 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1 1 1.0000000000000002 no;
-	setAttr ".xm[54]" -type "matrix" "xform" 1.0000000000000002 1 1.0000000000000002 5.5511151231257827e-17
+	setAttr ".xm[131]" -type "matrix" "xform" 1.0000000000000002 1 1.0000000000000002 5.5511151231257827e-17
 		 -5.5511151231257815e-17 -3.8857805861880469e-16 0 1.4210854715202004e-14 1.4210854715202004e-14
 		 -3.5527136788005009e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 0.99999999999999956 no;
-	setAttr ".xm[55]" -type "matrix" "xform" 0.99999972456906949 0.99999941808954806
+	setAttr ".xm[132]" -type "matrix" "xform" 0.99999972456906949 0.99999941808954806
 		 1.0000007527339339 1.4949871170900277 -0.025855884748706433 0.066852258259669922 0 0.2205377072095871
 		 -0.85365182161331177 0.17308798432350159 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 0.99999999999999978 no;
-	setAttr ".xm[56]" -type "matrix" "xform" 0.99999957936798312 0.99999988361196257
+	setAttr ".xm[133]" -type "matrix" "xform" 0.99999957936798312 0.99999988361196257
 		 1.000000599607004 -1.4011216604973136 -0.037867635935197833 -0.25602314186279429 0 0.84601008892059326
 		 2.2463278770446777 -0.36374911665916443 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 0.99999999999999978 no;
-	setAttr ".xm[57]" -type "matrix" "xform" 0.99999993702015921 1.0000004725531628 1.0000006823909877 1.614657629255686
-		 0.020837269334543225 -0.055219995972395235 0 2.9306397438049316 -1.0530205965042114
-		 0.10622538626194 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
+	setAttr ".xm[134]" -type "matrix" "xform" 0.99999993702015921 1.0000004725531628
+		 1.0000006823909877 1.614657629255686 0.020837269334543225 -0.055219995972395235 0 2.9306397438049316
+		 -1.0530205965042114 0.10622538626194 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000002 1.0000000000000004 no;
-	setAttr ".xm[58]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000004 0.99999999999999867 1.2839421076547719
+	setAttr ".xm[135]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000004 0.99999999999999867 1.2839421076547719
 		 0.69645929885484559 0.35794391277517801 0 1.992446541786201 1.3566048145294474
 		 -2.5815360546112114 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999889 1.0000000000000004 no;
-	setAttr ".xm[59]" -type "matrix" "xform" 1 1.0000000000000004 1.0000000000000002 0.061621083266618436
+	setAttr ".xm[136]" -type "matrix" "xform" 1 1.0000000000000004 1.0000000000000002 0.061621083266618436
 		 -0.033724831256182378 0.40571933881715627 0 4.3779997825622416 9.9475983006414026e-14
 		 -7.1054273576010019e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 0.99999999999999956 1.0000000000000013 no;
-	setAttr ".xm[60]" -type "matrix" "xform" 1 0.99999999999999978 0.99999999999999989 -5.5511151231257839e-17
+	setAttr ".xm[137]" -type "matrix" "xform" 1 0.99999999999999978 0.99999999999999989 -5.5511151231257839e-17
 		 -5.5511151231257821e-17 0.17453292469247381 0 3.0859999656677246 4.2632564145606011e-14
 		 7.1054273576010019e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 0.99999999999999956
 		 0.99999999999999978 no;
-	setAttr ".xm[61]" -type "matrix" "xform" 1.0000000000000002 1 1.0000000000000002 0
+	setAttr ".xm[138]" -type "matrix" "xform" 1.0000000000000002 1 1.0000000000000002 0
 		 2.7755575615628907e-17 5.5511151231257815e-17 0 -1.4210854715202004e-14 0 0 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002 1.0000000000000002 no;
-	setAttr ".xm[62]" -type "matrix" "xform" 0.99999973433928968 1.0000001462562786 0.99999964709905353 1.4332710648136535
-		 0.053277825214941683 -0.010850733322946159 0 0.032609831541776657 -1.2505120038986206
-		 0.23255948722362518 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
+	setAttr ".xm[139]" -type "matrix" "xform" 0.99999973433928968 1.0000001462562786
+		 0.99999964709905353 1.4332710648136535 0.053277825214941683 -0.010850733322946159 0 0.032609831541776657
+		 -1.2505120038986206 0.23255948722362518 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 0.99999999999999978 no;
-	setAttr ".xm[63]" -type "matrix" "xform" 1.0000002949494462 1.0000006879354686 1.0000000746940501 -1.6410508857957131
+	setAttr ".xm[140]" -type "matrix" "xform" 1.0000002949494462 1.0000006879354686 1.0000000746940501 -1.6410508857957131
 		 0.05004429823685929 -0.10985573842526836 0 0.025126185268163681 1.0055598020553589
 		 -0.1642291396856308 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 0.99999999999999978 no;
-	setAttr ".xm[64]" -type "matrix" "xform" 1 0.99999999999999978 1 5.5511151231257839e-17
+	setAttr ".xm[141]" -type "matrix" "xform" 1 0.99999999999999978 1 5.5511151231257839e-17
 		 -1.1102230246251565e-16 1.6653345369377348e-16 0 -1.4210854715202004e-14 -1.4210854715202004e-14
 		 -1.4210854715202004e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 0.99999999999999956
 		 0.99999999999999978 no;
-	setAttr ".xm[65]" -type "matrix" "xform" 0.99999950663216208 1.0000010766839063 1.000000076818832 -1.9693627397531599
-		 0.0046023009588228459 -0.16129289610502648 0 0.9717247486114502 1.4014512300491333
-		 -0.14114634692668915 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
-		 1 no;
-	setAttr ".xm[66]" -type "matrix" "xform" 1.0000002152704877 0.99999946225935088 1.0000002346373011 1.5992081291367986
-		 -0.12513701209549655 -0.12650328243416961 0 -0.667408287525177 -1.0775562524795532
-		 -0.12794335186481476 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
-		 1 no;
-	setAttr ".xm[67]" -type "matrix" "xform" 0.99999985938807279 0.99999929097918383
+	setAttr ".xm[142]" -type "matrix" "xform" 0.99999950663216208 1.0000010766839063
+		 1.000000076818832 -1.9693627397531599 0.0046023009588228459 -0.16129289610502648 0 0.9717247486114502
+		 1.4014512300491333 -0.14114634692668915 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1
+		 1.0000000000000002 1 no;
+	setAttr ".xm[143]" -type "matrix" "xform" 1.0000002152704877 0.99999946225935088
+		 1.0000002346373011 1.5992081291367986 -0.12513701209549655 -0.12650328243416961 0 -0.667408287525177
+		 -1.0775562524795532 -0.12794335186481476 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1
+		 1.0000000000000002 1 no;
+	setAttr ".xm[144]" -type "matrix" "xform" 0.99999985938807279 0.99999929097918383
 		 1.0000013629716229 2.2279050115451207 -0.1544668307832982 -0.01146766206148264 0 0.64729577302932739
 		 -0.96654504537582397 -1.6289659738540649 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 0.99999999999999956 1.0000000000000013 no;
-	setAttr ".xm[68]" -type "matrix" "xform" 1.0000005297746932 0.99999994925870539 1.0000000413519912 -1.2154490532785094
-		 1.1486536606352626 -1.015420957452394 0 4.4936628341674805 1.3014988899230957
-		 1.6121578216552734 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
+	setAttr ".xm[145]" -type "matrix" "xform" 1.0000005297746932 0.99999994925870539
+		 1.0000000413519912 -1.2154490532785094 1.1486536606352626 -1.015420957452394 0 4.4936628341674805
+		 1.3014988899230957 1.6121578216552734 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 0.99999999999999956 1.0000000000000013 no;
-	setAttr ".xm[69]" -type "matrix" "xform" 1 0.99999999999999956 0.99999999999999989 0.057382000604555151
+	setAttr ".xm[146]" -type "matrix" "xform" 1 0.99999999999999956 0.99999999999999989 0.057382000604555151
 		 0.12785412347368244 -0.010579529318345349 0 3.4445061683654821 -0.3846808075904562
 		 -2.3793244361877459 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999889 1.0000000000000004 no;
-	setAttr ".xm[70]" -type "matrix" "xform" 1.0000000000000002 1 1 2.2204460492503141e-16
+	setAttr ".xm[147]" -type "matrix" "xform" 1.0000000000000002 1 1 2.2204460492503141e-16
 		 2.2204460492503131e-16 0.40793579989913942 0 5.8770980834960902 0.043181736022219752
 		 0.24087569117545549 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000004
 		 1.0000000000000002 no;
-	setAttr ".xm[71]" -type "matrix" "xform" 1.0000000000000002 0.99999999999999967 0.99999999999999989 5.5511151231257876e-17
-		 1.6653345369377348e-16 0.25992435299201333 0 4.0799999237060547 0 -9.0594198809412774e-14 0
-		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 1 1 no;
-	setAttr ".xm[72]" -type "matrix" "xform" 1.0000000000000002 0.99999999999999933 1 -5.5511151231257864e-17
-		 3.053113317719181e-16 0.21845240790709738 0 2.5950000286102437 7.1054273576010019e-14
-		 -2.1316282072803006e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
-		 1.0000000000000004 1.0000000000000002 no;
-	setAttr ".xm[73]" -type "matrix" "xform" 1 1.0000000000000002 1.0000000000000002 0
+	setAttr ".xm[148]" -type "matrix" "xform" 1.0000000000000002 0.99999999999999967
+		 0.99999999999999989 5.5511151231257876e-17 1.6653345369377348e-16 0.25992435299201333 0 4.0799999237060547
+		 0 -9.0594198809412774e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
+		 1 1 no;
+	setAttr ".xm[149]" -type "matrix" "xform" 1.0000000000000002 0.99999999999999933
+		 1 -5.5511151231257864e-17 3.053113317719181e-16 0.21845240790709738 0 2.5950000286102437
+		 7.1054273576010019e-14 -2.1316282072803006e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 0.99999999999999978 1.0000000000000004 1.0000000000000002 no;
+	setAttr ".xm[150]" -type "matrix" "xform" 1 1.0000000000000002 1.0000000000000002 0
 		 2.7755575615628914e-16 0 0 0 -7.1054273576010019e-15 -3.5527136788005009e-15 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 1.0000000000000007
 		 1 no;
-	setAttr ".xm[74]" -type "matrix" "xform" 0.99999886471819233 0.99999983790507996
+	setAttr ".xm[151]" -type "matrix" "xform" 0.99999886471819233 0.99999983790507996
 		 1.0000003427745672 1.3606801118293657 -0.025005629151750645 0.12626220880750536 0 -0.063993111252784729
 		 -0.85745382308959961 0.10691250860691071 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1
 		 0.99999999999999978 0.99999999999999978 no;
-	setAttr ".xm[75]" -type "matrix" "xform" 0.99999960537877297 0.99999938826991797
+	setAttr ".xm[152]" -type "matrix" "xform" 0.99999960537877297 0.99999938826991797
 		 1.0000002495356564 -1.7221446856375353 -0.016275980875410927 -0.025306448205291911 0 0.010526166297495365
 		 0.81960934400558472 -0.13341586291790009 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1
 		 0.99999999999999978 0.99999999999999978 no;
-	setAttr ".xm[76]" -type "matrix" "xform" 1 0.99999999999999978 1 5.5511151231257827e-17
+	setAttr ".xm[153]" -type "matrix" "xform" 1 0.99999999999999978 1 5.5511151231257827e-17
 		 1.6653345369377348e-16 5.5511151231257827e-17 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 		 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 1.0000000000000004 1.0000000000000002 no;
-	setAttr ".xm[77]" -type "matrix" "xform" 0.99999996566862637 0.99999944896817794
+	setAttr ".xm[154]" -type "matrix" "xform" 0.99999996566862637 0.99999944896817794
 		 1.0000004852974091 -1.6172376859738047 -0.047691678711290604 0.10048856934139264 0 0.26480457186698914
 		 0.85484915971755981 -0.19481898844242096 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1
 		 1.0000000000000002 1 no;
-	setAttr ".xm[78]" -type "matrix" "xform" 0.99999996967203331 1.0000000889709162 1.0000000579795725 1.5493194150901559
-		 -0.021525439221598327 -0.02596213896471173 0 0.069226585328578949 -1.0913615226745605
-		 0.043683923780918121 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
-		 1 no;
-	setAttr ".xm[79]" -type "matrix" "xform" 1 1.0000000000000002 0.99999999999999989 3.3306690738754691e-16
+	setAttr ".xm[155]" -type "matrix" "xform" 0.99999996967203331 1.0000000889709162
+		 1.0000000579795725 1.5493194150901559 -0.021525439221598327 -0.02596213896471173 0 0.069226585328578949
+		 -1.0913615226745605 0.043683923780918121 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1
+		 1.0000000000000002 1 no;
+	setAttr ".xm[156]" -type "matrix" "xform" 1 1.0000000000000002 0.99999999999999989 3.3306690738754691e-16
 		 1.6653345369377351e-16 -3.8857805861880474e-16 0 0 -1.4210854715202004e-14 3.5527136788005009e-15 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 1 1 no;
-	setAttr ".xm[80]" -type "matrix" "xform" 1.0000000313653405 0.99999985475846309 1.0000005936606244 1.5983579680449838
-		 0.043978281202556299 -0.011118333274334249 0 -0.29782053828239441 -1.2285306453704834
-		 0.24912306666374207 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 0.99999999999999978
-		 1.0000000000000002 no;
-	setAttr ".xm[81]" -type "matrix" "xform" 1.0000005583202496 0.99999973982171531 0.99999956766612874 -1.6653882974364476
-		 0.052462901360085322 -0.36203537393717983 0 0.50059968233108521 1.8029537200927734
-		 -0.63873136043548584 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 0.99999999999999978
-		 1.0000000000000002 no;
-	setAttr ".xm[82]" -type "matrix" "xform" 0.99999957714433663 0.99999945615395336
+	setAttr ".xm[157]" -type "matrix" "xform" 1.0000000313653405 0.99999985475846309
+		 1.0000005936606244 1.5983579680449838 0.043978281202556299 -0.011118333274334249 0 -0.29782053828239441
+		 -1.2285306453704834 0.24912306666374207 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1
+		 0.99999999999999978 1.0000000000000002 no;
+	setAttr ".xm[158]" -type "matrix" "xform" 1.0000005583202496 0.99999973982171531
+		 0.99999956766612874 -1.6653882974364476 0.052462901360085322 -0.36203537393717983 0 0.50059968233108521
+		 1.8029537200927734 -0.63873136043548584 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1
+		 0.99999999999999978 1.0000000000000002 no;
+	setAttr ".xm[159]" -type "matrix" "xform" 0.99999957714433663 0.99999945615395336
 		 0.99999972901885237 1.5055952899562182 -0.041522176277796537 0.10394815574482717 0 2.7877869606018066
 		 -1.1705151796340942 -0.049520816653966904 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1 1.0000000000000004 1.0000000000000002 no;
-	setAttr ".xm[83]" -type "matrix" "xform" 1 1 1 -0.20276557329418868 -0.27590811869800336
+	setAttr ".xm[160]" -type "matrix" "xform" 1 1 1 -0.20276557329418868 -0.27590811869800336
 		 0.14865119937913093 0 1.1633778810501099 1.317058801651001 0.5195159912109375 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 0.99999999999999889
 		 1.0000000000000004 no;
-	setAttr ".xm[84]" -type "matrix" "xform" 1 1.0000000000000007 0.99999999999999911 -1.5707963267948963
+	setAttr ".xm[161]" -type "matrix" "xform" 1 1.0000000000000007 0.99999999999999911 -1.5707963267948963
 		 -3.0814879110195774e-33 2.775557561562891e-17 0 -0.30493038892745972 2.553955078125
 		 -0.31007954478263855 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999889 1.0000000000000004 no;
-	setAttr ".xm[85]" -type "matrix" "xform" 1 1.0000000000000007 0.99999999999999911 1.5707963267948961
+	setAttr ".xm[162]" -type "matrix" "xform" 1 1.0000000000000007 0.99999999999999911 1.5707963267948961
 		 -5.5511151231257827e-17 -8.3266726846886741e-17 0 0.1662900298833847 -2.3569538593292236
 		 -0.57057946920394897 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999889 1.0000000000000004 no;
-	setAttr ".xm[86]" -type "matrix" "xform" 1.000000975898407 0.99999988309838517 0.99999978553530278 4.7170862121234788e-07
+	setAttr ".xm[163]" -type "matrix" "xform" 1.000000975898407 0.99999988309838517 0.99999978553530278 4.7170862121234788e-07
 		 2.3087252754486541e-07 9.099573766574037e-07 0 0.00014082015612615351 9.9294510008007819e-05
 		 -7.3835904501606819e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 1 no;
-	setAttr ".xm[87]" -type "matrix" "xform" 0.99999902410254571 1.0000001169016286 1.0000002144647435 3.1415921818812911
-		 -2.3087350620475144e-07 -9.0995925668266661e-07 0 0.90345364809036255 0.045634780079126358
-		 -5.8869633674621582 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902410254538
+	setAttr ".xm[164]" -type "matrix" "xform" 0.99999902410254571 1.0000001169016286
+		 1.0000002144647435 3.1415921818812911 -2.3087350620475144e-07 -9.0995925668266661e-07 0 0.90345364809036255
+		 0.045634780079126358 -5.8869633674621582 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902410254538
 		 1.0000001169016286 1.0000002144647433 no;
-	setAttr ".xm[88]" -type "matrix" "xform" 0.99999902410254593 1.0000001169016286 1.0000002144647437 -4.7170850362563966e-07
-		 -2.3087350631577384e-07 -9.0995925668266639e-07 0 0.52354937791824341 2.2767336368560791
-		 3.3924446105957031 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902410254538
+	setAttr ".xm[165]" -type "matrix" "xform" 0.99999902410254593 1.0000001169016286
+		 1.0000002144647437 -4.7170850362563966e-07 -2.3087350631577384e-07 -9.0995925668266639e-07 0 0.52354937791824341
+		 2.2767336368560791 3.3924446105957031 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902410254538
 		 1.0000001169016286 1.0000002144647433 no;
-	setAttr ".xm[89]" -type "matrix" "xform" 0.99999902410254526 1.0000002144647431 1.0000001169016288 1.5707958550863939
-		 -2.3087350631577355e-07 -9.0995925668266629e-07 0 1.7487338781356812 -6.5995640754699707
-		 1.441718578338623 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902410254538
+	setAttr ".xm[166]" -type "matrix" "xform" 0.99999902410254526 1.0000002144647431
+		 1.0000001169016288 1.5707958550863939 -2.3087350631577355e-07 -9.0995925668266629e-07 0 1.7487338781356812
+		 -6.5995640754699707 1.441718578338623 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902410254538
 		 1.0000001169016286 1.0000002144647433 no;
-	setAttr ".xm[90]" -type "matrix" "xform" 0.99999902410254526 1.0000002144647433 1.0000001169016286 -1.5707967985033986
-		 -2.308735062047513e-07 -9.099592566826665e-07 0 1.4017719030380249 5.5079383850097656
-		 -1.5861266851425171 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902410254538
+	setAttr ".xm[167]" -type "matrix" "xform" 0.99999902410254526 1.0000002144647433
+		 1.0000001169016286 -1.5707967985033986 -2.308735062047513e-07 -9.099592566826665e-07 0 1.4017719030380249
+		 5.5079383850097656 -1.5861266851425171 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902410254538
 		 1.0000001169016286 1.0000002144647433 no;
-	setAttr ".xm[91]" -type "matrix" "xform" 1.0000000000000004 0.99999999999999978 1.0000000000000002 4.6824455033833496e-12
-		 -0.037582720016429066 -0.0057004004254963374 0 9.2570457458496378 1.1546319456101628e-14
-		 -9.9475983006414026e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
-		 1.0000000000000004 no;
-	setAttr ".xm[92]" -type "matrix" "xform" 1.0000000000000004 0.99999999999999989 1.0000000000000002 -4.8572257327350605e-17
-		 7.762887554996208e-17 6.9388939039072253e-18 0 18.514091491699276 8.8817841970012523e-15
-		 -9.9475983006414026e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
-		 1.0000000000000004 no;
-	setAttr ".xm[93]" -type "matrix" "xform" 1.000000195336185 0.99999991204319383 0.99999976350341568 -1.6555180584207754
+	setAttr ".xm[168]" -type "matrix" "xform" 1.0000000000000004 0.99999999999999978
+		 1.0000000000000002 4.6824455033833496e-12 -0.037582720016429066 -0.0057004004254963374 0 9.2570457458496378
+		 1.1546319456101628e-14 -9.9475983006414026e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 1 1.0000000000000002 1.0000000000000004 no;
+	setAttr ".xm[169]" -type "matrix" "xform" 1.0000000000000004 0.99999999999999989
+		 1.0000000000000002 -4.8572257327350605e-17 7.762887554996208e-17 6.9388939039072253e-18 0 18.514091491699276
+		 8.8817841970012523e-15 -9.9475983006414026e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+		0 0 0 1 1 1.0000000000000002 1.0000000000000004 no;
+	setAttr ".xm[170]" -type "matrix" "xform" 1.000000195336185 0.99999991204319383 0.99999976350341568 -1.6555180584207754
 		 0.067735261213715786 0.026613771259245616 0 -0.33336412906646729 6.2225546836853027
 		 -0.11083313822746277 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 1.0000000000000002 0.99999999999999978 no;
-	setAttr ".xm[94]" -type "matrix" "xform" 1.000000195336185 0.99999991204319361 0.99999976350341568 1.4860745951690193
+	setAttr ".xm[171]" -type "matrix" "xform" 1.000000195336185 0.99999991204319361 0.99999976350341568 1.4860745951690193
 		 0.067735261213715772 0.02661377125924546 0 0.67768645286560059 -6.1670284271240234
 		 -0.695564866065979 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 1.0000000000000002 0.99999999999999978 no;
-	setAttr ".xm[95]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000004 0.99999999999999967 2.8494871086844702
+	setAttr ".xm[172]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000004 0.99999999999999967 2.8494871086844702
 		 1.4107710302056791 -0.46906799379060754 0 5.5162200927734375 1.314811229705807
 		 1.4278726577758791 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999978 1 no;
-	setAttr ".xm[96]" -type "matrix" "xform" 1 0.99999999999999978 0.99999999999999944 -0.075700955616242183
+	setAttr ".xm[173]" -type "matrix" "xform" 1 0.99999999999999978 0.99999999999999944 -0.075700955616242183
 		 0.80336814696867653 -0.076070501056282894 0 -17.809625625610355 2.8716144648832653e-06
 		 0.00043809693306684494 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 0.99999999999999956 1.0000000000000004 no;
-	setAttr ".xm[97]" -type "matrix" "xform" 1 1 1.0000000000000002 -2.0122792321330962e-16
+	setAttr ".xm[174]" -type "matrix" "xform" 1 1 1.0000000000000002 -2.0122792321330962e-16
 		 2.7061686225238191e-16 -0.6803087814474349 0 -27.770694732666016 -3.4638958368304884e-14
 		 5.6843418860808015e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
 		 1.0000000000000007 no;
-	setAttr ".xm[98]" -type "matrix" "xform" 1 1 1.0000000000000002 0.022439294079822283
+	setAttr ".xm[175]" -type "matrix" "xform" 1 1 1.0000000000000002 0.022439294079822283
 		 -0.030151140935290387 0.034659238401632479 0 -9.0836620330810547 -1.4210854715202004e-14
 		 -1.4210854715202004e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 0.99999999999999978 no;
-	setAttr ".xm[99]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000002 1.0000000000000002 0.022439294486885905
+	setAttr ".xm[176]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000002 1.0000000000000002 0.022439294486885905
 		 -0.030151008698346519 0.034659239879545889 0 -18.167304992675781 -7.1054273576010019e-15
 		 -1.4210854715202004e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 0.99999999999999978 no;
-	setAttr ".xm[100]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000007 0.99999999999999956 -1.182822876708153
+	setAttr ".xm[177]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000007 0.99999999999999956 -1.182822876708153
 		 0.025716916543067622 0.032269676501439297 0 -27.251010894775412 -7.1054273576010019e-15
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 0.99999999999999978 no;
-	setAttr ".xm[101]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999933
+	setAttr ".xm[178]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999933
 		 0.99999999999999989 -0.074569197575235072 -0.0022820379734449399 -0.040463566458286901 0 -3.3758001327514471
 		 0.75400394201277265 0.18280552327632194 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999933 1.0000000000000004 no;
-	setAttr ".xm[102]" -type "matrix" "xform" 1.0000000000000004 1 1.0000000000000004 1.1102230246251568e-16
+	setAttr ".xm[179]" -type "matrix" "xform" 1.0000000000000004 1 1.0000000000000004 1.1102230246251568e-16
 		 5.5511151231257815e-17 0.55104725488880479 0 -6.0983657836914205 -0.0001238507247620646
 		 1.430381864508945e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
 		 1.0000000000000007 1.0000000000000002 no;
-	setAttr ".xm[103]" -type "matrix" "xform" 1.0000000000000007 1.0000000000000002 1.0000000000000002 5.5511151231257815e-17
+	setAttr ".xm[180]" -type "matrix" "xform" 1.0000000000000007 1.0000000000000002 1.0000000000000002 5.5511151231257815e-17
 		 2.4980018054066007e-16 0.36249110587625921 0 -5.1689915657043315 -7.7438591688405722e-05
 		 -3.7045669152746541e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 1 0.99999999999999956 no;
-	setAttr ".xm[104]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999989
+	setAttr ".xm[181]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999989
 		 1.0000000000000002 5.5511151231257839e-17 1.8041124150158796e-16 0.17453292469247383 0 -2.4740469455719136
 		 4.577730578603223e-05 3.4385015172944122e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 0.99999999999999933 0.99999999999999978 0.99999999999999978 no;
-	setAttr ".xm[105]" -type "matrix" "xform" 0.99999999999999989 1 0.99999999999999989 -1.6653345369377348e-16
+	setAttr ".xm[182]" -type "matrix" "xform" 0.99999999999999989 1 0.99999999999999989 -1.6653345369377348e-16
 		 1.8041124150158796e-16 4.1633363423443383e-17 0 9.9999705582831666e-07 -7.9999998021662577e-06
 		 -9.0000005350532319e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000002 0.99999999999999978 no;
-	setAttr ".xm[106]" -type "matrix" "xform" 0.99999963165171735 0.99999981507862357
+	setAttr ".xm[183]" -type "matrix" "xform" 0.99999963165171735 0.99999981507862357
 		 1.0000002528266181 -1.7409453364821177 0.0093664423370748429 -0.0062341522340827538 0 0.02605208195745945
 		 -0.83725690841674805 0.13588663935661316 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1 1.0000000000000002 no;
-	setAttr ".xm[107]" -type "matrix" "xform" 1.000000009650917 1.0000002839078332 1.0000006056330477 1.46071424446515
+	setAttr ".xm[184]" -type "matrix" "xform" 1.000000009650917 1.0000002839078332 1.0000006056330477 1.46071424446515
 		 0.018527703714382657 0.056854586160323635 0 -0.02307378314435482 1.2556301355361938
 		 -0.20772004127502441 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1 1.0000000000000002 no;
-	setAttr ".xm[108]" -type "matrix" "xform" 0.99999999999999489 0.99999999606456824
+	setAttr ".xm[185]" -type "matrix" "xform" 0.99999999999999489 0.99999999606456824
 		 1.0000000000000171 -3.1753462817537773e-08 -8.4932061383824886e-15 9.4077049123120866e-08 0 2.9999952460002532e-06
 		 2.4602740396062472e-06 -8.9999997854306457e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 0.99999999999999933 0.99999999999999978 0.99999999999999978 no;
-	setAttr ".xm[109]" -type "matrix" "xform" 1.0000008389826986 1.000000031529882 1.0000008038291917 1.4521295675960046
+	setAttr ".xm[186]" -type "matrix" "xform" 1.0000008389826986 1.000000031529882 1.0000008038291917 1.4521295675960046
 		 -0.0054920700108779929 -0.12677027041860559 0 0.11467871814966202 1.0599030256271362
 		 -0.078905835747718811 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000051
 		 1.0000000039354318 0.9999999999999829 no;
-	setAttr ".xm[110]" -type "matrix" "xform" 1.0000003950473935 1.0000000751353133 1.0000000401289522 -1.6969876753019038
+	setAttr ".xm[187]" -type "matrix" "xform" 1.0000003950473935 1.0000000751353133 1.0000000401289522 -1.6969876753019038
 		 0.014713472057374777 0.024770580025234433 0 -0.22618307173252106 -1.0043362379074097
 		 0.17148871719837189 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000051
 		 1.0000000039354318 0.9999999999999829 no;
-	setAttr ".xm[111]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000004 1 0
+	setAttr ".xm[188]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000004 1 0
 		 1.6653345369377346e-16 1.3877787807814454e-16 0 5.0000018916307454e-06 -5.0000028153363019e-06
 		 -9.0000008050594715e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 1 0.99999999999999956 no;
-	setAttr ".xm[112]" -type "matrix" "xform" 0.99999990426642948 0.99999998719115801
+	setAttr ".xm[189]" -type "matrix" "xform" 0.99999990426642948 0.99999998719115801
 		 0.9999999910069558 1.5641144978582249 0.067896611734216641 -0.030594167426317952 0 -0.023995624855160713
 		 0.95242995023727417 -0.17066290974617004 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999956 1 no;
-	setAttr ".xm[113]" -type "matrix" "xform" 0.99999968144438978 1.0000001289909661
+	setAttr ".xm[190]" -type "matrix" "xform" 0.99999968144438978 1.0000001289909661
 		 1.000000106901864 -1.632564383895142 -0.10050122053759369 -0.40696670970340754 0 -0.79365825653076172
 		 -2.2543647289276123 0.40005683898925781 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999956 1 no;
-	setAttr ".xm[114]" -type "matrix" "xform" 0.99999959643127312 1.0000001380230059
+	setAttr ".xm[191]" -type "matrix" "xform" 0.99999959643127312 1.0000001380230059
 		 1.0000003098924728 1.6062074447785186 -0.003919740599229238 0.018557934088979919 0 -3.0127890110015869
 		 1.1746246814727783 0.25764673948287964 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
 		 1.0000000000000007 1.0000000000000002 no;
-	setAttr ".xm[115]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999978
+	setAttr ".xm[192]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999978
 		 0.99999999999999944 -0.48466133745210677 -0.34082271392325142 0.20683246463072907 0 -3.3146772384643484
 		 0.30593535304068098 -2.3912868499755913 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999933 1.0000000000000004 no;
-	setAttr ".xm[116]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000002 1.0000000000000004 0.18311366302368837
+	setAttr ".xm[193]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000002 1.0000000000000004 0.18311366302368837
 		 0.010559986230106516 0.25889657159602564 0 -4.9573006629943919 0.14326146245002747
 		 0.19892024993895774 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000002 1.0000000000000007 no;
-	setAttr ".xm[117]" -type "matrix" "xform" 1 0.99999999999999989 1.0000000000000002 1.110223024625157e-16
+	setAttr ".xm[194]" -type "matrix" "xform" 1 0.99999999999999989 1.0000000000000002 1.110223024625157e-16
 		 2.4980018054066027e-16 0.37152822127820773 0 -3.8160362243652344 3.0366025399075625e-05
 		 3.2629206547341028e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 0.99999999999999978 0.99999999999999956 no;
-	setAttr ".xm[118]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000002 1.0000000000000007 2.9802322609739917e-08
+	setAttr ".xm[195]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000002 1.0000000000000007 2.9802322609739917e-08
 		 1.6653345348697833e-16 0.085817840141256277 0 -2.0399997234344625 -1.7523876529423887e-05
 		 -3.1002964529847077e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
 		 0.99999999999999978 no;
-	setAttr ".xm[119]" -type "matrix" "xform" 0.99999999999999978 1.0000000000000002
+	setAttr ".xm[196]" -type "matrix" "xform" 0.99999999999999978 1.0000000000000002
 		 0.99999999999999989 0 1.9428902930940244e-16 4.8572257327350611e-17 0 1.9999988012386893e-06
 		 -3.0000027422261155e-06 -1.1000000224470341e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 0.99999999999999956 0.99999999999999978 0.99999999999999933 no;
-	setAttr ".xm[120]" -type "matrix" "xform" 0.9999994648061471 0.99999923394741708
+	setAttr ".xm[197]" -type "matrix" "xform" 0.9999994648061471 0.99999923394741708
 		 1.0000000494261336 -1.5609515540096095 -0.042159546653056469 0.015204474765732777 0 0.054713848978281021
 		 -0.71341860294342041 0.01463453471660614 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 0.99999999999999978 1.0000000000000002 no;
-	setAttr ".xm[121]" -type "matrix" "xform" 1.0000001428084158 0.99999988469053647
+	setAttr ".xm[198]" -type "matrix" "xform" 1.0000001428084158 0.99999988469053647
 		 1.0000003791572984 1.5596491961321723 0.034100634930631764 -0.026988849836918866 0 -0.0004728590720333159
 		 0.81917691230773926 -0.026694096624851227 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1.0000000000000002 0.99999999999999978 1.0000000000000002 no;
-	setAttr ".xm[122]" -type "matrix" "xform" 1 1.0000000000000007 1.0000000000000007 0
+	setAttr ".xm[199]" -type "matrix" "xform" 1 1.0000000000000007 1.0000000000000007 0
 		 2.4980018054066027e-16 0 0 2.9999965960314512e-06 -2.9999976831618369e-06 -1.1999999916412207e-05 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002 0.99999999999999978 no;
-	setAttr ".xm[123]" -type "matrix" "xform" 0.99999988946596896 0.99999945482717867
+	setAttr ".xm[200]" -type "matrix" "xform" 0.99999988946596896 0.99999945482717867
 		 1.0000007217093585 -1.4359692657740704 -0.01883674553901853 -0.016266454339929945 0 -0.20186634361743927
 		 -0.80776065587997437 -0.14026825129985809 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1 0.99999999999999933 0.99999999999999933 no;
-	setAttr ".xm[124]" -type "matrix" "xform" 0.99999985870228913 1.0000002928037155
+	setAttr ".xm[201]" -type "matrix" "xform" 0.99999985870228913 1.0000002928037155
 		 1.0000005095807436 1.5475661337456235 0.029802952879196449 -0.15786395923333499 0 0.18117275834083557
 		 0.95169192552566528 -0.059742990881204605 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1 0.99999999999999933 0.99999999999999933 no;
-	setAttr ".xm[125]" -type "matrix" "xform" 1 0.99999999999999989 1 8.3266726846886753e-17
+	setAttr ".xm[202]" -type "matrix" "xform" 1 0.99999999999999989 1 8.3266726846886753e-17
 		 -0 -1.3877787807814457e-17 0 3.9999972187843014e-06 -1.9999929747882561e-06
 		 -1.1000000061045512e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 0.99999999999999978 0.99999999999999956 no;
-	setAttr ".xm[126]" -type "matrix" "xform" 1.0000001409490069 0.99999954102064226
+	setAttr ".xm[203]" -type "matrix" "xform" 1.0000001409490069 0.99999954102064226
 		 0.99999961403561033 1.6406996076240143 0.17690468103159279 0.10407747281150745 0 0.31624287366867065
 		 1.1258581876754761 0.041762605309486389 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1
 		 1.0000000000000002 1 no;
-	setAttr ".xm[127]" -type "matrix" "xform" 1.0000001133989531 1.0000004190617857 0.99999977234450788 -1.2191081251905629
+	setAttr ".xm[204]" -type "matrix" "xform" 1.0000001133989531 1.0000004190617857 0.99999977234450788 -1.2191081251905629
 		 0.150385795109889 -0.15626738683326391 0 -0.66329741477966309 -1.2714176177978516
 		 -0.66612523794174194 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
 		 1 no;
-	setAttr ".xm[128]" -type "matrix" "xform" 1.0000000038634644 1.0000002112314594 1.0000006635977188 1.6789820458871751
+	setAttr ".xm[205]" -type "matrix" "xform" 1.0000000038634644 1.0000002112314594 1.0000006635977188 1.6789820458871751
 		 0.064067227725962766 0.057698293663884639 0 -2.130779504776001 0.93637526035308838
 		 0.042808365076780319 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000002 1.0000000000000007 no;
-	setAttr ".xm[129]" -type "matrix" "xform" 0.99999999999999978 0.99999999999999978
+	setAttr ".xm[206]" -type "matrix" "xform" 0.99999999999999978 0.99999999999999978
 		 0.99999999999999978 -0.23212590879105943 -0.20611149294555794 -0.027830380771128815 0 -3.3742079734802175
 		 0.54299175739286909 -1.0917816162109411 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999933 1.0000000000000004 no;
-	setAttr ".xm[130]" -type "matrix" "xform" 1 0.99999999999999989 1.0000000000000002 0.11162854400339839
+	setAttr ".xm[207]" -type "matrix" "xform" 1 0.99999999999999989 1.0000000000000002 0.11162854400339839
 		 -0.0020409533590840857 0.51337956704180732 0 -5.6457118988037216 0.041443493217229843
 		 0.02067497372626903 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000002 1.0000000000000002 no;
-	setAttr ".xm[131]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000002 1.0000000000000002 1.6653345369377346e-16
+	setAttr ".xm[208]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000002 1.0000000000000002 1.6653345369377346e-16
 		 -5.5511151231257796e-17 0.3309842313541051 0 -4.9770674705505371 -2.0846833649557084e-05
 		 -2.3612021323060617e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
 		 0.99999999999999978 no;
-	setAttr ".xm[132]" -type "matrix" "xform" 1 0.99999999999999956 1 1.110223024625157e-16
+	setAttr ".xm[209]" -type "matrix" "xform" 1 0.99999999999999956 1 1.110223024625157e-16
 		 -1.1102230246251565e-16 0.1600117814250463 0 -2.2649745941161967 5.0017570174532011e-05
 		 -1.1221488421142567e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 0.99999999999999978 0.99999999999999978 no;
-	setAttr ".xm[133]" -type "matrix" "xform" 0.99999999999969369 0.99999999999999944
+	setAttr ".xm[210]" -type "matrix" "xform" 0.99999999999969369 0.99999999999999944
 		 1.0000002831333092 -3.8361632481737626e-08 -9.4534140773804018e-07 -4.6490589156213448e-15 0 9.999349259715018e-07
 		 -6.0000003898608156e-06 8.2014721346723718e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1 1.0000000000000004 1 no;
-	setAttr ".xm[134]" -type "matrix" "xform" 0.99999975183947443 0.99999935865925083
+	setAttr ".xm[211]" -type "matrix" "xform" 0.99999975183947443 0.99999935865925083
 		 1.0000007596528901 1.6192837918788443 -0.065980761497285711 -0.069193958788689919 0 0.29135161638259888
 		 0.83935868740081787 -0.1080755740404129 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000003064
 		 1.0000000000000007 0.99999971686677092 no;
-	setAttr ".xm[135]" -type "matrix" "xform" 0.99999919648242475 0.99999980018031576
+	setAttr ".xm[212]" -type "matrix" "xform" 0.99999919648242475 0.99999980018031576
 		 1.0000006696508414 -1.5234294614326851 -0.047646275421306526 -0.12346384476397065 0 0.28514567017555237
 		 -0.95045763254165649 -0.12612688541412354 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1.0000000000003064 1.0000000000000007 0.99999971686677092 no;
-	setAttr ".xm[136]" -type "matrix" "xform" 0.999999999999996 0.99999999954659946 1.0000000000000087 0
+	setAttr ".xm[213]" -type "matrix" "xform" 0.999999999999996 0.99999999954659946 1.0000000000000087 0
 		 0 4.7951859177830732e-08 0 2.0000070435344242e-06 -1.2906600943551894e-06 -1.0000000244758667e-05 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956 0.99999999999999978
 		 0.99999999999999978 no;
-	setAttr ".xm[137]" -type "matrix" "xform" 1.0000000264128237 0.99999993961493527
+	setAttr ".xm[214]" -type "matrix" "xform" 1.0000000264128237 0.99999993961493527
 		 1.0000000513752823 -1.7339966411075405 -0.10392336601950297 -0.11966689221286764 0 -0.32797035574913025
 		 -0.92150378227233887 0.085948221385478973 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1.000000000000004 1.0000000004534007 0.99999999999999134 no;
-	setAttr ".xm[138]" -type "matrix" "xform" 0.99999932684881676 0.99999993039624147
+	setAttr ".xm[215]" -type "matrix" "xform" 0.99999932684881676 0.99999993039624147
 		 1.0000002075395051 1.5721648953638931 -0.014209381590992316 -0.16513389630949094 0 -0.024140559136867523
 		 1.0388948917388916 0.060721345245838165 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.000000000000004
 		 1.0000000004534007 0.99999999999999134 no;
-	setAttr ".xm[139]" -type "matrix" "xform" 0.99999999999963995 0.99999999999998612
+	setAttr ".xm[216]" -type "matrix" "xform" 0.99999999999963995 0.99999999999998612
 		 1.0000002831332429 4.0447249649596248e-07 -9.0993049956012812e-07 -2.3239743462984088e-13 0 3.9999250560640576e-06
 		 -4.0000226562142416e-06 8.8715654836590829e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1 1.0000000000000002 0.99999999999999978 no;
-	setAttr ".xm[140]" -type "matrix" "xform" 1.0000000616488551 0.99999913676923635
+	setAttr ".xm[217]" -type "matrix" "xform" 1.0000000616488551 0.99999913676923635
 		 0.99999982902509732 1.4949867137370538 -0.025854934309155978 0.066852375181372659 0 -0.22055414319038391
 		 0.85359638929367065 -0.17318330705165863 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000003602
 		 1.000000000000014 0.99999971686683731 no;
-	setAttr ".xm[141]" -type "matrix" "xform" 0.99999957896254621 0.99999960894627959
+	setAttr ".xm[218]" -type "matrix" "xform" 0.99999957896254621 0.99999960894627959
 		 1.0000005915453727 -1.4011223270310831 -0.037866847379739277 -0.25602311830875052 0 -0.84600949287414551
 		 -2.2463269233703613 0.36365097761154175 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000003602
 		 1.000000000000014 0.99999971686683731 no;
-	setAttr ".xm[142]" -type "matrix" "xform" 0.99999993702013468 1.0000004725531189
+	setAttr ".xm[219]" -type "matrix" "xform" 0.99999993702013468 1.0000004725531189
 		 1.0000006772805015 1.6146576037647276 0.020837267209819477 -0.055219947550730182 0 -2.9306347370147705
 		 1.0530189275741577 -0.10623572766780853 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000002 1.0000000000000002 no;
-	setAttr ".xm[143]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000002 0.99999999999999867 1.2839421076547719
+	setAttr ".xm[220]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000002 0.99999999999999867 1.2839421076547719
 		 0.69645929885484559 0.35794391277517801 0 -1.9928325414657593 -1.3566571474075317
 		 2.5813255310058487 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999933 1.0000000000000004 no;
-	setAttr ".xm[144]" -type "matrix" "xform" 0.99999999999999989 1 1 0.061621083266618769
+	setAttr ".xm[221]" -type "matrix" "xform" 0.99999999999999989 1 1 0.061621083266618769
 		 -0.033724831256182371 0.40571933881715622 0 -4.3778247833251811 0.00042712956201285124
 		 -0.00013574546028394252 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999978 1.0000000000000013 no;
-	setAttr ".xm[145]" -type "matrix" "xform" 0.99999999999999989 1.0000000000000002
+	setAttr ".xm[222]" -type "matrix" "xform" 0.99999999999999989 1.0000000000000002
 		 1.0000000000000002 2.2204460492503128e-16 2.775557561562892e-17 0.174532924692474 0 -3.0859522819519114
 		 -1.4851160820228415e-05 4.5825581779013191e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1.0000000000000002 1 1 no;
-	setAttr ".xm[146]" -type "matrix" "xform" 1.0000000000000004 0.99999999999999989
+	setAttr ".xm[223]" -type "matrix" "xform" 1.0000000000000004 0.99999999999999989
 		 1 2.7755575615628918e-16 2.7755575615628901e-17 5.5511151231257809e-17 0 6.0000064507903517e-06
 		 -9.0000008796664588e-06 5.0000038385178414e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1.0000000000000002 0.99999999999999978 0.99999999999999978 no;
-	setAttr ".xm[147]" -type "matrix" "xform" 1.0000002473634757 1.0000001462561823 1.0000001299962049 1.433271382978978
+	setAttr ".xm[224]" -type "matrix" "xform" 1.0000002473634757 1.0000001462561823 1.0000001299962049 1.433271382978978
 		 0.05327794299043638 -0.010849881123685352 0 -0.032630737870931625 1.2506107091903687
 		 -0.23257267475128174 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 1.0000000000000002 1 no;
-	setAttr ".xm[148]" -type "matrix" "xform" 0.99999948567083474 1.0000006879352716
+	setAttr ".xm[225]" -type "matrix" "xform" 0.99999948567083474 1.0000006879352716
 		 0.99999935235522419 -1.6410510098109246 0.050044339266129959 -0.10985515464748244 0 -0.025225698947906494
 		 -1.0055721998214722 0.16423569619655609 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 1.0000000000000002 1 no;
-	setAttr ".xm[149]" -type "matrix" "xform" 1 1.0000000000000002 1 1.6653345369377346e-16
+	setAttr ".xm[226]" -type "matrix" "xform" 1 1.0000000000000002 1 1.6653345369377346e-16
 		 -5.5511151231257827e-17 5.5511151231257821e-17 0 7.0000018297378119e-06 -8.0000006335012586e-06
 		 4.0000047931698646e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1 1 no;
-	setAttr ".xm[150]" -type "matrix" "xform" 1.0000002498226344 1.0000010766838967 0.99999942525698393 -1.9693626931796
+	setAttr ".xm[227]" -type "matrix" "xform" 1.0000002498226344 1.0000010766838967 0.99999942525698393 -1.9693626931796
 		 0.0046025893891954031 -0.16129221116004713 0 -0.97174865007400513 -1.4014673233032227
 		 0.14115473628044128 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 0.99999999999999978
 		 1 no;
-	setAttr ".xm[151]" -type "matrix" "xform" 1.000000215175662 0.99999984363114769 1.0000002346371368 1.5992072730340776
+	setAttr ".xm[228]" -type "matrix" "xform" 1.000000215175662 0.99999984363114769 1.0000002346371368 1.5992072730340776
 		 -0.12513637271601732 -0.12650326412061794 0 0.6674225926399231 1.0775580406188965
 		 0.12784288823604584 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 0.99999999999999978
 		 1 no;
-	setAttr ".xm[152]" -type "matrix" "xform" 0.99999985938807268 0.99999929097918361
+	setAttr ".xm[229]" -type "matrix" "xform" 0.99999985938807268 0.99999929097918361
 		 1.0000013629716236 2.2279050115451198 -0.1544668307832979 -0.0114676620614826 0 -0.64728617668151855
 		 0.96654099225997925 1.6289684772491455 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999978 1.0000000000000013 no;
-	setAttr ".xm[153]" -type "matrix" "xform" 1.0000005297762 0.99999994925870572 1.0000000413519914 -1.2154490533279065
+	setAttr ".xm[230]" -type "matrix" "xform" 1.0000005297762 0.99999994925870572 1.0000000413519914 -1.2154490533279065
 		 1.1486536606352629 -1.0154209574523962 0 -4.4936518669128418 -1.3015028238296509
 		 -1.6121538877487183 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999978 1.0000000000000013 no;
-	setAttr ".xm[154]" -type "matrix" "xform" 0.99999999999999978 0.99999999999999967
+	setAttr ".xm[231]" -type "matrix" "xform" 0.99999999999999978 0.99999999999999967
 		 0.99999999999999989 0.057382000604555554 0.12785412347368241 -0.010579529318345288 0 -3.4445140361785747
 		 0.38516682386398315 2.3793087005615163 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999933 1.0000000000000004 no;
-	setAttr ".xm[155]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000002 1 1.6653345369377356e-16
+	setAttr ".xm[232]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000002 1 1.6653345369377356e-16
 		 -6.1629758220391561e-33 0.40793579989913936 0 -5.8772053718566966 -0.043412361294045354
 		 -0.24095164239406408 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000004 1.0000000000000002 no;
-	setAttr ".xm[156]" -type "matrix" "xform" 0.99999999999999956 0.99999999999999956
+	setAttr ".xm[233]" -type "matrix" "xform" 0.99999999999999956 0.99999999999999956
 		 1 1.6653345369377363e-16 -2.7755575615628938e-17 0.25992435299201333 0 -4.079932689666748
 		 5.0402059201815064e-06 3.2106661814523818e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 0.99999999999999978 0.99999999999999978 1 no;
-	setAttr ".xm[157]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000002 1 5.5511151231257827e-17
+	setAttr ".xm[234]" -type "matrix" "xform" 1.0000000000000002 1.0000000000000002 1 5.5511151231257827e-17
 		 -7.7037197775489451e-34 0.21845240790709736 0 -2.5950763225555562 3.9602185992748673e-05
 		 -3.5606819821509816e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
 		 1.0000000000000004 1 no;
-	setAttr ".xm[158]" -type "matrix" "xform" 1.0000000000000175 1.0000000017025463 0.99999999999997302 -3.2739527144657741e-08
+	setAttr ".xm[235]" -type "matrix" "xform" 1.0000000000000175 1.0000000017025463 0.99999999999997302 -3.2739527144657741e-08
 		 4.5213832677858711e-14 9.4761247765305471e-08 0 1.9999999523179213e-06 1.3886830885212476e-06
 		 -7.0000006644477253e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999978 1 no;
-	setAttr ".xm[159]" -type "matrix" "xform" 0.99999886469119492 0.9999998378343754
+	setAttr ".xm[236]" -type "matrix" "xform" 0.99999886469119492 0.9999998378343754
 		 1.000000341169732 1.3606801440054768 -0.025005633275258753 0.12626211302124596 0 0.063992768526077271
 		 0.85744428634643555 -0.10691262781620026 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999998246
 		 0.99999999829745367 1.0000000000000271 no;
-	setAttr ".xm[160]" -type "matrix" "xform" 0.99999984134809161 0.99999938823119439
+	setAttr ".xm[237]" -type "matrix" "xform" 0.99999984134809161 0.99999938823119439
 		 1.0000002475590193 -1.7221446722841969 -0.016275971435477411 -0.025306486984995619 0 -0.010552272200584412
 		 -0.81961327791213989 0.13341408967971802 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999998246
 		 0.99999999829745367 1.0000000000000271 no;
-	setAttr ".xm[161]" -type "matrix" "xform" 0.99999999999994282 0.99999999999996114
+	setAttr ".xm[238]" -type "matrix" "xform" 0.99999999999994282 0.99999999999996114
 		 1.0000003189687943 3.812846171571045e-07 -9.2140178417650662e-07 -3.3134606169953766e-13 0 3.9999519998445976e-06
 		 -8.0000317552730849e-06 8.8277698022665163e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1.0000000000000004 1.0000000000000004 1 no;
-	setAttr ".xm[162]" -type "matrix" "xform" 0.9999999649437874 0.999999410916801 1.000000484611522 -1.6172377053289215
+	setAttr ".xm[239]" -type "matrix" "xform" 0.9999999649437874 0.999999410916801 1.000000484611522 -1.6172377053289215
 		 -0.047691660651812753 0.10048862733658517 0 -0.26480862498283386 -0.85484540462493896
 		 0.19481898844242096 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000573
 		 1.0000000000000389 0.99999968103130743 no;
-	setAttr ".xm[163]" -type "matrix" "xform" 1.0000003586884676 0.99999977029710363
+	setAttr ".xm[240]" -type "matrix" "xform" 1.0000003586884676 0.99999977029710363
 		 1.0000000578323605 1.5493189750389982 -0.021524521164642998 -0.02596213024395078 0 -0.069248147308826447
 		 1.0913618803024292 -0.043780222535133362 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000573
 		 1.0000000000000389 0.99999968103130743 no;
-	setAttr ".xm[164]" -type "matrix" "xform" 0.99999999999999933 0.99999999999999922
+	setAttr ".xm[241]" -type "matrix" "xform" 0.99999999999999933 0.99999999999999922
 		 0.99999999999999989 5.5511151231257876e-17 -0 -2.7755575615628938e-16 0 6.0000013633043636e-06
 		 -6.0000007096050467e-06 -8.0000022997239739e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 0.99999999999999978 0.99999999999999978 1 no;
-	setAttr ".xm[165]" -type "matrix" "xform" 1.0000000313653707 1.0000005797359872 1.0000005936606235 1.5983576467094776
+	setAttr ".xm[242]" -type "matrix" "xform" 1.0000000313653707 1.0000005797359872 1.0000005936606235 1.5983576467094776
 		 0.043978191539288725 -0.0111183357486128 0 0.29781818389892578 1.2285317182540894
 		 -0.24917475879192352 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000007
 		 1.0000000000000009 1.0000000000000002 no;
-	setAttr ".xm[166]" -type "matrix" "xform" 1.0000005583202496 0.99999973982171497
+	setAttr ".xm[243]" -type "matrix" "xform" 1.0000005583202496 0.99999973982171497
 		 0.99999956766612896 -1.6653882974364476 0.052462901360085447 -0.36203537393717999 0 -0.50060009956359863
 		 -1.8029539585113525 0.63873130083084106 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000007
 		 1.0000000000000009 1.0000000000000002 no;
-	setAttr ".xm[167]" -type "matrix" "xform" 1.0000002304809972 0.9999994561542257 0.99999972901895107 1.5055952899562846
+	setAttr ".xm[244]" -type "matrix" "xform" 1.0000002304809972 0.9999994561542257 0.99999972901895107 1.5055952899562846
 		 -0.041522176277796828 0.10394815574482714 0 -2.7878012657165527 1.1705087423324585
 		 0.049513500183820724 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 1.0000000000000004 1.0000000000000002 no;
-	setAttr ".xm[168]" -type "matrix" "xform" 1 1 1 -0.20276557828828717 -0.27590811459533865
+	setAttr ".xm[245]" -type "matrix" "xform" 1 1 1 -0.20276557828828717 -0.27590811459533865
 		 0.14865123738628727 0 -1.1633833646774292 -1.3170545101165771 -0.51951736211776733 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 0.99999999999999933
 		 1.0000000000000004 no;
-	setAttr ".xm[169]" -type "matrix" "xform" 0.99999999999999978 1 0.99999999999999867 -1.5707963267948968
+	setAttr ".xm[246]" -type "matrix" "xform" 0.99999999999999978 1 0.99999999999999867 -1.5707963267948968
 		 -5.5511151231257852e-17 1.3877787807814459e-16 0 0.30493739247322083 -2.5539579391479492
 		 0.31007054448127747 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999933 1.0000000000000004 no;
-	setAttr ".xm[170]" -type "matrix" "xform" 0.99999999999999956 1.0000000000000002
+	setAttr ".xm[247]" -type "matrix" "xform" 0.99999999999999956 1.0000000000000002
 		 0.99999999999999878 1.5707963267948961 5.5511151231257852e-17 2.7755575615628926e-17 0 -0.1662830263376236
 		 2.3569519519805908 0.57057046890258789 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 0.99999999999999933 1.0000000000000004 no;
-	setAttr ".xm[171]" -type "matrix" "xform" 1.0000009758984074 0.99999988309838617
+	setAttr ".xm[248]" -type "matrix" "xform" 1.0000009758984074 0.99999988309838617
 		 0.99999978553530289 5.1845418693295822e-07 2.6451617454025072e-07 9.9154578111536578e-07 0 -0.00013793800727768257
 		 -0.00010195004278301667 7.257988907838353e-05 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1 1 0.99999999999999978 no;
-	setAttr ".xm[172]" -type "matrix" "xform" 0.99999902410255859 1.0000001169016233
+	setAttr ".xm[249]" -type "matrix" "xform" 0.99999902410255859 1.0000001169016233
 		 1.0000002200988787 3.1415920810153271 -1.9991095426139886e-07 -9.9154783748211776e-07 0 -0.90344977378845215
 		 -0.045640774071216583 5.8869633674621582 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902410254493
 		 1.0000001169016275 1.0000002144647431 no;
-	setAttr ".xm[173]" -type "matrix" "xform" 0.99999902410255859 1.000000116901623 1.0000002200988787 -5.725744656506266e-07
+	setAttr ".xm[250]" -type "matrix" "xform" 0.99999902410255859 1.000000116901623 1.0000002200988787 -5.725744656506266e-07
 		 -1.9991095437242124e-07 -9.9154783742660661e-07 0 -0.5235443115234375 -2.2767400741577148
 		 -3.3924446105957031 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902410254493
 		 1.0000001169016275 1.0000002144647431 no;
-	setAttr ".xm[174]" -type "matrix" "xform" 0.99999902410255781 1.0000002200988791
+	setAttr ".xm[251]" -type "matrix" "xform" 0.99999902410255781 1.0000002200988791
 		 1.0000001169016228 1.5707957542204305 -1.9991095426139888e-07 -9.9154783748211797e-07 0 -1.7487281560897827
 		 6.5995578765869141 -1.4417183399200439 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902410254493
 		 1.0000001169016275 1.0000002144647431 no;
-	setAttr ".xm[175]" -type "matrix" "xform" 0.99999902410255781 1.0000002200988793
+	setAttr ".xm[252]" -type "matrix" "xform" 0.99999902410255781 1.0000002200988793
 		 1.0000001169016228 -1.5707968993693622 -1.9991095437242108e-07 -9.9154783742660639e-07 0 -1.401767373085022
 		 -5.5079455375671387 1.5861266851425171 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999902410254493
 		 1.0000001169016275 1.0000002144647431 no;
-	setAttr ".xm[176]" -type "matrix" "xform" 1.0000000000000002 0.99999999999999978
+	setAttr ".xm[253]" -type "matrix" "xform" 1.0000000000000002 0.99999999999999978
 		 1.0000000000000002 4.6825010808855376e-12 -0.037582720016428761 -0.0057004004254963235 0 -9.2568979263305522
 		 1.0202637897194222e-05 -0.00010078256310919187 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1 1.0000000000000002 1.0000000000000007 no;
-	setAttr ".xm[177]" -type "matrix" "xform" 1.0000000000000002 1 1.0000000000000002 3.4694469519536142e-17
+	setAttr ".xm[254]" -type "matrix" "xform" 1.0000000000000002 1 1.0000000000000002 3.4694469519536142e-17
 		 1.8496489062602701e-16 -2.0816681711721682e-17 0 -18.513795852661133 2.0405275791723909e-05
 		 -0.00020156512620417288 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
 		 1.0000000000000007 no;
-	setAttr ".xm[178]" -type "matrix" "xform" 1.0000001976043333 0.99999991209159322
+	setAttr ".xm[255]" -type "matrix" "xform" 1.0000001976043333 0.99999991209159322
 		 0.99999976127140788 -1.6555180568217371 0.067735252298769949 0.026613771512242718 0 0.33336472511291504
 		 -6.2225637435913086 0.11083412170410156 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 0.99999999999999978 no;
-	setAttr ".xm[179]" -type "matrix" "xform" 1.0000001976043333 0.99999991209159345
+	setAttr ".xm[256]" -type "matrix" "xform" 1.0000001976043333 0.99999991209159345
 		 0.99999976127140822 1.4860745967680582 0.067735252298769838 0.026613771512242961 0 -0.67768669128417969
 		 6.1670198440551758 0.69556653499603271 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978
 		 1 0.99999999999999978 no;
-	setAttr ".xm[180]" -type "matrix" "xform" 1 0.99999999999999989 1 0.14675668491959673
+	setAttr ".xm[257]" -type "matrix" "xform" 1.0000000000000002 1.0000003443502778 1.0000003443502776 1.4423444149934301
+		 1.5707963267948966 0 0 5.2845702171325684 -8.2873802185058594 -13.100000381469727 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 0.99999999999999978
+		 1 no;
+	setAttr ".xm[258]" -type "matrix" "xform" 1.0000000000000002 1.0000003443502778 1.0000003443502776 1.4423444149934301
+		 1.5707963267948966 0 0 -3.4642915725708008 2.4604427814483643 -19.420000076293945 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 0.99999999999999978
+		 1 no;
+	setAttr ".xm[259]" -type "matrix" "xform" 1.0000000000000002 1.0000003443502778 1.0000003443502776 1.4423444149934301
+		 1.5707963267948966 0 0 4.265192985534668 -0.16101375222206116 -16.729999542236328 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 0.99999999999999978
+		 1 no;
+	setAttr ".xm[260]" -type "matrix" "xform" 1.0000000000000002 1.0000003443502778 1.0000003443502776 1.4423444149934301
+		 1.5707963267948966 0 0 -3.3590171337127686 -2.6481573581695557 -19.299999237060547 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999978 0.99999999999999978
+		 1 no;
+	setAttr ".xm[261]" -type "matrix" "xform" 1 0.99999999999999989 1 0.14675668491959673
 		 -0.05455096215892502 3.0794566049833967 0 -2.3657262325286723 -0.11948779225349782
 		 9.9690914154052734 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[181]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999989
+	setAttr ".xm[262]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999989
 		 1 -1.1102230246251568e-16 -8.1532003370909958e-17 -0.087351016050521424 0 43.341262817382777
 		 -2.5757174171303632e-14 1.0658141036401503e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1 1.0000000000000002 1 no;
-	setAttr ".xm[182]" -type "matrix" "xform" 0.99999999999999989 1.0000000000000002
+	setAttr ".xm[263]" -type "matrix" "xform" 0.99999999999999989 1.0000000000000002
 		 1.0000000000000002 -8.1377868058169335e-05 0.05377711914424417 0.04649739873768536 0 42.217948913574233
 		 1.1102230246251565e-16 1.0658141036401503e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1.0000000000000004 1.0000000000000002 1 no;
-	setAttr ".xm[183]" -type "matrix" "xform" 0.99999999999999967 1 0.99999999999999978 1.2177758801357188e-15
+	setAttr ".xm[264]" -type "matrix" "xform" 0.99999999999999967 1 0.99999999999999978 1.2177758801357188e-15
 		 -1.1379786002407858e-15 -1.5707963267948968 0 7.0094366073608354 15.237594604492184
 		 -0.53894561529159546 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000002
 		 0.99999999999999978 0.99999999999999978 no;
-	setAttr ".xm[184]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999967
-		 1 -8.1261009348669198e-05 0.0045057895521491333 0.046501405584295427 0 14.072649955749519
-		 6.8833827526759706e-15 0.037728950381282544 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
-		0 0 0 1 1.0000000000000004 1.0000000000000002 1 no;
-	setAttr ".xm[185]" -type "matrix" "xform" 0.99999999999999989 0.99999999999999967
-		 1 -8.1261009348669198e-05 0.0045057895521491333 0.046501405584295427 0 28.145299911499034
-		 8.4376949871511897e-15 0.075457900762563312 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
-		0 0 0 1 1.0000000000000004 1.0000000000000002 1 no;
-	setAttr ".xm[186]" -type "matrix" "xform" 0.99999999999999956 1 0.99999999999999989 -3.604153589139624e-12
-		 0.0045065222090264426 -0.022816700021501331 0 14.447087287902804 -3.5527136788005009e-15
-		 -3.5527136788005009e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
+	setAttr ".xm[265]" -type "matrix" "xform" 1 1 1 -8.1261009348538443e-05 0.0045057895521491767
+		 0.046501405584295413 0 14.072649955749512 5.773159728050814e-15 0.037728950381278992 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004 1.0000000000000002
 		 1 no;
-	setAttr ".xm[187]" -type "matrix" "xform" 0.99999999999999956 1 0.99999999999999989 -3.604153589139624e-12
-		 0.0045065222090264426 -0.022816700021501331 0 28.894174575805629 -1.2434497875801753e-14
-		 -3.3750779948604759e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002
+	setAttr ".xm[266]" -type "matrix" "xform" 1 1 1 -8.1261009348538443e-05 0.0045057895521491767
+		 0.046501405584295413 0 28.145299911499023 7.1054273576010019e-15 0.075457900762557983 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004 1.0000000000000002
 		 1 no;
-	setAttr ".xm[188]" -type "matrix" "xform" 1 1 1 0.14675668491959665 -0.054550962158925013
+	setAttr ".xm[267]" -type "matrix" "xform" 1 1 1 -3.6039292247742798e-12 0.0045065222090265354
+		 -0.022816700021500685 0 14.447087287902832 6.2172489379008766e-15 -3.5527136788005009e-15 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002 1 no;
+	setAttr ".xm[268]" -type "matrix" "xform" 1 1 1 -3.6039292247742798e-12 0.0045065222090265354
+		 -0.022816700021500685 0 28.894174575805664 7.9936057773011271e-15 -3.5527136788005009e-14 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1.0000000000000002 1 no;
+	setAttr ".xm[269]" -type "matrix" "xform" 1 1 1 0.14675668491959665 -0.054550962158925013
 		 -0.062136048606397057 0 -2.3657112121582031 -0.11004376411438344 -9.969202995300293 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[189]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999967
+	setAttr ".xm[270]" -type "matrix" "xform" 0.99999999999999967 0.99999999999999967
 		 0.99999999999999989 -5.5511151231257864e-17 -0 -0.087351016050520799 0 -43.341308593749993
 		 6.2172489379008766e-15 5.3290705182007514e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
 		0 0 0 1 1 1 1 no;
-	setAttr ".xm[190]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000011 1.0000000000000004 -8.1377868058141756e-05
+	setAttr ".xm[271]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000011 1.0000000000000004 -8.1377868058141756e-05
 		 0.053777119144244226 0.046497398737685401 0 -42.217914581298842 -3.5527136788005009e-15
 		 5.3290705182007514e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
 		 1.0000000000000004 1.0000000000000002 no;
-	setAttr ".xm[191]" -type "matrix" "xform" 0.99999999999999956 1.0000000000000002
+	setAttr ".xm[272]" -type "matrix" "xform" 0.99999999999999956 1.0000000000000002
 		 0.99999999999999978 1.5785983631388942e-16 -1.110223024625157e-16 -1.5707963267948968 0 -7.0094366073608327
 		 -15.237588882446284 0.53888744115829468 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0.99999999999999956
 		 0.99999999999999889 0.99999999999999956 no;
-	setAttr ".xm[192]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000004 1.0000000000000004 -8.1261009348641429e-05
-		 0.0045057895521491897 0.046501405584295455 0 -14.072638511657715 1.7763568394002505e-15
-		 1.9539925233402755e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
-		 1.0000000000000004 1.0000000000000002 no;
-	setAttr ".xm[193]" -type "matrix" "xform" 1.0000000000000004 1.0000000000000004 1.0000000000000004 -8.1261009348641429e-05
-		 0.0045057895521491897 0.046501405584295455 0 -28.145277023315437 5.0670109880135428e-06
-		 -0.075448110699655402 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004
-		 1.0000000000000004 1.0000000000000002 no;
-	setAttr ".xm[194]" -type "matrix" "xform" 0.99999999999999978 1 0.99999999999999978 -3.6040425792624552e-12
-		 0.0045065222090265337 -0.022816700021500678 0 -14.447102546691895 8.8817841970012523e-16
-		 3.5527136788005009e-15 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[195]" -type "matrix" "xform" 0.99999999999999978 1 0.99999999999999978 -3.6040425792624552e-12
-		 0.0045065222090265337 -0.022816700021500678 0 -28.894205093383796 -2.2688980125806779e-06
-		 -8.0748641266836785e-06 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[196]" -type "matrix" "xform" 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	setAttr ".xm[273]" -type "matrix" "xform" 1 1 1 -8.1261009348538443e-05 0.0045057895521491767
+		 0.046501405584295413 0 -14.072638511657715 2.2204460492503131e-15 1.9539925233402755e-14 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004 1.0000000000000004
+		 1.0000000000000002 no;
+	setAttr ".xm[274]" -type "matrix" "xform" 1 1 1 -8.1261009348538443e-05 0.0045057895521491767
+		 0.046501405584295413 0 -28.14527702331543 5.0670109885686543e-06 -0.075448110699653625 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1.0000000000000004 1.0000000000000004
+		 1.0000000000000002 no;
+	setAttr ".xm[275]" -type "matrix" "xform" 1 1 1 -3.6039292247742798e-12 0.0045065222090265354
+		 -0.022816700021500685 0 -14.447102546691895 -1.7763568394002505e-15 3.5527136788005009e-15 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
+	setAttr ".xm[276]" -type "matrix" "xform" 1 1 1 -3.6039292247742798e-12 0.0045065222090265354
+		 -0.022816700021500685 0 -28.894205093383789 -2.2688980152452132e-06 -8.0748641266836785e-06 0
+		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
+	setAttr ".xm[277]" -type "matrix" "xform" 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 		 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[197]" -type "matrix" "xform" 1 1 1 1.1950811745653398 -0.68783621143055851
+	setAttr ".xm[278]" -type "matrix" "xform" 1 1 1 1.1950811745653398 -0.68783621143055851
 		 0.93665733272538265 0 -47.768318176269531 -15.69880485534668 104.4664306640625 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[198]" -type "matrix" "xform" 1 1 1 3.8857805861880479e-16 -3.05311331771918e-16
+	setAttr ".xm[279]" -type "matrix" "xform" 1 1 1 3.8857805861880479e-16 -3.05311331771918e-16
 		 -5.5511151231257889e-17 0 -7.1054273576010019e-15 0 7.1054273576010019e-15 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[199]" -type "matrix" "xform" 1 1 1 -1.8803756031765697 -0.59405406535441252
+	setAttr ".xm[280]" -type "matrix" "xform" 1 1 1 -1.8803756031765697 -0.59405406535441252
 		 -2.3475899264856186 0 43.733570098876953 -61.669849395751953 58.408111572265625 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[200]" -type "matrix" "xform" 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	setAttr ".xm[281]" -type "matrix" "xform" 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 		 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[201]" -type "matrix" "xform" 1 1 1 1.5715746675411473 -1.5392348934121389
+	setAttr ".xm[282]" -type "matrix" "xform" 1 1 1 1.5715746675411473 -1.5392348934121389
 		 -1.4229168665858911 0 14.087671279907227 0.99425750970840454 8.2376375198364258 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[202]" -type "matrix" "xform" 1 1 1 -1.5700179860486319 1.5392348934121389
+	setAttr ".xm[283]" -type "matrix" "xform" 1 1 1 -1.5700179860486319 1.5392348934121389
 		 1.4229168665858911 0 -14.087558746337891 0.98483455181121826 8.2382316589355469 0
 		 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[203]" -type "matrix" "xform" 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	setAttr ".xm[284]" -type "matrix" "xform" 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 		 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[204]" -type "matrix" "xform" 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	setAttr ".xm[285]" -type "matrix" "xform" 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 		 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[205]" -type "matrix" "xform" 1 1 1 0 0 0 0 2.8421709430404007e-14
+	setAttr ".xm[286]" -type "matrix" "xform" 1 1 1 0 0 0 0 2.8421709430404007e-14
 		 0 168 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr ".xm[206]" -type "matrix" "xform" 1 1 1 0 0 0 0 0 0 -3 0 0 0 0 0 0 0
+	setAttr ".xm[287]" -type "matrix" "xform" 1 1 1 0 0 0 0 0 0 -3 0 0 0 0 0 0 0
 		 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 1 1 1 no;
-	setAttr -s 207 ".m";
-	setAttr -s 207 ".p";
+	setAttr -s 288 ".m";
+	setAttr -s 288 ".p";
 	setAttr ".bp" yes;
 select -ne :time1;
 	setAttr ".o" 0;
@@ -11099,13 +12291,17 @@ select -ne :hardwareRenderingGlobals;
 	setAttr ".fprt" yes;
 	setAttr ".rtfm" 1;
 select -ne :renderPartition;
-	setAttr -s 2 ".st";
+	setAttr -s 3 ".st";
 select -ne :renderGlobalsList1;
 select -ne :defaultShaderList1;
-	setAttr -s 6 ".s";
+	setAttr -s 7 ".s";
 select -ne :postProcessList1;
 	setAttr -s 2 ".p";
+select -ne :defaultRenderUtilityList1;
+	setAttr -s 3 ".u";
 select -ne :defaultRenderingList1;
+select -ne :defaultTextureList1;
+	setAttr -s 2 ".tx";
 select -ne :standardSurface1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
@@ -11142,6 +12338,83 @@ connectAttr "spine_04.s" "spine_05.is";
 connectAttr "spine_05.s" "neck_01.is";
 connectAttr "neck_01.s" "neck_02.is";
 connectAttr "neck_02.s" "head.is";
+connectAttr "head.s" "dread_front_01_01.is";
+connectAttr "dread_front_01_01.s" "dread_front_01_02.is";
+connectAttr "dread_front_01_02.s" "dread_front_01_03.is";
+connectAttr "dread_front_01_03.s" "dread_front_01_04.is";
+connectAttr "dread_front_01_04.s" "dread_front_01_05.is";
+connectAttr "dread_front_01_05.s" "dread_front_01_06.is";
+connectAttr "head.s" "dread_front_02_01.is";
+connectAttr "dread_front_02_01.s" "dread_front_02_02.is";
+connectAttr "dread_front_02_02.s" "dread_front_02_03.is";
+connectAttr "dread_front_02_03.s" "dread_front_02_04.is";
+connectAttr "dread_front_02_04.s" "dread_front_02_05.is";
+connectAttr "dread_front_02_05.s" "dread_front_02_06.is";
+connectAttr "dread_front_02_06.s" "dread_front_02_07.is";
+connectAttr "dread_front_02_07.s" "dread_front_02_08.is";
+connectAttr "head.s" "dread_front_03_01.is";
+connectAttr "dread_front_03_01.s" "dread_front_03_02.is";
+connectAttr "dread_front_03_02.s" "dread_front_03_03.is";
+connectAttr "dread_front_03_03.s" "dread_front_03_04.is";
+connectAttr "dread_front_03_04.s" "dread_front_03_05.is";
+connectAttr "dread_front_03_05.s" "dread_front_03_06.is";
+connectAttr "dread_front_03_06.s" "dread_front_03_07.is";
+connectAttr "head.s" "dread_front_04_01.is";
+connectAttr "dread_front_04_01.s" "dread_front_04_02.is";
+connectAttr "dread_front_04_02.s" "dread_front_04_03.is";
+connectAttr "dread_front_04_03.s" "dread_front_04_04.is";
+connectAttr "dread_front_04_04.s" "dread_front_04_05.is";
+connectAttr "dread_front_04_05.s" "dread_front_04_06.is";
+connectAttr "head.s" "dread_front_05_01.is";
+connectAttr "dread_front_05_01.s" "dread_front_05_02.is";
+connectAttr "dread_front_05_02.s" "dread_front_05_03.is";
+connectAttr "dread_front_05_03.s" "dread_front_05_04.is";
+connectAttr "dread_front_05_04.s" "dread_front_05_05.is";
+connectAttr "dread_front_05_05.s" "dread_front_05_06.is";
+connectAttr "dread_front_05_06.s" "dread_front_05_07.is";
+connectAttr "dread_front_05_07.s" "dread_front_05_08.is";
+connectAttr "dread_front_05_08.s" "dread_front_05_09.is";
+connectAttr "head.s" "dread_front_06_01.is";
+connectAttr "dread_front_06_01.s" "dread_front_06_02.is";
+connectAttr "dread_front_06_02.s" "dread_front_06_03.is";
+connectAttr "dread_front_06_03.s" "dread_front_06_04.is";
+connectAttr "dread_front_06_04.s" "dread_front_06_05.is";
+connectAttr "dread_front_06_05.s" "dread_front_06_06.is";
+connectAttr "head.s" "dread_front_07_01.is";
+connectAttr "dread_front_07_01.s" "dread_front_07_02.is";
+connectAttr "dread_front_07_02.s" "dread_front_07_03.is";
+connectAttr "dread_front_07_03.s" "dread_front_07_04.is";
+connectAttr "dread_front_07_04.s" "dread_front_07_05.is";
+connectAttr "dread_front_07_05.s" "dread_front_07_06.is";
+connectAttr "dread_front_07_06.s" "dread_front_07_07.is";
+connectAttr "head.s" "dread_front_08_01.is";
+connectAttr "dread_front_08_01.s" "dread_front_08_02.is";
+connectAttr "dread_front_08_02.s" "dread_front_08_03.is";
+connectAttr "dread_front_08_03.s" "dread_front_08_04.is";
+connectAttr "dread_front_08_04.s" "dread_front_08_05.is";
+connectAttr "dread_front_08_05.s" "dread_front_08_06.is";
+connectAttr "dread_front_08_06.s" "dread_front_08_07.is";
+connectAttr "dread_front_08_07.s" "dread_front_08_08.is";
+connectAttr "head.s" "dread_front_09_01.is";
+connectAttr "dread_front_09_01.s" "dread_front_09_02.is";
+connectAttr "dread_front_09_02.s" "dread_front_09_03.is";
+connectAttr "dread_front_09_03.s" "dread_front_09_04.is";
+connectAttr "dread_front_09_04.s" "dread_front_09_05.is";
+connectAttr "dread_front_09_05.s" "dread_front_09_06.is";
+connectAttr "head.s" "dread_transition_r_01.is";
+connectAttr "dread_transition_r_01.s" "dread_transition_r_02.is";
+connectAttr "dread_transition_r_02.s" "dread_transition_r_03.is";
+connectAttr "dread_transition_r_03.s" "dread_transition_r_04.is";
+connectAttr "dread_transition_r_04.s" "dread_transition_r_05.is";
+connectAttr "dread_transition_r_05.s" "dread_transition_r_06.is";
+connectAttr "dread_transition_r_06.s" "dread_transition_r_07.is";
+connectAttr "head.s" "dread_transition_l_01.is";
+connectAttr "dread_transition_l_01.s" "dread_transition_l_02.is";
+connectAttr "dread_transition_l_02.s" "dread_transition_l_03.is";
+connectAttr "dread_transition_l_03.s" "dread_transition_l_04.is";
+connectAttr "dread_transition_l_04.s" "dread_transition_l_05.is";
+connectAttr "dread_transition_l_05.s" "dread_transition_l_06.is";
+connectAttr "dread_transition_l_06.s" "dread_transition_l_07.is";
 connectAttr "spine_05.s" "clavicle_l.is";
 connectAttr "clavicle_l.s" "upperarm_l.is";
 connectAttr "upperarm_l.s" "lowerarm_l.is";
@@ -11312,6 +12585,10 @@ connectAttr "upperarm_r.s" "upperarm_twist_01_r.is";
 connectAttr "upperarm_r.s" "upperarm_twist_02_r.is";
 connectAttr "upperarm_twist_02_r.s" "upperarm_tricep_r.is";
 connectAttr "upperarm_twist_02_r.s" "upperarm_bicep_r.is";
+connectAttr "spine_02.s" "belt_pouch_l.is";
+connectAttr "spine_02.s" "belt_flask_l.is";
+connectAttr "spine_02.s" "belt_bottleUpper_l.is";
+connectAttr "spine_02.s" "belt_bottleLower_l.is";
 connectAttr "pelvis.s" "thigh_r.is";
 connectAttr "thigh_r.s" "calf_r.is";
 connectAttr "calf_r.s" "foot_r.is";
@@ -11342,58 +12619,102 @@ connectAttr "camera_root.s" "camera_bone.is";
 connectAttr "Cape_skinCluster.og[0]" "CapeShape.i";
 relationship "link" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "skeldarTexture_MainHero_CapeSG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "skeldarTexture_MainHero_CapeSG.message" ":defaultLightSet.message";
 connectAttr "layerManager.dli[0]" "defaultLayer.id";
 connectAttr "renderLayerManager.rlmi[0]" "defaultRenderLayer.rlid";
 connectAttr "CapeShapeOrig.w" "Cape_skinCluster.ip[0].ig";
 connectAttr "CapeShapeOrig.o" "Cape_skinCluster.orggeom[0]";
 connectAttr "pelvis.wm" "Cape_skinCluster.ma[0]";
 connectAttr "spine_01.wm" "Cape_skinCluster.ma[1]";
-connectAttr "spine_03.wm" "Cape_skinCluster.ma[2]";
-connectAttr "spine_04.wm" "Cape_skinCluster.ma[3]";
-connectAttr "spine_05.wm" "Cape_skinCluster.ma[4]";
-connectAttr "neck_01.wm" "Cape_skinCluster.ma[5]";
-connectAttr "neck_02.wm" "Cape_skinCluster.ma[6]";
+connectAttr "spine_02.wm" "Cape_skinCluster.ma[2]";
+connectAttr "spine_03.wm" "Cape_skinCluster.ma[3]";
+connectAttr "spine_04.wm" "Cape_skinCluster.ma[4]";
+connectAttr "spine_05.wm" "Cape_skinCluster.ma[5]";
+connectAttr "neck_01.wm" "Cape_skinCluster.ma[6]";
 connectAttr "clavicle_l.wm" "Cape_skinCluster.ma[7]";
 connectAttr "upperarm_l.wm" "Cape_skinCluster.ma[8]";
 connectAttr "upperarm_twist_01_l.wm" "Cape_skinCluster.ma[9]";
-connectAttr "upperarm_twist_02_l.wm" "Cape_skinCluster.ma[10]";
-connectAttr "clavicle_r.wm" "Cape_skinCluster.ma[11]";
-connectAttr "upperarm_r.wm" "Cape_skinCluster.ma[12]";
-connectAttr "upperarm_twist_01_r.wm" "Cape_skinCluster.ma[13]";
-connectAttr "upperarm_twist_02_r.wm" "Cape_skinCluster.ma[14]";
+connectAttr "clavicle_r.wm" "Cape_skinCluster.ma[10]";
+connectAttr "upperarm_r.wm" "Cape_skinCluster.ma[11]";
 connectAttr "pelvis.liw" "Cape_skinCluster.lw[0]";
 connectAttr "spine_01.liw" "Cape_skinCluster.lw[1]";
-connectAttr "spine_03.liw" "Cape_skinCluster.lw[2]";
-connectAttr "spine_04.liw" "Cape_skinCluster.lw[3]";
-connectAttr "spine_05.liw" "Cape_skinCluster.lw[4]";
-connectAttr "neck_01.liw" "Cape_skinCluster.lw[5]";
-connectAttr "neck_02.liw" "Cape_skinCluster.lw[6]";
+connectAttr "spine_02.liw" "Cape_skinCluster.lw[2]";
+connectAttr "spine_03.liw" "Cape_skinCluster.lw[3]";
+connectAttr "spine_04.liw" "Cape_skinCluster.lw[4]";
+connectAttr "spine_05.liw" "Cape_skinCluster.lw[5]";
+connectAttr "neck_01.liw" "Cape_skinCluster.lw[6]";
 connectAttr "clavicle_l.liw" "Cape_skinCluster.lw[7]";
 connectAttr "upperarm_l.liw" "Cape_skinCluster.lw[8]";
 connectAttr "upperarm_twist_01_l.liw" "Cape_skinCluster.lw[9]";
-connectAttr "upperarm_twist_02_l.liw" "Cape_skinCluster.lw[10]";
-connectAttr "clavicle_r.liw" "Cape_skinCluster.lw[11]";
-connectAttr "upperarm_r.liw" "Cape_skinCluster.lw[12]";
-connectAttr "upperarm_twist_01_r.liw" "Cape_skinCluster.lw[13]";
-connectAttr "upperarm_twist_02_r.liw" "Cape_skinCluster.lw[14]";
+connectAttr "clavicle_r.liw" "Cape_skinCluster.lw[10]";
+connectAttr "upperarm_r.liw" "Cape_skinCluster.lw[11]";
 connectAttr "pelvis.obcc" "Cape_skinCluster.ifcl[0]";
 connectAttr "spine_01.obcc" "Cape_skinCluster.ifcl[1]";
-connectAttr "spine_03.obcc" "Cape_skinCluster.ifcl[2]";
-connectAttr "spine_04.obcc" "Cape_skinCluster.ifcl[3]";
-connectAttr "spine_05.obcc" "Cape_skinCluster.ifcl[4]";
-connectAttr "neck_01.obcc" "Cape_skinCluster.ifcl[5]";
-connectAttr "neck_02.obcc" "Cape_skinCluster.ifcl[6]";
+connectAttr "spine_02.obcc" "Cape_skinCluster.ifcl[2]";
+connectAttr "spine_03.obcc" "Cape_skinCluster.ifcl[3]";
+connectAttr "spine_04.obcc" "Cape_skinCluster.ifcl[4]";
+connectAttr "spine_05.obcc" "Cape_skinCluster.ifcl[5]";
+connectAttr "neck_01.obcc" "Cape_skinCluster.ifcl[6]";
 connectAttr "clavicle_l.obcc" "Cape_skinCluster.ifcl[7]";
 connectAttr "upperarm_l.obcc" "Cape_skinCluster.ifcl[8]";
 connectAttr "upperarm_twist_01_l.obcc" "Cape_skinCluster.ifcl[9]";
-connectAttr "upperarm_twist_02_l.obcc" "Cape_skinCluster.ifcl[10]";
-connectAttr "clavicle_r.obcc" "Cape_skinCluster.ifcl[11]";
-connectAttr "upperarm_r.obcc" "Cape_skinCluster.ifcl[12]";
-connectAttr "upperarm_twist_01_r.obcc" "Cape_skinCluster.ifcl[13]";
-connectAttr "upperarm_twist_02_r.obcc" "Cape_skinCluster.ifcl[14]";
+connectAttr "clavicle_r.obcc" "Cape_skinCluster.ifcl[10]";
+connectAttr "upperarm_r.obcc" "Cape_skinCluster.ifcl[11]";
 connectAttr "bindPose1.msg" "Cape_skinCluster.bp";
+connectAttr "MainHero_Cape_color.oc" "skeldarTexture_MainHero_Cape.c";
+connectAttr "MainHero_Cape_bump.o" "skeldarTexture_MainHero_Cape.n";
+connectAttr ":defaultColorMgtGlobals.cme" "MainHero_Cape_color.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "MainHero_Cape_color.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "MainHero_Cape_color.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "MainHero_Cape_color.ws";
+connectAttr "MainHero_Cape_color_place2d.c" "MainHero_Cape_color.c";
+connectAttr "MainHero_Cape_color_place2d.tf" "MainHero_Cape_color.tf";
+connectAttr "MainHero_Cape_color_place2d.rf" "MainHero_Cape_color.rf";
+connectAttr "MainHero_Cape_color_place2d.mu" "MainHero_Cape_color.mu";
+connectAttr "MainHero_Cape_color_place2d.mv" "MainHero_Cape_color.mv";
+connectAttr "MainHero_Cape_color_place2d.s" "MainHero_Cape_color.s";
+connectAttr "MainHero_Cape_color_place2d.wu" "MainHero_Cape_color.wu";
+connectAttr "MainHero_Cape_color_place2d.wv" "MainHero_Cape_color.wv";
+connectAttr "MainHero_Cape_color_place2d.re" "MainHero_Cape_color.re";
+connectAttr "MainHero_Cape_color_place2d.of" "MainHero_Cape_color.of";
+connectAttr "MainHero_Cape_color_place2d.r" "MainHero_Cape_color.ro";
+connectAttr "MainHero_Cape_color_place2d.n" "MainHero_Cape_color.n";
+connectAttr "MainHero_Cape_color_place2d.vt1" "MainHero_Cape_color.vt1";
+connectAttr "MainHero_Cape_color_place2d.vt2" "MainHero_Cape_color.vt2";
+connectAttr "MainHero_Cape_color_place2d.vt3" "MainHero_Cape_color.vt3";
+connectAttr "MainHero_Cape_color_place2d.vc1" "MainHero_Cape_color.vc1";
+connectAttr "MainHero_Cape_color_place2d.o" "MainHero_Cape_color.uv";
+connectAttr "MainHero_Cape_color_place2d.ofs" "MainHero_Cape_color.fs";
+connectAttr "skeldarTexture_MainHero_Cape.oc" "skeldarTexture_MainHero_CapeSG.ss"
+		;
+connectAttr "CapeShape.iog" "skeldarTexture_MainHero_CapeSG.dsm" -na;
+connectAttr "skeldarTexture_MainHero_CapeSG.msg" "materialInfo1.sg";
+connectAttr ":defaultColorMgtGlobals.cme" "MainHero_Cape_normal.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "MainHero_Cape_normal.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "MainHero_Cape_normal.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "MainHero_Cape_normal.ws";
+connectAttr "MainHero_Cape_normal_place2d.c" "MainHero_Cape_normal.c";
+connectAttr "MainHero_Cape_normal_place2d.tf" "MainHero_Cape_normal.tf";
+connectAttr "MainHero_Cape_normal_place2d.rf" "MainHero_Cape_normal.rf";
+connectAttr "MainHero_Cape_normal_place2d.mu" "MainHero_Cape_normal.mu";
+connectAttr "MainHero_Cape_normal_place2d.mv" "MainHero_Cape_normal.mv";
+connectAttr "MainHero_Cape_normal_place2d.s" "MainHero_Cape_normal.s";
+connectAttr "MainHero_Cape_normal_place2d.wu" "MainHero_Cape_normal.wu";
+connectAttr "MainHero_Cape_normal_place2d.wv" "MainHero_Cape_normal.wv";
+connectAttr "MainHero_Cape_normal_place2d.re" "MainHero_Cape_normal.re";
+connectAttr "MainHero_Cape_normal_place2d.of" "MainHero_Cape_normal.of";
+connectAttr "MainHero_Cape_normal_place2d.r" "MainHero_Cape_normal.ro";
+connectAttr "MainHero_Cape_normal_place2d.n" "MainHero_Cape_normal.n";
+connectAttr "MainHero_Cape_normal_place2d.vt1" "MainHero_Cape_normal.vt1";
+connectAttr "MainHero_Cape_normal_place2d.vt2" "MainHero_Cape_normal.vt2";
+connectAttr "MainHero_Cape_normal_place2d.vt3" "MainHero_Cape_normal.vt3";
+connectAttr "MainHero_Cape_normal_place2d.vc1" "MainHero_Cape_normal.vc1";
+connectAttr "MainHero_Cape_normal_place2d.o" "MainHero_Cape_normal.uv";
+connectAttr "MainHero_Cape_normal_place2d.ofs" "MainHero_Cape_normal.fs";
+connectAttr "MainHero_Cape_normal.oa" "MainHero_Cape_bump.bv";
 connectAttr "root.msg" "bindPose1.m[0]";
 connectAttr "pelvis.msg" "bindPose1.m[1]";
 connectAttr "spine_01.msg" "bindPose1.m[2]";
@@ -11404,203 +12725,284 @@ connectAttr "spine_05.msg" "bindPose1.m[6]";
 connectAttr "neck_01.msg" "bindPose1.m[7]";
 connectAttr "neck_02.msg" "bindPose1.m[8]";
 connectAttr "head.msg" "bindPose1.m[9]";
-connectAttr "clavicle_l.msg" "bindPose1.m[10]";
-connectAttr "upperarm_l.msg" "bindPose1.m[11]";
-connectAttr "lowerarm_l.msg" "bindPose1.m[12]";
-connectAttr "lowerarm_twist_02_l.msg" "bindPose1.m[13]";
-connectAttr "lowerarm_twist_01_l.msg" "bindPose1.m[14]";
-connectAttr "hand_l.msg" "bindPose1.m[15]";
-connectAttr "middle_metacarpal_l.msg" "bindPose1.m[16]";
-connectAttr "middle_01_l.msg" "bindPose1.m[17]";
-connectAttr "middle_02_l.msg" "bindPose1.m[18]";
-connectAttr "middle_03_l.msg" "bindPose1.m[19]";
-connectAttr "middle_03_half_l.msg" "bindPose1.m[20]";
-connectAttr "middle_03_in_l.msg" "bindPose1.m[21]";
-connectAttr "middle_02_dip_l.msg" "bindPose1.m[22]";
-connectAttr "middle_02_half_l.msg" "bindPose1.m[23]";
-connectAttr "middle_02_pip_l.msg" "bindPose1.m[24]";
-connectAttr "middle_02_in_l.msg" "bindPose1.m[25]";
-connectAttr "middle_01_half_l.msg" "bindPose1.m[26]";
-connectAttr "middle_01_mcp_l.msg" "bindPose1.m[27]";
-connectAttr "middle_01_palm_l.msg" "bindPose1.m[28]";
-connectAttr "middle_metacarpal_slide_l.msg" "bindPose1.m[29]";
-connectAttr "pinky_metacarpal_l.msg" "bindPose1.m[30]";
-connectAttr "pinky_01_l.msg" "bindPose1.m[31]";
-connectAttr "pinky_02_l.msg" "bindPose1.m[32]";
-connectAttr "pinky_03_l.msg" "bindPose1.m[33]";
-connectAttr "pinky_03_half_l.msg" "bindPose1.m[34]";
-connectAttr "pinky_03_in_l.msg" "bindPose1.m[35]";
-connectAttr "pinky_02_dip_l.msg" "bindPose1.m[36]";
-connectAttr "pinky_02_half_l.msg" "bindPose1.m[37]";
-connectAttr "pinky_02_in_l.msg" "bindPose1.m[38]";
-connectAttr "pinky_02_pip_l.msg" "bindPose1.m[39]";
-connectAttr "pinky_01_half_l.msg" "bindPose1.m[40]";
-connectAttr "pinky_01_mcp_l.msg" "bindPose1.m[41]";
-connectAttr "pinky_01_palm_l.msg" "bindPose1.m[42]";
-connectAttr "pinky_metacarpal_slide_l.msg" "bindPose1.m[43]";
-connectAttr "ring_metacarpal_l.msg" "bindPose1.m[44]";
-connectAttr "ring_01_l.msg" "bindPose1.m[45]";
-connectAttr "ring_02_l.msg" "bindPose1.m[46]";
-connectAttr "ring_03_l.msg" "bindPose1.m[47]";
-connectAttr "ring_03_half_l.msg" "bindPose1.m[48]";
-connectAttr "ring_02_dip_l.msg" "bindPose1.m[49]";
-connectAttr "ring_03_in_l.msg" "bindPose1.m[50]";
-connectAttr "ring_02_half_l.msg" "bindPose1.m[51]";
-connectAttr "ring_02_in_l.msg" "bindPose1.m[52]";
-connectAttr "ring_02_pip_l.msg" "bindPose1.m[53]";
-connectAttr "ring_01_half_l.msg" "bindPose1.m[54]";
-connectAttr "ring_01_mcp_l.msg" "bindPose1.m[55]";
-connectAttr "ring_01_palm_l.msg" "bindPose1.m[56]";
-connectAttr "ring_metacarpal_slide_l.msg" "bindPose1.m[57]";
-connectAttr "thumb_01_l.msg" "bindPose1.m[58]";
-connectAttr "thumb_02_l.msg" "bindPose1.m[59]";
-connectAttr "thumb_03_l.msg" "bindPose1.m[60]";
-connectAttr "thumb_03_half_l.msg" "bindPose1.m[61]";
-connectAttr "thumb_03_pip_l.msg" "bindPose1.m[62]";
-connectAttr "thumb_03_in_l.msg" "bindPose1.m[63]";
-connectAttr "thumb_02_half_l.msg" "bindPose1.m[64]";
-connectAttr "thumb_02_in_l.msg" "bindPose1.m[65]";
-connectAttr "thumb_02_mcp_l.msg" "bindPose1.m[66]";
-connectAttr "thumb_01_side_out_l.msg" "bindPose1.m[67]";
-connectAttr "thumb_01_side_inn_l.msg" "bindPose1.m[68]";
-connectAttr "index_metacarpal_l.msg" "bindPose1.m[69]";
-connectAttr "index_01_l.msg" "bindPose1.m[70]";
-connectAttr "index_02_l.msg" "bindPose1.m[71]";
-connectAttr "index_03_l.msg" "bindPose1.m[72]";
-connectAttr "index_03_half_l.msg" "bindPose1.m[73]";
-connectAttr "index_02_dip_l.msg" "bindPose1.m[74]";
-connectAttr "index_03_in_l.msg" "bindPose1.m[75]";
-connectAttr "index_02_half_l.msg" "bindPose1.m[76]";
-connectAttr "index_02_in_l.msg" "bindPose1.m[77]";
-connectAttr "index_02_pip_l.msg" "bindPose1.m[78]";
-connectAttr "index_01_half_l.msg" "bindPose1.m[79]";
-connectAttr "index_01_mcp_l.msg" "bindPose1.m[80]";
-connectAttr "index_01_palm_l.msg" "bindPose1.m[81]";
-connectAttr "index_metacarpal_slide_l.msg" "bindPose1.m[82]";
-connectAttr "weapon_l.msg" "bindPose1.m[83]";
-connectAttr "wrist_inner_l.msg" "bindPose1.m[84]";
-connectAttr "wrist_outer_l.msg" "bindPose1.m[85]";
-connectAttr "lowerarm_correctiveRoot_l.msg" "bindPose1.m[86]";
-connectAttr "lowerarm_in_l.msg" "bindPose1.m[87]";
-connectAttr "lowerarm_out_l.msg" "bindPose1.m[88]";
-connectAttr "lowerarm_fwd_l.msg" "bindPose1.m[89]";
-connectAttr "lowerarm_bck_l.msg" "bindPose1.m[90]";
-connectAttr "upperarm_twist_01_l.msg" "bindPose1.m[91]";
-connectAttr "upperarm_twist_02_l.msg" "bindPose1.m[92]";
-connectAttr "upperarm_tricep_l.msg" "bindPose1.m[93]";
-connectAttr "upperarm_bicep_l.msg" "bindPose1.m[94]";
-connectAttr "clavicle_r.msg" "bindPose1.m[95]";
-connectAttr "upperarm_r.msg" "bindPose1.m[96]";
-connectAttr "lowerarm_r.msg" "bindPose1.m[97]";
-connectAttr "lowerarm_twist_02_r.msg" "bindPose1.m[98]";
-connectAttr "lowerarm_twist_01_r.msg" "bindPose1.m[99]";
-connectAttr "hand_r.msg" "bindPose1.m[100]";
-connectAttr "middle_metacarpal_r.msg" "bindPose1.m[101]";
-connectAttr "middle_01_r.msg" "bindPose1.m[102]";
-connectAttr "middle_02_r.msg" "bindPose1.m[103]";
-connectAttr "middle_03_r.msg" "bindPose1.m[104]";
-connectAttr "middle_03_half_r.msg" "bindPose1.m[105]";
-connectAttr "middle_03_in_r.msg" "bindPose1.m[106]";
-connectAttr "middle_02_dip_r.msg" "bindPose1.m[107]";
-connectAttr "middle_02_half_r.msg" "bindPose1.m[108]";
-connectAttr "middle_02_pip_r.msg" "bindPose1.m[109]";
-connectAttr "middle_02_in_r.msg" "bindPose1.m[110]";
-connectAttr "middle_01_half_r.msg" "bindPose1.m[111]";
-connectAttr "middle_01_mcp_r.msg" "bindPose1.m[112]";
-connectAttr "middle_01_palm_r.msg" "bindPose1.m[113]";
-connectAttr "middle_metacarpal_slide_r.msg" "bindPose1.m[114]";
-connectAttr "pinky_metacarpal_r.msg" "bindPose1.m[115]";
-connectAttr "pinky_01_r.msg" "bindPose1.m[116]";
-connectAttr "pinky_02_r.msg" "bindPose1.m[117]";
-connectAttr "pinky_03_r.msg" "bindPose1.m[118]";
-connectAttr "pinky_03_half_r.msg" "bindPose1.m[119]";
-connectAttr "pinky_03_in_r.msg" "bindPose1.m[120]";
-connectAttr "pinky_02_dip_r.msg" "bindPose1.m[121]";
-connectAttr "pinky_02_half_r.msg" "bindPose1.m[122]";
-connectAttr "pinky_02_in_r.msg" "bindPose1.m[123]";
-connectAttr "pinky_02_pip_r.msg" "bindPose1.m[124]";
-connectAttr "pinky_01_half_r.msg" "bindPose1.m[125]";
-connectAttr "pinky_01_mcp_r.msg" "bindPose1.m[126]";
-connectAttr "pinky_01_palm_r.msg" "bindPose1.m[127]";
-connectAttr "pinky_metacarpal_slide_r.msg" "bindPose1.m[128]";
-connectAttr "ring_metacarpal_r.msg" "bindPose1.m[129]";
-connectAttr "ring_01_r.msg" "bindPose1.m[130]";
-connectAttr "ring_02_r.msg" "bindPose1.m[131]";
-connectAttr "ring_03_r.msg" "bindPose1.m[132]";
-connectAttr "ring_03_half_r.msg" "bindPose1.m[133]";
-connectAttr "ring_02_dip_r.msg" "bindPose1.m[134]";
-connectAttr "ring_03_in_r.msg" "bindPose1.m[135]";
-connectAttr "ring_02_half_r.msg" "bindPose1.m[136]";
-connectAttr "ring_02_in_r.msg" "bindPose1.m[137]";
-connectAttr "ring_02_pip_r.msg" "bindPose1.m[138]";
-connectAttr "ring_01_half_r.msg" "bindPose1.m[139]";
-connectAttr "ring_01_mcp_r.msg" "bindPose1.m[140]";
-connectAttr "ring_01_palm_r.msg" "bindPose1.m[141]";
-connectAttr "ring_metacarpal_slide_r.msg" "bindPose1.m[142]";
-connectAttr "thumb_01_r.msg" "bindPose1.m[143]";
-connectAttr "thumb_02_r.msg" "bindPose1.m[144]";
-connectAttr "thumb_03_r.msg" "bindPose1.m[145]";
-connectAttr "thumb_03_half_r.msg" "bindPose1.m[146]";
-connectAttr "thumb_03_pip_r.msg" "bindPose1.m[147]";
-connectAttr "thumb_03_in_r.msg" "bindPose1.m[148]";
-connectAttr "thumb_02_half_r.msg" "bindPose1.m[149]";
-connectAttr "thumb_02_in_r.msg" "bindPose1.m[150]";
-connectAttr "thumb_02_mcp_r.msg" "bindPose1.m[151]";
-connectAttr "thumb_01_side_out_r.msg" "bindPose1.m[152]";
-connectAttr "thumb_01_side_inn_r.msg" "bindPose1.m[153]";
-connectAttr "index_metacarpal_r.msg" "bindPose1.m[154]";
-connectAttr "index_01_r.msg" "bindPose1.m[155]";
-connectAttr "index_02_r.msg" "bindPose1.m[156]";
-connectAttr "index_03_r.msg" "bindPose1.m[157]";
-connectAttr "index_03_half_r.msg" "bindPose1.m[158]";
-connectAttr "index_02_dip_r.msg" "bindPose1.m[159]";
-connectAttr "index_03_in_r.msg" "bindPose1.m[160]";
-connectAttr "index_02_half_r.msg" "bindPose1.m[161]";
-connectAttr "index_02_in_r.msg" "bindPose1.m[162]";
-connectAttr "index_02_pip_r.msg" "bindPose1.m[163]";
-connectAttr "index_01_half_r.msg" "bindPose1.m[164]";
-connectAttr "index_01_mcp_r.msg" "bindPose1.m[165]";
-connectAttr "index_01_palm_r.msg" "bindPose1.m[166]";
-connectAttr "index_metacarpal_slide_r.msg" "bindPose1.m[167]";
-connectAttr "weapon_r.msg" "bindPose1.m[168]";
-connectAttr "wrist_inner_r.msg" "bindPose1.m[169]";
-connectAttr "wrist_outer_r.msg" "bindPose1.m[170]";
-connectAttr "lowerarm_correctiveRoot_r.msg" "bindPose1.m[171]";
-connectAttr "lowerarm_in_r.msg" "bindPose1.m[172]";
-connectAttr "lowerarm_out_r.msg" "bindPose1.m[173]";
-connectAttr "lowerarm_fwd_r.msg" "bindPose1.m[174]";
-connectAttr "lowerarm_bck_r.msg" "bindPose1.m[175]";
-connectAttr "upperarm_twist_01_r.msg" "bindPose1.m[176]";
-connectAttr "upperarm_twist_02_r.msg" "bindPose1.m[177]";
-connectAttr "upperarm_tricep_r.msg" "bindPose1.m[178]";
-connectAttr "upperarm_bicep_r.msg" "bindPose1.m[179]";
-connectAttr "thigh_r.msg" "bindPose1.m[180]";
-connectAttr "calf_r.msg" "bindPose1.m[181]";
-connectAttr "foot_r.msg" "bindPose1.m[182]";
-connectAttr "ball_r.msg" "bindPose1.m[183]";
-connectAttr "calf_twist_02_r.msg" "bindPose1.m[184]";
-connectAttr "calf_twist_01_r.msg" "bindPose1.m[185]";
-connectAttr "thigh_twist_01_r.msg" "bindPose1.m[186]";
-connectAttr "thigh_twist_02_r.msg" "bindPose1.m[187]";
-connectAttr "thigh_l.msg" "bindPose1.m[188]";
-connectAttr "calf_l.msg" "bindPose1.m[189]";
-connectAttr "foot_l.msg" "bindPose1.m[190]";
-connectAttr "ball_l.msg" "bindPose1.m[191]";
-connectAttr "calf_twist_02_l.msg" "bindPose1.m[192]";
-connectAttr "calf_twist_01_l.msg" "bindPose1.m[193]";
-connectAttr "thigh_twist_01_l.msg" "bindPose1.m[194]";
-connectAttr "thigh_twist_02_l.msg" "bindPose1.m[195]";
-connectAttr "ik_hand_root.msg" "bindPose1.m[196]";
-connectAttr "ik_hand_gun.msg" "bindPose1.m[197]";
-connectAttr "ik_hand_r.msg" "bindPose1.m[198]";
-connectAttr "ik_hand_l.msg" "bindPose1.m[199]";
-connectAttr "ik_foot_root.msg" "bindPose1.m[200]";
-connectAttr "ik_foot_l.msg" "bindPose1.m[201]";
-connectAttr "ik_foot_r.msg" "bindPose1.m[202]";
-connectAttr "interaction.msg" "bindPose1.m[203]";
-connectAttr "center_of_mass.msg" "bindPose1.m[204]";
-connectAttr "camera_root.msg" "bindPose1.m[205]";
-connectAttr "camera_bone.msg" "bindPose1.m[206]";
+connectAttr "dread_front_01_01.msg" "bindPose1.m[10]";
+connectAttr "dread_front_01_02.msg" "bindPose1.m[11]";
+connectAttr "dread_front_01_03.msg" "bindPose1.m[12]";
+connectAttr "dread_front_01_04.msg" "bindPose1.m[13]";
+connectAttr "dread_front_01_05.msg" "bindPose1.m[14]";
+connectAttr "dread_front_01_06.msg" "bindPose1.m[15]";
+connectAttr "dread_front_02_01.msg" "bindPose1.m[16]";
+connectAttr "dread_front_02_02.msg" "bindPose1.m[17]";
+connectAttr "dread_front_02_03.msg" "bindPose1.m[18]";
+connectAttr "dread_front_02_04.msg" "bindPose1.m[19]";
+connectAttr "dread_front_02_05.msg" "bindPose1.m[20]";
+connectAttr "dread_front_02_06.msg" "bindPose1.m[21]";
+connectAttr "dread_front_02_07.msg" "bindPose1.m[22]";
+connectAttr "dread_front_02_08.msg" "bindPose1.m[23]";
+connectAttr "dread_front_03_01.msg" "bindPose1.m[24]";
+connectAttr "dread_front_03_02.msg" "bindPose1.m[25]";
+connectAttr "dread_front_03_03.msg" "bindPose1.m[26]";
+connectAttr "dread_front_03_04.msg" "bindPose1.m[27]";
+connectAttr "dread_front_03_05.msg" "bindPose1.m[28]";
+connectAttr "dread_front_03_06.msg" "bindPose1.m[29]";
+connectAttr "dread_front_03_07.msg" "bindPose1.m[30]";
+connectAttr "dread_front_04_01.msg" "bindPose1.m[31]";
+connectAttr "dread_front_04_02.msg" "bindPose1.m[32]";
+connectAttr "dread_front_04_03.msg" "bindPose1.m[33]";
+connectAttr "dread_front_04_04.msg" "bindPose1.m[34]";
+connectAttr "dread_front_04_05.msg" "bindPose1.m[35]";
+connectAttr "dread_front_04_06.msg" "bindPose1.m[36]";
+connectAttr "dread_front_05_01.msg" "bindPose1.m[37]";
+connectAttr "dread_front_05_02.msg" "bindPose1.m[38]";
+connectAttr "dread_front_05_03.msg" "bindPose1.m[39]";
+connectAttr "dread_front_05_04.msg" "bindPose1.m[40]";
+connectAttr "dread_front_05_05.msg" "bindPose1.m[41]";
+connectAttr "dread_front_05_06.msg" "bindPose1.m[42]";
+connectAttr "dread_front_05_07.msg" "bindPose1.m[43]";
+connectAttr "dread_front_05_08.msg" "bindPose1.m[44]";
+connectAttr "dread_front_05_09.msg" "bindPose1.m[45]";
+connectAttr "dread_front_06_01.msg" "bindPose1.m[46]";
+connectAttr "dread_front_06_02.msg" "bindPose1.m[47]";
+connectAttr "dread_front_06_03.msg" "bindPose1.m[48]";
+connectAttr "dread_front_06_04.msg" "bindPose1.m[49]";
+connectAttr "dread_front_06_05.msg" "bindPose1.m[50]";
+connectAttr "dread_front_06_06.msg" "bindPose1.m[51]";
+connectAttr "dread_front_07_01.msg" "bindPose1.m[52]";
+connectAttr "dread_front_07_02.msg" "bindPose1.m[53]";
+connectAttr "dread_front_07_03.msg" "bindPose1.m[54]";
+connectAttr "dread_front_07_04.msg" "bindPose1.m[55]";
+connectAttr "dread_front_07_05.msg" "bindPose1.m[56]";
+connectAttr "dread_front_07_06.msg" "bindPose1.m[57]";
+connectAttr "dread_front_07_07.msg" "bindPose1.m[58]";
+connectAttr "dread_front_08_01.msg" "bindPose1.m[59]";
+connectAttr "dread_front_08_02.msg" "bindPose1.m[60]";
+connectAttr "dread_front_08_03.msg" "bindPose1.m[61]";
+connectAttr "dread_front_08_04.msg" "bindPose1.m[62]";
+connectAttr "dread_front_08_05.msg" "bindPose1.m[63]";
+connectAttr "dread_front_08_06.msg" "bindPose1.m[64]";
+connectAttr "dread_front_08_07.msg" "bindPose1.m[65]";
+connectAttr "dread_front_08_08.msg" "bindPose1.m[66]";
+connectAttr "dread_front_09_01.msg" "bindPose1.m[67]";
+connectAttr "dread_front_09_02.msg" "bindPose1.m[68]";
+connectAttr "dread_front_09_03.msg" "bindPose1.m[69]";
+connectAttr "dread_front_09_04.msg" "bindPose1.m[70]";
+connectAttr "dread_front_09_05.msg" "bindPose1.m[71]";
+connectAttr "dread_front_09_06.msg" "bindPose1.m[72]";
+connectAttr "dread_transition_r_01.msg" "bindPose1.m[73]";
+connectAttr "dread_transition_r_02.msg" "bindPose1.m[74]";
+connectAttr "dread_transition_r_03.msg" "bindPose1.m[75]";
+connectAttr "dread_transition_r_04.msg" "bindPose1.m[76]";
+connectAttr "dread_transition_r_05.msg" "bindPose1.m[77]";
+connectAttr "dread_transition_r_06.msg" "bindPose1.m[78]";
+connectAttr "dread_transition_r_07.msg" "bindPose1.m[79]";
+connectAttr "dread_transition_l_01.msg" "bindPose1.m[80]";
+connectAttr "dread_transition_l_02.msg" "bindPose1.m[81]";
+connectAttr "dread_transition_l_03.msg" "bindPose1.m[82]";
+connectAttr "dread_transition_l_04.msg" "bindPose1.m[83]";
+connectAttr "dread_transition_l_05.msg" "bindPose1.m[84]";
+connectAttr "dread_transition_l_06.msg" "bindPose1.m[85]";
+connectAttr "dread_transition_l_07.msg" "bindPose1.m[86]";
+connectAttr "clavicle_l.msg" "bindPose1.m[87]";
+connectAttr "upperarm_l.msg" "bindPose1.m[88]";
+connectAttr "lowerarm_l.msg" "bindPose1.m[89]";
+connectAttr "lowerarm_twist_02_l.msg" "bindPose1.m[90]";
+connectAttr "lowerarm_twist_01_l.msg" "bindPose1.m[91]";
+connectAttr "hand_l.msg" "bindPose1.m[92]";
+connectAttr "middle_metacarpal_l.msg" "bindPose1.m[93]";
+connectAttr "middle_01_l.msg" "bindPose1.m[94]";
+connectAttr "middle_02_l.msg" "bindPose1.m[95]";
+connectAttr "middle_03_l.msg" "bindPose1.m[96]";
+connectAttr "middle_03_half_l.msg" "bindPose1.m[97]";
+connectAttr "middle_03_in_l.msg" "bindPose1.m[98]";
+connectAttr "middle_02_dip_l.msg" "bindPose1.m[99]";
+connectAttr "middle_02_half_l.msg" "bindPose1.m[100]";
+connectAttr "middle_02_pip_l.msg" "bindPose1.m[101]";
+connectAttr "middle_02_in_l.msg" "bindPose1.m[102]";
+connectAttr "middle_01_half_l.msg" "bindPose1.m[103]";
+connectAttr "middle_01_mcp_l.msg" "bindPose1.m[104]";
+connectAttr "middle_01_palm_l.msg" "bindPose1.m[105]";
+connectAttr "middle_metacarpal_slide_l.msg" "bindPose1.m[106]";
+connectAttr "pinky_metacarpal_l.msg" "bindPose1.m[107]";
+connectAttr "pinky_01_l.msg" "bindPose1.m[108]";
+connectAttr "pinky_02_l.msg" "bindPose1.m[109]";
+connectAttr "pinky_03_l.msg" "bindPose1.m[110]";
+connectAttr "pinky_03_half_l.msg" "bindPose1.m[111]";
+connectAttr "pinky_03_in_l.msg" "bindPose1.m[112]";
+connectAttr "pinky_02_dip_l.msg" "bindPose1.m[113]";
+connectAttr "pinky_02_half_l.msg" "bindPose1.m[114]";
+connectAttr "pinky_02_in_l.msg" "bindPose1.m[115]";
+connectAttr "pinky_02_pip_l.msg" "bindPose1.m[116]";
+connectAttr "pinky_01_half_l.msg" "bindPose1.m[117]";
+connectAttr "pinky_01_mcp_l.msg" "bindPose1.m[118]";
+connectAttr "pinky_01_palm_l.msg" "bindPose1.m[119]";
+connectAttr "pinky_metacarpal_slide_l.msg" "bindPose1.m[120]";
+connectAttr "ring_metacarpal_l.msg" "bindPose1.m[121]";
+connectAttr "ring_01_l.msg" "bindPose1.m[122]";
+connectAttr "ring_02_l.msg" "bindPose1.m[123]";
+connectAttr "ring_03_l.msg" "bindPose1.m[124]";
+connectAttr "ring_03_half_l.msg" "bindPose1.m[125]";
+connectAttr "ring_02_dip_l.msg" "bindPose1.m[126]";
+connectAttr "ring_03_in_l.msg" "bindPose1.m[127]";
+connectAttr "ring_02_half_l.msg" "bindPose1.m[128]";
+connectAttr "ring_02_in_l.msg" "bindPose1.m[129]";
+connectAttr "ring_02_pip_l.msg" "bindPose1.m[130]";
+connectAttr "ring_01_half_l.msg" "bindPose1.m[131]";
+connectAttr "ring_01_mcp_l.msg" "bindPose1.m[132]";
+connectAttr "ring_01_palm_l.msg" "bindPose1.m[133]";
+connectAttr "ring_metacarpal_slide_l.msg" "bindPose1.m[134]";
+connectAttr "thumb_01_l.msg" "bindPose1.m[135]";
+connectAttr "thumb_02_l.msg" "bindPose1.m[136]";
+connectAttr "thumb_03_l.msg" "bindPose1.m[137]";
+connectAttr "thumb_03_half_l.msg" "bindPose1.m[138]";
+connectAttr "thumb_03_pip_l.msg" "bindPose1.m[139]";
+connectAttr "thumb_03_in_l.msg" "bindPose1.m[140]";
+connectAttr "thumb_02_half_l.msg" "bindPose1.m[141]";
+connectAttr "thumb_02_in_l.msg" "bindPose1.m[142]";
+connectAttr "thumb_02_mcp_l.msg" "bindPose1.m[143]";
+connectAttr "thumb_01_side_out_l.msg" "bindPose1.m[144]";
+connectAttr "thumb_01_side_inn_l.msg" "bindPose1.m[145]";
+connectAttr "index_metacarpal_l.msg" "bindPose1.m[146]";
+connectAttr "index_01_l.msg" "bindPose1.m[147]";
+connectAttr "index_02_l.msg" "bindPose1.m[148]";
+connectAttr "index_03_l.msg" "bindPose1.m[149]";
+connectAttr "index_03_half_l.msg" "bindPose1.m[150]";
+connectAttr "index_02_dip_l.msg" "bindPose1.m[151]";
+connectAttr "index_03_in_l.msg" "bindPose1.m[152]";
+connectAttr "index_02_half_l.msg" "bindPose1.m[153]";
+connectAttr "index_02_in_l.msg" "bindPose1.m[154]";
+connectAttr "index_02_pip_l.msg" "bindPose1.m[155]";
+connectAttr "index_01_half_l.msg" "bindPose1.m[156]";
+connectAttr "index_01_mcp_l.msg" "bindPose1.m[157]";
+connectAttr "index_01_palm_l.msg" "bindPose1.m[158]";
+connectAttr "index_metacarpal_slide_l.msg" "bindPose1.m[159]";
+connectAttr "weapon_l.msg" "bindPose1.m[160]";
+connectAttr "wrist_inner_l.msg" "bindPose1.m[161]";
+connectAttr "wrist_outer_l.msg" "bindPose1.m[162]";
+connectAttr "lowerarm_correctiveRoot_l.msg" "bindPose1.m[163]";
+connectAttr "lowerarm_in_l.msg" "bindPose1.m[164]";
+connectAttr "lowerarm_out_l.msg" "bindPose1.m[165]";
+connectAttr "lowerarm_fwd_l.msg" "bindPose1.m[166]";
+connectAttr "lowerarm_bck_l.msg" "bindPose1.m[167]";
+connectAttr "upperarm_twist_01_l.msg" "bindPose1.m[168]";
+connectAttr "upperarm_twist_02_l.msg" "bindPose1.m[169]";
+connectAttr "upperarm_tricep_l.msg" "bindPose1.m[170]";
+connectAttr "upperarm_bicep_l.msg" "bindPose1.m[171]";
+connectAttr "clavicle_r.msg" "bindPose1.m[172]";
+connectAttr "upperarm_r.msg" "bindPose1.m[173]";
+connectAttr "lowerarm_r.msg" "bindPose1.m[174]";
+connectAttr "lowerarm_twist_02_r.msg" "bindPose1.m[175]";
+connectAttr "lowerarm_twist_01_r.msg" "bindPose1.m[176]";
+connectAttr "hand_r.msg" "bindPose1.m[177]";
+connectAttr "middle_metacarpal_r.msg" "bindPose1.m[178]";
+connectAttr "middle_01_r.msg" "bindPose1.m[179]";
+connectAttr "middle_02_r.msg" "bindPose1.m[180]";
+connectAttr "middle_03_r.msg" "bindPose1.m[181]";
+connectAttr "middle_03_half_r.msg" "bindPose1.m[182]";
+connectAttr "middle_03_in_r.msg" "bindPose1.m[183]";
+connectAttr "middle_02_dip_r.msg" "bindPose1.m[184]";
+connectAttr "middle_02_half_r.msg" "bindPose1.m[185]";
+connectAttr "middle_02_pip_r.msg" "bindPose1.m[186]";
+connectAttr "middle_02_in_r.msg" "bindPose1.m[187]";
+connectAttr "middle_01_half_r.msg" "bindPose1.m[188]";
+connectAttr "middle_01_mcp_r.msg" "bindPose1.m[189]";
+connectAttr "middle_01_palm_r.msg" "bindPose1.m[190]";
+connectAttr "middle_metacarpal_slide_r.msg" "bindPose1.m[191]";
+connectAttr "pinky_metacarpal_r.msg" "bindPose1.m[192]";
+connectAttr "pinky_01_r.msg" "bindPose1.m[193]";
+connectAttr "pinky_02_r.msg" "bindPose1.m[194]";
+connectAttr "pinky_03_r.msg" "bindPose1.m[195]";
+connectAttr "pinky_03_half_r.msg" "bindPose1.m[196]";
+connectAttr "pinky_03_in_r.msg" "bindPose1.m[197]";
+connectAttr "pinky_02_dip_r.msg" "bindPose1.m[198]";
+connectAttr "pinky_02_half_r.msg" "bindPose1.m[199]";
+connectAttr "pinky_02_in_r.msg" "bindPose1.m[200]";
+connectAttr "pinky_02_pip_r.msg" "bindPose1.m[201]";
+connectAttr "pinky_01_half_r.msg" "bindPose1.m[202]";
+connectAttr "pinky_01_mcp_r.msg" "bindPose1.m[203]";
+connectAttr "pinky_01_palm_r.msg" "bindPose1.m[204]";
+connectAttr "pinky_metacarpal_slide_r.msg" "bindPose1.m[205]";
+connectAttr "ring_metacarpal_r.msg" "bindPose1.m[206]";
+connectAttr "ring_01_r.msg" "bindPose1.m[207]";
+connectAttr "ring_02_r.msg" "bindPose1.m[208]";
+connectAttr "ring_03_r.msg" "bindPose1.m[209]";
+connectAttr "ring_03_half_r.msg" "bindPose1.m[210]";
+connectAttr "ring_02_dip_r.msg" "bindPose1.m[211]";
+connectAttr "ring_03_in_r.msg" "bindPose1.m[212]";
+connectAttr "ring_02_half_r.msg" "bindPose1.m[213]";
+connectAttr "ring_02_in_r.msg" "bindPose1.m[214]";
+connectAttr "ring_02_pip_r.msg" "bindPose1.m[215]";
+connectAttr "ring_01_half_r.msg" "bindPose1.m[216]";
+connectAttr "ring_01_mcp_r.msg" "bindPose1.m[217]";
+connectAttr "ring_01_palm_r.msg" "bindPose1.m[218]";
+connectAttr "ring_metacarpal_slide_r.msg" "bindPose1.m[219]";
+connectAttr "thumb_01_r.msg" "bindPose1.m[220]";
+connectAttr "thumb_02_r.msg" "bindPose1.m[221]";
+connectAttr "thumb_03_r.msg" "bindPose1.m[222]";
+connectAttr "thumb_03_half_r.msg" "bindPose1.m[223]";
+connectAttr "thumb_03_pip_r.msg" "bindPose1.m[224]";
+connectAttr "thumb_03_in_r.msg" "bindPose1.m[225]";
+connectAttr "thumb_02_half_r.msg" "bindPose1.m[226]";
+connectAttr "thumb_02_in_r.msg" "bindPose1.m[227]";
+connectAttr "thumb_02_mcp_r.msg" "bindPose1.m[228]";
+connectAttr "thumb_01_side_out_r.msg" "bindPose1.m[229]";
+connectAttr "thumb_01_side_inn_r.msg" "bindPose1.m[230]";
+connectAttr "index_metacarpal_r.msg" "bindPose1.m[231]";
+connectAttr "index_01_r.msg" "bindPose1.m[232]";
+connectAttr "index_02_r.msg" "bindPose1.m[233]";
+connectAttr "index_03_r.msg" "bindPose1.m[234]";
+connectAttr "index_03_half_r.msg" "bindPose1.m[235]";
+connectAttr "index_02_dip_r.msg" "bindPose1.m[236]";
+connectAttr "index_03_in_r.msg" "bindPose1.m[237]";
+connectAttr "index_02_half_r.msg" "bindPose1.m[238]";
+connectAttr "index_02_in_r.msg" "bindPose1.m[239]";
+connectAttr "index_02_pip_r.msg" "bindPose1.m[240]";
+connectAttr "index_01_half_r.msg" "bindPose1.m[241]";
+connectAttr "index_01_mcp_r.msg" "bindPose1.m[242]";
+connectAttr "index_01_palm_r.msg" "bindPose1.m[243]";
+connectAttr "index_metacarpal_slide_r.msg" "bindPose1.m[244]";
+connectAttr "weapon_r.msg" "bindPose1.m[245]";
+connectAttr "wrist_inner_r.msg" "bindPose1.m[246]";
+connectAttr "wrist_outer_r.msg" "bindPose1.m[247]";
+connectAttr "lowerarm_correctiveRoot_r.msg" "bindPose1.m[248]";
+connectAttr "lowerarm_in_r.msg" "bindPose1.m[249]";
+connectAttr "lowerarm_out_r.msg" "bindPose1.m[250]";
+connectAttr "lowerarm_fwd_r.msg" "bindPose1.m[251]";
+connectAttr "lowerarm_bck_r.msg" "bindPose1.m[252]";
+connectAttr "upperarm_twist_01_r.msg" "bindPose1.m[253]";
+connectAttr "upperarm_twist_02_r.msg" "bindPose1.m[254]";
+connectAttr "upperarm_tricep_r.msg" "bindPose1.m[255]";
+connectAttr "upperarm_bicep_r.msg" "bindPose1.m[256]";
+connectAttr "belt_pouch_l.msg" "bindPose1.m[257]";
+connectAttr "belt_flask_l.msg" "bindPose1.m[258]";
+connectAttr "belt_bottleUpper_l.msg" "bindPose1.m[259]";
+connectAttr "belt_bottleLower_l.msg" "bindPose1.m[260]";
+connectAttr "thigh_r.msg" "bindPose1.m[261]";
+connectAttr "calf_r.msg" "bindPose1.m[262]";
+connectAttr "foot_r.msg" "bindPose1.m[263]";
+connectAttr "ball_r.msg" "bindPose1.m[264]";
+connectAttr "calf_twist_02_r.msg" "bindPose1.m[265]";
+connectAttr "calf_twist_01_r.msg" "bindPose1.m[266]";
+connectAttr "thigh_twist_01_r.msg" "bindPose1.m[267]";
+connectAttr "thigh_twist_02_r.msg" "bindPose1.m[268]";
+connectAttr "thigh_l.msg" "bindPose1.m[269]";
+connectAttr "calf_l.msg" "bindPose1.m[270]";
+connectAttr "foot_l.msg" "bindPose1.m[271]";
+connectAttr "ball_l.msg" "bindPose1.m[272]";
+connectAttr "calf_twist_02_l.msg" "bindPose1.m[273]";
+connectAttr "calf_twist_01_l.msg" "bindPose1.m[274]";
+connectAttr "thigh_twist_01_l.msg" "bindPose1.m[275]";
+connectAttr "thigh_twist_02_l.msg" "bindPose1.m[276]";
+connectAttr "ik_hand_root.msg" "bindPose1.m[277]";
+connectAttr "ik_hand_gun.msg" "bindPose1.m[278]";
+connectAttr "ik_hand_r.msg" "bindPose1.m[279]";
+connectAttr "ik_hand_l.msg" "bindPose1.m[280]";
+connectAttr "ik_foot_root.msg" "bindPose1.m[281]";
+connectAttr "ik_foot_l.msg" "bindPose1.m[282]";
+connectAttr "ik_foot_r.msg" "bindPose1.m[283]";
+connectAttr "interaction.msg" "bindPose1.m[284]";
+connectAttr "center_of_mass.msg" "bindPose1.m[285]";
+connectAttr "camera_root.msg" "bindPose1.m[286]";
+connectAttr "camera_bone.msg" "bindPose1.m[287]";
 connectAttr "bindPose1.w" "bindPose1.p[0]";
 connectAttr "bindPose1.m[0]" "bindPose1.p[1]";
 connectAttr "bindPose1.m[1]" "bindPose1.p[2]";
@@ -11611,203 +13013,284 @@ connectAttr "bindPose1.m[5]" "bindPose1.p[6]";
 connectAttr "bindPose1.m[6]" "bindPose1.p[7]";
 connectAttr "bindPose1.m[7]" "bindPose1.p[8]";
 connectAttr "bindPose1.m[8]" "bindPose1.p[9]";
-connectAttr "bindPose1.m[6]" "bindPose1.p[10]";
+connectAttr "bindPose1.m[9]" "bindPose1.p[10]";
 connectAttr "bindPose1.m[10]" "bindPose1.p[11]";
 connectAttr "bindPose1.m[11]" "bindPose1.p[12]";
 connectAttr "bindPose1.m[12]" "bindPose1.p[13]";
-connectAttr "bindPose1.m[12]" "bindPose1.p[14]";
-connectAttr "bindPose1.m[12]" "bindPose1.p[15]";
-connectAttr "bindPose1.m[15]" "bindPose1.p[16]";
+connectAttr "bindPose1.m[13]" "bindPose1.p[14]";
+connectAttr "bindPose1.m[14]" "bindPose1.p[15]";
+connectAttr "bindPose1.m[9]" "bindPose1.p[16]";
 connectAttr "bindPose1.m[16]" "bindPose1.p[17]";
 connectAttr "bindPose1.m[17]" "bindPose1.p[18]";
 connectAttr "bindPose1.m[18]" "bindPose1.p[19]";
 connectAttr "bindPose1.m[19]" "bindPose1.p[20]";
 connectAttr "bindPose1.m[20]" "bindPose1.p[21]";
-connectAttr "bindPose1.m[20]" "bindPose1.p[22]";
-connectAttr "bindPose1.m[18]" "bindPose1.p[23]";
-connectAttr "bindPose1.m[23]" "bindPose1.p[24]";
-connectAttr "bindPose1.m[23]" "bindPose1.p[25]";
-connectAttr "bindPose1.m[17]" "bindPose1.p[26]";
+connectAttr "bindPose1.m[21]" "bindPose1.p[22]";
+connectAttr "bindPose1.m[22]" "bindPose1.p[23]";
+connectAttr "bindPose1.m[9]" "bindPose1.p[24]";
+connectAttr "bindPose1.m[24]" "bindPose1.p[25]";
+connectAttr "bindPose1.m[25]" "bindPose1.p[26]";
 connectAttr "bindPose1.m[26]" "bindPose1.p[27]";
-connectAttr "bindPose1.m[26]" "bindPose1.p[28]";
-connectAttr "bindPose1.m[16]" "bindPose1.p[29]";
-connectAttr "bindPose1.m[15]" "bindPose1.p[30]";
-connectAttr "bindPose1.m[30]" "bindPose1.p[31]";
+connectAttr "bindPose1.m[27]" "bindPose1.p[28]";
+connectAttr "bindPose1.m[28]" "bindPose1.p[29]";
+connectAttr "bindPose1.m[29]" "bindPose1.p[30]";
+connectAttr "bindPose1.m[9]" "bindPose1.p[31]";
 connectAttr "bindPose1.m[31]" "bindPose1.p[32]";
 connectAttr "bindPose1.m[32]" "bindPose1.p[33]";
 connectAttr "bindPose1.m[33]" "bindPose1.p[34]";
 connectAttr "bindPose1.m[34]" "bindPose1.p[35]";
-connectAttr "bindPose1.m[34]" "bindPose1.p[36]";
-connectAttr "bindPose1.m[32]" "bindPose1.p[37]";
+connectAttr "bindPose1.m[35]" "bindPose1.p[36]";
+connectAttr "bindPose1.m[9]" "bindPose1.p[37]";
 connectAttr "bindPose1.m[37]" "bindPose1.p[38]";
-connectAttr "bindPose1.m[37]" "bindPose1.p[39]";
-connectAttr "bindPose1.m[31]" "bindPose1.p[40]";
+connectAttr "bindPose1.m[38]" "bindPose1.p[39]";
+connectAttr "bindPose1.m[39]" "bindPose1.p[40]";
 connectAttr "bindPose1.m[40]" "bindPose1.p[41]";
-connectAttr "bindPose1.m[40]" "bindPose1.p[42]";
-connectAttr "bindPose1.m[30]" "bindPose1.p[43]";
-connectAttr "bindPose1.m[15]" "bindPose1.p[44]";
+connectAttr "bindPose1.m[41]" "bindPose1.p[42]";
+connectAttr "bindPose1.m[42]" "bindPose1.p[43]";
+connectAttr "bindPose1.m[43]" "bindPose1.p[44]";
 connectAttr "bindPose1.m[44]" "bindPose1.p[45]";
-connectAttr "bindPose1.m[45]" "bindPose1.p[46]";
+connectAttr "bindPose1.m[9]" "bindPose1.p[46]";
 connectAttr "bindPose1.m[46]" "bindPose1.p[47]";
 connectAttr "bindPose1.m[47]" "bindPose1.p[48]";
 connectAttr "bindPose1.m[48]" "bindPose1.p[49]";
-connectAttr "bindPose1.m[48]" "bindPose1.p[50]";
-connectAttr "bindPose1.m[46]" "bindPose1.p[51]";
-connectAttr "bindPose1.m[51]" "bindPose1.p[52]";
-connectAttr "bindPose1.m[51]" "bindPose1.p[53]";
-connectAttr "bindPose1.m[45]" "bindPose1.p[54]";
+connectAttr "bindPose1.m[49]" "bindPose1.p[50]";
+connectAttr "bindPose1.m[50]" "bindPose1.p[51]";
+connectAttr "bindPose1.m[9]" "bindPose1.p[52]";
+connectAttr "bindPose1.m[52]" "bindPose1.p[53]";
+connectAttr "bindPose1.m[53]" "bindPose1.p[54]";
 connectAttr "bindPose1.m[54]" "bindPose1.p[55]";
-connectAttr "bindPose1.m[54]" "bindPose1.p[56]";
-connectAttr "bindPose1.m[44]" "bindPose1.p[57]";
-connectAttr "bindPose1.m[15]" "bindPose1.p[58]";
-connectAttr "bindPose1.m[58]" "bindPose1.p[59]";
+connectAttr "bindPose1.m[55]" "bindPose1.p[56]";
+connectAttr "bindPose1.m[56]" "bindPose1.p[57]";
+connectAttr "bindPose1.m[57]" "bindPose1.p[58]";
+connectAttr "bindPose1.m[9]" "bindPose1.p[59]";
 connectAttr "bindPose1.m[59]" "bindPose1.p[60]";
 connectAttr "bindPose1.m[60]" "bindPose1.p[61]";
 connectAttr "bindPose1.m[61]" "bindPose1.p[62]";
-connectAttr "bindPose1.m[61]" "bindPose1.p[63]";
-connectAttr "bindPose1.m[59]" "bindPose1.p[64]";
+connectAttr "bindPose1.m[62]" "bindPose1.p[63]";
+connectAttr "bindPose1.m[63]" "bindPose1.p[64]";
 connectAttr "bindPose1.m[64]" "bindPose1.p[65]";
-connectAttr "bindPose1.m[64]" "bindPose1.p[66]";
-connectAttr "bindPose1.m[58]" "bindPose1.p[67]";
-connectAttr "bindPose1.m[58]" "bindPose1.p[68]";
-connectAttr "bindPose1.m[15]" "bindPose1.p[69]";
+connectAttr "bindPose1.m[65]" "bindPose1.p[66]";
+connectAttr "bindPose1.m[9]" "bindPose1.p[67]";
+connectAttr "bindPose1.m[67]" "bindPose1.p[68]";
+connectAttr "bindPose1.m[68]" "bindPose1.p[69]";
 connectAttr "bindPose1.m[69]" "bindPose1.p[70]";
 connectAttr "bindPose1.m[70]" "bindPose1.p[71]";
 connectAttr "bindPose1.m[71]" "bindPose1.p[72]";
-connectAttr "bindPose1.m[72]" "bindPose1.p[73]";
+connectAttr "bindPose1.m[9]" "bindPose1.p[73]";
 connectAttr "bindPose1.m[73]" "bindPose1.p[74]";
-connectAttr "bindPose1.m[73]" "bindPose1.p[75]";
-connectAttr "bindPose1.m[71]" "bindPose1.p[76]";
+connectAttr "bindPose1.m[74]" "bindPose1.p[75]";
+connectAttr "bindPose1.m[75]" "bindPose1.p[76]";
 connectAttr "bindPose1.m[76]" "bindPose1.p[77]";
-connectAttr "bindPose1.m[76]" "bindPose1.p[78]";
-connectAttr "bindPose1.m[70]" "bindPose1.p[79]";
-connectAttr "bindPose1.m[79]" "bindPose1.p[80]";
-connectAttr "bindPose1.m[79]" "bindPose1.p[81]";
-connectAttr "bindPose1.m[69]" "bindPose1.p[82]";
-connectAttr "bindPose1.m[15]" "bindPose1.p[83]";
-connectAttr "bindPose1.m[15]" "bindPose1.p[84]";
-connectAttr "bindPose1.m[15]" "bindPose1.p[85]";
-connectAttr "bindPose1.m[12]" "bindPose1.p[86]";
-connectAttr "bindPose1.m[86]" "bindPose1.p[87]";
-connectAttr "bindPose1.m[86]" "bindPose1.p[88]";
-connectAttr "bindPose1.m[86]" "bindPose1.p[89]";
-connectAttr "bindPose1.m[86]" "bindPose1.p[90]";
-connectAttr "bindPose1.m[11]" "bindPose1.p[91]";
-connectAttr "bindPose1.m[11]" "bindPose1.p[92]";
+connectAttr "bindPose1.m[77]" "bindPose1.p[78]";
+connectAttr "bindPose1.m[78]" "bindPose1.p[79]";
+connectAttr "bindPose1.m[9]" "bindPose1.p[80]";
+connectAttr "bindPose1.m[80]" "bindPose1.p[81]";
+connectAttr "bindPose1.m[81]" "bindPose1.p[82]";
+connectAttr "bindPose1.m[82]" "bindPose1.p[83]";
+connectAttr "bindPose1.m[83]" "bindPose1.p[84]";
+connectAttr "bindPose1.m[84]" "bindPose1.p[85]";
+connectAttr "bindPose1.m[85]" "bindPose1.p[86]";
+connectAttr "bindPose1.m[6]" "bindPose1.p[87]";
+connectAttr "bindPose1.m[87]" "bindPose1.p[88]";
+connectAttr "bindPose1.m[88]" "bindPose1.p[89]";
+connectAttr "bindPose1.m[89]" "bindPose1.p[90]";
+connectAttr "bindPose1.m[89]" "bindPose1.p[91]";
+connectAttr "bindPose1.m[89]" "bindPose1.p[92]";
 connectAttr "bindPose1.m[92]" "bindPose1.p[93]";
-connectAttr "bindPose1.m[92]" "bindPose1.p[94]";
-connectAttr "bindPose1.m[6]" "bindPose1.p[95]";
+connectAttr "bindPose1.m[93]" "bindPose1.p[94]";
+connectAttr "bindPose1.m[94]" "bindPose1.p[95]";
 connectAttr "bindPose1.m[95]" "bindPose1.p[96]";
 connectAttr "bindPose1.m[96]" "bindPose1.p[97]";
 connectAttr "bindPose1.m[97]" "bindPose1.p[98]";
 connectAttr "bindPose1.m[97]" "bindPose1.p[99]";
-connectAttr "bindPose1.m[97]" "bindPose1.p[100]";
+connectAttr "bindPose1.m[95]" "bindPose1.p[100]";
 connectAttr "bindPose1.m[100]" "bindPose1.p[101]";
-connectAttr "bindPose1.m[101]" "bindPose1.p[102]";
-connectAttr "bindPose1.m[102]" "bindPose1.p[103]";
+connectAttr "bindPose1.m[100]" "bindPose1.p[102]";
+connectAttr "bindPose1.m[94]" "bindPose1.p[103]";
 connectAttr "bindPose1.m[103]" "bindPose1.p[104]";
-connectAttr "bindPose1.m[104]" "bindPose1.p[105]";
-connectAttr "bindPose1.m[105]" "bindPose1.p[106]";
-connectAttr "bindPose1.m[105]" "bindPose1.p[107]";
-connectAttr "bindPose1.m[103]" "bindPose1.p[108]";
+connectAttr "bindPose1.m[103]" "bindPose1.p[105]";
+connectAttr "bindPose1.m[93]" "bindPose1.p[106]";
+connectAttr "bindPose1.m[92]" "bindPose1.p[107]";
+connectAttr "bindPose1.m[107]" "bindPose1.p[108]";
 connectAttr "bindPose1.m[108]" "bindPose1.p[109]";
-connectAttr "bindPose1.m[108]" "bindPose1.p[110]";
-connectAttr "bindPose1.m[102]" "bindPose1.p[111]";
+connectAttr "bindPose1.m[109]" "bindPose1.p[110]";
+connectAttr "bindPose1.m[110]" "bindPose1.p[111]";
 connectAttr "bindPose1.m[111]" "bindPose1.p[112]";
 connectAttr "bindPose1.m[111]" "bindPose1.p[113]";
-connectAttr "bindPose1.m[101]" "bindPose1.p[114]";
-connectAttr "bindPose1.m[100]" "bindPose1.p[115]";
-connectAttr "bindPose1.m[115]" "bindPose1.p[116]";
-connectAttr "bindPose1.m[116]" "bindPose1.p[117]";
+connectAttr "bindPose1.m[109]" "bindPose1.p[114]";
+connectAttr "bindPose1.m[114]" "bindPose1.p[115]";
+connectAttr "bindPose1.m[114]" "bindPose1.p[116]";
+connectAttr "bindPose1.m[108]" "bindPose1.p[117]";
 connectAttr "bindPose1.m[117]" "bindPose1.p[118]";
-connectAttr "bindPose1.m[118]" "bindPose1.p[119]";
-connectAttr "bindPose1.m[119]" "bindPose1.p[120]";
-connectAttr "bindPose1.m[119]" "bindPose1.p[121]";
-connectAttr "bindPose1.m[117]" "bindPose1.p[122]";
+connectAttr "bindPose1.m[117]" "bindPose1.p[119]";
+connectAttr "bindPose1.m[107]" "bindPose1.p[120]";
+connectAttr "bindPose1.m[92]" "bindPose1.p[121]";
+connectAttr "bindPose1.m[121]" "bindPose1.p[122]";
 connectAttr "bindPose1.m[122]" "bindPose1.p[123]";
-connectAttr "bindPose1.m[122]" "bindPose1.p[124]";
-connectAttr "bindPose1.m[116]" "bindPose1.p[125]";
+connectAttr "bindPose1.m[123]" "bindPose1.p[124]";
+connectAttr "bindPose1.m[124]" "bindPose1.p[125]";
 connectAttr "bindPose1.m[125]" "bindPose1.p[126]";
 connectAttr "bindPose1.m[125]" "bindPose1.p[127]";
-connectAttr "bindPose1.m[115]" "bindPose1.p[128]";
-connectAttr "bindPose1.m[100]" "bindPose1.p[129]";
-connectAttr "bindPose1.m[129]" "bindPose1.p[130]";
-connectAttr "bindPose1.m[130]" "bindPose1.p[131]";
+connectAttr "bindPose1.m[123]" "bindPose1.p[128]";
+connectAttr "bindPose1.m[128]" "bindPose1.p[129]";
+connectAttr "bindPose1.m[128]" "bindPose1.p[130]";
+connectAttr "bindPose1.m[122]" "bindPose1.p[131]";
 connectAttr "bindPose1.m[131]" "bindPose1.p[132]";
-connectAttr "bindPose1.m[132]" "bindPose1.p[133]";
-connectAttr "bindPose1.m[133]" "bindPose1.p[134]";
-connectAttr "bindPose1.m[133]" "bindPose1.p[135]";
-connectAttr "bindPose1.m[131]" "bindPose1.p[136]";
+connectAttr "bindPose1.m[131]" "bindPose1.p[133]";
+connectAttr "bindPose1.m[121]" "bindPose1.p[134]";
+connectAttr "bindPose1.m[92]" "bindPose1.p[135]";
+connectAttr "bindPose1.m[135]" "bindPose1.p[136]";
 connectAttr "bindPose1.m[136]" "bindPose1.p[137]";
-connectAttr "bindPose1.m[136]" "bindPose1.p[138]";
-connectAttr "bindPose1.m[130]" "bindPose1.p[139]";
-connectAttr "bindPose1.m[139]" "bindPose1.p[140]";
-connectAttr "bindPose1.m[139]" "bindPose1.p[141]";
-connectAttr "bindPose1.m[129]" "bindPose1.p[142]";
-connectAttr "bindPose1.m[100]" "bindPose1.p[143]";
-connectAttr "bindPose1.m[143]" "bindPose1.p[144]";
-connectAttr "bindPose1.m[144]" "bindPose1.p[145]";
-connectAttr "bindPose1.m[145]" "bindPose1.p[146]";
+connectAttr "bindPose1.m[137]" "bindPose1.p[138]";
+connectAttr "bindPose1.m[138]" "bindPose1.p[139]";
+connectAttr "bindPose1.m[138]" "bindPose1.p[140]";
+connectAttr "bindPose1.m[136]" "bindPose1.p[141]";
+connectAttr "bindPose1.m[141]" "bindPose1.p[142]";
+connectAttr "bindPose1.m[141]" "bindPose1.p[143]";
+connectAttr "bindPose1.m[135]" "bindPose1.p[144]";
+connectAttr "bindPose1.m[135]" "bindPose1.p[145]";
+connectAttr "bindPose1.m[92]" "bindPose1.p[146]";
 connectAttr "bindPose1.m[146]" "bindPose1.p[147]";
-connectAttr "bindPose1.m[146]" "bindPose1.p[148]";
-connectAttr "bindPose1.m[144]" "bindPose1.p[149]";
+connectAttr "bindPose1.m[147]" "bindPose1.p[148]";
+connectAttr "bindPose1.m[148]" "bindPose1.p[149]";
 connectAttr "bindPose1.m[149]" "bindPose1.p[150]";
-connectAttr "bindPose1.m[149]" "bindPose1.p[151]";
-connectAttr "bindPose1.m[143]" "bindPose1.p[152]";
-connectAttr "bindPose1.m[143]" "bindPose1.p[153]";
-connectAttr "bindPose1.m[100]" "bindPose1.p[154]";
-connectAttr "bindPose1.m[154]" "bindPose1.p[155]";
-connectAttr "bindPose1.m[155]" "bindPose1.p[156]";
+connectAttr "bindPose1.m[150]" "bindPose1.p[151]";
+connectAttr "bindPose1.m[150]" "bindPose1.p[152]";
+connectAttr "bindPose1.m[148]" "bindPose1.p[153]";
+connectAttr "bindPose1.m[153]" "bindPose1.p[154]";
+connectAttr "bindPose1.m[153]" "bindPose1.p[155]";
+connectAttr "bindPose1.m[147]" "bindPose1.p[156]";
 connectAttr "bindPose1.m[156]" "bindPose1.p[157]";
-connectAttr "bindPose1.m[157]" "bindPose1.p[158]";
-connectAttr "bindPose1.m[158]" "bindPose1.p[159]";
-connectAttr "bindPose1.m[158]" "bindPose1.p[160]";
-connectAttr "bindPose1.m[156]" "bindPose1.p[161]";
-connectAttr "bindPose1.m[161]" "bindPose1.p[162]";
-connectAttr "bindPose1.m[161]" "bindPose1.p[163]";
-connectAttr "bindPose1.m[155]" "bindPose1.p[164]";
-connectAttr "bindPose1.m[164]" "bindPose1.p[165]";
-connectAttr "bindPose1.m[164]" "bindPose1.p[166]";
-connectAttr "bindPose1.m[154]" "bindPose1.p[167]";
-connectAttr "bindPose1.m[100]" "bindPose1.p[168]";
-connectAttr "bindPose1.m[100]" "bindPose1.p[169]";
-connectAttr "bindPose1.m[100]" "bindPose1.p[170]";
-connectAttr "bindPose1.m[97]" "bindPose1.p[171]";
-connectAttr "bindPose1.m[171]" "bindPose1.p[172]";
-connectAttr "bindPose1.m[171]" "bindPose1.p[173]";
-connectAttr "bindPose1.m[171]" "bindPose1.p[174]";
-connectAttr "bindPose1.m[171]" "bindPose1.p[175]";
-connectAttr "bindPose1.m[96]" "bindPose1.p[176]";
-connectAttr "bindPose1.m[96]" "bindPose1.p[177]";
+connectAttr "bindPose1.m[156]" "bindPose1.p[158]";
+connectAttr "bindPose1.m[146]" "bindPose1.p[159]";
+connectAttr "bindPose1.m[92]" "bindPose1.p[160]";
+connectAttr "bindPose1.m[92]" "bindPose1.p[161]";
+connectAttr "bindPose1.m[92]" "bindPose1.p[162]";
+connectAttr "bindPose1.m[89]" "bindPose1.p[163]";
+connectAttr "bindPose1.m[163]" "bindPose1.p[164]";
+connectAttr "bindPose1.m[163]" "bindPose1.p[165]";
+connectAttr "bindPose1.m[163]" "bindPose1.p[166]";
+connectAttr "bindPose1.m[163]" "bindPose1.p[167]";
+connectAttr "bindPose1.m[88]" "bindPose1.p[168]";
+connectAttr "bindPose1.m[88]" "bindPose1.p[169]";
+connectAttr "bindPose1.m[169]" "bindPose1.p[170]";
+connectAttr "bindPose1.m[169]" "bindPose1.p[171]";
+connectAttr "bindPose1.m[6]" "bindPose1.p[172]";
+connectAttr "bindPose1.m[172]" "bindPose1.p[173]";
+connectAttr "bindPose1.m[173]" "bindPose1.p[174]";
+connectAttr "bindPose1.m[174]" "bindPose1.p[175]";
+connectAttr "bindPose1.m[174]" "bindPose1.p[176]";
+connectAttr "bindPose1.m[174]" "bindPose1.p[177]";
 connectAttr "bindPose1.m[177]" "bindPose1.p[178]";
-connectAttr "bindPose1.m[177]" "bindPose1.p[179]";
-connectAttr "bindPose1.m[1]" "bindPose1.p[180]";
+connectAttr "bindPose1.m[178]" "bindPose1.p[179]";
+connectAttr "bindPose1.m[179]" "bindPose1.p[180]";
 connectAttr "bindPose1.m[180]" "bindPose1.p[181]";
 connectAttr "bindPose1.m[181]" "bindPose1.p[182]";
 connectAttr "bindPose1.m[182]" "bindPose1.p[183]";
-connectAttr "bindPose1.m[181]" "bindPose1.p[184]";
-connectAttr "bindPose1.m[181]" "bindPose1.p[185]";
-connectAttr "bindPose1.m[180]" "bindPose1.p[186]";
-connectAttr "bindPose1.m[180]" "bindPose1.p[187]";
-connectAttr "bindPose1.m[1]" "bindPose1.p[188]";
+connectAttr "bindPose1.m[182]" "bindPose1.p[184]";
+connectAttr "bindPose1.m[180]" "bindPose1.p[185]";
+connectAttr "bindPose1.m[185]" "bindPose1.p[186]";
+connectAttr "bindPose1.m[185]" "bindPose1.p[187]";
+connectAttr "bindPose1.m[179]" "bindPose1.p[188]";
 connectAttr "bindPose1.m[188]" "bindPose1.p[189]";
-connectAttr "bindPose1.m[189]" "bindPose1.p[190]";
-connectAttr "bindPose1.m[190]" "bindPose1.p[191]";
-connectAttr "bindPose1.m[189]" "bindPose1.p[192]";
-connectAttr "bindPose1.m[189]" "bindPose1.p[193]";
-connectAttr "bindPose1.m[188]" "bindPose1.p[194]";
-connectAttr "bindPose1.m[188]" "bindPose1.p[195]";
-connectAttr "bindPose1.m[0]" "bindPose1.p[196]";
+connectAttr "bindPose1.m[188]" "bindPose1.p[190]";
+connectAttr "bindPose1.m[178]" "bindPose1.p[191]";
+connectAttr "bindPose1.m[177]" "bindPose1.p[192]";
+connectAttr "bindPose1.m[192]" "bindPose1.p[193]";
+connectAttr "bindPose1.m[193]" "bindPose1.p[194]";
+connectAttr "bindPose1.m[194]" "bindPose1.p[195]";
+connectAttr "bindPose1.m[195]" "bindPose1.p[196]";
 connectAttr "bindPose1.m[196]" "bindPose1.p[197]";
-connectAttr "bindPose1.m[197]" "bindPose1.p[198]";
-connectAttr "bindPose1.m[197]" "bindPose1.p[199]";
-connectAttr "bindPose1.m[0]" "bindPose1.p[200]";
-connectAttr "bindPose1.m[200]" "bindPose1.p[201]";
-connectAttr "bindPose1.m[200]" "bindPose1.p[202]";
-connectAttr "bindPose1.m[0]" "bindPose1.p[203]";
-connectAttr "bindPose1.m[0]" "bindPose1.p[204]";
-connectAttr "bindPose1.m[0]" "bindPose1.p[205]";
-connectAttr "bindPose1.m[205]" "bindPose1.p[206]";
+connectAttr "bindPose1.m[196]" "bindPose1.p[198]";
+connectAttr "bindPose1.m[194]" "bindPose1.p[199]";
+connectAttr "bindPose1.m[199]" "bindPose1.p[200]";
+connectAttr "bindPose1.m[199]" "bindPose1.p[201]";
+connectAttr "bindPose1.m[193]" "bindPose1.p[202]";
+connectAttr "bindPose1.m[202]" "bindPose1.p[203]";
+connectAttr "bindPose1.m[202]" "bindPose1.p[204]";
+connectAttr "bindPose1.m[192]" "bindPose1.p[205]";
+connectAttr "bindPose1.m[177]" "bindPose1.p[206]";
+connectAttr "bindPose1.m[206]" "bindPose1.p[207]";
+connectAttr "bindPose1.m[207]" "bindPose1.p[208]";
+connectAttr "bindPose1.m[208]" "bindPose1.p[209]";
+connectAttr "bindPose1.m[209]" "bindPose1.p[210]";
+connectAttr "bindPose1.m[210]" "bindPose1.p[211]";
+connectAttr "bindPose1.m[210]" "bindPose1.p[212]";
+connectAttr "bindPose1.m[208]" "bindPose1.p[213]";
+connectAttr "bindPose1.m[213]" "bindPose1.p[214]";
+connectAttr "bindPose1.m[213]" "bindPose1.p[215]";
+connectAttr "bindPose1.m[207]" "bindPose1.p[216]";
+connectAttr "bindPose1.m[216]" "bindPose1.p[217]";
+connectAttr "bindPose1.m[216]" "bindPose1.p[218]";
+connectAttr "bindPose1.m[206]" "bindPose1.p[219]";
+connectAttr "bindPose1.m[177]" "bindPose1.p[220]";
+connectAttr "bindPose1.m[220]" "bindPose1.p[221]";
+connectAttr "bindPose1.m[221]" "bindPose1.p[222]";
+connectAttr "bindPose1.m[222]" "bindPose1.p[223]";
+connectAttr "bindPose1.m[223]" "bindPose1.p[224]";
+connectAttr "bindPose1.m[223]" "bindPose1.p[225]";
+connectAttr "bindPose1.m[221]" "bindPose1.p[226]";
+connectAttr "bindPose1.m[226]" "bindPose1.p[227]";
+connectAttr "bindPose1.m[226]" "bindPose1.p[228]";
+connectAttr "bindPose1.m[220]" "bindPose1.p[229]";
+connectAttr "bindPose1.m[220]" "bindPose1.p[230]";
+connectAttr "bindPose1.m[177]" "bindPose1.p[231]";
+connectAttr "bindPose1.m[231]" "bindPose1.p[232]";
+connectAttr "bindPose1.m[232]" "bindPose1.p[233]";
+connectAttr "bindPose1.m[233]" "bindPose1.p[234]";
+connectAttr "bindPose1.m[234]" "bindPose1.p[235]";
+connectAttr "bindPose1.m[235]" "bindPose1.p[236]";
+connectAttr "bindPose1.m[235]" "bindPose1.p[237]";
+connectAttr "bindPose1.m[233]" "bindPose1.p[238]";
+connectAttr "bindPose1.m[238]" "bindPose1.p[239]";
+connectAttr "bindPose1.m[238]" "bindPose1.p[240]";
+connectAttr "bindPose1.m[232]" "bindPose1.p[241]";
+connectAttr "bindPose1.m[241]" "bindPose1.p[242]";
+connectAttr "bindPose1.m[241]" "bindPose1.p[243]";
+connectAttr "bindPose1.m[231]" "bindPose1.p[244]";
+connectAttr "bindPose1.m[177]" "bindPose1.p[245]";
+connectAttr "bindPose1.m[177]" "bindPose1.p[246]";
+connectAttr "bindPose1.m[177]" "bindPose1.p[247]";
+connectAttr "bindPose1.m[174]" "bindPose1.p[248]";
+connectAttr "bindPose1.m[248]" "bindPose1.p[249]";
+connectAttr "bindPose1.m[248]" "bindPose1.p[250]";
+connectAttr "bindPose1.m[248]" "bindPose1.p[251]";
+connectAttr "bindPose1.m[248]" "bindPose1.p[252]";
+connectAttr "bindPose1.m[173]" "bindPose1.p[253]";
+connectAttr "bindPose1.m[173]" "bindPose1.p[254]";
+connectAttr "bindPose1.m[254]" "bindPose1.p[255]";
+connectAttr "bindPose1.m[254]" "bindPose1.p[256]";
+connectAttr "bindPose1.m[3]" "bindPose1.p[257]";
+connectAttr "bindPose1.m[3]" "bindPose1.p[258]";
+connectAttr "bindPose1.m[3]" "bindPose1.p[259]";
+connectAttr "bindPose1.m[3]" "bindPose1.p[260]";
+connectAttr "bindPose1.m[1]" "bindPose1.p[261]";
+connectAttr "bindPose1.m[261]" "bindPose1.p[262]";
+connectAttr "bindPose1.m[262]" "bindPose1.p[263]";
+connectAttr "bindPose1.m[263]" "bindPose1.p[264]";
+connectAttr "bindPose1.m[262]" "bindPose1.p[265]";
+connectAttr "bindPose1.m[262]" "bindPose1.p[266]";
+connectAttr "bindPose1.m[261]" "bindPose1.p[267]";
+connectAttr "bindPose1.m[261]" "bindPose1.p[268]";
+connectAttr "bindPose1.m[1]" "bindPose1.p[269]";
+connectAttr "bindPose1.m[269]" "bindPose1.p[270]";
+connectAttr "bindPose1.m[270]" "bindPose1.p[271]";
+connectAttr "bindPose1.m[271]" "bindPose1.p[272]";
+connectAttr "bindPose1.m[270]" "bindPose1.p[273]";
+connectAttr "bindPose1.m[270]" "bindPose1.p[274]";
+connectAttr "bindPose1.m[269]" "bindPose1.p[275]";
+connectAttr "bindPose1.m[269]" "bindPose1.p[276]";
+connectAttr "bindPose1.m[0]" "bindPose1.p[277]";
+connectAttr "bindPose1.m[277]" "bindPose1.p[278]";
+connectAttr "bindPose1.m[278]" "bindPose1.p[279]";
+connectAttr "bindPose1.m[278]" "bindPose1.p[280]";
+connectAttr "bindPose1.m[0]" "bindPose1.p[281]";
+connectAttr "bindPose1.m[281]" "bindPose1.p[282]";
+connectAttr "bindPose1.m[281]" "bindPose1.p[283]";
+connectAttr "bindPose1.m[0]" "bindPose1.p[284]";
+connectAttr "bindPose1.m[0]" "bindPose1.p[285]";
+connectAttr "bindPose1.m[0]" "bindPose1.p[286]";
+connectAttr "bindPose1.m[286]" "bindPose1.p[287]";
 connectAttr "root.bps" "bindPose1.wm[0]";
 connectAttr "pelvis.bps" "bindPose1.wm[1]";
 connectAttr "spine_01.bps" "bindPose1.wm[2]";
@@ -11818,203 +13301,295 @@ connectAttr "spine_05.bps" "bindPose1.wm[6]";
 connectAttr "neck_01.bps" "bindPose1.wm[7]";
 connectAttr "neck_02.bps" "bindPose1.wm[8]";
 connectAttr "head.bps" "bindPose1.wm[9]";
-connectAttr "clavicle_l.bps" "bindPose1.wm[10]";
-connectAttr "upperarm_l.bps" "bindPose1.wm[11]";
-connectAttr "lowerarm_l.bps" "bindPose1.wm[12]";
-connectAttr "lowerarm_twist_02_l.bps" "bindPose1.wm[13]";
-connectAttr "lowerarm_twist_01_l.bps" "bindPose1.wm[14]";
-connectAttr "hand_l.bps" "bindPose1.wm[15]";
-connectAttr "middle_metacarpal_l.bps" "bindPose1.wm[16]";
-connectAttr "middle_01_l.bps" "bindPose1.wm[17]";
-connectAttr "middle_02_l.bps" "bindPose1.wm[18]";
-connectAttr "middle_03_l.bps" "bindPose1.wm[19]";
-connectAttr "middle_03_half_l.bps" "bindPose1.wm[20]";
-connectAttr "middle_03_in_l.bps" "bindPose1.wm[21]";
-connectAttr "middle_02_dip_l.bps" "bindPose1.wm[22]";
-connectAttr "middle_02_half_l.bps" "bindPose1.wm[23]";
-connectAttr "middle_02_pip_l.bps" "bindPose1.wm[24]";
-connectAttr "middle_02_in_l.bps" "bindPose1.wm[25]";
-connectAttr "middle_01_half_l.bps" "bindPose1.wm[26]";
-connectAttr "middle_01_mcp_l.bps" "bindPose1.wm[27]";
-connectAttr "middle_01_palm_l.bps" "bindPose1.wm[28]";
-connectAttr "middle_metacarpal_slide_l.bps" "bindPose1.wm[29]";
-connectAttr "pinky_metacarpal_l.bps" "bindPose1.wm[30]";
-connectAttr "pinky_01_l.bps" "bindPose1.wm[31]";
-connectAttr "pinky_02_l.bps" "bindPose1.wm[32]";
-connectAttr "pinky_03_l.bps" "bindPose1.wm[33]";
-connectAttr "pinky_03_half_l.bps" "bindPose1.wm[34]";
-connectAttr "pinky_03_in_l.bps" "bindPose1.wm[35]";
-connectAttr "pinky_02_dip_l.bps" "bindPose1.wm[36]";
-connectAttr "pinky_02_half_l.bps" "bindPose1.wm[37]";
-connectAttr "pinky_02_in_l.bps" "bindPose1.wm[38]";
-connectAttr "pinky_02_pip_l.bps" "bindPose1.wm[39]";
-connectAttr "pinky_01_half_l.bps" "bindPose1.wm[40]";
-connectAttr "pinky_01_mcp_l.bps" "bindPose1.wm[41]";
-connectAttr "pinky_01_palm_l.bps" "bindPose1.wm[42]";
-connectAttr "pinky_metacarpal_slide_l.bps" "bindPose1.wm[43]";
-connectAttr "ring_metacarpal_l.bps" "bindPose1.wm[44]";
-connectAttr "ring_01_l.bps" "bindPose1.wm[45]";
-connectAttr "ring_02_l.bps" "bindPose1.wm[46]";
-connectAttr "ring_03_l.bps" "bindPose1.wm[47]";
-connectAttr "ring_03_half_l.bps" "bindPose1.wm[48]";
-connectAttr "ring_02_dip_l.bps" "bindPose1.wm[49]";
-connectAttr "ring_03_in_l.bps" "bindPose1.wm[50]";
-connectAttr "ring_02_half_l.bps" "bindPose1.wm[51]";
-connectAttr "ring_02_in_l.bps" "bindPose1.wm[52]";
-connectAttr "ring_02_pip_l.bps" "bindPose1.wm[53]";
-connectAttr "ring_01_half_l.bps" "bindPose1.wm[54]";
-connectAttr "ring_01_mcp_l.bps" "bindPose1.wm[55]";
-connectAttr "ring_01_palm_l.bps" "bindPose1.wm[56]";
-connectAttr "ring_metacarpal_slide_l.bps" "bindPose1.wm[57]";
-connectAttr "thumb_01_l.bps" "bindPose1.wm[58]";
-connectAttr "thumb_02_l.bps" "bindPose1.wm[59]";
-connectAttr "thumb_03_l.bps" "bindPose1.wm[60]";
-connectAttr "thumb_03_half_l.bps" "bindPose1.wm[61]";
-connectAttr "thumb_03_pip_l.bps" "bindPose1.wm[62]";
-connectAttr "thumb_03_in_l.bps" "bindPose1.wm[63]";
-connectAttr "thumb_02_half_l.bps" "bindPose1.wm[64]";
-connectAttr "thumb_02_in_l.bps" "bindPose1.wm[65]";
-connectAttr "thumb_02_mcp_l.bps" "bindPose1.wm[66]";
-connectAttr "thumb_01_side_out_l.bps" "bindPose1.wm[67]";
-connectAttr "thumb_01_side_inn_l.bps" "bindPose1.wm[68]";
-connectAttr "index_metacarpal_l.bps" "bindPose1.wm[69]";
-connectAttr "index_01_l.bps" "bindPose1.wm[70]";
-connectAttr "index_02_l.bps" "bindPose1.wm[71]";
-connectAttr "index_03_l.bps" "bindPose1.wm[72]";
-connectAttr "index_03_half_l.bps" "bindPose1.wm[73]";
-connectAttr "index_02_dip_l.bps" "bindPose1.wm[74]";
-connectAttr "index_03_in_l.bps" "bindPose1.wm[75]";
-connectAttr "index_02_half_l.bps" "bindPose1.wm[76]";
-connectAttr "index_02_in_l.bps" "bindPose1.wm[77]";
-connectAttr "index_02_pip_l.bps" "bindPose1.wm[78]";
-connectAttr "index_01_half_l.bps" "bindPose1.wm[79]";
-connectAttr "index_01_mcp_l.bps" "bindPose1.wm[80]";
-connectAttr "index_01_palm_l.bps" "bindPose1.wm[81]";
-connectAttr "index_metacarpal_slide_l.bps" "bindPose1.wm[82]";
-connectAttr "weapon_l.bps" "bindPose1.wm[83]";
-connectAttr "wrist_inner_l.bps" "bindPose1.wm[84]";
-connectAttr "wrist_outer_l.bps" "bindPose1.wm[85]";
-connectAttr "lowerarm_correctiveRoot_l.bps" "bindPose1.wm[86]";
-connectAttr "lowerarm_in_l.bps" "bindPose1.wm[87]";
-connectAttr "lowerarm_out_l.bps" "bindPose1.wm[88]";
-connectAttr "lowerarm_fwd_l.bps" "bindPose1.wm[89]";
-connectAttr "lowerarm_bck_l.bps" "bindPose1.wm[90]";
-connectAttr "upperarm_twist_01_l.bps" "bindPose1.wm[91]";
-connectAttr "upperarm_twist_02_l.bps" "bindPose1.wm[92]";
-connectAttr "upperarm_tricep_l.bps" "bindPose1.wm[93]";
-connectAttr "upperarm_bicep_l.bps" "bindPose1.wm[94]";
-connectAttr "clavicle_r.bps" "bindPose1.wm[95]";
-connectAttr "upperarm_r.bps" "bindPose1.wm[96]";
-connectAttr "lowerarm_r.bps" "bindPose1.wm[97]";
-connectAttr "lowerarm_twist_02_r.bps" "bindPose1.wm[98]";
-connectAttr "lowerarm_twist_01_r.bps" "bindPose1.wm[99]";
-connectAttr "hand_r.bps" "bindPose1.wm[100]";
-connectAttr "middle_metacarpal_r.bps" "bindPose1.wm[101]";
-connectAttr "middle_01_r.bps" "bindPose1.wm[102]";
-connectAttr "middle_02_r.bps" "bindPose1.wm[103]";
-connectAttr "middle_03_r.bps" "bindPose1.wm[104]";
-connectAttr "middle_03_half_r.bps" "bindPose1.wm[105]";
-connectAttr "middle_03_in_r.bps" "bindPose1.wm[106]";
-connectAttr "middle_02_dip_r.bps" "bindPose1.wm[107]";
-connectAttr "middle_02_half_r.bps" "bindPose1.wm[108]";
-connectAttr "middle_02_pip_r.bps" "bindPose1.wm[109]";
-connectAttr "middle_02_in_r.bps" "bindPose1.wm[110]";
-connectAttr "middle_01_half_r.bps" "bindPose1.wm[111]";
-connectAttr "middle_01_mcp_r.bps" "bindPose1.wm[112]";
-connectAttr "middle_01_palm_r.bps" "bindPose1.wm[113]";
-connectAttr "middle_metacarpal_slide_r.bps" "bindPose1.wm[114]";
-connectAttr "pinky_metacarpal_r.bps" "bindPose1.wm[115]";
-connectAttr "pinky_01_r.bps" "bindPose1.wm[116]";
-connectAttr "pinky_02_r.bps" "bindPose1.wm[117]";
-connectAttr "pinky_03_r.bps" "bindPose1.wm[118]";
-connectAttr "pinky_03_half_r.bps" "bindPose1.wm[119]";
-connectAttr "pinky_03_in_r.bps" "bindPose1.wm[120]";
-connectAttr "pinky_02_dip_r.bps" "bindPose1.wm[121]";
-connectAttr "pinky_02_half_r.bps" "bindPose1.wm[122]";
-connectAttr "pinky_02_in_r.bps" "bindPose1.wm[123]";
-connectAttr "pinky_02_pip_r.bps" "bindPose1.wm[124]";
-connectAttr "pinky_01_half_r.bps" "bindPose1.wm[125]";
-connectAttr "pinky_01_mcp_r.bps" "bindPose1.wm[126]";
-connectAttr "pinky_01_palm_r.bps" "bindPose1.wm[127]";
-connectAttr "pinky_metacarpal_slide_r.bps" "bindPose1.wm[128]";
-connectAttr "ring_metacarpal_r.bps" "bindPose1.wm[129]";
-connectAttr "ring_01_r.bps" "bindPose1.wm[130]";
-connectAttr "ring_02_r.bps" "bindPose1.wm[131]";
-connectAttr "ring_03_r.bps" "bindPose1.wm[132]";
-connectAttr "ring_03_half_r.bps" "bindPose1.wm[133]";
-connectAttr "ring_02_dip_r.bps" "bindPose1.wm[134]";
-connectAttr "ring_03_in_r.bps" "bindPose1.wm[135]";
-connectAttr "ring_02_half_r.bps" "bindPose1.wm[136]";
-connectAttr "ring_02_in_r.bps" "bindPose1.wm[137]";
-connectAttr "ring_02_pip_r.bps" "bindPose1.wm[138]";
-connectAttr "ring_01_half_r.bps" "bindPose1.wm[139]";
-connectAttr "ring_01_mcp_r.bps" "bindPose1.wm[140]";
-connectAttr "ring_01_palm_r.bps" "bindPose1.wm[141]";
-connectAttr "ring_metacarpal_slide_r.bps" "bindPose1.wm[142]";
-connectAttr "thumb_01_r.bps" "bindPose1.wm[143]";
-connectAttr "thumb_02_r.bps" "bindPose1.wm[144]";
-connectAttr "thumb_03_r.bps" "bindPose1.wm[145]";
-connectAttr "thumb_03_half_r.bps" "bindPose1.wm[146]";
-connectAttr "thumb_03_pip_r.bps" "bindPose1.wm[147]";
-connectAttr "thumb_03_in_r.bps" "bindPose1.wm[148]";
-connectAttr "thumb_02_half_r.bps" "bindPose1.wm[149]";
-connectAttr "thumb_02_in_r.bps" "bindPose1.wm[150]";
-connectAttr "thumb_02_mcp_r.bps" "bindPose1.wm[151]";
-connectAttr "thumb_01_side_out_r.bps" "bindPose1.wm[152]";
-connectAttr "thumb_01_side_inn_r.bps" "bindPose1.wm[153]";
-connectAttr "index_metacarpal_r.bps" "bindPose1.wm[154]";
-connectAttr "index_01_r.bps" "bindPose1.wm[155]";
-connectAttr "index_02_r.bps" "bindPose1.wm[156]";
-connectAttr "index_03_r.bps" "bindPose1.wm[157]";
-connectAttr "index_03_half_r.bps" "bindPose1.wm[158]";
-connectAttr "index_02_dip_r.bps" "bindPose1.wm[159]";
-connectAttr "index_03_in_r.bps" "bindPose1.wm[160]";
-connectAttr "index_02_half_r.bps" "bindPose1.wm[161]";
-connectAttr "index_02_in_r.bps" "bindPose1.wm[162]";
-connectAttr "index_02_pip_r.bps" "bindPose1.wm[163]";
-connectAttr "index_01_half_r.bps" "bindPose1.wm[164]";
-connectAttr "index_01_mcp_r.bps" "bindPose1.wm[165]";
-connectAttr "index_01_palm_r.bps" "bindPose1.wm[166]";
-connectAttr "index_metacarpal_slide_r.bps" "bindPose1.wm[167]";
-connectAttr "weapon_r.bps" "bindPose1.wm[168]";
-connectAttr "wrist_inner_r.bps" "bindPose1.wm[169]";
-connectAttr "wrist_outer_r.bps" "bindPose1.wm[170]";
-connectAttr "lowerarm_correctiveRoot_r.bps" "bindPose1.wm[171]";
-connectAttr "lowerarm_in_r.bps" "bindPose1.wm[172]";
-connectAttr "lowerarm_out_r.bps" "bindPose1.wm[173]";
-connectAttr "lowerarm_fwd_r.bps" "bindPose1.wm[174]";
-connectAttr "lowerarm_bck_r.bps" "bindPose1.wm[175]";
-connectAttr "upperarm_twist_01_r.bps" "bindPose1.wm[176]";
-connectAttr "upperarm_twist_02_r.bps" "bindPose1.wm[177]";
-connectAttr "upperarm_tricep_r.bps" "bindPose1.wm[178]";
-connectAttr "upperarm_bicep_r.bps" "bindPose1.wm[179]";
-connectAttr "thigh_r.bps" "bindPose1.wm[180]";
-connectAttr "calf_r.bps" "bindPose1.wm[181]";
-connectAttr "foot_r.bps" "bindPose1.wm[182]";
-connectAttr "ball_r.bps" "bindPose1.wm[183]";
-connectAttr "calf_twist_02_r.bps" "bindPose1.wm[184]";
-connectAttr "calf_twist_01_r.bps" "bindPose1.wm[185]";
-connectAttr "thigh_twist_01_r.bps" "bindPose1.wm[186]";
-connectAttr "thigh_twist_02_r.bps" "bindPose1.wm[187]";
-connectAttr "thigh_l.bps" "bindPose1.wm[188]";
-connectAttr "calf_l.bps" "bindPose1.wm[189]";
-connectAttr "foot_l.bps" "bindPose1.wm[190]";
-connectAttr "ball_l.bps" "bindPose1.wm[191]";
-connectAttr "calf_twist_02_l.bps" "bindPose1.wm[192]";
-connectAttr "calf_twist_01_l.bps" "bindPose1.wm[193]";
-connectAttr "thigh_twist_01_l.bps" "bindPose1.wm[194]";
-connectAttr "thigh_twist_02_l.bps" "bindPose1.wm[195]";
-connectAttr "ik_hand_root.bps" "bindPose1.wm[196]";
-connectAttr "ik_hand_gun.bps" "bindPose1.wm[197]";
-connectAttr "ik_hand_r.bps" "bindPose1.wm[198]";
-connectAttr "ik_hand_l.bps" "bindPose1.wm[199]";
-connectAttr "ik_foot_root.bps" "bindPose1.wm[200]";
-connectAttr "ik_foot_l.bps" "bindPose1.wm[201]";
-connectAttr "ik_foot_r.bps" "bindPose1.wm[202]";
-connectAttr "interaction.bps" "bindPose1.wm[203]";
-connectAttr "center_of_mass.bps" "bindPose1.wm[204]";
-connectAttr "camera_root.bps" "bindPose1.wm[205]";
-connectAttr "camera_bone.bps" "bindPose1.wm[206]";
+connectAttr "dread_front_01_01.bps" "bindPose1.wm[10]";
+connectAttr "dread_front_01_02.bps" "bindPose1.wm[11]";
+connectAttr "dread_front_01_03.bps" "bindPose1.wm[12]";
+connectAttr "dread_front_01_04.bps" "bindPose1.wm[13]";
+connectAttr "dread_front_01_05.bps" "bindPose1.wm[14]";
+connectAttr "dread_front_01_06.bps" "bindPose1.wm[15]";
+connectAttr "dread_front_02_01.bps" "bindPose1.wm[16]";
+connectAttr "dread_front_02_02.bps" "bindPose1.wm[17]";
+connectAttr "dread_front_02_03.bps" "bindPose1.wm[18]";
+connectAttr "dread_front_02_04.bps" "bindPose1.wm[19]";
+connectAttr "dread_front_02_05.bps" "bindPose1.wm[20]";
+connectAttr "dread_front_02_06.bps" "bindPose1.wm[21]";
+connectAttr "dread_front_02_07.bps" "bindPose1.wm[22]";
+connectAttr "dread_front_02_08.bps" "bindPose1.wm[23]";
+connectAttr "dread_front_03_01.bps" "bindPose1.wm[24]";
+connectAttr "dread_front_03_02.bps" "bindPose1.wm[25]";
+connectAttr "dread_front_03_03.bps" "bindPose1.wm[26]";
+connectAttr "dread_front_03_04.bps" "bindPose1.wm[27]";
+connectAttr "dread_front_03_05.bps" "bindPose1.wm[28]";
+connectAttr "dread_front_03_06.bps" "bindPose1.wm[29]";
+connectAttr "dread_front_03_07.bps" "bindPose1.wm[30]";
+connectAttr "dread_front_04_01.bps" "bindPose1.wm[31]";
+connectAttr "dread_front_04_02.bps" "bindPose1.wm[32]";
+connectAttr "dread_front_04_03.bps" "bindPose1.wm[33]";
+connectAttr "dread_front_04_04.bps" "bindPose1.wm[34]";
+connectAttr "dread_front_04_05.bps" "bindPose1.wm[35]";
+connectAttr "dread_front_04_06.bps" "bindPose1.wm[36]";
+connectAttr "dread_front_05_01.bps" "bindPose1.wm[37]";
+connectAttr "dread_front_05_02.bps" "bindPose1.wm[38]";
+connectAttr "dread_front_05_03.bps" "bindPose1.wm[39]";
+connectAttr "dread_front_05_04.bps" "bindPose1.wm[40]";
+connectAttr "dread_front_05_05.bps" "bindPose1.wm[41]";
+connectAttr "dread_front_05_06.bps" "bindPose1.wm[42]";
+connectAttr "dread_front_05_07.bps" "bindPose1.wm[43]";
+connectAttr "dread_front_05_08.bps" "bindPose1.wm[44]";
+connectAttr "dread_front_05_09.bps" "bindPose1.wm[45]";
+connectAttr "dread_front_06_01.bps" "bindPose1.wm[46]";
+connectAttr "dread_front_06_02.bps" "bindPose1.wm[47]";
+connectAttr "dread_front_06_03.bps" "bindPose1.wm[48]";
+connectAttr "dread_front_06_04.bps" "bindPose1.wm[49]";
+connectAttr "dread_front_06_05.bps" "bindPose1.wm[50]";
+connectAttr "dread_front_06_06.bps" "bindPose1.wm[51]";
+connectAttr "dread_front_07_01.bps" "bindPose1.wm[52]";
+connectAttr "dread_front_07_02.bps" "bindPose1.wm[53]";
+connectAttr "dread_front_07_03.bps" "bindPose1.wm[54]";
+connectAttr "dread_front_07_04.bps" "bindPose1.wm[55]";
+connectAttr "dread_front_07_05.bps" "bindPose1.wm[56]";
+connectAttr "dread_front_07_06.bps" "bindPose1.wm[57]";
+connectAttr "dread_front_07_07.bps" "bindPose1.wm[58]";
+connectAttr "dread_front_08_01.bps" "bindPose1.wm[59]";
+connectAttr "dread_front_08_02.bps" "bindPose1.wm[60]";
+connectAttr "dread_front_08_03.bps" "bindPose1.wm[61]";
+connectAttr "dread_front_08_04.bps" "bindPose1.wm[62]";
+connectAttr "dread_front_08_05.bps" "bindPose1.wm[63]";
+connectAttr "dread_front_08_06.bps" "bindPose1.wm[64]";
+connectAttr "dread_front_08_07.bps" "bindPose1.wm[65]";
+connectAttr "dread_front_08_08.bps" "bindPose1.wm[66]";
+connectAttr "dread_front_09_01.bps" "bindPose1.wm[67]";
+connectAttr "dread_front_09_02.bps" "bindPose1.wm[68]";
+connectAttr "dread_front_09_03.bps" "bindPose1.wm[69]";
+connectAttr "dread_front_09_04.bps" "bindPose1.wm[70]";
+connectAttr "dread_front_09_05.bps" "bindPose1.wm[71]";
+connectAttr "dread_front_09_06.bps" "bindPose1.wm[72]";
+connectAttr "dread_transition_r_01.bps" "bindPose1.wm[73]";
+connectAttr "dread_transition_r_02.bps" "bindPose1.wm[74]";
+connectAttr "dread_transition_r_03.bps" "bindPose1.wm[75]";
+connectAttr "dread_transition_r_04.bps" "bindPose1.wm[76]";
+connectAttr "dread_transition_r_05.bps" "bindPose1.wm[77]";
+connectAttr "dread_transition_r_06.bps" "bindPose1.wm[78]";
+connectAttr "dread_transition_r_07.bps" "bindPose1.wm[79]";
+connectAttr "dread_transition_l_01.bps" "bindPose1.wm[80]";
+connectAttr "dread_transition_l_02.bps" "bindPose1.wm[81]";
+connectAttr "dread_transition_l_03.bps" "bindPose1.wm[82]";
+connectAttr "dread_transition_l_04.bps" "bindPose1.wm[83]";
+connectAttr "dread_transition_l_05.bps" "bindPose1.wm[84]";
+connectAttr "dread_transition_l_06.bps" "bindPose1.wm[85]";
+connectAttr "dread_transition_l_07.bps" "bindPose1.wm[86]";
+connectAttr "clavicle_l.bps" "bindPose1.wm[87]";
+connectAttr "upperarm_l.bps" "bindPose1.wm[88]";
+connectAttr "lowerarm_l.bps" "bindPose1.wm[89]";
+connectAttr "lowerarm_twist_02_l.bps" "bindPose1.wm[90]";
+connectAttr "lowerarm_twist_01_l.bps" "bindPose1.wm[91]";
+connectAttr "hand_l.bps" "bindPose1.wm[92]";
+connectAttr "middle_metacarpal_l.bps" "bindPose1.wm[93]";
+connectAttr "middle_01_l.bps" "bindPose1.wm[94]";
+connectAttr "middle_02_l.bps" "bindPose1.wm[95]";
+connectAttr "middle_03_l.bps" "bindPose1.wm[96]";
+connectAttr "middle_03_half_l.bps" "bindPose1.wm[97]";
+connectAttr "middle_03_in_l.bps" "bindPose1.wm[98]";
+connectAttr "middle_02_dip_l.bps" "bindPose1.wm[99]";
+connectAttr "middle_02_half_l.bps" "bindPose1.wm[100]";
+connectAttr "middle_02_pip_l.bps" "bindPose1.wm[101]";
+connectAttr "middle_02_in_l.bps" "bindPose1.wm[102]";
+connectAttr "middle_01_half_l.bps" "bindPose1.wm[103]";
+connectAttr "middle_01_mcp_l.bps" "bindPose1.wm[104]";
+connectAttr "middle_01_palm_l.bps" "bindPose1.wm[105]";
+connectAttr "middle_metacarpal_slide_l.bps" "bindPose1.wm[106]";
+connectAttr "pinky_metacarpal_l.bps" "bindPose1.wm[107]";
+connectAttr "pinky_01_l.bps" "bindPose1.wm[108]";
+connectAttr "pinky_02_l.bps" "bindPose1.wm[109]";
+connectAttr "pinky_03_l.bps" "bindPose1.wm[110]";
+connectAttr "pinky_03_half_l.bps" "bindPose1.wm[111]";
+connectAttr "pinky_03_in_l.bps" "bindPose1.wm[112]";
+connectAttr "pinky_02_dip_l.bps" "bindPose1.wm[113]";
+connectAttr "pinky_02_half_l.bps" "bindPose1.wm[114]";
+connectAttr "pinky_02_in_l.bps" "bindPose1.wm[115]";
+connectAttr "pinky_02_pip_l.bps" "bindPose1.wm[116]";
+connectAttr "pinky_01_half_l.bps" "bindPose1.wm[117]";
+connectAttr "pinky_01_mcp_l.bps" "bindPose1.wm[118]";
+connectAttr "pinky_01_palm_l.bps" "bindPose1.wm[119]";
+connectAttr "pinky_metacarpal_slide_l.bps" "bindPose1.wm[120]";
+connectAttr "ring_metacarpal_l.bps" "bindPose1.wm[121]";
+connectAttr "ring_01_l.bps" "bindPose1.wm[122]";
+connectAttr "ring_02_l.bps" "bindPose1.wm[123]";
+connectAttr "ring_03_l.bps" "bindPose1.wm[124]";
+connectAttr "ring_03_half_l.bps" "bindPose1.wm[125]";
+connectAttr "ring_02_dip_l.bps" "bindPose1.wm[126]";
+connectAttr "ring_03_in_l.bps" "bindPose1.wm[127]";
+connectAttr "ring_02_half_l.bps" "bindPose1.wm[128]";
+connectAttr "ring_02_in_l.bps" "bindPose1.wm[129]";
+connectAttr "ring_02_pip_l.bps" "bindPose1.wm[130]";
+connectAttr "ring_01_half_l.bps" "bindPose1.wm[131]";
+connectAttr "ring_01_mcp_l.bps" "bindPose1.wm[132]";
+connectAttr "ring_01_palm_l.bps" "bindPose1.wm[133]";
+connectAttr "ring_metacarpal_slide_l.bps" "bindPose1.wm[134]";
+connectAttr "thumb_01_l.bps" "bindPose1.wm[135]";
+connectAttr "thumb_02_l.bps" "bindPose1.wm[136]";
+connectAttr "thumb_03_l.bps" "bindPose1.wm[137]";
+connectAttr "thumb_03_half_l.bps" "bindPose1.wm[138]";
+connectAttr "thumb_03_pip_l.bps" "bindPose1.wm[139]";
+connectAttr "thumb_03_in_l.bps" "bindPose1.wm[140]";
+connectAttr "thumb_02_half_l.bps" "bindPose1.wm[141]";
+connectAttr "thumb_02_in_l.bps" "bindPose1.wm[142]";
+connectAttr "thumb_02_mcp_l.bps" "bindPose1.wm[143]";
+connectAttr "thumb_01_side_out_l.bps" "bindPose1.wm[144]";
+connectAttr "thumb_01_side_inn_l.bps" "bindPose1.wm[145]";
+connectAttr "index_metacarpal_l.bps" "bindPose1.wm[146]";
+connectAttr "index_01_l.bps" "bindPose1.wm[147]";
+connectAttr "index_02_l.bps" "bindPose1.wm[148]";
+connectAttr "index_03_l.bps" "bindPose1.wm[149]";
+connectAttr "index_03_half_l.bps" "bindPose1.wm[150]";
+connectAttr "index_02_dip_l.bps" "bindPose1.wm[151]";
+connectAttr "index_03_in_l.bps" "bindPose1.wm[152]";
+connectAttr "index_02_half_l.bps" "bindPose1.wm[153]";
+connectAttr "index_02_in_l.bps" "bindPose1.wm[154]";
+connectAttr "index_02_pip_l.bps" "bindPose1.wm[155]";
+connectAttr "index_01_half_l.bps" "bindPose1.wm[156]";
+connectAttr "index_01_mcp_l.bps" "bindPose1.wm[157]";
+connectAttr "index_01_palm_l.bps" "bindPose1.wm[158]";
+connectAttr "index_metacarpal_slide_l.bps" "bindPose1.wm[159]";
+connectAttr "weapon_l.bps" "bindPose1.wm[160]";
+connectAttr "wrist_inner_l.bps" "bindPose1.wm[161]";
+connectAttr "wrist_outer_l.bps" "bindPose1.wm[162]";
+connectAttr "lowerarm_correctiveRoot_l.bps" "bindPose1.wm[163]";
+connectAttr "lowerarm_in_l.bps" "bindPose1.wm[164]";
+connectAttr "lowerarm_out_l.bps" "bindPose1.wm[165]";
+connectAttr "lowerarm_fwd_l.bps" "bindPose1.wm[166]";
+connectAttr "lowerarm_bck_l.bps" "bindPose1.wm[167]";
+connectAttr "upperarm_twist_01_l.bps" "bindPose1.wm[168]";
+connectAttr "upperarm_twist_02_l.bps" "bindPose1.wm[169]";
+connectAttr "upperarm_tricep_l.bps" "bindPose1.wm[170]";
+connectAttr "upperarm_bicep_l.bps" "bindPose1.wm[171]";
+connectAttr "clavicle_r.bps" "bindPose1.wm[172]";
+connectAttr "upperarm_r.bps" "bindPose1.wm[173]";
+connectAttr "lowerarm_r.bps" "bindPose1.wm[174]";
+connectAttr "lowerarm_twist_02_r.bps" "bindPose1.wm[175]";
+connectAttr "lowerarm_twist_01_r.bps" "bindPose1.wm[176]";
+connectAttr "hand_r.bps" "bindPose1.wm[177]";
+connectAttr "middle_metacarpal_r.bps" "bindPose1.wm[178]";
+connectAttr "middle_01_r.bps" "bindPose1.wm[179]";
+connectAttr "middle_02_r.bps" "bindPose1.wm[180]";
+connectAttr "middle_03_r.bps" "bindPose1.wm[181]";
+connectAttr "middle_03_half_r.bps" "bindPose1.wm[182]";
+connectAttr "middle_03_in_r.bps" "bindPose1.wm[183]";
+connectAttr "middle_02_dip_r.bps" "bindPose1.wm[184]";
+connectAttr "middle_02_half_r.bps" "bindPose1.wm[185]";
+connectAttr "middle_02_pip_r.bps" "bindPose1.wm[186]";
+connectAttr "middle_02_in_r.bps" "bindPose1.wm[187]";
+connectAttr "middle_01_half_r.bps" "bindPose1.wm[188]";
+connectAttr "middle_01_mcp_r.bps" "bindPose1.wm[189]";
+connectAttr "middle_01_palm_r.bps" "bindPose1.wm[190]";
+connectAttr "middle_metacarpal_slide_r.bps" "bindPose1.wm[191]";
+connectAttr "pinky_metacarpal_r.bps" "bindPose1.wm[192]";
+connectAttr "pinky_01_r.bps" "bindPose1.wm[193]";
+connectAttr "pinky_02_r.bps" "bindPose1.wm[194]";
+connectAttr "pinky_03_r.bps" "bindPose1.wm[195]";
+connectAttr "pinky_03_half_r.bps" "bindPose1.wm[196]";
+connectAttr "pinky_03_in_r.bps" "bindPose1.wm[197]";
+connectAttr "pinky_02_dip_r.bps" "bindPose1.wm[198]";
+connectAttr "pinky_02_half_r.bps" "bindPose1.wm[199]";
+connectAttr "pinky_02_in_r.bps" "bindPose1.wm[200]";
+connectAttr "pinky_02_pip_r.bps" "bindPose1.wm[201]";
+connectAttr "pinky_01_half_r.bps" "bindPose1.wm[202]";
+connectAttr "pinky_01_mcp_r.bps" "bindPose1.wm[203]";
+connectAttr "pinky_01_palm_r.bps" "bindPose1.wm[204]";
+connectAttr "pinky_metacarpal_slide_r.bps" "bindPose1.wm[205]";
+connectAttr "ring_metacarpal_r.bps" "bindPose1.wm[206]";
+connectAttr "ring_01_r.bps" "bindPose1.wm[207]";
+connectAttr "ring_02_r.bps" "bindPose1.wm[208]";
+connectAttr "ring_03_r.bps" "bindPose1.wm[209]";
+connectAttr "ring_03_half_r.bps" "bindPose1.wm[210]";
+connectAttr "ring_02_dip_r.bps" "bindPose1.wm[211]";
+connectAttr "ring_03_in_r.bps" "bindPose1.wm[212]";
+connectAttr "ring_02_half_r.bps" "bindPose1.wm[213]";
+connectAttr "ring_02_in_r.bps" "bindPose1.wm[214]";
+connectAttr "ring_02_pip_r.bps" "bindPose1.wm[215]";
+connectAttr "ring_01_half_r.bps" "bindPose1.wm[216]";
+connectAttr "ring_01_mcp_r.bps" "bindPose1.wm[217]";
+connectAttr "ring_01_palm_r.bps" "bindPose1.wm[218]";
+connectAttr "ring_metacarpal_slide_r.bps" "bindPose1.wm[219]";
+connectAttr "thumb_01_r.bps" "bindPose1.wm[220]";
+connectAttr "thumb_02_r.bps" "bindPose1.wm[221]";
+connectAttr "thumb_03_r.bps" "bindPose1.wm[222]";
+connectAttr "thumb_03_half_r.bps" "bindPose1.wm[223]";
+connectAttr "thumb_03_pip_r.bps" "bindPose1.wm[224]";
+connectAttr "thumb_03_in_r.bps" "bindPose1.wm[225]";
+connectAttr "thumb_02_half_r.bps" "bindPose1.wm[226]";
+connectAttr "thumb_02_in_r.bps" "bindPose1.wm[227]";
+connectAttr "thumb_02_mcp_r.bps" "bindPose1.wm[228]";
+connectAttr "thumb_01_side_out_r.bps" "bindPose1.wm[229]";
+connectAttr "thumb_01_side_inn_r.bps" "bindPose1.wm[230]";
+connectAttr "index_metacarpal_r.bps" "bindPose1.wm[231]";
+connectAttr "index_01_r.bps" "bindPose1.wm[232]";
+connectAttr "index_02_r.bps" "bindPose1.wm[233]";
+connectAttr "index_03_r.bps" "bindPose1.wm[234]";
+connectAttr "index_03_half_r.bps" "bindPose1.wm[235]";
+connectAttr "index_02_dip_r.bps" "bindPose1.wm[236]";
+connectAttr "index_03_in_r.bps" "bindPose1.wm[237]";
+connectAttr "index_02_half_r.bps" "bindPose1.wm[238]";
+connectAttr "index_02_in_r.bps" "bindPose1.wm[239]";
+connectAttr "index_02_pip_r.bps" "bindPose1.wm[240]";
+connectAttr "index_01_half_r.bps" "bindPose1.wm[241]";
+connectAttr "index_01_mcp_r.bps" "bindPose1.wm[242]";
+connectAttr "index_01_palm_r.bps" "bindPose1.wm[243]";
+connectAttr "index_metacarpal_slide_r.bps" "bindPose1.wm[244]";
+connectAttr "weapon_r.bps" "bindPose1.wm[245]";
+connectAttr "wrist_inner_r.bps" "bindPose1.wm[246]";
+connectAttr "wrist_outer_r.bps" "bindPose1.wm[247]";
+connectAttr "lowerarm_correctiveRoot_r.bps" "bindPose1.wm[248]";
+connectAttr "lowerarm_in_r.bps" "bindPose1.wm[249]";
+connectAttr "lowerarm_out_r.bps" "bindPose1.wm[250]";
+connectAttr "lowerarm_fwd_r.bps" "bindPose1.wm[251]";
+connectAttr "lowerarm_bck_r.bps" "bindPose1.wm[252]";
+connectAttr "upperarm_twist_01_r.bps" "bindPose1.wm[253]";
+connectAttr "upperarm_twist_02_r.bps" "bindPose1.wm[254]";
+connectAttr "upperarm_tricep_r.bps" "bindPose1.wm[255]";
+connectAttr "upperarm_bicep_r.bps" "bindPose1.wm[256]";
+connectAttr "belt_pouch_l.bps" "bindPose1.wm[257]";
+connectAttr "belt_flask_l.bps" "bindPose1.wm[258]";
+connectAttr "belt_bottleUpper_l.bps" "bindPose1.wm[259]";
+connectAttr "belt_bottleLower_l.bps" "bindPose1.wm[260]";
+connectAttr "thigh_r.bps" "bindPose1.wm[261]";
+connectAttr "calf_r.bps" "bindPose1.wm[262]";
+connectAttr "foot_r.bps" "bindPose1.wm[263]";
+connectAttr "ball_r.bps" "bindPose1.wm[264]";
+connectAttr "calf_twist_02_r.bps" "bindPose1.wm[265]";
+connectAttr "calf_twist_01_r.bps" "bindPose1.wm[266]";
+connectAttr "thigh_twist_01_r.bps" "bindPose1.wm[267]";
+connectAttr "thigh_twist_02_r.bps" "bindPose1.wm[268]";
+connectAttr "thigh_l.bps" "bindPose1.wm[269]";
+connectAttr "calf_l.bps" "bindPose1.wm[270]";
+connectAttr "foot_l.bps" "bindPose1.wm[271]";
+connectAttr "ball_l.bps" "bindPose1.wm[272]";
+connectAttr "calf_twist_02_l.bps" "bindPose1.wm[273]";
+connectAttr "calf_twist_01_l.bps" "bindPose1.wm[274]";
+connectAttr "thigh_twist_01_l.bps" "bindPose1.wm[275]";
+connectAttr "thigh_twist_02_l.bps" "bindPose1.wm[276]";
+connectAttr "ik_hand_root.bps" "bindPose1.wm[277]";
+connectAttr "ik_hand_gun.bps" "bindPose1.wm[278]";
+connectAttr "ik_hand_r.bps" "bindPose1.wm[279]";
+connectAttr "ik_hand_l.bps" "bindPose1.wm[280]";
+connectAttr "ik_foot_root.bps" "bindPose1.wm[281]";
+connectAttr "ik_foot_l.bps" "bindPose1.wm[282]";
+connectAttr "ik_foot_r.bps" "bindPose1.wm[283]";
+connectAttr "interaction.bps" "bindPose1.wm[284]";
+connectAttr "center_of_mass.bps" "bindPose1.wm[285]";
+connectAttr "camera_root.bps" "bindPose1.wm[286]";
+connectAttr "camera_bone.bps" "bindPose1.wm[287]";
+connectAttr "skeldarTexture_MainHero_CapeSG.pa" ":renderPartition.st" -na;
+connectAttr "skeldarTexture_MainHero_Cape.msg" ":defaultShaderList1.s" -na;
+connectAttr "MainHero_Cape_color_place2d.msg" ":defaultRenderUtilityList1.u" -na
+		;
+connectAttr "MainHero_Cape_normal_place2d.msg" ":defaultRenderUtilityList1.u" -na
+		;
+connectAttr "MainHero_Cape_bump.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "defaultRenderLayer.msg" ":defaultRenderingList1.r" -na;
-connectAttr "CapeShape.iog" ":initialShadingGroup.dsm" -na;
+connectAttr "MainHero_Cape_color.msg" ":defaultTextureList1.tx" -na;
+connectAttr "MainHero_Cape_normal.msg" ":defaultTextureList1.tx" -na;
+dataStructure -fmt "raw" -as "name=externalContentTable:string=node:string=key:string=upath:uint32=upathcrc:string=rpath:string=roles";
+applyMetadata -fmt "raw" -v "channel\nname externalContentTable\nstream\nname v1.0\nindexType numeric\nstructure externalContentTable\n0\n\"MainHero_Cape_color\" \"fileTextureName\" \"MainHero/MainHero_Cape_Color.jpg\" 651147497 \"\" \"sourceImages\"\n1\n\"MainHero_Cape_normal\" \"fileTextureName\" \"MainHero/MainHero_Cape_Normal.jpg\" 1950425556 \"\" \"sourceImages\"\nendStream\nendChannel\nendAssociations\n" 
+		-scn;
 // End of MainHero_Cape.ma

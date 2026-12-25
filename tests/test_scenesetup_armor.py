@@ -249,11 +249,8 @@ class ClothingRows(unittest.TestCase):
         for row in catalog.ARMOR[1:]:
             if row.key.startswith("Playerchar_"):
                 self.assertEqual(row.texture, atlas, row.key)
-            elif row.key.startswith("PlayerMale_"):
-                self.assertEqual(row.texture, catalog.OWN, row.key)     # its own materials (2026-12-09)
-            else:
-                self.assertTrue(row.texture.endswith(("MainHero/MainHero_Chains_Color.jpg",
-                                                      "MainHero/MainHero_Outfit_Color.jpg")), row.key)
+            else:                       # their own materials (2026-12-09, the hero's 2026-12-25)
+                self.assertEqual(row.texture, catalog.OWN, row.key)
             self.assertEqual(catalog.missing(row), "", row.key)
 
     def test_a_clothing_file_is_a_group_and_a_skeleton(self):
@@ -266,9 +263,9 @@ class ClothingRows(unittest.TestCase):
                 self.assertEqual(text.count('createNode joint -n "'), 59, row.key)
                 continue
             self.assertIn('createNode joint -n "root";', text)
-            # the piece's own skeleton: Manny's 93, the Main Hero's with its 114 correctives (Skinned5)
+            # the piece's own skeleton: Manny's 93, the Main Hero's with what rides it (Skinned6)
             self.assertEqual(text.count('createNode joint -n "'),
-                             207 if row.key.startswith("MainHero_") else 93, row.key)
+                             288 if row.key.startswith("MainHero_") else 93, row.key)
             self.assertIn("createNode skinCluster", text)
             self.assertIn('setAttr ".it" no;', text)       # the meshes do not inherit
             for word in ("createNode script", "C:/", "Downloads", "vaccine"):

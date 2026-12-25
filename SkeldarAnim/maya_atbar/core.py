@@ -4,6 +4,7 @@ import datetime
 import json
 import math
 import os
+import random
 import re
 from contextlib import contextmanager
 from functools import wraps
@@ -466,6 +467,39 @@ def smooth_at(levels, p):
     return levels[k] + (hi - levels[k]) * (x - k)
 
 
+#  JT, the jitter track (2026-12-23, «щоб в граф едіторі я могла ламати криву щоб додавати джитерінг»)
+JT_UNITS = {"animCurveTL": 1.0, "animCurveTA": 1.0, "animCurveTU": 0.1}   # at 100%: cm, degrees, scale
+JT_SOFT_PASSES = 3        # the left side's noise: a tremble over a few frames instead of frame to frame
+JT_KEY_ROOM = 0.25        # a whole frame this near a key gets none of its own
+NEIGHBOUR_TANGENTS = ("auto", "spline", "clamped", "plateau", "autoease", "automix", "autocustom")
+
+
+def runs_of(idx):
+    """[(first, last), ...]: the blocks of consecutive indices."""
+    runs = []
+    for i in sorted(idx):
+        if runs and i == runs[-1][1] + 1:
+            runs[-1][1] = i
+        else:
+            runs.append([i, i])
+    return [tuple(r) for r in runs]
+
+
+def frames_between(times):
+    """The whole frames strictly between the first and the last of `times` that hold no key."""
+    return [float(f) for f in range(int(math.floor(times[0])) + 1, int(math.ceil(times[-1])))
+            if min(abs(f - t) for t in times) > JT_KEY_ROOM]
+
+
+def jitter_noise(count, rng):
+    """(sharp, soft): two random offsets a key, each reaching exactly 1 at its largest."""
+    def full(values):
+        top = max(abs(v) for v in values) if values else 0.0
+        return [v / top for v in values] if top > 1e-9 else list(values)
+    return (full([rng.uniform(-1.0, 1.0) for _ in range(count)]),
+            full(smoothed([rng.uniform(-1.0, 1.0) for _ in range(count)], JT_SOFT_PASSES) if count else []))
+
+
 class SliderSession(object):
     """One drag / click of a blend slider: collects the target keys once and re-applies from the originals."""
 
@@ -475,6 +509,9 @@ class SliderSession(object):
         self.statics = []
         self.tangents = {}            # SM: {curve: {index: (itt, ott, ia, oa, lock)}} as they were
         self.tangents_aligned = False
+        self.added = 0                # JT: keys put on the frames between the selected ones
+        self.spans = []               # JT: (curve, first, last) of every selected block
+        self.last = 0.0
         cmds.undoInfo(openChunk=True, chunkName="AT_slider_" + mode)
         try:
             self._collect()
@@ -487,7 +524,10 @@ class SliderSession(object):
         if sel_curves:
             for c in cmds.ls(sel_curves, type=ANIM_CURVE_TYPES) or []:
                 idx = sorted(int(i) for i in cmds.keyframe(c, q=True, sl=True, indexValue=True) or [])
-                self._add_curve(c, idx)
+                if self.mode == "JT":
+                    self._add_jitter(c, idx)
+                else:
+                    self._add_curve(c, idx)
             return
         ct = current_time()
         attrs = channelbox_attrs()
@@ -496,7 +536,9 @@ class SliderSession(object):
                 if not cmds.keyframe(c, q=True, t=(ct, ct), keyframeCount=True):
                     cmds.setKeyframe(c, t=ct, insert=True)
                 idx = cmds.keyframe(c, q=True, t=(ct, ct), indexValue=True)
-                if idx:
+                if idx and self.mode == "JT":
+                    self._add_jitter(c, [int(idx[0])])
+                elif idx:
                     self._add_curve(c, [int(idx[0])])
             if self.mode == "BD":
                 self._add_statics(node, attrs)
@@ -522,6 +564,48 @@ class SliderSession(object):
             self.keys.append((curve, i, vals[i],
                               vals[lo - 1] if lo > 0 else None, vals[hi + 1] if hi + 1 < n else None,
                               [level[i] for level in levels] if levels else None, default))
+
+    def _add_jitter(self, curve, idx):
+        """Every block of selected keys gets a key on each whole frame inside it, and a random offset on
+        every key but its first and last: the block still starts and ends where the curve does. A block
+        with nothing inside (one key, two neighbours) is jittered whole."""
+        unit = JT_UNITS.get(cmds.nodeType(curve))
+        plug = driven_plug(curve)
+        if unit is None or (plug and cmds.getAttr(plug, type=True) in ("bool", "enum")):
+            return
+        times = cmds.keyframe(curve, q=True, timeChange=True) or []
+        spans = [(times[a], times[b]) for a, b in runs_of(idx)]
+        missing = [f for (a, b), (t0, t1) in zip(runs_of(idx), spans) for f in frames_between(times[a:b + 1])]
+        if missing:
+            with detached([curve]):
+                for f in missing:
+                    cmds.setKeyframe(curve, t=f, insert=True)
+            self.added += len(missing)
+        times = cmds.keyframe(curve, q=True, timeChange=True) or []
+        vals = cmds.keyframe(curve, q=True, valueChange=True) or []
+        moved = []
+        for t0, t1 in spans:
+            block = [i for i, t in enumerate(times) if t0 - 1e-4 <= t <= t1 + 1e-4]
+            if len(block) > 2:
+                self._pin_ends(curve, block[0], block[-1])
+                block = block[1:-1]
+            sharp, soft = jitter_noise(len(block), random)
+            for i, a, b in zip(block, sharp, soft):
+                self.keys.append((curve, i, vals[i], None, None, (a * unit, b * unit), None))
+            moved += block
+            self.spans.append((curve, t0, t1))
+        self._remember_tangents(curve, moved)
+
+    def _pin_ends(self, curve, first, last):
+        """The block's own first and last key keep the angle they have: a tangent Maya works out from the
+        neighbours would turn with the jitter and bend the curve outside the block."""
+        itt, ott = cmds.keyTangent(curve, q=True, itt=True), cmds.keyTangent(curve, q=True, ott=True)
+        ia, oa = cmds.keyTangent(curve, q=True, ia=True), cmds.keyTangent(curve, q=True, oa=True)
+        for i in (first, last):
+            if itt[i] in NEIGHBOUR_TANGENTS:
+                cmds.keyTangent(curve, e=True, index=(i, i), itt="fixed", ia=ia[i])
+            if ott[i] in NEIGHBOUR_TANGENTS:
+                cmds.keyTangent(curve, e=True, index=(i, i), ott="fixed", oa=oa[i])
 
     def _remember_tangents(self, curve, idx):
         q = dict(q=True)
@@ -583,12 +667,17 @@ class SliderSession(object):
             if p < 0:
                 return smooth_at(smooth, p)
             return v0 - (smooth[SM_ROUGH_PASSES] - v0) * p
+        if self.mode == "JT":
+            return v0 + (smooth[0] * p if p >= 0 else smooth[1] * -p)
         return None
 
     def apply(self, pct):
         p = pct / 100.0
         if self.mode == "SM":
             self._align_tangents(p < 0)
+        elif self.mode == "JT":
+            self._align_tangents(p != 0)
+        self.last = p
         for c, i, v0, prev, nxt, smooth, d in self.keys:
             v = self._target(v0, prev, nxt, smooth, d, p)
             if v is not None:
@@ -597,7 +686,17 @@ class SliderSession(object):
             cmds.setAttr(plug, v0 + (d - v0) * p)
 
     def finish(self):
-        cmds.undoInfo(closeChunk=True)
+        """JT let go at 0 is no jitter: the keys it put in are undone with it. Else the whole block is
+        left selected, so the next drag breaks the same stretch again."""
+        drop = self.mode == "JT" and abs(self.last) < 1e-6 and bool(self.spans)
+        try:
+            if self.mode == "JT" and self.added and not drop:
+                for curve, t0, t1 in self.spans:
+                    cmds.selectKey(curve, add=True, time=(t0, t1))
+        finally:
+            cmds.undoInfo(closeChunk=True)
+        if drop and cmds.undoInfo(q=True, state=True):
+            cmds.undo()
 
 
 # ---------------------------------------------------------------- pose / animation clipboard

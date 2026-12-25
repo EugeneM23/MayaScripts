@@ -48,31 +48,51 @@ SOURCE = SRC_DIR + "/MainHero_Source.mb"
 RIG = ASSETS + "/MainHero_Rig.ma"
 SKELETON = ASSETS + "/MainHero_Skeleton.ma"
 MAPS = "MainHero/"
-OUTFIT = "MainHero_Outfit_Color.jpg"
-OUTFIT_N = "MainHero_Outfit_Normal.jpg"
-CHAINS = "MainHero_Chains_Color.jpg"
-CHAINS_N = "MainHero_Chains_Normal.jpg"
-HANDS = "MainHero_Hands_Color.jpg"
-HANDS_N = "MainHero_Hands_Normal.jpg"
-TEXTURES = {OUTFIT: ("T_MainHero_Outfit01_BC", False), OUTFIT_N: ("T_MainHero_Outfit01_N", True),
-            CHAINS: ("T_MainHero_Chains01_BC", False), CHAINS_N: ("T_mainHero_chains01_N", True),
-            HANDS: ("T_Hero_1PHands_BC", False), HANDS_N: ("T_Hero_1PHands_N", True)}
-GROUP = "SKM_MainHero"
-SKIN_RGB = (0.62, 0.47, 0.40)
-EYES_RGB = (0.32, 0.25, 0.22)
-# slot -> what it is (Unreal's material slot index on SK_MainHeroProto_Skinned5)
-BODY_SLOTS = {8: "skin", 6: "hands", 7: "eyes", 9: "outfit"}
-PIECES = {
-    "MainHero_Helmet": [12],
-    "MainHero_Chainmail": [10, 1],
-    "MainHero_Chains": [0, 2, 3],
-    "MainHero_Cape": [11],
-    "MainHero_Skirt": [16, 18],
-    "MainHero_Shoulders": [13, 14, 15],
+# material -> (Unreal's colour map, its normal map, (ScaleU, ScaleV, OffsetV) of its instance, v
+# counted from the top there). The scale goes into the mesh's own uvs (scale_uvs): the gear lies on
+# two tiles, which a place2dTexture's repeat wraps before it scales
+MAPPED = {
+    "Boots": ("T_MainHero6_Boots_D", "T_MainHero6_Boots_N", (1.0, 1.0, 0.0)),
+    "Gear": ("T_MainHero6_Gear_D", "T_MainHero6_Gear_N", (0.5, 1.0, 0.0)),
+    "Shirt": ("T_MainHero6_Shirt_D", "T_MainHero6_Shirt_N", (1.0, 1.0, 0.0)),
+    "Cloth": ("T_MainHero6_Cloth_D", "T_MainHero6_Cloth_N", (1.0, 1.0, 0.0)),
+    "Cape": ("T_MainHero6_Cape_D", "T_MainHero6_Cape_N", (4.35, 1.88, -0.88)),
+    "Hands": ("T_Hero_1PHands_BC", "T_Hero_1PHands_N", (1.0, 1.0, 0.0)),
+    "Chains": ("T_MainHero_Chains01_BC", "T_mainHero_chains01_N", (1.0, 1.0, 0.0)),
 }
-DROPPED = (4, 5, 17)
+FLAT = {"Skin": (0.62, 0.47, 0.40), "Eyes": (0.40, 0.32, 0.29), "Chainmail": (0.30, 0.30, 0.31)}
+GROUP = "SKM_MainHero"
+# slot -> its material (Unreal's material slot index on SK_MainHeroProto_Skinned6)
+SLOT_COUNT = 22
+KIND = {0: "Boots", 1: "Gear", 3: "Cape", 4: "Chains", 6: "Cloth", 7: "Hands", 8: "Eyes", 9: "Skin",
+        10: "Chainmail", 11: "Chains", 13: "Cloth", 15: "Cloth", 17: "Cloth", 18: "Shirt",
+        20: "Chains", 21: "Chains"}
+BODY_SLOTS = (0, 1, 7, 8, 9, 18)
+PIECES = {
+    "MainHero_Helmet": [11, 4],         # with its chain dreads
+    "MainHero_Chainmail": [10],
+    "MainHero_Chains": [20],            # the chain dreads of the shoulders
+    "MainHero_Cape": [3],
+    "MainHero_Skirt": [6, 13, 15, 17],  # the front cloth, the mantle, the ribbon, the sash
+    "MainHero_Shoulders": [21],
+}
+DROPPED = (2, 5, 12, 14, 16, 19)        # the cloth simulation's cages
+
+
+def colour_of(kind):
+    return "MainHero_%s_Color.jpg" % kind
+
+
+def normal_of(kind):
+    return "MainHero_%s_Normal.jpg" % kind
+
+
+TEXTURES = dict([(colour_of(k), (v[0], False)) for k, v in MAPPED.items()] +
+                [(normal_of(k), (v[1], True)) for k, v in MAPPED.items()])
+BODY_KINDS = sorted(set(KIND[s] for s in BODY_SLOTS))
+BODY_IMAGES = [f(k) for k in BODY_KINDS if k in MAPPED for f in (colour_of, normal_of)]
 EXTRA_JOINTS = ("joint", "AB_Armor_Shoulder_L", "AB_Armor_Shoulder_R")
-JOINT_COUNT = 206        # under |root: Skinned5's 210 bones less the root and the three above
+JOINT_COUNT = 287        # under |root: Skinned6's bones less the root and the unweighted three
 
 
 def drive():
@@ -86,9 +106,10 @@ def drive():
 
 
 def build_textures():
-    """The colour maps as they are, the normal maps (Unreal's DirectX) with green flipped; 2048 JPG."""
+    """The colour maps as they are, the normal maps (Unreal's DirectX) with green flipped; JPG, 2048 at most."""
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from PySide6 import QtGui
+    QtGui.QImageReader.setAllocationLimit(0)          # the gear map is 8192 x 4096
     app = QtGui.QGuiApplication.instance() or QtGui.QGuiApplication([])  # noqa: F841
     out_dir = ASSETS + "/MainHero"
     os.makedirs(out_dir, exist_ok=True)
@@ -96,8 +117,11 @@ def build_textures():
         img = QtGui.QImage(SRC_DIR + "/textures/" + src + ".png")
         assert not img.isNull(), src
         img = img.convertToFormat(QtGui.QImage.Format_RGB32)
-        if img.width() > 2048:
-            img = img.scaled(2048, 2048)
+        if max(img.width(), img.height()) > 2048:
+            # 2048 each way: Viewport 2.0 drew the gear map at 4096 x 2048 as dark noise
+            from PySide6 import QtCore
+            img = img.scaled(min(img.width(), 2048), min(img.height(), 2048),
+                             QtCore.Qt.IgnoreAspectRatio, QtCore.Qt.SmoothTransformation)
         if normal:
             import numpy as np
             arr = np.frombuffer(img.bits(), dtype=np.uint8).reshape(img.height(), img.bytesPerLine())
@@ -105,7 +129,7 @@ def build_textures():
             arr[:, :, 1] = 255 - arr[:, :, 1]                 # BGRA in memory: index 1 is green
             img = QtGui.QImage(arr.data, img.width(), img.height(), img.width() * 4,
                                QtGui.QImage.Format_RGB32).copy()
-        assert img.save(out_dir + "/" + name, "JPG", 95), name
+        assert img.save(out_dir + "/" + name, "JPG", 90), name
         print("%-30s %dx%d %.1f MB" % (name, img.width(), img.height(), os.path.getsize(out_dir + "/" + name) / 1e6))
 
 
@@ -146,6 +170,24 @@ def slot_faces(transform):
     return out
 
 
+def scale_uvs(transform, kinds):
+    """The uvs of each face moved as its material's instance moves them in Unreal."""
+    fn = pc.mfn(transform)
+    u, v = fn.getUVs()
+    counts, ids = fn.getAssignedUVs()
+    of, at = {}, 0
+    for f, n in enumerate(counts):
+        scale = MAPPED[kinds[f]][2] if kinds[f] in MAPPED else (1.0, 1.0, 0.0)
+        for i in range(at, at + n):
+            assert of.setdefault(ids[i], scale) == scale, "a uv shared by two scales"
+        at += n
+    for i, (su, sv, ov) in of.items():
+        u[i] *= su
+        v[i] = v[i] * sv + 1.0 - sv - ov
+    fn.setUVs(u, v)
+    fn.updateSurface()
+
+
 # ------------------------------------------------------------------ source
 def build_source():
     asset_dress.begin()
@@ -159,7 +201,7 @@ def build_source():
     infl = [pc.leaf(j) for j in cmds.skinCluster(skin, q=True, influence=True)]
     assert not set(infl) & set(EXTRA_JOINTS), infl
     slots = slot_faces(mesh)
-    assert sorted(slots) == list(range(19)), sorted(slots)
+    assert sorted(slots) == list(range(SLOT_COUNT)), sorted(slots)
     # the skeleton out of the importer's -90 X wrapper, every bone where it stood
     root = cmds.ls(top + "|root", type="joint", long=True)[0]
     joints = sorted(cmds.ls(root, dag=True, type="joint", long=True), key=lambda j: j.count("|"))
@@ -182,12 +224,14 @@ def build_source():
     print("skeleton: %d joints, re-seated (drift %.1e); skin %d influences" % (len(names), drift, len(infl)))
     group = cmds.createNode("transform", name="MESH", skipSelect=True)
     made = []
-    # the body: four slots in one mesh, each face's kind kept on it
+    # the body: six slots in one mesh, each face's kind kept on it
     body_faces = sorted(f for s in BODY_SLOTS for f in slots[s])
-    kinds = dict((f, BODY_SLOTS[s]) for s in BODY_SLOTS for f in slots[s])
+    kinds = dict((f, KIND[s]) for s in KIND for f in slots[s])
     for name, faces, face_kinds in [("Body", body_faces, [kinds[f] for f in body_faces])] + \
-            [(key.split("_", 1)[1], sorted(f for s in sl for f in slots[s]), None) for key, sl in PIECES.items()]:
+            [(key.split("_", 1)[1], fs, [kinds[f] for f in fs]) for key, fs in
+             ((k, sorted(f for s in sl for f in slots[s])) for k, sl in PIECES.items())]:
         copy, kept = pc.copy_mesh(mesh, name, faces, tol=1e-3)
+        scale_uvs(copy, face_kinds)
         sk = pc.bind_like(copy, kept, mesh, names, name)
         # a piece keeps only the bones that weigh on it: the full mesh's 191 influences include the
         # hands' correctives, and a piece naming them could be worn by nobody but the hero
@@ -226,18 +270,25 @@ def flat_material(key, rgb):
     return mat, engine
 
 
-def dress_body(meshes_kinds):
-    """The suit in its maps, the skin and the eyes flat, face by face."""
-    _m, outfit = asset_dress.material(MAPS, "MainHero_Outfit", OUTFIT, OUTFIT_N)
-    _m, hands = asset_dress.material(MAPS, "MainHero_Hands", HANDS, HANDS_N)
-    _m, skin = flat_material("MainHero_Skin", SKIN_RGB)
-    _m, eyes = flat_material("MainHero_Eyes", EYES_RGB)
-    engines = {"outfit": outfit, "hands": hands, "skin": skin, "eyes": eyes}
+def engine_of(kind):
+    """One of the hero's materials: its colour and normal maps, or a flat colour."""
+    if kind in FLAT:
+        return flat_material("MainHero_" + kind, FLAT[kind])[1]
+    _m, engine = asset_dress.material(MAPS, "MainHero_" + kind, colour_of(kind), normal_of(kind))
+    return engine
+
+
+def dress(meshes_kinds):
+    """Each mesh in the hero's own materials, face by face."""
+    engines = {}
     for mesh, kinds in meshes_kinds:
-        for kind, engine in engines.items():
-            faces = ["%s.f[%d]" % (mesh, f) for f, k in enumerate(kinds) if k == kind]
-            if faces:
-                cmds.sets(faces, edit=True, forceElement=engine)
+        for kind in sorted(set(kinds)):
+            if kind not in engines:
+                engines[kind] = engine_of(kind)
+            faces = [f for f, k in enumerate(kinds) if k == kind]
+            whole = len(faces) == len(kinds)
+            cmds.sets(mesh if whole else ["%s.f[%d:%d]" % (mesh, a, b) for a, b in pc.runs(faces)],
+                      edit=True, forceElement=engines[kind])
 
 
 # ------------------------------------------------------------------ rig
@@ -293,7 +344,7 @@ def build_rig():
               % (pc.leaf(mesh), len(keep), pc.mfn(mesh).numPolygons, pc.bind_error(sc), still, pose))
         assert still < 1e-3 and pc.bind_error(sc) < 1e-4
     cmds.namespace(removeNamespace="srcH", deleteNamespaceContent=True)
-    dress_body([(body, kinds), (body1, [kinds[f] for f in faces_1p])])
+    dress([(body, kinds), (body1, [kinds[f] for f in faces_1p])])
     for mesh in (body, body1):
         for a in ("tx", "ty", "tz", "rx", "ry", "rz", "sx", "sy", "sz"):
             cmds.setAttr(mesh + "." + a, lock=True)
@@ -313,7 +364,7 @@ def build_rig():
     print("shading taken out:", sorted(set(t for _n, t in gone)))
     assert sorted(cmds.ls(type="skinCluster")) == sorted([skin, skin1]), cmds.ls(type="skinCluster")
     assert cmds.ls(type="dagPose") == ["bindPose1"], cmds.ls(type="dagPose")
-    print("images:", asset_dress.check_images(MAPS, [OUTFIT, OUTFIT_N, HANDS, HANDS_N]))
+    print("images:", asset_dress.check_images(MAPS, BODY_IMAGES))
     print("assemblies:", cmds.ls(assemblies=True))
     pc.save_ascii(RIG, BANNED)
 
@@ -345,11 +396,11 @@ def add_correctives(game):
 # ------------------------------------------------------------------ skeleton
 def build_skeleton():
     pc.RIG, pc.SKELETON, pc.GROUP = RIG, SKELETON, GROUP
-    pc.MAPS, pc.ATLAS = MAPS, OUTFIT
+    pc.MAPS, pc.ATLAS = MAPS, BODY_IMAGES[0]
     pc.BANNED = BANNED
     pc.JOINT_COUNT = JOINT_COUNT
     check = asset_dress.check_images
-    asset_dress.check_images = lambda maps, _images: check(maps, [OUTFIT, OUTFIT_N, HANDS, HANDS_N])
+    asset_dress.check_images = lambda maps, _images: check(maps, BODY_IMAGES)
     pc.build_skeleton()
 
 
@@ -360,6 +411,7 @@ def build_armor(key):
     joints = dict((pc.leaf(j), j) for j in cmds.ls("|root", dag=True, type="joint", long=True))
     src = cmds.ls("|MESH|" + key.split("_", 1)[1], type="transform", long=True)[0]
     name = key.split("_", 1)[1]
+    kinds = json.loads(cmds.getAttr(src + ".skeldarFaceKinds"))
     mesh, kept = pc.copy_mesh(src, name + "_tmp")
     sk = pc.bind_like(mesh, kept, src, joints, name)
     mesh_id, skin_id = pc.uid(mesh), pc.uid(sk)
@@ -376,6 +428,8 @@ def build_armor(key):
     for shape in cmds.ls("|" + key, dag=True, type="mesh", long=True, noIntermediate=True):
         cmds.sets(shape, edit=True, forceElement="initialShadingGroup")
     pc.drop_unused(["|root", "|" + key])
+    dress([(pc.path(mesh_id), kinds)])
+    asset_dress.unused_shading()
     skins = [cmds.ls(skin_id)[0]]
     pc.whole_bind_pose(cmds.ls("|root", long=True)[0], skins)
     worst = max(pc.bind_error(sc) for sc in skins)

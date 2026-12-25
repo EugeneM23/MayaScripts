@@ -81,7 +81,10 @@ Info = collections.namedtuple("Info", "kind side finger segment")
 # `index_01_half_l` / `_in` / `_mcp` / `_pip` / `_dip`, `index_metacarpal_slide_l`,
 # `lowerarm_fwd_l`, `upperarm_bicep_l`, `lowerarm_wrist_inner_l`, `thumb_01_side_inn_l`.
 CORRECTIVE_WORDS = frozenset(("half", "mcp", "pip", "dip", "slide", "fwd", "bck", "inn", "in",
-                              "out", "inner", "outer", "bicep", "tricep", "corrective"))
+                              "out", "inner", "outer", "bicep", "tricep", "corrective",
+                              # Skinned6 (2026-12-25): `dread_front_l_01`, `belt_flask_l`,
+                              # simulated in the game, riding the head and the spine here
+                              "dread", "belt"))
 
 _IGNORE = frozenset((
     "twist", "roll", "nub", "end", "site", "tip", "ik", "pole", "target", "weapon",

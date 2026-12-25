@@ -621,7 +621,7 @@ def open_sets(anchor, ui):
 
 
 class BlendPopup(QtWidgets.QWidget):
-    """The compact bar's four blend tracks (2026-10-26, «викатуватися з 1 загальної кнопки Blend»): a card
+    """The compact bar's blend tracks (2026-10-26, «викатуватися з 1 загальної кнопки Blend»): a card
     above the Blend chip; a click outside or Esc closes it."""
 
     def __init__(self, anchor, ui, tracks):
@@ -971,7 +971,7 @@ class ATBar(QtWidgets.QWidget):
     def _blend_group(self):
         if self.compact:
             self.blend_btn = self._button("", BLEND, "Blend: Smooth / Tweener / Blend to Default / Blend to "
-                                                     "Neighbors - click for the tracks", self._open_blend, text="BLEND")
+                                                     "Neighbors / Jitter - click for the tracks", self._open_blend, text="BLEND")
             return self._row("BLEND", BLEND, [self.blend_btn])
         return _group("BLEND", BLEND, self._blend_tracks(), self.ui, spacing=10)
 
@@ -983,6 +983,11 @@ class ATBar(QtWidgets.QWidget):
             BlendSlider("TW", "TW", BLEND, "Tweener: -100 = previous key, 0 = halfway, 100 = next key", ui),
             BlendSlider("BD", "BD", BLEND, "Blend to Default: 100 = default pose (snapshot or attribute default)", ui),
             BlendSlider("BN", "BN", BLEND, "Blend to Neighbors: left toward the previous key, right toward the next", ui),
+            BlendSlider("JT", "JT", SPACE, "Jitter: select keys in the Graph Editor and drag - right shakes the "
+                                           "curve frame to frame, left trembles it softer\n"
+                                           "Every frame between the selected keys gets a key; the first and "
+                                           "the last key stay where they are\n"
+                                           "100 = 1 cm / 1 degree. Each drag adds a new random jitter", ui),
         ]
 
     def _open_blend(self):

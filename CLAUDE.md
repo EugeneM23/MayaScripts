@@ -19004,6 +19004,21 @@ numbers its groups `SG1..SG19`, so `slot_faces` takes a group's RANK.
   13455 (the two `test_sidepanel.EdgeKeepsMayaForms` errors fail on HEAD alone). Not redone: the portrait
   and armor icons (Skinned4's). A Main Hero added before this has the old mesh: re-add it.
 
+**…replaced by SK_MainHeroProto_Skinned6** (2026-12-25, «підстав актуальну геометрію MainHero головного героя в
+наш плагін в ріг і скелет»). BP_Character now wears Skinned6 (22 slots) on its own skeleton: Skinned5's bones where
+they stood plus 81 that ride - `dread_front_*` / `dread_transition_*` on the head, `belt_*` on spine_02 (288 joints).
+- The body is Boots 0, Bottom 1, Hands 7, Eyes 8, Head 9, Shirt 18; the six clothing rows keep their keys: Helmet 11 +
+  its chain dreads 4, Chainmail 10, Shoulders 21, Chains 20 (the shoulders' dreads), Cape 3, Skirt 6 / 13 / 15 / 17
+  (front, mantle, ribbon, sash). The six `*_Proxy` slots (cloth cages) are out.
+- Clothing rows are `catalog.OWN` (several maps); `scale_uvs` puts each Unreal instance's ScaleU / ScaleV / OffsetV into
+  the mesh's uvs (the gear lies on two tiles, the cape's emblem on x4.35). Textures at most 2048 each way: Viewport 2.0
+  drew the gear map at 4096 x 2048 as dark noise.
+- `maya_skeletonmap.CORRECTIVE_WORDS` gained `dread` and `belt`: they stay out of an export and of a foreign map.
+- `make_playerchar_assets.bind_like` copies weights 4000 vertices at a time (90000 x 264 at once ran out of memory).
+- Git Bash turns a `/Game/...` argument into a disk path: `MSYS_NO_PATHCONV=1` for export_mainhero_from_unreal.py.
+- Proof: `verify_mainhero.py` **18/18** on `AS_Dg_Atk_BLt_3P`. The portrait and icons are redrawn (the portrait by
+  `ogsRender` in mayapy). A Main Hero added before this has the old mesh: re-add it. Not seen in a GUI Maya hub.
+
 ## Walk Builder: the rig pose's layer bends a straight leg its own way (2026-11-30)
 
 The animator, port 7003: «на скелете Fighter_Skeleton_Character в 114 кадре ломается левая нога». Read off the
@@ -19247,3 +19262,13 @@ The animator: «сделаем версию интерфейса в стиле �
 - Not built: the AT bar's colours (its own literals), the chat's bubbles, a light title on frameless windows.
 - Proof: `tests/test_hub_maya_look.py`, `render_hub_maya_look.py` -> `hub_maya_look.png`. **Not seen in a GUI
   Maya**: the live switch, an open Pose Library and section windows rebuilt.
+
+## AT bar: JT, the jitter track (2026-12-23)
+
+«щоб в граф едіторі я могла ламати криву щоб додавати джитерінг»: a fifth Blend track (`core.SliderSession("JT")`),
+in Compact behind the Blend chip. Keys selected in the Graph Editor, drag: right shakes frame to frame, left is a softer
+tremble; 100 = 1 cm / 1 deg / 0.1 of a unitless channel. Every whole frame inside a selected block gets a key (inserted,
+the shape kept); the block's first and last key stay and their neighbour-made tangents are pinned, so nothing outside
+moves. The block is left selected (a second drag adds another random jitter); let go at 0 the keys are undone; bool /
+enum channels are skipped; no keys selected: the key on the current frame. Proof: `verify_atbar_jitter.py [weighted]`
+48/48 each, `tests/test_atbar_core.py`. Not seen in a GUI Maya.

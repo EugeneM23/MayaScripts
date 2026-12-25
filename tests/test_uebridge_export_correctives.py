@@ -10,7 +10,7 @@ import maya_skeletonmap as sm
 class IsCorrective(unittest.TestCase):
     def test_the_hero_s_correctives(self):
         for name in ("index_01_half_l", "index_02_pip_r", "thumb_01_side_inn_l", "index_01_palm_l",
-                     "middle_metacarpal_slide_l", "lowerarm_fwd_r", "lowerarm_correctiveRoot_l",
+                     "middle_metacarpal_slide_l", "dread_front_l_01", "belt_flask_l", "lowerarm_fwd_r", "lowerarm_correctiveRoot_l",
                      "upperarm_bicep_l", "lowerarm_wrist_inner_r"):
             self.assertTrue(sm.is_corrective(name), name)
 

@@ -45,7 +45,7 @@ from maya_uebridge import animexport  # noqa: E402
 CLIP = sys.argv[1].replace("\\", "/")
 SCRATCH = sys.argv[2].replace("\\", "/")
 SOURCE = REPO + "/sources/mainhero/MainHero_Source.mb"
-ATLAS = catalog.asset_path("MainHero/MainHero_Outfit_Color.jpg")
+ATLAS = catalog.asset_path("MainHero/MainHero_Shirt_Color.jpg")
 CLOTHES = [r for r in catalog.ARMOR if r.key.startswith("MainHero_")]
 FROM = dict((r.key, [r.key.split("_", 1)[1]]) for r in CLOTHES)
 FAILS = []
@@ -98,13 +98,16 @@ def joints_of(root):
 def match(piece_points, source_points, tol=1e-3):
     """For each piece vertex its nearest source vertex: (indices, worst distance)."""
     src = np.vstack(source_points)
+    order = np.argsort(src[:, 0])
+    xs = src[order, 0]
     idx, worst = [], 0.0
-    for chunk in range(0, len(piece_points), 512):
-        p = piece_points[chunk:chunk + 512]
-        d = ((p[:, None, :] - src[None, :, :]) ** 2).sum(-1)
-        i = d.argmin(1)
-        idx.extend(i.tolist())
-        worst = max(worst, float(np.sqrt(d[np.arange(len(p)), i]).max()))
+    for p in piece_points:              # only the vertices within 0.3 cm in X: no array of pairs
+        a, b = np.searchsorted(xs, (p[0] - 0.3, p[0] + 0.3))
+        near = order[a:b] if b > a else np.arange(len(src))
+        d = ((src[near] - p) ** 2).sum(1)
+        i = int(d.argmin())
+        idx.append(int(near[i]))
+        worst = max(worst, float(np.sqrt(d[i])))
     return np.array(idx), worst
 
 
@@ -176,7 +179,7 @@ for row in CLOTHES:
     inherit = [cmds.getAttr(m + ".inheritsTransform") for m in live_meshes(node)]
     shown = all(cmds.getAttr(m + ".visibility") for m in live_meshes(node))
     ok = ok and shown and space.endswith("%s_armorSpace" % row.bone) and chan < 1e-9 and not any(inherit) \
-        and "in its texture" in lines[CLOTHES.index(row)]
+        and "its own textures" in lines[CLOTHES.index(row)]
     notes.append("%s in %s" % (row.key, leaf(space)))
 gate(4, ok, "all six worn, each in its bone's armor space at identity, its meshes shown and not inheriting, no joint "
      "added (%d): %s" % (len(cmds.ls(type="joint")) - joints_before, "; ".join(notes)))
@@ -199,8 +202,15 @@ def engines(node):
 
 
 body_mat = engines(BODY)
-outfit_cloth = set(engines(m) for m, (k, _i) in MAPS.items() if k in ("MainHero_Cape", "MainHero_Skirt"))
-gate(6, len(outfit_cloth) == 1 and list(outfit_cloth)[0][0] in body_mat, "the cape and skirt wear the body's own suit material: %s / %s" % (outfit_cloth, body_mat))
+images = {}
+for m in MAPS:
+    for e in cmds.listConnections(cmds.listRelatives(m, s=True, f=True, ni=True)[0], type="shadingEngine") or []:
+        for f in cmds.ls(cmds.listHistory(e) or [], type="file"):
+            images[f] = os.path.normcase(cmds.getAttr(f + ".fileTextureName"))
+here = os.path.normcase(catalog.asset_path("MainHero")).replace("\\", "/")
+gate(6, len(images) >= 10 and all(os.path.isfile(i) and i.replace("\\", "/").startswith(here) for i in images.values())
+     and len([e for e in body_mat if e != "initialShadingGroup"]) == 6,
+     "the clothing in its own materials, %d maps, each the plugin's file; the body in its six materials" % len(images))
 
 # ------------------------------------------------------------------ a UE clip retargeted onto it
 cmds.namespace(add="clip")

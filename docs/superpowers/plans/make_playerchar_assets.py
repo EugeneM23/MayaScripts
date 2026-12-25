@@ -230,6 +230,17 @@ def one_uv_set(shape):
     cmds.setAttr(shape + ".displayColors", 0)
 
 
+def runs(ids):
+    """Sorted ids as (first, last) ranges: a component list of ranges is far quicker than one of faces."""
+    out = []
+    for i in ids:
+        if out and out[-1][1] == i - 1:
+            out[-1][1] = i
+        else:
+            out.append([i, i])
+    return out
+
+
 def copy_mesh(src, name, faces=None, tol=1e-5):
     """A copy of `src` at its bind under world, only `faces` (None = every one), plain `name`, no
     history, one UV set. Returns (transform, the source vertex of each new vertex) - vertex ids compact
@@ -257,7 +268,8 @@ def copy_mesh(src, name, faces=None, tol=1e-5):
         cmds.removeMultiInstance("%s.gtag[%d]" % (shape, i), b=True)
     if faces is not None:
         keep = set(faces)
-        cmds.delete(["%s.f[%d]" % (du, f) for f in range(fn_src.numPolygons) if f not in keep])
+        cmds.delete(["%s.f[%d:%d]" % (du, a, b) for a, b in
+                     runs(f for f in range(fn_src.numPolygons) if f not in keep)])
         kept = sorted(set(v for f in faces for v in fn_src.getPolygonVertices(f)))
     else:
         kept = list(range(fn_src.numVertices))
@@ -280,8 +292,11 @@ def copy_mesh(src, name, faces=None, tol=1e-5):
 def bind_like(mesh, kept, src, joints, name):
     """`mesh` skinned to `joints` ({leaf: path}) with `src`'s weights at the vertices `kept`, and its
     skinning settings."""
-    names, flat, n = weights_of(src)
     src_skin = skin_of(src)
+    src_fn = oma.MFnSkinCluster(om.MSelectionList().add(src_skin).getDependNode(0))
+    src_shape = dag(cmds.listRelatives(src, shapes=True, fullPath=True, noIntermediate=True)[0])
+    names = [leaf(p.fullPathName()) for p in src_fn.influenceObjects()]
+    n = len(names)
     settings = dict((a, cmds.getAttr(src_skin + "." + a))
                     for a in ("skinningMethod", "maxInfluences", "maintainMaxInfluences", "normalizeWeights"))
     skin = cmds.skinCluster([joints[x] for x in names], mesh, toSelectedBones=True, bindMethod=0,
@@ -295,17 +310,24 @@ def bind_like(mesh, kept, src, joints, name):
     fn = oma.MFnSkinCluster(om.MSelectionList().add(skin).getDependNode(0))
     dst_names = [leaf(p.fullPathName()) for p in fn.influenceObjects()]
     order = [dst_names.index(x) for x in names]
-    weights = om.MDoubleArray()
-    for v in kept:
-        for i in range(n):
-            weights.append(flat[v * n + i])
-    shape = cmds.listRelatives(mesh, shapes=True, fullPath=True, noIntermediate=True)[0]
-    comp = om.MFnSingleIndexedComponent().create(om.MFn.kMeshVertComponent)
-    om.MFnSingleIndexedComponent(comp).setCompleteData(len(kept))
-    fn.setWeights(dag(shape), comp, om.MIntArray(order), weights, False)
-    got, _n = fn.getWeights(dag(shape), comp)
-    worst = max(abs(got[k * n + order[i]] - flat[v * n + i])
-                for k, v in enumerate(kept) if k % 7 == 0 for i in range(n))
+    shape = dag(cmds.listRelatives(mesh, shapes=True, fullPath=True, noIntermediate=True)[0])
+
+    def some(ids):
+        comp = om.MFnSingleIndexedComponent()
+        made = comp.create(om.MFn.kMeshVertComponent)
+        comp.addElements(ids)
+        return made
+
+    # a few thousand vertices at a time: 90000 x 264 weights at once is gigabytes of copies
+    worst = 0.0
+    for at in range(0, len(kept), 4000):
+        ids = [int(v) for v in kept[at:at + 4000]]          # ascending, as a component lists them
+        here = some(list(range(at, at + len(ids))))
+        flat = src_fn.getWeights(src_shape, some(ids))[0]
+        fn.setWeights(shape, here, om.MIntArray(order), flat, False)
+        got = fn.getWeights(shape, here)[0]
+        worst = max(worst, max(abs(got[k * n + order[i]] - flat[k * n + i])
+                               for k in range(0, len(ids), 7) for i in range(n)))
     assert worst < 1e-9, "%s: weights off by %.2e" % (name, worst)
     return skin
 

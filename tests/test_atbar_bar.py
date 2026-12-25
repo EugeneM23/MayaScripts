@@ -697,7 +697,7 @@ class Strip(BarTest):
         for title in ("AT", "KEYS", "BLEND", "POSE", "SPACE", "TIME", "TOOLS"):
             self.assertIn(title, captions)
         self.assertEqual(len(self.buttons(strip)), 26)
-        self.assertEqual(len(strip.findChildren(bar.BlendSlider)), 4)
+        self.assertEqual(len(strip.findChildren(bar.BlendSlider)), 5)
         self.assertIsInstance(strip.layout(), bar.FlowLayout)
         core.install_recovery_check.assert_called_once_with()
         self.assertEqual(pixel(strip, 1, 1), bar.PANEL)
@@ -715,7 +715,7 @@ class Strip(BarTest):
         self.assertEqual(strip.nudge_spin.width(), 28)
         self.assertFalse(strip.grab().isNull())
 
-    def test_the_blend_chip_opens_the_four_tracks(self):
+    def test_the_blend_chip_opens_the_tracks(self):
         strip = self.strip(compact=True)
         strip.show()
         strip.blend_btn.click()
@@ -723,7 +723,7 @@ class Strip(BarTest):
                   and w.isVisible()]
         self.assertEqual(len(popups), 1)
         self.keep(popups[0])
-        self.assertEqual([s.code for s in popups[0].findChildren(bar.BlendSlider)], ["SM", "TW", "BD", "BN"])
+        self.assertEqual([s.code for s in popups[0].findChildren(bar.BlendSlider)], ["SM", "TW", "BD", "BN", "JT"])
 
     def test_the_frames_field_is_remembered_and_drives_the_key_tools(self):
         self.cmds.optionvars[bar.NUDGE_OPT] = 5

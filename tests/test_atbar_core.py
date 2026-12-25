@@ -321,6 +321,11 @@ class FakeCmds(object):
                 keys = self.curves[c]["keys"]
                 t = float(kw["t"])
                 v = float(kw["v"]) if "v" in kw else self._evaluate(keys, t)
+                if all(abs(k[0] - t) > 1e-9 for k in keys):   # a new key brings its own tangents
+                    at, data = sum(k[0] < t for k in keys), self.curves[c]["tangents"]
+                    for flag, new in (("itt", "auto"), ("ott", "auto"), ("ia", 0.0), ("oa", 0.0), ("iw", 1.0),
+                                      ("ow", 1.0), ("lock", True)):
+                        data[flag] = data[flag][:at] + [new] + data[flag][at:]
                 keys[:] = sorted([k for k in keys if abs(k[0] - t) > 1e-9] + [[t, v]])
 
     @staticmethod
@@ -801,6 +806,70 @@ class Sliders(CoreTest):
         session.apply(-50)
         session.apply(-80)
         self.assertEqual(len([e for e in self.fake.tangent_edits if e[0] == c]), 1)
+
+    def jitter(self, keys, sel, **kw):
+        self.fake.panels = ["graphEditor1"]
+        c = self.fake.add_curve("ctrl.tx", keys, **kw)
+        self.fake.curves[c]["sel"] = set(sel)
+        return c
+
+    def test_jitter_breaks_a_plain_curve_on_every_frame_between_two_selected_keys(self):
+        c = self.jitter([(0, 0), (10, 0), (20, 0), (30, 0)], {1, 2})
+        session = core.SliderSession("JT")
+        session.apply(100)
+        keys = self.fake.curves[c]["keys"]
+        self.assertEqual([k[0] for k in keys], [0.0] + [float(f) for f in range(10, 21)] + [30.0])
+        inside = [v for t, v in keys if 10 < t < 20]
+        self.assertAlmostEqual(max(abs(v) for v in inside), 1.0)
+        self.assertEqual([v for t, v in keys if t <= 10 or t >= 20], [0.0] * 4)
+        session.finish()
+        self.fake.selectKey.assert_called_once_with(c, add=True, time=(10.0, 20.0))
+        self.fake.undo.assert_not_called()
+
+    def test_jitter_grows_with_the_slider_and_is_softer_on_the_left(self):
+        c = self.jitter([(0, 5), (40, 5)], {0, 1})
+        session = core.SliderSession("JT")
+        session.apply(100)
+        whole = [v - 5 for v in self.values(c)]
+        session.apply(50)
+        self.assertTrue(close([v - 5 for v in self.values(c)], [v / 2 for v in whole]))
+        session.apply(-100)
+        soft = [v - 5 for v in self.values(c)]
+        self.assertAlmostEqual(max(abs(v) for v in soft), 1.0)
+        step = lambda vs: sum(abs(b - a) for a, b in zip(vs, vs[1:]))
+        self.assertLess(step(soft), step(whole))
+
+    def test_jitter_let_go_at_zero_takes_its_keys_back(self):
+        c = self.jitter([(0, 5), (4, 5)], {0, 1})
+        self.fake.undoInfo = mock.MagicMock(return_value=True)
+        session = core.SliderSession("JT")
+        session.apply(80)
+        session.apply(0)
+        self.assertEqual(self.values(c), [5.0] * 5)
+        session.finish()
+        self.fake.undo.assert_called_once_with()
+
+    def test_jitter_leaves_switches_alone_and_shakes_scale_a_tenth_as_far(self):
+        c = self.jitter([(0, 1), (9, 1)], {0, 1}, kind="animCurveTU")
+        self.fake.types["ctrl.tx"] = "bool"
+        core.SliderSession("JT").apply(100)
+        self.assertEqual(self.values(c), [1.0, 1.0])
+        self.fake.types["ctrl.tx"] = "double"
+        core.SliderSession("JT").apply(100)
+        self.assertAlmostEqual(max(abs(v - 1) for v in self.values(c)), 0.1)
+
+    def test_jitter_pins_the_ends_of_the_block(self):
+        c = self.jitter([(0, 0), (1, 1), (2, 2), (3, 3), (4, 4)], {1, 2, 3})
+        core.SliderSession("JT")
+        pins = [(e["index"], e.get("itt"), e.get("ott")) for n, e in self.fake.tangent_edits if n == c]
+        self.assertEqual(pins, [((1, 1), "fixed", None), ((1, 1), None, "fixed"),
+                                ((3, 3), "fixed", None), ((3, 3), None, "fixed")])
+
+    def test_jitter_with_no_keys_picked_shakes_the_key_on_the_current_frame(self):
+        c = self.fake.add_curve("ctrl.tx", [(0, 0), (10, 5), (20, 20)])
+        core.SliderSession("JT").apply(100)
+        self.assertEqual([self.values(c)[0], self.values(c)[2]], [0.0, 20.0])
+        self.assertNotEqual(self.values(c)[1], 5.0)
 
     def test_a_session_that_cannot_collect_closes_its_chunk(self):
         self.fake.getPanel = mock.MagicMock(side_effect=RuntimeError("no panels"))
