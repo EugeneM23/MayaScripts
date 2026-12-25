@@ -833,11 +833,95 @@ def phase_calls():
             print("  (close: %s)" % exc)
 
 
+def phase_list():
+    """The list of chats: pinned, muted, archived, marked unread, drafts, folders."""
+    A, B = Users.make("lsa"), Users.make("lsb")
+    ab = jcall("POST", "/v1/chats", A[0], {"kind": "dm", "with": B[1]["id"]})[1]["id"]
+    g = jcall("POST", "/v1/chats", A[0], {"kind": "group", "name": "Shot 10", "members": [B[1]["id"]]})[1]["id"]
+    wa, wa2, wb = ws(A[0]), ws(A[0]), ws(B[0])
+    for w, t in ((wa, A[0]), (wa2, A[0]), (wb, B[0])):
+        _hello(w, t)
+
+    def whole(token):
+        doc = jcall("GET", "/v1/chats", token)[1]
+        return {c["id"]: c for c in doc["chats"]}, doc["folders"]
+
+    def prefs(**what):
+        wa.send(dict({"type": "prefs", "chat": ab}, **what))
+        return wa2.until(lambda e: e["kind"] == "prefs")[0]
+
+    say = lambda w, chat, text: w.send({"type": "send", "chat": chat, "cid": os.urandom(6).hex(), "text": text})  # noqa: E731
+    fresh = whole(A[0])
+    gate("a chat begins with nothing of one's own", fresh[0][ab]["prefs"] == {"pin": 0, "mute": 0, "archived": False, "unread": False}
+         and fresh[0][ab]["draft"]["text"] == "" and fresh[1] == [], fresh[0][ab].get("prefs"))
+    ev = prefs(pin=True)
+    gate("pinned here, heard on my other machine", ev and ev["chat_id"] == ab and ev["prefs"]["pin"] > 0, ev)
+    ev = prefs(unread=True)
+    gate("marked unread, still pinned", ev and ev["prefs"]["unread"] and ev["prefs"]["pin"] > 0, ev)
+    gate("the other person has none of it", whole(B[0])[0][ab]["prefs"]["pin"] == 0, None)
+    heard, _ = wb.until(lambda e: e["kind"] == "prefs", 2)
+    gate("nor hears of it", heard is None, heard)
+    wa.send({"type": "read", "chat": ab, "upto": 0})
+    ev, _ = wa2.until(lambda e: e["kind"] == "prefs")
+    gate("reading takes the mark away", ev and not ev["prefs"]["unread"], ev)
+
+    ev = prefs(archived=True)
+    gate("archived, and no longer pinned", ev and ev["prefs"]["archived"] and ev["prefs"]["pin"] == 0, ev)
+    say(wa, ab, "mine")
+    wb.until(lambda e: e["kind"] == "message")
+    gate("my own words leave it in the archive", whole(A[0])[0][ab]["prefs"]["archived"], None)
+    say(wb, ab, "hello")
+    ev, _ = wa2.until(lambda e: e["kind"] == "prefs")
+    gate("the other's bring it back", ev and not ev["prefs"]["archived"], ev)
+    prefs(mute=-1, archived=True)
+    say(wb, ab, "hello again")
+    ev, _ = wa2.until(lambda e: e["kind"] == "prefs", 3)
+    gate("a muted chat stays in the archive", ev is None and whole(A[0])[0][ab]["prefs"] == {"pin": 0, "mute": -1, "archived": True, "unread": False}, ev)
+    wa.send({"type": "prefs", "chat": ab, "mute": "later"})
+    err = _error(wa)
+    gate("muted until nothing is refused", err and err["code"] == "bad_request", err)
+
+    first = jcall("GET", "/v1/chats", A[0])[1]["seq"]
+    for text in ("half a th", "half a thought"):
+        wa.send({"type": "draft", "chat": g, "text": text, "tag": "maya"})
+        ev, _ = wa2.until(lambda e: e["kind"] == "draft")
+    gate("a draft is heard on my other machine", ev and ev["draft"]["text"] == "half a thought" and ev["tag"] == "maya" and ev["chat_id"] == g, ev)
+    gate("and stands in the chat's view", whole(A[0])[0][g]["draft"]["text"] == "half a thought" and whole(B[0])[0][g]["draft"]["text"] == "", None)
+    late = ws(A[0])
+    late.send({"type": "hello", "since": first - 1})
+    got = []
+    late.until(lambda e: got.append(e) or e["kind"] == "caught_up")
+    gate("only the newest draft is caught up with", [e["draft"]["text"] for e in got if e["kind"] == "draft"] == ["half a thought"],
+         [e["draft"] for e in got if e["kind"] == "draft"])
+    late.close()
+    wa.send({"type": "draft", "chat": g, "text": "  ", "tag": "maya"})
+    ev, _ = wa2.until(lambda e: e["kind"] == "draft")
+    gate("an empty draft is none", ev and ev["draft"]["text"] == "", ev)
+
+    wa.send({"type": "folders", "list": [{"id": "f1", "name": " Shots ", "chats": [g, g, "g_0000000000000000"]}, {"name": "People", "chats": [ab]}]})
+    ev, _ = wa2.until(lambda e: e["kind"] == "folders")
+    gate("folders are heard, with my own chats only", ev and [f["name"] for f in ev["folders"]] == ["Shots", "People"]
+         and ev["folders"][0]["chats"] == [g] and ev["folders"][0]["id"] == "f1" and ev["folders"][1]["id"], ev)
+    gate("and kept", whole(A[0])[1] == ev["folders"] and whole(B[0])[1] == [], None)
+    wa.send({"type": "folders", "list": [{"name": " ", "chats": []}]})
+    err = _error(wa)
+    gate("a folder without a name is refused", err and err["code"] == "bad_name", err)
+    C = Users.make("lsc")
+    wc = ws(C[0])
+    _hello(wc, C[0])
+    for frame in ({"type": "prefs", "chat": ab, "pin": True}, {"type": "draft", "chat": ab, "text": "x"}):
+        wc.send(frame)
+        err = _error(wc)
+        gate("a stranger's %s is refused" % frame["type"], err and err["code"] == "not_member", err)
+    for w in (wa, wa2, wb, wc):
+        w.close()
+
+
 PHASES = {"signin": phase_signin, "profile": phase_profile, "friends": phase_friends,
           "chats": phase_chats, "live": phase_live, "presence": phase_presence,
           "people": phase_people, "react": phase_react, "newcomer": phase_newcomer,
           "files": phase_files, "previews": phase_previews,
-          "person": phase_person, "forward": phase_forward, "calls": phase_calls, "turn": phase_turn}
+          "person": phase_person, "forward": phase_forward, "list": phase_list, "calls": phase_calls, "turn": phase_turn}
 
 
 def main(argv):

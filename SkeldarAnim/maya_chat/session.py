@@ -38,6 +38,7 @@ class State(object):
         self.online = {}                # user id -> {"online", "last_seen"}
         self.typing = {}                # chat id -> {user id: monotonic time}
         self.reads = {}                 # chat id -> {user id: upto}
+        self.folders = []               # my own: [{id, name, chats}]
         self.downloads = {}             # file id -> {state, progress, error, then} (files.py)
         self.calls = {}                 # call id -> view (calls.py)
 
@@ -60,6 +61,7 @@ class Session(object):
         self.protocol = None
         self.listeners = []
         self._typed = {}
+        self.tag = uuid.uuid4().hex     # my own drafts are known by it when they come back
 
     # ---------------------------------------------------------------- listeners
     def listen(self, fn):
@@ -150,6 +152,7 @@ class Session(object):
         st.me = self.store.me()
         st.chats = {c["id"]: c for c in self.store.chats() if isinstance(c, dict) and "id" in c}
         st.messages = {cid: self.store.messages(cid) for cid in st.chats}
+        st.folders = records.folders(self.store.folders())
         st.pending = {}
         for msg in self.store.outbox():
             if msg.get("type") != "send":
@@ -190,6 +193,7 @@ class Session(object):
         self._status({"open": "online", "connecting": "connecting"}.get(state, "offline"))
 
     def _caught_up(self, seq):
+        self._push_drafts()
         self.store.set_since(self.protocol.since)
         # the catch-up replays every newcomer of the last 30 days, accounts deleted since among
         # them (the test runs' - 170 of them once): the server's own list is the one to show
@@ -219,7 +223,12 @@ class Session(object):
             except records.Bad:
                 continue
             chats[c["id"]] = c
+            mine = (st.chats.get(c["id"]) or {}).get("draft") or {}
+            if mine.get("waits"):
+                c["draft"] = mine           # written while there was no link
         st.chats = chats
+        if "folders" in answer:
+            self._on_folders({"folders": records.folders(answer["folders"])})
         # a call that has not ended is learnt again from its events; one held from before a
         # resync may have ended unseen
         st.calls = {k: v for k, v in (st.calls or {}).items() if v.get("state") == "ended"}
@@ -344,6 +353,51 @@ class Session(object):
             c["pins"] = [m for m in c["pins"] if m["id"] not in gone]
         self._save_chats()
 
+    def _on_prefs(self, e):
+        c = self.state.chats.get(e["chat_id"])
+        if c is not None:
+            c["prefs"] = e["prefs"]
+            self._save_chats()
+
+    def _on_draft(self, e):
+        c = self.state.chats.get(e["chat_id"])
+        if c is None or e.get("tag") == self.tag or (c.get("draft") or {}).get("waits"):
+            return
+        c["draft"] = e["draft"]
+        self._save_chats()
+
+    def _on_folders(self, e):
+        self.state.folders = e["folders"]
+        self.store.set_folders(e["folders"])
+
+    def set_prefs(self, chat, **what):
+        """pin / archived / unread: a bool; mute: until when (ms), -1 for ever, 0 not."""
+        self._need()
+        return self.protocol.push(dict({"type": "prefs", "chat": chat}, **what))
+
+    def set_folders(self, folders):
+        self._need()
+        return self.protocol.push({"type": "folders", "list": folders})
+
+    def set_draft(self, chat, text):
+        """What is written and not sent; without a link it waits and goes with the next one."""
+        c = self.state.chats.get(chat)
+        text = text if (text or "").strip() else ""
+        if c is None or ((c.get("draft") or {}).get("text") or "") == text:
+            return False
+        c["draft"] = {"text": text, "at": _now_ms(), "waits": True}
+        self._push_drafts()
+        self._save_chats()
+        self.tell("draft_local", {"chat_id": chat})
+        return True
+
+    def _push_drafts(self):
+        for cid, c in self.state.chats.items():
+            d = c.get("draft") or {}
+            if d.get("waits") and self.protocol is not None and self.protocol.push(
+                    {"type": "draft", "chat": cid, "text": d["text"], "tag": self.tag}):
+                c["draft"] = {"text": d["text"], "at": d["at"]}
+
     def _on_edited(self, e):
         self._change(e["chat_id"], e["id"], text=e["text"], edited_at=e["edited_at"])
         self._pins(e["chat_id"], lambda pins: [
@@ -366,7 +420,7 @@ class Session(object):
     def _on_chat(self, e):
         c = e["chat"]
         old = self.state.chats.get(c["id"], {})
-        for key in ("last", "unread", "read_upto", "pins"):
+        for key in ("last", "unread", "read_upto", "pins", "prefs", "draft"):
             if key not in c and key in old:
                 c[key] = old[key]
         c.setdefault("unread", 0)
@@ -760,15 +814,19 @@ class Session(object):
         self._need()
         c = self.state.chats.get(chat)
         msgs = self.state.messages.get(chat, [])
-        if c is None or not msgs:
+        marked = bool(((c or {}).get("prefs") or {}).get("unread"))
+        if c is None or not (msgs or marked):
             return False
-        upto = msgs[-1]["seq"]
-        if upto <= c.get("read_upto", 0):
+        upto = msgs[-1]["seq"] if msgs else 0
+        if upto <= c.get("read_upto", 0) and not marked:
             return False
+        upto = max(upto, c.get("read_upto", 0))
         if not self.protocol.push({"type": "read", "chat": chat, "upto": upto}):
             return False
         c["read_upto"] = upto
         c["unread"] = 0
+        if marked:
+            c["prefs"] = dict(c["prefs"], unread=False)
         self._save_chats()
         self.tell("read_local", {"chat_id": chat, "upto": upto})
         return True

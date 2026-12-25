@@ -98,6 +98,23 @@ class FakeSession(object):
         self.state.messages[chat].append(dict(msg(mid, seq, frm="me", chat=chat), cid=cid))
         self.tell("message", {"message": self.state.messages[chat][-1]})
 
+    def set_draft(self, chat, text):
+        c = self.state.chats.get(chat)
+        if c is None or ((c.get("draft") or {}).get("text") or "") == text:
+            return False
+        self.calls.append(("draft", chat, text))
+        c["draft"] = {"text": text, "at": NOW}
+        self.tell("draft_local", {"chat_id": chat})
+        return True
+
+    def set_prefs(self, chat, **what):
+        self.calls.append(("prefs", chat, what))
+        return True
+
+    def set_folders(self, folders):
+        self.calls.append(("folders", folders))
+        return True
+
     def edit(self, chat, mid, text):
         self.calls.append(("edit", chat, mid, text))
         return True

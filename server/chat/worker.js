@@ -104,7 +104,18 @@ const SCHEMA = [
   // Messages somebody deleted for themselves only.
   `CREATE TABLE IF NOT EXISTS hidden (uid TEXT NOT NULL, msg TEXT NOT NULL, chat TEXT NOT NULL, PRIMARY KEY (uid, msg))`,
   `CREATE INDEX IF NOT EXISTS hidden_chat ON hidden (chat)`,
+  // One person's own of a chat. pin: when it was pinned, 0 not; mute: until when, 0 not, -1 for ever.
+  `CREATE TABLE IF NOT EXISTS prefs (uid TEXT NOT NULL, chat TEXT NOT NULL, pin INTEGER NOT NULL DEFAULT 0,
+     mute INTEGER NOT NULL DEFAULT 0, archived INTEGER NOT NULL DEFAULT 0, unread INTEGER NOT NULL DEFAULT 0,
+     draft TEXT NOT NULL DEFAULT '', draft_at INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (uid, chat))`,
+  `CREATE INDEX IF NOT EXISTS prefs_chat ON prefs (chat)`,
+  // One person's folders, whole: [{id, name, chats: [chat id, ...]}, ...]
+  `CREATE TABLE IF NOT EXISTS folders (uid TEXT PRIMARY KEY, list TEXT NOT NULL)`,
 ];
+const CHAT_PINS = 10;
+const FOLDERS_MAX = 20;
+const FOLDER_NAME = 24;
+const FOLDER_CHATS = 300;
 const PINS_MAX = 100;
 const AT_ONCE = 100;                    // messages forwarded or hidden by one frame
 const QUOTE_MAX = 1000;
@@ -449,6 +460,8 @@ export class Studio extends DurableObject {
     this.sql.exec("DELETE FROM friends WHERE a = ? OR b = ?", uid, uid);
     this.sql.exec("DELETE FROM reactions WHERE uid = ?", uid);
     this.sql.exec("DELETE FROM hidden WHERE uid = ?", uid);
+    this.sql.exec("DELETE FROM prefs WHERE uid = ?", uid);
+    this.sql.exec("DELETE FROM folders WHERE uid = ?", uid);
     this.sql.exec("DELETE FROM requests WHERE from_id = ? OR to_id = ?", uid, uid);
     this.sql.exec("DELETE FROM users WHERE id = ?", uid);
     this.emit({ kind: "user_gone", payload: { user_id: uid } });
@@ -690,13 +703,111 @@ export class Studio extends DurableObject {
       `SELECT * FROM messages WHERE id IN (SELECT msg FROM pins WHERE chat = ?) AND deleted = 0 AND ${VISIBLE} ORDER BY seq`,
       chat, uid).toArray();
     const reactions = this.reactionsOf(pins.map((r) => r.id));
-    return { ...this.shared(chat), ...this.tail(chat, uid), pins: pins.map((r) => this.messageView(r, reactions)) };
+    const own = this.prefRow(chat, uid);
+    return { ...this.shared(chat), ...this.tail(chat, uid), pins: pins.map((r) => this.messageView(r, reactions)),
+             prefs: this.prefView(own), draft: { text: own.draft, at: own.draft_at } };
+  }
+
+  // ---------------------------------------------------------------- one person's own of a chat
+  prefRow(chat, uid) {
+    return this.sql.exec("SELECT * FROM prefs WHERE uid = ? AND chat = ?", uid, chat).toArray()[0]
+      || { pin: 0, mute: 0, archived: 0, unread: 0, draft: "", draft_at: 0 };
+  }
+
+  prefView(r) { return { pin: r.pin, mute: r.mute, archived: !!r.archived, unread: !!r.unread }; }
+
+  setPrefs(chat, uid, change) {
+    const was = this.prefRow(chat, uid);
+    const now = { ...was, ...change };
+    if (["pin", "mute", "archived", "unread"].every((k) => was[k] === now[k])) return;
+    this.sql.exec(`INSERT INTO prefs (uid, chat, pin, mute, archived, unread) VALUES (?, ?, ?, ?, ?, ?)
+                   ON CONFLICT (uid, chat) DO UPDATE SET pin = excluded.pin, mute = excluded.mute,
+                     archived = excluded.archived, unread = excluded.unread`,
+      uid, chat, now.pin, now.mute, now.archived, now.unread);
+    this.emit({ uid, kind: "prefs", payload: { chat_id: chat, prefs: this.prefView(now) } });
+  }
+
+  // {chat, pin?: bool, mute?: until (ms), -1 for ever, 0 not, archived?: bool, unread?: bool}: what is named changes.
+  onPrefs(ws, me, msg) {
+    const chat = String(msg.chat ?? "");
+    this.member(chat, me.id);
+    this.limit(me.id + ":prefs", 40);
+    const change = {};
+    if (typeof msg.pin === "boolean") {
+      const has = this.prefRow(chat, me.id).pin;
+      if (msg.pin && !has) {
+        const n = this.sql.exec("SELECT COUNT(*) AS n FROM prefs WHERE uid = ? AND pin > 0", me.id).one().n;
+        if (n >= CHAT_PINS) refuse("too_many", "At most " + CHAT_PINS + " pinned chats");
+      }
+      change.pin = msg.pin ? has || Date.now() : 0;
+    }
+    if (msg.mute !== undefined) {
+      const until = Number(msg.mute);
+      if (!Number.isSafeInteger(until) || until < -1) refuse("bad_request", "Muted until when?");
+      change.mute = until;
+    }
+    if (typeof msg.archived === "boolean") {
+      change.archived = msg.archived ? 1 : 0;
+      if (msg.archived) change.pin = 0;
+    }
+    if (typeof msg.unread === "boolean") change.unread = msg.unread ? 1 : 0;
+    this.setPrefs(chat, me.id, change);
+  }
+
+  // A new message brings a chat back from the archive, unless it is muted.
+  wakeChat(chat, from) {
+    const now = Date.now();
+    for (const r of this.sql.exec("SELECT uid, mute FROM prefs WHERE chat = ? AND archived = 1 AND uid != ?", chat, from).toArray()) {
+      if (r.mute !== -1 && r.mute <= now) this.setPrefs(chat, r.uid, { archived: 0 });
+    }
+  }
+
+  // {chat, text, tag}: tag is the client's own, so that it knows its own words when they come back.
+  onDraft(ws, me, msg) {
+    const chat = String(msg.chat ?? "");
+    this.member(chat, me.id);
+    this.limit(me.id + ":draft", 40);
+    const text = String(msg.text ?? "").slice(0, TEXT_MAX);
+    const kept = text.trim() ? text : "";
+    if (this.prefRow(chat, me.id).draft === kept) return;
+    const at = Date.now();
+    this.sql.exec(`INSERT INTO prefs (uid, chat, draft, draft_at) VALUES (?, ?, ?, ?)
+                   ON CONFLICT (uid, chat) DO UPDATE SET draft = excluded.draft, draft_at = excluded.draft_at`,
+      me.id, chat, kept, at);
+    // Only the newest is worth catching up with.
+    this.sql.exec("DELETE FROM events WHERE uid = ? AND kind = 'draft' AND json_extract(payload, '$.chat_id') = ?", me.id, chat);
+    this.emit({ uid: me.id, kind: "draft", payload: { chat_id: chat, draft: { text: kept, at }, tag: String(msg.tag ?? "").slice(0, 64) } });
+  }
+
+  foldersOf(uid) {
+    const row = this.sql.exec("SELECT list FROM folders WHERE uid = ?", uid).toArray()[0];
+    return row ? JSON.parse(row.list) : [];
+  }
+
+  // {list: [{id, name, chats}]}: all of them, in their order.
+  onFolders(ws, me, msg) {
+    this.limit(me.id + ":folders", 30);
+    if (!Array.isArray(msg.list)) refuse("bad_request", "No folders");
+    if (msg.list.length > FOLDERS_MAX) refuse("too_many", "At most " + FOLDERS_MAX + " folders");
+    const mine = new Set(this.sql.exec("SELECT chat FROM members WHERE uid = ?", me.id).toArray().map((r) => r.chat));
+    const seen = new Set();
+    const list = msg.list.map((f) => {
+      const name = clean(f?.name, FOLDER_NAME);
+      if (!name) refuse("bad_name", "Name the folder");
+      let id = String(f.id ?? "");
+      if (!/^[0-9a-zA-Z_-]{1,32}$/.test(id) || seen.has(id)) id = randomHex(6);
+      seen.add(id);
+      const chats = [...new Set((Array.isArray(f.chats) ? f.chats : []).map(String))].filter((c) => mine.has(c)).slice(0, FOLDER_CHATS);
+      return { id, name, chats };
+    });
+    this.sql.exec("INSERT INTO folders (uid, list) VALUES (?, ?) ON CONFLICT (uid) DO UPDATE SET list = excluded.list", me.id, JSON.stringify(list));
+    this.emit({ uid: me.id, kind: "folders", payload: { folders: list } });
   }
 
   chats({ me }) {
     const ids = this.sql.exec("SELECT chat FROM members WHERE uid = ?", me.id).toArray().map((r) => r.chat);
     const seq = this.sql.exec("SELECT COALESCE(MAX(seq), 0) AS s FROM events").one().s;
-    return json({ seq, chats: ids.map((id) => this.view(id, me.id)) });
+    return json({ seq, chats: ids.map((id) => this.view(id, me.id)), folders: this.foldersOf(me.id) });
   }
 
   addMember(chat, uid) {
@@ -784,6 +895,7 @@ export class Studio extends DurableObject {
     this.leaveChatCalls(chat, uid);
     this.emit({ chat, kind: "member_removed", payload: { chat_id: chat, user_id: uid, admin } });
     this.sql.exec("DELETE FROM members WHERE chat = ? AND uid = ?", chat, uid);
+    this.sql.exec("DELETE FROM prefs WHERE chat = ? AND uid = ?", chat, uid);
     if (!this.memberIds(chat).length) {
       this.sql.exec("DELETE FROM messages WHERE chat = ?", chat);
       this.sql.exec("DELETE FROM reactions WHERE chat = ?", chat);
@@ -847,6 +959,7 @@ export class Studio extends DurableObject {
       const handler = { hello: this.onHello, send: this.onSend, edit: this.onEdit, delete: this.onDelete,
                         read: this.onRead, typing: this.onTyping, react: this.onReact,
                         forward: this.onForward, pin: this.onPin, hide: this.onHide,
+                        prefs: this.onPrefs, draft: this.onDraft, folders: this.onFolders,
                         call_start: this.onCallStart, call_join: this.onCallJoin, call_leave: this.onCallLeave,
                         call_decline: this.onCallDecline, call_signal: this.onCallSignal }[msg.type];
       if (!handler) refuse("bad_request", "Unknown message " + msg.type);
@@ -950,6 +1063,7 @@ export class Studio extends DurableObject {
       return this.messageView(this.sql.exec("SELECT * FROM messages WHERE id = ?", id).one());
     });
     this.emit({ chat, kind: "message", payload: { message } });
+    this.wakeChat(chat, message.from_id);
     ws.send(JSON.stringify({ kind: "ack", cid, id: message.id, seq: message.seq }));
   }
 
@@ -998,6 +1112,7 @@ export class Studio extends DurableObject {
       return this.messageView(this.sql.exec("SELECT * FROM messages WHERE id = ?", id).one());
     }));
     for (const message of messages) this.emit({ chat, kind: "message", payload: { message } });
+    this.wakeChat(chat, me.id);
     ws.send(JSON.stringify({ kind: "ack", cid, id: messages[0].id, seq: messages[0].seq }));
   }
 
@@ -1072,6 +1187,7 @@ export class Studio extends DurableObject {
   onRead(ws, me, msg) {
     const chat = String(msg.chat ?? "");
     const mine = this.member(chat, me.id);
+    this.setPrefs(chat, me.id, { unread: 0 });
     const last = this.chatRow(chat).last_seq;
     const upto = Math.min(Number(msg.upto) || 0, last);
     if (upto <= mine.read_upto) return;

@@ -109,6 +109,12 @@ class Store(object):
     def set_chats(self, chats):
         self._write(self._path("chats.json"), json.dumps(list(chats)))
 
+    def folders(self):
+        return self._json("folders.json", [])
+
+    def set_folders(self, folders):
+        self._write(self._path("folders.json"), json.dumps(list(folders)))
+
     def messages(self, chat_id):
         text = self._read(self._path("messages", _safe(chat_id) + ".jsonl"))
         out = []

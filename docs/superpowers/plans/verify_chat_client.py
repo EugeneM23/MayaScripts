@@ -19,6 +19,7 @@ from PySide6 import QtCore  # noqa: E402
 
 import maya_chat  # noqa: E402
 from maya_chat import api as A  # noqa: E402
+from maya_chat import chatlist as L  # noqa: E402
 from maya_chat import files as F  # noqa: E402
 from maya_chat import session as S  # noqa: E402
 from maya_chat import store as ST  # noqa: E402
@@ -187,6 +188,39 @@ def main():
              and has(a, dm, lambda m: m["id"] == body["id"]))
         b.resync()
         gate("a fresh read does not bring it back", not has(b, dm, lambda m: m["id"] == body["id"]))
+
+        # 5e. the list, one's own of it: A's other program hears it, B does not
+        a2 = S.Session(SERVER, ST.Store(os.path.join(root, "a2")))
+        a2.sign_in_code(a.code())
+        try:
+            wait(lambda: a2.state.status == "online" and dm in a2.state.chats)
+            own = lambda ses: ses.state.chats[dm].get("prefs") or {}  # noqa: E731
+            a.set_prefs(dm, pin=True, mute=-1)
+            gate("pinned and muted in my other program", wait(lambda: own(a2).get("pin") and own(a2)["mute"] == -1)
+                 is not None and not own(b).get("pin"))
+            a.set_draft(dm, "half a thought")
+            gate("a draft too", wait(lambda: L.draft(a2.state.chats[dm]) == "half a thought") is not None
+                 and L.draft(b.state.chats[dm]) == "")
+            a2.set_folders([{"id": "", "name": "Shots", "chats": [dm]}])
+            gate("a folder too", wait(lambda: [f["name"] for f in a.state.folders] == ["Shots"]) is not None
+                 and a.state.folders[0]["chats"] == [dm])
+            a.set_prefs(dm, archived=True, mute=0)
+            wait(lambda: own(a2).get("archived"))
+            b.send(dm, "come back")
+            gate("another's message brings it out of the archive", wait(lambda: own(a2).get("archived") is False) is not None)
+            a.set_prefs(dm, unread=True)
+            wait(lambda: own(a).get("unread"))
+            a.read(dm)
+            gate("read: the mark is gone everywhere", wait(lambda: own(a2).get("unread") is False) is not None)
+            a2.stop()
+            a.set_draft(dm, "")
+            third = S.Session(SERVER, ST.Store(os.path.join(root, "a2")))
+            third.start()
+            gate("what changed meanwhile is caught up with", wait(lambda: L.draft(third.state.chats[dm]) == "") is not None
+                 and third.state.folders and own(third).get("archived") is False)
+            third.stop()
+        finally:
+            a2.stop()
 
         # 6. a refusal: too long
         cid4 = a.send(dm, "x" * 5000)

@@ -13,7 +13,7 @@ TRAILING = ".,;:!?)]}'\""
 SEQ_KINDS = ("message", "edited", "deleted", "read", "chat", "member_added", "member_removed",
              "friend_request", "request_sent", "friend_added", "friend_removed",
              "request_cancelled", "user", "user_gone", "reaction", "call",
-             "pinned", "hidden")
+             "pinned", "hidden", "prefs", "draft", "folders")
 LIVE_KINDS = ("typing", "presence", "ack", "error", "resync", "caught_up", "call_signal")
 CALL_STATES = ("ringing", "live", "ended")
 CALL_KINDS = ("audio", "video")
@@ -200,6 +200,35 @@ def chat(d):
         out["read_upto"] = _int(d, "read_upto")
     if isinstance(d.get("pins"), list):
         out["pins"] = merge([], [message(m) for m in d["pins"]])
+    if isinstance(d.get("prefs"), dict):
+        out["prefs"] = prefs(d["prefs"])
+    if isinstance(d.get("draft"), dict):
+        out["draft"] = draft(d["draft"])
+    return out
+
+
+def prefs(d):
+    """One's own of a chat: {pin: when, mute: until (-1 for ever), archived, unread}."""
+    d = _dict(d)
+    return {"pin": _int(d, "pin", 0), "mute": _int(d, "mute", 0),
+            "archived": bool(d.get("archived")), "unread": bool(d.get("unread"))}
+
+
+def draft(d):
+    d = _dict(d)
+    return {"text": _str(d, "text"), "at": _int(d, "at", 0)}
+
+
+def folders(raw):
+    """[{id, name, chats}]; what cannot be read is left out."""
+    out = []
+    for f in raw if isinstance(raw, list) else []:
+        try:
+            f = _dict(f)
+            out.append({"id": _str(f, "id", False), "name": _str(f, "name", False),
+                        "chats": _uids(f.get("chats"))})
+        except Bad:
+            continue
     return out
 
 
@@ -248,6 +277,13 @@ def event(d):
             out.update(chat_id=_str(d, "chat_id", False), ids=_uids(d.get("ids")),
                        last=message(d["last"]) if d.get("last") else None,
                        unread=_int(d, "unread", 0))
+        elif kind == "prefs":
+            out.update(chat_id=_str(d, "chat_id", False), prefs=prefs(d.get("prefs")))
+        elif kind == "draft":
+            out.update(chat_id=_str(d, "chat_id", False), draft=draft(d.get("draft")),
+                       tag=_opt_str(d, "tag"))
+        elif kind == "folders":
+            out["folders"] = folders(d.get("folders"))
         elif kind == "call":
             out["call"] = call(d.get("call"))
         elif kind == "call_signal":

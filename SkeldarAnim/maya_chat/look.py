@@ -5,7 +5,7 @@ Stdlib only. Times are milliseconds since the epoch (the server's `at`), read in
 import time
 import zlib
 
-from . import records
+from . import records, chatlist
 
 DEFAULT_SIZE = (760, 520)
 LEAST_SIZE = (520, 360)
@@ -259,10 +259,20 @@ def in_tab(kind, tab):
     return True
 
 
-def tab_count(chats, tab):
-    """How many of the tab's chats have unread messages."""
-    return sum(1 for c in chats or [] if int(c.get("unread") or 0) > 0
-               and in_tab("group" if c.get("kind") == "group" else "dm", tab))
+def shows(chat, tab, folders=()):
+    """Whether a chat stands in the list under `tab`: the archived only behind their own row."""
+    if chatlist.archived(chat) != (tab == chatlist.ARCHIVE):
+        return False
+    f = chatlist.folder_of(tab, folders)
+    if f is not None:
+        return chat.get("id") in f["chats"]
+    return in_tab("group" if chat.get("kind") == "group" else "dm", tab)
+
+
+def tab_count(chats, tab, folders=(), now=None):
+    """How many of the tab's chats have something new worth telling of."""
+    return sum(1 for c in chats or [] if chatlist.unread(c) and chatlist.loud(c, now)
+               and shows(c, tab, folders))
 
 
 def first_unread(messages, unread, me_id):
@@ -306,8 +316,10 @@ def last_at(chat):
 
 
 def ordered(chats):
-    """Chats newest first (by their last message), ties by title-independent id."""
-    return sorted(chats, key=lambda c: (-last_at(c), c.get("id", "")))
+    """The pinned, the last pinned first, then the newest by their last message or draft."""
+    def at(c):
+        return max(last_at(c), int((c.get("draft") or {}).get("at") or 0) if chatlist.draft(c) else 0)
+    return sorted(chats, key=lambda c: (-chatlist.pinned(c), -at(c), c.get("id", "")))
 
 
 def matches(chat, query, me_id):
@@ -473,8 +485,9 @@ def find(messages, message_id):
     return None
 
 
-def total_unread(chats):
-    return sum(int(c.get("unread") or 0) for c in chats)
+def total_unread(chats, now=None):
+    """The icon's number: the muted and the archived do not count."""
+    return sum(chatlist.unread(c) for c in chats if chatlist.loud(c, now))
 
 
 def relation(user_id, friends):

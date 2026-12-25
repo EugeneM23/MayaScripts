@@ -26,6 +26,7 @@ from . import look
 from . import records
 from . import calls as _calls
 from . import several
+from . import chatlist
 
 POS_VAR = "skeldarChatWindowPos"
 SIZE_VAR = "skeldarChatWindowSize"
@@ -320,6 +321,8 @@ def list_class():
             def row_h(self, row=None):
                 if row is not None and row.get("kind") == "head":
                     return hubstyle.px(26, self.win.scale)
+                if row is not None and row.get("kind") == "archive":
+                    return hubstyle.px(36, self.win.scale)
                 return hubstyle.px(58, self.win.scale)
 
             def tops(self):
@@ -364,8 +367,14 @@ def list_class():
             def mousePressEvent(self, event):              # noqa: N802
                 pos = event.position() if hasattr(event, "position") else event.pos()
                 i = self.index_at(pos.y())
-                if i >= 0 and event.button() == QtCore.Qt.LeftButton:
+                if i >= 0 and event.button() == QtCore.Qt.RightButton:
+                    self.win.row_menu(self.rows[i], event.globalPosition().toPoint()
+                                      if hasattr(event, "globalPosition") else event.globalPos())
+                elif i >= 0 and event.button() == QtCore.Qt.LeftButton:
                     row = self.rows[i]
+                    if row.get("kind") == "archive":
+                        self.win.show_archive(row["into"])
+                        return
                     person = row.get("kind") == "person" or (row.get("chat") or {}).get("kind") == "dm"
                     if person and self.avatar_rect(i).contains(pos) \
                             and self.win.show_profile(row.get("user")):
@@ -403,6 +412,25 @@ def list_class():
                         p.setPen(QtGui.QPen(_colour("track_edge"), 1))
                         p.drawLine(QtCore.QPointF(px(14), top + px(4)),
                                    QtCore.QPointF(w - px(14), top + px(4)))
+                        continue
+                    if r.get("kind") == "archive":
+                        rect = QtCore.QRectF(px(6), top + px(1), w - px(12), h - px(2))
+                        if r["id"] == self.hovered:
+                            p.setPen(QtCore.Qt.NoPen)
+                            p.setBrush(_colour("card"))
+                            p.drawRoundedRect(rect, px(8), px(8))
+                        side = px(17)
+                        p.drawPixmap(QtCore.QPointF(px(27), top + (h - side) / 2.0),
+                                     hubqt.pixmap("archive" if r["into"] else "arrow-left",
+                                                  hubstyle.TOKENS["muted"], side))
+                        p.setFont(_font(self.font(), px(11.5), True))
+                        p.setPen(_colour("text2"))
+                        p.drawText(rect.adjusted(px(60), 0, -px(10), 0),
+                                   QtCore.Qt.AlignLeft | QtCore.Qt.AlignVCenter, r["title"])
+                        p.setFont(_font(self.font(), px(10)))
+                        p.setPen(_colour("muted"))
+                        p.drawText(rect.adjusted(px(60), 0, -px(10), 0),
+                                   QtCore.Qt.AlignRight | QtCore.Qt.AlignVCenter, r["time"])
                         continue
                     #  look A (2026-10-22): rows inset in the column, the open chat
                     #  `card_active` in a 1.5 px accent outline; the row under the mouse `card`
@@ -445,36 +473,47 @@ def list_class():
                     p.setFont(_font(self.font(), px(12), True))
                     p.setPen(_colour("text"))
                     fm = QtGui.QFontMetrics(p.font())
+                    quiet = px(16) if r.get("muted") else 0
                     title = fm.elidedText(r["title"], QtCore.Qt.ElideRight,
-                                          int(right - x0 - tw - kw - px(10)))
+                                          int(right - x0 - tw - kw - px(10) - quiet))
                     p.drawText(QtCore.QPointF(x0, top + px(24)), title)
+                    if quiet:
+                        p.drawPixmap(QtCore.QPointF(x0 + fm.horizontalAdvance(title) + px(4),
+                                                    top + px(13)),
+                                     hubqt.pixmap("bell-off", hubstyle.TOKENS["muted"], px(12)))
                     body = _font(self.font(), px(11))
                     p.setFont(body)
                     pfm = QtGui.QFontMetrics(body)
                     badge_w = 0
                     line_y = top + px(42)
                     if r.get("unread"):
-                        text = look.count_text(r["unread"])
+                        text = "" if r.get("mark") else look.count_text(r["unread"])
                         bf = _font(self.font(), px(10), True)
                         bfm = QtGui.QFontMetrics(bf)
-                        badge_w = max(px(20), bfm.horizontalAdvance(text) + px(12))
-                        badge = QtCore.QRectF(0, 0, badge_w, px(20))
+                        badge_w = px(12) if r.get("mark") else \
+                            max(px(20), bfm.horizontalAdvance(text) + px(12))
+                        badge = QtCore.QRectF(0, 0, badge_w, min(badge_w, px(20)))
                         badge.moveCenter(QtCore.QPointF(right - badge_w / 2.0,
                                                         line_y - pfm.ascent() / 2.0 + px(1)))
                         p.setPen(QtCore.Qt.NoPen)
-                        p.setBrush(_colour("accent"))
+                        p.setBrush(_colour("line" if r.get("muted") else "accent"))
                         p.drawRoundedRect(badge, badge.height() / 2, badge.height() / 2)
                         p.setFont(bf)
-                        p.setPen(QtGui.QColor(hubstyle.TOKENS.get("on_accent", "#1b1c1f")))
+                        p.setPen(QtGui.QColor(hubstyle.TOKENS["text"] if r.get("muted") else
+                                              hubstyle.TOKENS.get("on_accent", "#1b1c1f")))
                         p.drawText(badge, QtCore.Qt.AlignCenter, text)
                         p.setFont(body)
+                    elif r.get("pinned"):
+                        badge_w = px(14)
+                        p.drawPixmap(QtCore.QPointF(right - badge_w, line_y - px(11)),
+                                     hubqt.pixmap("pin", hubstyle.TOKENS["muted"], badge_w))
                     width_left = right - x0 - badge_w - (px(8) if badge_w else 0)
                     x = x0
                     prefix = r.get("prefix") or ""
                     if prefix and not r.get("typing"):
                         lead = pfm.elidedText(prefix + ": ", QtCore.Qt.ElideRight,
                                               int(width_left))
-                        p.setPen(_colour("#d2d3d7"))
+                        p.setPen(_colour("accent_text" if r.get("draft") else "#d2d3d7"))
                         p.drawText(QtCore.QPointF(x, line_y), lead)
                         used = pfm.horizontalAdvance(lead)
                         x += used
@@ -515,6 +554,7 @@ def tabs_class():
                 self.win = win
                 self.counts = {}
                 self.hovered = None
+                self.offset = 0             # folders past the column's width: the wheel moves them
                 self.setObjectName("skeldarChatTabs")
                 self.setMouseTracking(True)
                 self.setFixedHeight(hubstyle.px(30, win.scale))
@@ -533,8 +573,8 @@ def tabs_class():
                 px = lambda n: hubstyle.px(n, self.win.scale)      # noqa: E731
                 fm = QtGui.QFontMetrics(self._font())
                 cfm = QtGui.QFontMetrics(_font(self.font(), px(9), True))
-                out, x = [], px(6)
-                for key, label in look.TABS:
+                out, x = [], px(6) - self.offset
+                for key, label in self.win.tab_list():
                     n = int(self.counts.get(key) or 0)
                     w = fm.horizontalAdvance(label) + px(18)
                     count = None
@@ -546,6 +586,29 @@ def tabs_class():
                     out.append((key, label, QtCore.QRectF(x, 0, w, self.height()), count))
                     x += w + px(2)
                 return out
+
+            def slide(self, to):
+                rects = self.rects()
+                whole = rects[-1][2].right() + self.offset + hubstyle.px(6, self.win.scale)
+                self.offset = int(max(0, min(to, whole - self.width())))
+                self.update()
+
+            def reveal(self, key):
+                """The tab `key` wholly in sight."""
+                rect = next((r for k, _l, r, _c in self.rects() if k == key), None)
+                if rect is None:
+                    return
+                if rect.left() < 0:
+                    self.slide(self.offset + rect.left())
+                elif rect.right() > self.width():
+                    self.slide(self.offset + rect.right() - self.width())
+                else:
+                    self.slide(self.offset)
+
+            def wheelEvent(self, event):                   # noqa: N802
+                d = event.angleDelta()
+                self.slide(self.offset - (d.y() or d.x()) // 2)
+                event.accept()
 
             def key_at(self, x):
                 for key, _label, rect, _count in self.rects():
@@ -565,11 +628,13 @@ def tabs_class():
                 self.update()
 
             def mousePressEvent(self, event):              # noqa: N802
-                if event.button() != QtCore.Qt.LeftButton:
-                    return
                 pos = event.position() if hasattr(event, "position") else event.pos()
                 key = self.key_at(pos.x())
-                if key:
+                if event.button() == QtCore.Qt.RightButton:
+                    chatlist.menu(self.win, chatlist.tab_rows(self.win, key),
+                                  event.globalPosition().toPoint()
+                                  if hasattr(event, "globalPosition") else event.globalPos())
+                elif event.button() == QtCore.Qt.LeftButton and key:
                     self.win.set_tab(key)
 
             def paintEvent(self, event):                   # noqa: N802
@@ -2178,7 +2243,11 @@ MENU_ICONS = {u"Переслать…": "arrow-forward-up", u"Закрепить
               "Open": "folder", "Import": "download", u"Открыть": "folder",
               u"Сохранить как…": "device-floppy", u"В Stash": "archive",
               u"Отправить сцену": "upload", u"Отправить выделенное (FBX)": "focus-2",
-              u"Отправить файл…": "paperclip"}
+              u"Отправить файл…": "paperclip",
+              u"Без звука": "bell-off", u"Включить звук": "bell", u"В архив": "archive",
+              u"Вернуть из архива": "archive", u"В папку": "folder", u"Удалить папку": "trash",
+              u"Отметить прочитанным": "check", u"Отметить непрочитанным": "message-circle",
+              u"Профиль и файлы": "user", u"Переименовать…": "pencil"}
 
 
 def _menu_icon(action, label, scale):
@@ -2356,6 +2425,13 @@ class ChatWindow(object):
         self.later.setSingleShot(True)
         self.later.setInterval(0)
         self.later.timeout.connect(self.refresh)
+        self.draft_timer = q.QtCore.QTimer(root)
+        self.draft_timer.setSingleShot(True)
+        self.draft_timer.setInterval(chatlist.DRAFT_WAIT_MS)
+        self.draft_timer.timeout.connect(self.keep_draft)
+        self._marked = None             # the open chat I marked unread: not read by itself
+        self._draft_shown = ""          # the draft as it was last put into the composer or kept
+        self._loading = False
         root.installEventFilter(_resize_filter(self))
         self._drops = _drop_filter(self)
         root.setAcceptDrops(True)
@@ -2466,8 +2542,7 @@ class ChatWindow(object):
         top.addWidget(new)
         lv.addWidget(head)
         self.tab = get_var(TAB_VAR) or "all"
-        if self.tab not in dict(look.TABS):
-            self.tab = "all"
+        self.in_archive = False
         self.tabs = tabs_class()(self)
         lv.addWidget(self.tabs)
         self.list = list_class()(self)
@@ -2860,13 +2935,28 @@ class ChatWindow(object):
         rows = []
         chats, persons = look.directory(self.chats(), getattr(st, "people", []), me["id"],
                                         st.online, self.query, _now_ms())
+        folders = getattr(st, "folders", [])
+        if self.tab not in dict(self.tab_list()):
+            self.tab = "all"
+        away = [c for c in self.chats() if chatlist.archived(c)]
+        self.in_archive = self.in_archive and bool(away)
+        tab = chatlist.ARCHIVE if self.in_archive and not self.query else self.tab
+        if away and not self.query and (self.in_archive or self.tab == "all"):
+            fresh = sum(chatlist.unread(c) for c in away)
+            rows.append({"id": "archive:row", "kind": "archive", "into": not self.in_archive,
+                         "title": u"Архив", "time": look.count_text(fresh) if fresh else ""})
         for c in chats:
-            if not look.in_tab("group" if c.get("kind") == "group" else "dm", self.tab):
+            if not (look.shows(c, tab, folders) or (
+                    self.query and self.tab == "all" and chatlist.archived(c))):
                 continue
             last = c.get("last") or {}
             prefix, text = look.preview_parts(c, me["id"], st.typing, now)
+            draft = "" if c["id"] == self.chat or look.typers(st.typing, c["id"], me["id"], now) \
+                else " ".join(chatlist.draft(c).split())
+            if draft:
+                prefix, text = chatlist.DRAFT, draft
             tick = ""
-            if last and last.get("from_id") == me["id"] and not last.get("deleted"):
+            if last and last.get("from_id") == me["id"] and not last.get("deleted") and not draft:
                 upto = look.read_by_others(c, st.reads, me["id"])
                 tick = "read" if (last.get("seq") or 0) <= upto else "sent"
             rows.append({"id": c["id"], "kind": "chat", "chat": c,
@@ -2874,10 +2964,12 @@ class ChatWindow(object):
                          "preview": look.preview(c, me["id"], st.typing, now),
                          "prefix": prefix, "text": text, "tick": tick,
                          "time": look.clock(last.get("at"), _now_ms()) if last else "",
-                         "unread": int(c.get("unread") or 0),
+                         "unread": chatlist.unread(c), "draft": draft,
+                         "mark": not int(c.get("unread") or 0),
+                         "pinned": chatlist.pinned(c), "muted": chatlist.muted(c),
                          "user": look.other(c, me["id"]) or {"id": c["id"], "name": c.get("name")},
                          "typing": bool(look.typers(st.typing, c["id"], me["id"], now))})
-        if not look.in_tab("person", self.tab):
+        if tab not in ("all", "dm"):
             persons = []
         if persons:
             rows.append({"id": "head:people", "kind": "head",
@@ -2886,8 +2978,10 @@ class ChatWindow(object):
             rows.append({"id": "person:" + u["id"], "kind": "person", "user": u,
                          "title": look.display_name(u), "preview": u["line"], "time": "",
                          "unread": 0, "typing": False, "online": u["online"]})
-        self.tabs.set_counts(dict((key, look.tab_count(self.chats(), key))
-                                  for key, _label in look.TABS))
+        self.tabs.set_counts(dict((key, look.tab_count(self.chats(), key, folders))
+                                  for key, _label in self.tab_list()))
+        self.tabs.update()
+        self._take_draft()
         self.list.selected = self.chat
         self.list.set_rows(rows)
         if self.chat is not None and self.chat not in st.chats:
@@ -3061,8 +3155,10 @@ class ChatWindow(object):
         if self.chat is None or not self.root.isVisible() or not self.at_bottom():
             return
         c = self.session.state.chats.get(self.chat)
-        if c is None or not c.get("unread"):
+        if c is None or not chatlist.unread(c):
             return
+        if not c.get("unread") and self._marked == self.chat:
+            return                      # marked unread while it is open: it stays so
         try:
             self.session.read(self.chat)
         except Exception:                                    # noqa: BLE001
@@ -3071,10 +3167,10 @@ class ChatWindow(object):
     # ---------------------------------------------------------- presses
     def open_chat(self, chat_id):
         if chat_id != self.chat:
+            self.keep_draft()
             self.reply_to = self.editing = self.quote = None
             self.pin_at = None
             self.feed.set_picks(())
-            self.composer.clear()
             self.unseen = 0
             #  «Непрочитанные сообщения» stands before what was unread as the chat opened,
             #  until another chat is opened (look A, 2026-10-22)
@@ -3082,7 +3178,9 @@ class ChatWindow(object):
             self.unread_from = (chat_id, look.first_unread(
                 self.session.state.messages.get(chat_id, []), int(c.get("unread") or 0),
                 self.me_id()))
-        self.chat = chat_id
+            self.chat = chat_id
+            self._load_draft()
+        self._marked = None
         self.pane = "chat"
         self.single = "right"
         try:
@@ -3142,7 +3240,11 @@ class ChatWindow(object):
         except Exception as exc:                             # noqa: BLE001
             self.say(getattr(exc, "text", str(exc)))
             return None
-        self.composer.clear()
+        if self.editing:
+            self._load_draft()          # what was being written before the edit
+        else:
+            self.composer.clear()
+            self.keep_draft()
         self.reply_to = self.editing = self.quote = None
         self.say("")
         self._pending_scroll = ("bottom", 0)
@@ -3158,6 +3260,8 @@ class ChatWindow(object):
         return True
 
     def start_edit(self, message):
+        if not self.editing:
+            self.keep_draft()
         self.editing = message["id"]
         self.reply_to = self.quote = None
         self.composer.setPlainText(message.get("text") or "")
@@ -3176,7 +3280,7 @@ class ChatWindow(object):
         if not (self.reply_to or self.editing):
             return False
         if self.editing:
-            self.composer.clear()
+            self._load_draft()
         self.reply_to = self.editing = self.quote = None
         self._paint_bar()
         return True
@@ -3912,6 +4016,10 @@ class ChatWindow(object):
 
     def _typed(self):
         self._paint_send()
+        if self._loading:
+            return
+        if self.chat is not None and not self.editing:
+            self.draft_timer.start()
         if self.chat is None or not self.composer.toPlainText() or self.editing:
             return
         try:
@@ -3928,13 +4036,82 @@ class ChatWindow(object):
             return "Ничего не найдено"
         if self.tab == "groups":
             return "Групп пока нет - ✎ создаст"
+        if self.tab.startswith(chatlist.FOLDER):
+            return "Пусто. Правая кнопка на чате → В папку"
         return "Пока здесь никого, кроме вас"
 
+    # ---------------------------------------------------------- the list, one's own of it
+    def tab_list(self):
+        return chatlist.tabs(getattr(self.session.state, "folders", []), look.TABS)
+
+    def show_archive(self, into):
+        self.in_archive = bool(into)
+        self.list_area.verticalScrollBar().setValue(0)
+        self.refresh()
+
+    def row_menu(self, row, point):
+        """A row's right button."""
+        rows = []
+        if row.get("chat"):
+            rows = chatlist.chat_rows(self, row["id"])
+            for i, r in enumerate(rows):
+                if r and r[0] == u"Отметить непрочитанным":
+                    rows[i] = (r[0], lambda fn=r[1], cid=row["id"]: self._mark(cid, fn))
+        user = row.get("user") if row.get("kind") == "person" \
+            or (row.get("chat") or {}).get("kind") == "dm" else None
+        if user:
+            rows += [None] if rows else []
+            rows.append((u"Профиль и файлы", lambda: self.show_profile(user)))
+        return chatlist.menu(self, rows, point)
+
+    def _mark(self, chat_id, fn):
+        self._marked = chat_id
+        return fn()
+
+    def ask_name(self, title, now):
+        q = _q()
+        text, ok = q.QtWidgets.QInputDialog.getText(self.root, title, u"Название:", text=now)
+        return text.strip() if ok else ""
+
+    def keep_draft(self):
+        """What stands in the composer becomes the chat's draft, here and on my other programs."""
+        self.draft_timer.stop()
+        if self.chat is None or self.editing:
+            return
+        text = self.composer.toPlainText()
+        text = text if text.strip() else ""
+        self._draft_shown = text
+        try:
+            self.session.set_draft(self.chat, text)
+        except Exception:                                    # noqa: BLE001
+            traceback.print_exc()
+
+    def _load_draft(self):
+        text = chatlist.draft(self.session.state.chats.get(self.chat))
+        self._loading = True
+        try:
+            self.composer.setPlainText(text)
+            self.composer.moveCursor(_q().QtGui.QTextCursor.End)
+        finally:
+            self._loading = False
+        self._draft_shown = text
+
+    def _take_draft(self):
+        """The open chat's draft changed elsewhere: shown, unless something newer is typed here."""
+        if self.chat is None or self.editing or self.draft_timer.isActive():
+            return
+        text = chatlist.draft(self.session.state.chats.get(self.chat))
+        here = self.composer.toPlainText()
+        if text != self._draft_shown and (here if here.strip() else "") == self._draft_shown:
+            self._load_draft()
+
     def set_tab(self, key):
-        """A tab over the list: «Все», «Личные» (dm chats and everybody), «Группы»."""
-        if key not in dict(look.TABS):
+        """A tab over the list: «Все», «Личные» (dm chats and everybody), «Группы», a folder."""
+        if key not in dict(self.tab_list()):
             return
         self.tab = key
+        self.in_archive = False
+        self.tabs.reveal(key)
         set_var(TAB_VAR, key)
         self.list_area.verticalScrollBar().setValue(0)
         self.refresh()
@@ -4275,6 +4452,7 @@ class ChatWindow(object):
         """The window down at once; `origin` is where the press came from (unused since the
         window no longer folds into it)."""
         self.remember()
+        self.keep_draft()
         try:
             self.root.hide()
         except RuntimeError:
@@ -4290,6 +4468,8 @@ class ChatWindow(object):
         self.root = None
 
     def destroy(self):
+        if self.root is not None and hubqt._valid(self.root):
+            self.keep_draft()
         self.session.unlisten(self._heard)
         if getattr(self, "profile", None) is not None:
             try:
