@@ -102,9 +102,9 @@ CHARACTERS = [
               textured=True, model="Playerchar"),
     # Atone's main hero (2026-11-20, «взяти актуального головного перонажа з проекту Атон ... і
     # скелет і ріг і одяг, наплічники окремо»): what BP_Character wears,
-    # SK_MainHeroProto_Skinned4 on SK_Mannequin_proto -- Manny's body bones to 0.07 cm, so on
-    # Manny_Rig as the Playerchar is. The character is the head, eyes, arms and the suit with its
-    # boots (without the suit there is no torso); its outfit is six clothing rows of ARMOR below,
+    # SK_MainHeroProto_Skinned6 since 2026-12-25 -- Manny's body bones to 0.07 cm, so on
+    # Manny_Rig as the Playerchar is. The character is the head, eyes, arms, shirt, trousers and
+    # boots (without them there is no torso); its outfit is six clothing rows of ARMOR below,
     # the shoulder pads a row of their own. Built by docs/superpowers/plans/make_mainhero_assets.py
     # from sources/mainhero/ (export_mainhero_from_unreal.py; the cloth sections through Geometry
     # Script, Unreal's FBX export drops them). After Manny's rows: the Auto card ties to table order.
@@ -496,20 +496,20 @@ ARMOR = [
     Armor("Playerchar_Pants", "Pants", _asset_path("Armor/Playerchar_Pants.ma"),
           "pelvis", "legs", _asset_path("Playerchar/Playerchar_Color.jpg"), SKINNED),
     # Atone's main hero's outfit as clothing (2026-11-20, «і одяг, наплічники окремо»): Unreal's
-    # material slots of SK_MainHeroProto_Skinned4 grouped into pieces, in the hero's own colour maps
-    # (assets/MainHero/). Built by docs/superpowers/plans/make_mainhero_assets.py.
+    # material slots of SK_MainHeroProto_Skinned6 grouped into pieces, each in its own materials
+    # (assets/MainHero/, catalog.OWN: several maps, some repeated). Built by docs/superpowers/plans/make_mainhero_assets.py.
     Armor("MainHero_Helmet", "Hero Helmet", _asset_path("Armor/MainHero_Helmet.ma"),
-          "head", "head", _asset_path("MainHero/MainHero_Chains_Color.jpg"), SKINNED),
+          "head", "head", OWN, SKINNED),
     Armor("MainHero_Chainmail", "Hero Chainmail", _asset_path("Armor/MainHero_Chainmail.ma"),
-          "neck_01", "neck", _asset_path("MainHero/MainHero_Chains_Color.jpg"), SKINNED),
+          "neck_01", "neck", OWN, SKINNED),
     Armor("MainHero_Shoulders", "Hero Shoulders", _asset_path("Armor/MainHero_Shoulders.ma"),
-          "spine_05", "shoulders", _asset_path("MainHero/MainHero_Chains_Color.jpg"), SKINNED),
+          "spine_05", "shoulders", OWN, SKINNED),
     Armor("MainHero_Chains", "Hero Chains", _asset_path("Armor/MainHero_Chains.ma"),
-          "spine_05", "chest", _asset_path("MainHero/MainHero_Chains_Color.jpg"), SKINNED),
+          "spine_05", "chest", OWN, SKINNED),
     Armor("MainHero_Cape", "Hero Cape", _asset_path("Armor/MainHero_Cape.ma"),
-          "spine_03", "back", _asset_path("MainHero/MainHero_Outfit_Color.jpg"), SKINNED),
+          "spine_03", "back", OWN, SKINNED),
     Armor("MainHero_Skirt", "Hero Skirt", _asset_path("Armor/MainHero_Skirt.ma"),
-          "pelvis", "waist", _asset_path("MainHero/MainHero_Outfit_Color.jpg"), SKINNED),
+          "pelvis", "waist", OWN, SKINNED),
     # PlayerMale's pants (2026-12-17): the short-legged Lugal's hidden Trusy_DETALES_v2, in its own
     # materials (catalog.OWN). Built by make_playermale_assets.py armor <key>. The 2026-12-09 rows of the
     # long-legged model (four hairs, four outfits, the skirt, three pants, the headwear, the scarves) left
