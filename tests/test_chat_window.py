@@ -85,8 +85,8 @@ class FakeSession(object):
         for fn in list(self.listeners):
             fn(kind, data)
 
-    def send(self, chat, text, reply_to=None):
-        self.calls.append(("send", chat, text, reply_to))
+    def send(self, chat, text, reply_to=None, quote=None):
+        self.calls.append(("send", chat, text, reply_to) + ((quote,) if quote else ()))
         cid = "c%d" % len(self.calls)
         self.state.pending.setdefault(chat, []).append(
             {"cid": cid, "chat": chat, "text": text, "reply_to": reply_to, "at": NOW,
@@ -104,6 +104,18 @@ class FakeSession(object):
 
     def delete(self, chat, mid):
         self.calls.append(("delete", chat, mid))
+        return True
+
+    def forward(self, to, chat, ids):
+        self.calls.append(("forward", to, chat, list(ids)))
+        return True
+
+    def pin(self, chat, mid, on):
+        self.calls.append(("pin", chat, mid, on))
+        return True
+
+    def hide(self, chat, ids):
+        self.calls.append(("hide", chat, list(ids)))
         return True
 
     def read(self, chat):
@@ -279,7 +291,7 @@ class ListAndChat(Base):
     def test_delete_is_the_session_s(self):
         self.win.open_chat("dm")
         mine = [b for b in self.win.feed.boxes if b.item.kind == "msg" and b.item.mine][0].item
-        dict(self.win.menu_rows(mine))["Удалить"]()
+        dict(self.win.menu_rows(mine))["Удалить у всех"]()
         self.assertEqual(self.ses.calls[-1], ("delete", "dm", "m2"))
 
     def test_a_failed_one_offers_retry(self):

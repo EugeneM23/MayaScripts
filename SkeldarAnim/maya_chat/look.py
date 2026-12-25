@@ -416,10 +416,52 @@ def feed(messages, pending, me_id, chat, reads, now_ms):
     return out
 
 
+def fwd_text(message):
+    """«Переслано от: имя» of a forwarded message, "" of any other."""
+    who = (message or {}).get("fwd")
+    return "Переслано от: " + who["name"] if who else ""
+
+
+def quote_text(message, original):
+    """What a reply shows of the message it answers: the part it quotes, else all of it."""
+    if original is None:
+        return message.get("quote") or "сообщение"
+    if original.get("deleted"):
+        return "сообщение удалено"
+    return " ".join((message.get("quote") or "").split()) or message_text(original)
+
+
+def pin_shown(pins, at):
+    """The index of the pinned message the bar shows: `at`, else the newest; None with none."""
+    if not pins:
+        return None
+    return at if at is not None and 0 <= at < len(pins) else len(pins) - 1
+
+
+def pin_strips(count, at, most=6):
+    """The bar's strips at its left, one a pin: which are lit; many share the room of `most`."""
+    shown = min(count, most)
+    first = max(0, min(at - shown // 2, count - shown))
+    return [first + i == at for i in range(shown)]
+
+
+def transcript(messages, name_of):
+    """Messages as text for the clipboard: one alone is its words, several carry who and when."""
+    def words(m):
+        f, text = m.get("file"), m.get("text") or ""
+        return "\n".join(x for x in ((f or {}).get("name"), text) if x)
+    if len(messages) == 1:
+        return words(messages[0])
+    return "\n\n".join("%s, %s\n%s" % (
+        name_of(m.get("from_id")), time.strftime("%d.%m.%Y %H:%M", _local(m.get("at") or 0)), words(m))
+        for m in messages)
+
+
 def last_mine(messages, me_id):
     """My newest message that is not deleted, for ↑ in an empty composer."""
     for m in reversed(messages or []):
-        if m.get("from_id") == me_id and not m.get("deleted") and not m.get("call"):
+        if m.get("from_id") == me_id and not m.get("deleted") and not m.get("call") \
+                and not m.get("fwd"):
             return m
     return None
 

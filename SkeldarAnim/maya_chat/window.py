@@ -25,6 +25,7 @@ import maya_hubwindow as hubwindow
 from . import look
 from . import records
 from . import calls as _calls
+from . import several
 
 POS_VAR = "skeldarChatWindowPos"
 SIZE_VAR = "skeldarChatWindowSize"
@@ -41,6 +42,7 @@ FILE_ACTIONS = {"ready": (("open", "Open"), ("import", "Import"), ("more", u"\u2
 CARD_HINT = u"Перетащите в сцену или нажмите ПКМ"
 UNREAL_HINT = u"Открывается в чате внутри Unreal"
 FILE_FILTER = "Maya scenes, FBX and pictures (*.ma *.mb *.fbx *.png *.jpg *.jpeg)"
+PAGES = 40            # the most pages of history fetched to reach one message
 PLAY_MS = 33          # an animation preview's frame while it plays under the mouse
 BIG_EMOJI = 64        # an emoji sent alone (1-3 of them), logical px (2026-10-22)
 PILL_EMOJI = 18       # a reaction's picture in its pill
@@ -622,7 +624,8 @@ class Box(object):
     """A laid-out line of the feed."""
     __slots__ = ("item", "rect", "bubble", "doc", "doc_at", "name_at", "quote", "meta",
                  "meta_at", "failed_rect", "height", "pills", "card", "fbuttons", "fbar",
-                 "thumb", "avatar", "bigs", "callpill", "bare", "tail", "meta_pill", "band")
+                 "thumb", "avatar", "bigs", "callpill", "bare", "tail", "meta_pill", "band",
+                 "fwd_at")
 
     def __init__(self, item):
         self.item = item
@@ -648,6 +651,7 @@ class Box(object):
         self.tail = False        # the last of a run: Telegram's tail on the sender's side
         self.meta_pill = None    # emoji alone: the time in a dark pill under them
         self.band = None         # «Непрочитанные сообщения»
+        self.fwd_at = None       # (point, text): «Переслано от: …» (2026-12-25)
 
 
 def feed_class():
@@ -677,6 +681,13 @@ def feed_class():
                 self.hover_key = None     # the message whose row the mouse is on (look A)
                 self.reply_hot = False    # the mouse on its reply button
                 self._tile = None         # the backdrop's dots
+                #  several at once (2026-12-25): Ctrl and a click, or a drag over the messages
+                self.picks = set()        # ids
+                self._sweep = None        # {"y", "keep", "on", "tap"}: a press that may sweep
+                self._hand = 0.0          # the hand's height in the viewport while it sweeps
+                self.sweep_timer = QtCore.QTimer(self)
+                self.sweep_timer.setInterval(30)
+                self.sweep_timer.timeout.connect(self._sweep_on)
                 self.setObjectName("skeldarChatFeed")
                 self.setMouseTracking(True)
 
@@ -684,6 +695,9 @@ def feed_class():
             def set_items(self, items, ctx):
                 self.items = items
                 self.ctx = ctx
+                if self.picks:
+                    self.picks &= set(i.message["id"] for i in items
+                                      if i.kind == "msg" and not i.pending)
                 if self.playing is not None and not any(
                         i.kind == "msg" and i.key() == self.playing[0] for i in items):
                     self._play(None)              # the card it played left the feed
@@ -808,7 +822,8 @@ def feed_class():
                 msg = item.message
                 inner = max(px(40), max_w - 2 * pad_x)
                 f = msg.get("file")
-                bigs = [] if f else self._big(item)
+                fwd = look.fwd_text(msg)
+                bigs = [] if f or fwd else self._big(item)
                 box.meta = ("изм. " if msg.get("edited_at") else "") + \
                     look.hm(msg.get("at") or _now_ms())
                 meta_w = self._meta_width(box, sfm)
@@ -856,6 +871,10 @@ def feed_class():
                     name = self.ctx.get("name_of", lambda uid: uid)(msg.get("from_id"))
                     name_h = nfm.height() + px(1)
                     content_w = max(content_w, nfm.horizontalAdvance(name))
+                fwd_h = 0
+                if fwd:
+                    fwd_h = nfm.height() + px(1)
+                    content_w = max(content_w, min(inner, nfm.horizontalAdvance(fwd) + px(2)))
                 quote_h = 0
                 reply = msg.get("reply_to")
                 original = None
@@ -878,7 +897,7 @@ def feed_class():
                     meta_h = sfm.height() + px(1)
                 content_w = min(max(content_w, px(24)), inner)
                 bw = content_w + 2 * pad_x
-                body = name_h + quote_h + file_h + doc_h
+                body = name_h + fwd_h + quote_h + file_h + doc_h
                 bh = pad_y + body + pills_h + meta_h + pad_y
                 if item.mine:
                     x = width - side - bw
@@ -892,15 +911,18 @@ def feed_class():
                 if name_h:
                     box.name_at = QtCore.QPointF(cx, cy + nfm.ascent())
                     cy += name_h
+                if fwd_h:
+                    box.fwd_at = (QtCore.QPointF(cx, cy + nfm.ascent()), nfm.elidedText(
+                        fwd, QtCore.Qt.ElideRight, int(bw - 2 * pad_x)))
+                    cy += fwd_h
                 if quote_h:
                     qrect = QtCore.QRectF(cx, cy + px(1), bw - 2 * pad_x, quote_h - px(5))
                     if original is not None:
                         quid = original.get("from_id")
                         qname = self.ctx.get("name_of", lambda uid: uid)(quid)
-                        qtext = "сообщение удалено" if original.get("deleted") \
-                            else look.message_text(original)
                     else:
-                        quid, qname, qtext = None, "", "сообщение"
+                        quid, qname = None, ""
+                    qtext = look.quote_text(msg, original)
                     box.quote = (qrect, reply, qname, qtext,
                                  look.user_colour(quid) if quid else hubstyle.TOKENS["accent"])
                     cy += quote_h
@@ -1185,6 +1207,8 @@ def feed_class():
                     if item.kind == "call":
                         self._paint_call(p, box, item)
                         continue
+                    if self.picks and not item.pending:
+                        self._paint_pick(p, box)
                     p.save()
                     key = item.key()
                     bubble = box.bubble
@@ -1205,6 +1229,10 @@ def feed_class():
                         p.setFont(_font(self.font(), px(10.5), True))
                         p.setPen(_q().QtGui.QColor(look.user_colour(uid)))
                         p.drawText(box.name_at, self.ctx.get("name_of", lambda u: u)(uid))
+                    if box.fwd_at is not None:
+                        p.setFont(_font(self.font(), px(10.5), True))
+                        p.setPen(_colour("accent_text"))
+                        p.drawText(box.fwd_at[0], box.fwd_at[1])
                     if box.quote is not None:
                         qrect, _rid, qname, qtext, qcolour = box.quote
                         clip_q = QtGui.QPainterPath()
@@ -1279,9 +1307,91 @@ def feed_class():
                                    QtCore.Qt.AlignRight | QtCore.Qt.AlignVCenter
                                    if item.mine else QtCore.Qt.AlignLeft,
                                    "не отправлено — повторить")
-                    if key == self.hover_key:
+                    if key == self.hover_key and not self.picks:
                         self._paint_reply_button(p, box)
                     p.restore()
+
+            # ---------------------------------------------------------- several at once
+            def _mark_rect(self, box):
+                """The round mark of a message, at the side its bubble does not take."""
+                px = lambda n: hubstyle.px(n, self.win.scale)      # noqa: E731
+                side = px(18)
+                x = px(12) if box.item.mine else self.width() - px(14) - side
+                return QtCore.QRectF(x, box.bubble.bottom() - side - px(4), side, side)
+
+            def _paint_pick(self, p, box):
+                """The row's tint and its mark: filled with a tick when picked, else a ring."""
+                on = box.item.message.get("id") in self.picks
+                s = self.win.scale
+                if on:
+                    p.fillRect(box.rect, _colour("accent", 0.18))
+                r = self._mark_rect(box)
+                p.setPen(QtGui.QPen(_colour("accent") if on else _colour("muted"),
+                                    max(1.0, 1.5 * s)))
+                p.setBrush(_colour("accent") if on else QtGui.QColor(0, 0, 0, 90))
+                p.drawEllipse(r)
+                if on:
+                    side = hubstyle.px(12, s)
+                    pic = hubqt.pixmap("check", hubstyle.TOKENS["on_accent"], side)
+                    c = r.center()
+                    p.drawPixmap(QtCore.QRectF(c.x() - side / 2.0, c.y() - side / 2.0, side, side),
+                                 pic, QtCore.QRectF(pic.rect()))
+
+            def row_at(self, y):
+                """The sent message whose row holds the height y, else None."""
+                for box in self.boxes:
+                    if box.item.kind == "msg" and not box.item.pending \
+                            and box.rect.top() <= y < box.rect.bottom():
+                        return box
+                return None
+
+            def picked(self):
+                """The picked messages, oldest first."""
+                return [b.item.message for b in self.boxes if b.item.kind == "msg"
+                        and not b.item.pending and b.item.message.get("id") in self.picks]
+
+            def pick(self, message_id):
+                self.set_picks(self.picks ^ {message_id})
+
+            def set_picks(self, ids):
+                ids = set(ids)
+                if ids != self.picks:
+                    self.picks = ids
+                    self.update()
+                    self.win.paint_picks()
+
+            def _between(self, y0, y1):
+                lo, hi = min(y0, y1), max(y0, y1)
+                return set(b.item.message["id"] for b in self.boxes if b.item.kind == "msg"
+                           and not b.item.pending and b.rect.bottom() > lo and b.rect.top() <= hi)
+
+            def _sweep_on(self):
+                """The sweep to where the hand is; near the feed's edge it scrolls."""
+                if self._sweep is None or not self._sweep["on"]:
+                    self.sweep_timer.stop()
+                    return
+                area = self.win.feed_area
+                bar, high = area.verticalScrollBar(), area.viewport().height()
+                edge = px_of(self, 16)
+                if self._hand < edge or self._hand > high - edge:
+                    bar.setValue(bar.value() + int(-edge if self._hand < edge else edge))
+                self.set_picks(self._sweep["keep"]
+                               | self._between(self._sweep["y"], self._hand - self.y()))
+
+            def _swept(self, pos):
+                """A move with the button held; True while it sweeps."""
+                sweep = self._sweep
+                if sweep is None:
+                    return False
+                if not sweep["on"]:
+                    if abs(pos.y() - sweep["y"]) < max(
+                            px_of(self, 8), QtWidgets.QApplication.startDragDistance()):
+                        return False
+                    sweep["on"] = True
+                    self.sweep_timer.start()
+                self._hand = pos.y() + self.y()
+                self._sweep_on()
+                return True
 
             # ---------------------------------------------------------- look A's parts
             def _paint_backdrop(self, p, clip):
@@ -1425,7 +1535,7 @@ def feed_class():
                              and b.item.key() == self.hover_key), None)
 
             def box_at(self, point):
-                hovered = self.hover_box()
+                hovered = self.hover_box() if not self.picks else None
                 if hovered is not None and self._reply_rect(hovered).contains(point):
                     return hovered, "reply"
                 for box in self.boxes:
@@ -1461,9 +1571,18 @@ def feed_class():
                 if self._dragging:
                     self._end_drag(gp, cancel=event.button() != QtCore.Qt.LeftButton)
                     return
+                if event.button() == QtCore.Qt.LeftButton:
+                    row = self.row_at(pos.y())
+                    several = bool(self.picks or event.modifiers() & QtCore.Qt.ControlModifier)
+                    self._sweep = {"y": pos.y(), "keep": set(self.picks), "on": False,
+                                   "tap": row.item.message["id"] if several and row else None}
+                    if several:
+                        return              # a click toggles (on the release), a drag sweeps
                 box, where = self.box_at(pos)
                 if box is None:
                     return
+                if where != "bubble":
+                    self._sweep = None      # a button, a card, a picture: theirs
                 if where == "reply":
                     if event.button() == QtCore.Qt.LeftButton:
                         self.win.start_reply(box.item.message)
@@ -1504,12 +1623,14 @@ def feed_class():
                     self.win.react(box.item.message, where[5:])
                     return
                 if box.quote is not None and box.quote[0].contains(pos):
+                    self._sweep = None
                     self.win.scroll_to_message(box.quote[1])
                     return
                 if box.doc is not None:
                     local = pos - box.doc_at
                     href = box.doc.documentLayout().anchorAt(local)
                     if href:
+                        self._sweep = None
                         QtGui.QDesktopServices.openUrl(QtCore.QUrl(href))
 
             def mouseMoveEvent(self, event):              # noqa: N802
@@ -1528,6 +1649,12 @@ def feed_class():
                             self._dragging = True
                             self.grabMouse()
                         return
+                if event.buttons() & QtCore.Qt.LeftButton and self._swept(pos):
+                    return
+                if self.picks:
+                    self.setCursor(QtCore.Qt.PointingHandCursor if self.row_at(pos.y())
+                                   else QtCore.Qt.ArrowCursor)
+                    return
                 self._hover_row(pos)
                 box, _where = self.box_at(pos)
                 self._hover_preview(box if _where == "thumb" else None)
@@ -1550,6 +1677,12 @@ def feed_class():
                 gp = event.globalPosition().toPoint() if hasattr(event, "globalPosition") \
                     else event.globalPos()
                 self._press = None
+                sweep, self._sweep = self._sweep, None
+                self.sweep_timer.stop()
+                if sweep is not None and event.button() == QtCore.Qt.LeftButton \
+                        and not sweep["on"] and sweep["tap"]:
+                    self.pick(sweep["tap"])
+                    return
                 if self._dragging:
                     self._end_drag(gp, cancel=event.button() != QtCore.Qt.LeftButton)
 
@@ -1984,7 +2117,15 @@ def composer_class():
                     if self.win.edit_last():
                         return
                 if key == QtCore.Qt.Key_Escape:
-                    if self.win.cancel_bar():
+                    if self.win.unpick() or self.win.cancel_bar():
+                        return
+                if self.win.feed.picks:
+                    if key == QtCore.Qt.Key_C and mods & QtCore.Qt.ControlModifier \
+                            and not self.textCursor().hasSelection():
+                        self.win.copy_picks()
+                        return
+                    if key == QtCore.Qt.Key_Delete and not self.toPlainText():
+                        self.win.delete_menu(self.win.chosen_messages())
                         return
                 super(Composer, self).keyPressEvent(event)
 
@@ -2028,7 +2169,11 @@ def _button(text, role=None, icon_name=None, name=None, scale=1.0, tip=None):
     return b
 
 
-MENU_ICONS = {u"Ответить": "corner-up-left", u"Скопировать": "copy", u"Изменить": "pencil",
+MENU_ICONS = {u"Переслать…": "arrow-forward-up", u"Закрепить": "pin", u"Открепить": "pinned",
+              u"Открепить это": "pinned", u"Выбрать": "check", u"Снять выделение": "x",
+              u"Удалить у себя": "trash", u"Удалить у всех": "trash", u"Удалить…": "trash",
+              u"Ответить на часть…": "corner-up-left",
+              u"Ответить": "corner-up-left", u"Скопировать": "copy", u"Изменить": "pencil",
               u"Удалить": "trash", u"Реакция…": "mood-smile", u"Повторить": "refresh",
               "Open": "folder", "Import": "download", u"Открыть": "folder",
               u"Сохранить как…": "device-floppy", u"В Stash": "archive",
@@ -2040,7 +2185,7 @@ def _menu_icon(action, label, scale):
     """A menu row's Tabler icon (look A, 2026-10-22); Удалить's in `danger`."""
     name = MENU_ICONS.get(label)
     if name:
-        colour = hubstyle.TOKENS["danger" if label == u"Удалить" else "text2"]
+        colour = hubstyle.TOKENS["danger" if label in (u"Удалить", u"Удалить у всех") else "text2"]
         action.setIcon(hubqt.icon(name, colour, hubstyle.px(14, scale)))
 
 
@@ -2115,6 +2260,10 @@ class ChatWindow(object):
         self.pane = "chat"           # chat | new | settings | members
         self.single = "list"         # in one column: list | right
         self.reply_to = None         # a message id
+        self.quote = None            # the part of it that is answered (2026-12-25)
+        self.pin_at = None           # which pinned message the bar shows; None: the newest
+        self.parcel = None           # (chat, [ids]) being forwarded
+        self.forward_to = set()      # whom to: chat ids and "person:<id>"
         self.editing = None          # a message id
         self.query = ""
         self.history_done = set()
@@ -2339,7 +2488,8 @@ class ChatWindow(object):
         for key, builder in (("empty", self._build_empty), ("chat", self._build_chat),
                              ("new", self._build_new),
                              ("settings", self._build_settings),
-                             ("members", self._build_members)):
+                             ("members", self._build_members),
+                             ("forward", lambda: several.build_forward(self))):
             widget = builder()
             self.right_pages[key] = widget
             self.right.addWidget(widget)
@@ -2425,6 +2575,11 @@ class ChatWindow(object):
         head.addWidget(self.call_video)
         head.addWidget(self.call_join)
         lay.addWidget(head_w)
+        self.head = head_w
+        self.picks_head = several.picks_head(self)
+        lay.addWidget(self.picks_head)
+        self.pins_bar = several.pins_bar(self)
+        lay.addWidget(self.pins_bar)
 
         self.feed = feed_class()(self)
         self.feed_area = self._scroll(self.feed, "skeldarChatFeedArea")
@@ -2745,6 +2900,8 @@ class ChatWindow(object):
             self._fill_members()
         elif self.pane == "settings":
             self._fill_settings()
+        elif self.pane == "forward":
+            several.fill_forward(self)
         self._read_if_seen()
 
     def _layout_columns(self):
@@ -2810,6 +2967,9 @@ class ChatWindow(object):
             self.to_bottom()
         self._paint_down()
         self._paint_bar()
+        self.paint_picks()
+        self.pins_bar.setVisible(bool(self.pins()))
+        self.pins_bar.update()
 
     # ---------------------------------------------------------- the feed's scroll
     def at_bottom(self):
@@ -2878,12 +3038,23 @@ class ChatWindow(object):
         return came
 
     def scroll_to_message(self, message_id):
+        """The feed to a message; one further up is fetched, page by page."""
         y = self.feed.top_of(message_id)
+        for _page in range(PAGES):
+            if y is not None or self.chat in self.history_done or not self.load_history():
+                break
+            y = self.feed.top_of(message_id)
         if y is None:
-            self.say("Это сообщение старше загруженной истории")
+            self.say("Этого сообщения больше нет" if self.chat in self.history_done
+                     else "Это сообщение старше загруженной истории")
             return False
-        self._pending_scroll = None
-        self.feed_area.verticalScrollBar().setValue(int(max(0, y - self.px(20))))
+        self.say("")
+        y = int(max(0, y - self.px(20)))
+        bar = self.feed_area.verticalScrollBar()
+        bar.setValue(y)
+        #  a page just fetched: the scroll's range follows on the next turn
+        rest = self.feed.minimumHeight() - self.feed_area.viewport().height() - y
+        self._pending_scroll = None if bar.value() == y else ("keep", max(0, rest))
         return True
 
     def _read_if_seen(self):
@@ -2900,7 +3071,9 @@ class ChatWindow(object):
     # ---------------------------------------------------------- presses
     def open_chat(self, chat_id):
         if chat_id != self.chat:
-            self.reply_to = self.editing = None
+            self.reply_to = self.editing = self.quote = None
+            self.pin_at = None
+            self.feed.set_picks(())
             self.composer.clear()
             self.unseen = 0
             #  «Непрочитанные сообщения» stands before what was unread as the chat opened,
@@ -2935,7 +3108,7 @@ class ChatWindow(object):
     def show_pane(self, pane):
         self.pane = pane
         self.single = "right"
-        if pane in ("new", "members"):
+        if pane in ("new", "members", "forward"):
             self.read_people()
         self.refresh()
 
@@ -2964,12 +3137,13 @@ class ChatWindow(object):
                 self.session.edit(self.chat, self.editing, text)
                 result = self.editing
             else:
-                result = self.session.send(self.chat, text, reply_to=self.reply_to)
+                extra = {"quote": self.quote} if self.quote else {}
+                result = self.session.send(self.chat, text, reply_to=self.reply_to, **extra)
         except Exception as exc:                             # noqa: BLE001
             self.say(getattr(exc, "text", str(exc)))
             return None
         self.composer.clear()
-        self.reply_to = self.editing = None
+        self.reply_to = self.editing = self.quote = None
         self.say("")
         self._pending_scroll = ("bottom", 0)
         self.refresh()
@@ -2985,14 +3159,15 @@ class ChatWindow(object):
 
     def start_edit(self, message):
         self.editing = message["id"]
-        self.reply_to = None
+        self.reply_to = self.quote = None
         self.composer.setPlainText(message.get("text") or "")
         self.composer.moveCursor(_q().QtGui.QTextCursor.End)
         self._paint_bar()
         self.composer.setFocus()
 
-    def start_reply(self, message):
+    def start_reply(self, message, quote=None):
         self.reply_to = message["id"]
+        self.quote = quote
         self.editing = None
         self._paint_bar()
         self.composer.setFocus()
@@ -3002,7 +3177,7 @@ class ChatWindow(object):
             return False
         if self.editing:
             self.composer.clear()
-        self.reply_to = self.editing = None
+        self.reply_to = self.editing = self.quote = None
         self._paint_bar()
         return True
 
@@ -3023,6 +3198,7 @@ class ChatWindow(object):
             icon_name, title = "corner-up-left", "Ответ " + look.display_name(who)
             text = look.message_text(m) if (m.get("call") or m.get("file")) else \
                 " ".join(str(m.get("text") or "").split())
+            text = " ".join((self.quote or "").split()) or text
             if m.get("from_id"):
                 colour = _q().QtGui.QColor(look.user_colour(m.get("from_id"))).lighter(135).name()
         else:
@@ -3055,21 +3231,32 @@ class ChatWindow(object):
         if not rows:
             return
         q = _q()
+        self._menu_at = global_point
         menu = q.QtWidgets.QMenu(self.root)
         menu.setObjectName("skeldarChatMenu")
-        if not item.pending:
+        if not item.pending and not self._several(item):
             menu.addAction(self._quick_reactions(menu, item.message))
             menu.addSeparator()
         for label, fn in rows:
             act = menu.addAction(label)
-            _menu_icon(act, label, self.scale)
+            _menu_icon(act, label.split(" (")[0], self.scale)
             act.triggered.connect(lambda *_a, f=fn: f())
         menu.popup(global_point)
         self._menu = menu
 
+    def _several(self, item):
+        """The message is one of several picked: the menu is theirs."""
+        return not item.pending and item.message.get("id") in self.feed.picks
+
     def menu_rows(self, item):
         m = item.message
         rows = []
+        if self._several(item):
+            count = " (%d)" % len(self.feed.picks)
+            return [("Переслать…" + count, lambda: self.forward(self.chosen_messages())),
+                    ("Скопировать" + count, self.copy_picks),
+                    ("Удалить…" + count, lambda: self.delete_menu(self.chosen_messages())),
+                    ("Снять выделение", self.unpick)]
         if item.pending:
             rows.append(("Повторить", lambda: self.retry(item)))
             rows.append(("Удалить", lambda: (self.session.discard(m.get("cid")), self.refresh())))
@@ -3088,11 +3275,166 @@ class ChatWindow(object):
         rows.append(("Ответить", lambda: self.start_reply(m)))
         call = bool(m.get("call"))      # a call's line: its text is for older clients only
         if m.get("text") and not call:
+            rows.append(("Ответить на часть…", lambda: self.quote_part(m)))
             rows.append(("Скопировать", lambda: self.copy_text(m.get("text") or "")))
-        if item.mine and not call:
-            rows.append(("Изменить", lambda: self.start_edit(m)))
-            rows.append(("Удалить", lambda: self.delete_message(m)))
+        if not call:
+            on = self.is_pinned(m)
+            rows.append(("Переслать…", lambda: self.forward([m])))
+            rows.append(("Открепить" if on else "Закрепить", lambda: self.pin(m["id"], not on)))
+            rows.append(("Выбрать", lambda: self.feed.pick(m["id"])))
+            if item.mine and not m.get("fwd"):
+                rows.append(("Изменить", lambda: self.start_edit(m)))
+            rows.append(("Удалить у себя", lambda: self.hide_messages([m])))
+            if item.mine:
+                rows.append(("Удалить у всех", lambda: self.delete_message(m)))
         return rows
+
+    # ---------------------------------------------------------- several at once (2026-12-25)
+    def chosen_messages(self):
+        return self.feed.picked()
+
+    def unpick(self):
+        """Nothing picked any more; False when nothing was."""
+        had = bool(self.feed.picks)
+        self.feed.set_picks(())
+        return had
+
+    def paint_picks(self):
+        """The bar over the picked messages in the header's place while there are any."""
+        n = len(self.feed.picks)
+        self.picks_label.setText("Выбрано: %d" % n)
+        self.picks_head.setVisible(bool(n))
+        self.head.setVisible(not n)
+
+    def _name_of(self, uid):
+        c = self.session.state.chats.get(self.chat) or {}
+        return look.display_name(next((u for u in c.get("members", []) if u.get("id") == uid),
+                                      {"id": uid, "nick": uid}))
+
+    def copy_picks(self):
+        messages = self.chosen_messages()
+        if messages:
+            self.copy_text(look.transcript(messages, self._name_of))
+            self.unpick()
+
+    def _point(self):
+        q = _q()
+        return q.QtGui.QCursor.pos()
+
+    def delete_menu(self, messages):
+        """For me alone, or for everybody when every one is mine."""
+        if not messages:
+            return None
+        count = " (%d)" % len(messages) if len(messages) > 1 else ""
+        mine = all(m.get("from_id") == self.me_id() for m in messages)
+        return several.menu(self, [
+            ("Удалить у себя" + count, lambda: self.hide_messages(messages), True,
+             "Остальные участники чата их видят"),
+            ("Удалить у всех" + count, lambda: self.delete_all(messages), mine,
+             "Пропадут из чата совсем" if mine else "У всех удаляются только свои сообщения")],
+            self._point())
+
+    def _asked(self, fn):
+        """A press on the server; its refusal, or no link, is said."""
+        try:
+            if fn():
+                return True
+            self.say("Нет связи")
+        except Exception as exc:                             # noqa: BLE001
+            self.say(getattr(exc, "text", str(exc)))
+        return False
+
+    def hide_messages(self, messages):
+        if self._asked(lambda: self.session.hide(self.chat, [m["id"] for m in messages])):
+            self.unpick()
+            import maya_hubsound
+            maya_hubsound.deleted()
+
+    def delete_all(self, messages):
+        if self._asked(lambda: all([self.session.delete(self.chat, m["id"]) for m in messages])):
+            self.unpick()
+            import maya_hubsound
+            maya_hubsound.deleted()
+
+    def quote_part(self, message):
+        return several.quote_part(self, message, getattr(self, "_menu_at", None) or self._point())
+
+    def pins(self):
+        return (self.session.state.chats.get(self.chat) or {}).get("pins") or []
+
+    def is_pinned(self, message):
+        return any(p["id"] == message.get("id") for p in self.pins())
+
+    def pin(self, message_id, on):
+        self.pin_at = None
+        return self._asked(lambda: self.session.pin(self.chat, message_id, on))
+
+    def press_pin(self):
+        """To the pinned message shown; the bar then shows the one before it."""
+        pins = self.pins()
+        at = look.pin_shown(pins, self.pin_at)
+        if at is None:
+            return
+        self.pin_at = (at - 1) % len(pins)
+        self.pins_bar.update()
+        self.scroll_to_message(pins[at]["id"])
+
+    def pins_menu(self):
+        pins = self.pins()
+        at = look.pin_shown(pins, self.pin_at)
+        if at is None:
+            return None
+        fm = self.pins_bar.fontMetrics()
+
+        def go(i):
+            self.pin_at = i
+            self.pins_bar.update()
+            self.scroll_to_message(pins[i]["id"])
+        rows = [(fm.elidedText(look.message_text(pins[i]), _q().QtCore.Qt.ElideRight, self.px(260)),
+                 lambda i=i: go(i), True, "") for i in range(len(pins) - 1, max(-1, len(pins) - 13), -1)]
+        rows += [None, ("Открепить это", lambda: self.pin(pins[at]["id"], False), True, "")]
+        return several.menu(self, rows, self._point())
+
+    def forward(self, messages):
+        """The Forward pane for these messages of the open chat."""
+        if not messages:
+            return
+        self.parcel = (self.chat, [m["id"] for m in messages])
+        self.forward_to = set()
+        self.forward_search.clear()
+        self.forward_word.clear()
+        self.say("", self.forward_line)
+        self.show_pane("forward")
+
+    def forward_now(self):
+        """To everyone ticked: my word first, then the messages. One chat opens; several stay."""
+        if not self.forward_to:
+            self.say("Отметьте, кому переслать", self.forward_line)
+            return False
+        chat, ids = self.parcel
+        word = self.forward_word.text().strip()
+        sent = []
+        for key in sorted(self.forward_to):
+            to = key
+            if key.startswith("person:"):
+                to = self._call(lambda u=key[len("person:"):]: self.session.open_dm(u),
+                                self.forward_line)
+                if not to:
+                    return False
+            try:
+                if word:
+                    self.session.send(to, word)
+                self.session.forward(to, chat, ids)
+            except Exception as exc:                         # noqa: BLE001
+                self.say(getattr(exc, "text", str(exc)), self.forward_line)
+                return False
+            sent.append(to)
+            self.forward_to.discard(key)
+        self.unpick()
+        self.open_chat(sent[0] if len(sent) == 1 else chat)
+        if len(sent) > 1:
+            self.say("Переслано в чаты: %d" % len(sent))
+        return True
 
     # ---------------------------------------------------------- files (2026-10-22)
     def clip_menu(self):
@@ -3101,7 +3443,7 @@ class ChatWindow(object):
         menu.setObjectName("skeldarChatClipMenu")
         for label, fn in self.clip_rows():
             act = menu.addAction(label)
-            _menu_icon(act, label, self.scale)
+            _menu_icon(act, label.split(" (")[0], self.scale)
             act.triggered.connect(lambda *_a, f=fn: f())
         menu.popup(self.clip_button.mapToGlobal(q.QtCore.QPoint(0, 0)))
         self._menu = menu

@@ -20,6 +20,7 @@ from . import store as _store
 
 TYPING_S = 3     # at most one typing frame a chat this often
 HISTORY = 50
+BATCH = 100      # messages a forward or a hide names at once (the server's limit)
 STUN = [{"urls": ["stun:stun.cloudflare.com:3478"]}]
 TURN_EARLY_S = 3600          # ask again an hour before the credentials expire
 TURN_RETRY_S = 300           # after a failure, STUN for five minutes
@@ -151,11 +152,14 @@ class Session(object):
         st.messages = {cid: self.store.messages(cid) for cid in st.chats}
         st.pending = {}
         for msg in self.store.outbox():
+            if msg.get("type") != "send":
+                continue                    # a forward waits in the outbox, never in the feed
             st.pending.setdefault(msg["chat"], []).append(self._pending_of(msg))
 
     def _pending_of(self, msg):
         return {"cid": msg["cid"], "chat": msg["chat"], "text": msg["text"],
-                "reply_to": msg.get("reply_to"), "at": msg.get("at") or _now_ms(),
+                "reply_to": msg.get("reply_to"), "quote": msg.get("quote"),
+                "at": msg.get("at") or _now_ms(),
                 "from_id": (self.state.me or {}).get("id"), "state": "sending", "error": None,
                 "file": records.file(msg.get("file_meta")) if msg.get("file") else None,
                 "upload": None}
@@ -224,7 +228,14 @@ class Session(object):
                 st.messages.pop(cid, None)
         for cid in chats:
             fresh = [records.message(m) for m in self.api.history(cid, limit=HISTORY)]
-            st.messages[cid] = records.merge(st.messages.get(cid, []), fresh)
+            held = st.messages.get(cid, [])
+            if fresh:
+                #  hidden for me while away: not among the server's newest any more
+                ids = set(m["id"] for m in fresh)
+                lo, hi = fresh[0]["seq"], fresh[-1]["seq"]
+                lo, hi = min(lo, hi), max(lo, hi)
+                held = [m for m in held if m["id"] in ids or not lo <= m["seq"] <= hi]
+            st.messages[cid] = records.merge(held, fresh)
             self.store.set_messages(cid, st.messages[cid])
         self._save_chats()
         try:
@@ -303,11 +314,44 @@ class Session(object):
                 self.store.set_messages(chat, msgs)
                 return
 
+    def _pins(self, chat, change):
+        """The chat's pinned messages through `change(list)`."""
+        c = self.state.chats.get(chat)
+        if c is not None and "pins" in c:
+            c["pins"] = change(c["pins"])
+            self._save_chats()
+
+    def _on_pinned(self, e):
+        c = self.state.chats.get(e["chat_id"])
+        if c is None:
+            return
+        rest = [m for m in c.get("pins", []) if m["id"] != e["id"]]
+        add = [e["message"]] if e["on"] and e["message"] else []
+        c["pins"] = records.merge(rest, add)
+        self._save_chats()
+
+    def _on_hidden(self, e):
+        """Messages I deleted for myself, here or on another machine."""
+        chat, gone = e["chat_id"], set(e["ids"])
+        st = self.state
+        st.messages[chat] = [m for m in st.messages.get(chat, []) if m["id"] not in gone]
+        self.store.set_messages(chat, st.messages[chat])
+        c = st.chats.get(chat)
+        if c is None:
+            return
+        c["last"], c["unread"] = e["last"], e["unread"]
+        if "pins" in c:
+            c["pins"] = [m for m in c["pins"] if m["id"] not in gone]
+        self._save_chats()
+
     def _on_edited(self, e):
         self._change(e["chat_id"], e["id"], text=e["text"], edited_at=e["edited_at"])
+        self._pins(e["chat_id"], lambda pins: [
+            dict(m, text=e["text"]) if m["id"] == e["id"] else m for m in pins])
 
     def _on_deleted(self, e):
         self._change(e["chat_id"], e["id"], text="", deleted=True)
+        self._pins(e["chat_id"], lambda pins: [m for m in pins if m["id"] != e["id"]])
 
     def _on_read(self, e):
         chat = e["chat_id"]
@@ -322,7 +366,7 @@ class Session(object):
     def _on_chat(self, e):
         c = e["chat"]
         old = self.state.chats.get(c["id"], {})
-        for key in ("last", "unread", "read_upto"):
+        for key in ("last", "unread", "read_upto", "pins"):
             if key not in c and key in old:
                 c[key] = old[key]
         c.setdefault("unread", 0)
@@ -576,8 +620,9 @@ class Session(object):
         if self.protocol is None or self.state.me is None:
             raise _api.ChatError("signed_out", "Sign in first")
 
-    def send(self, chat, text, reply_to=None):
-        """The message's cid; it shows at once as pending and goes when the link is up."""
+    def send(self, chat, text, reply_to=None, quote=None):
+        """The message's cid; it shows at once as pending and goes when the link is up.
+        `quote`: the part of the answered message it answers."""
         self._need()
         text = str(text or "").strip()
         if not text:
@@ -585,11 +630,41 @@ class Session(object):
         cid = uuid.uuid4().hex
         msg = {"type": "send", "chat": chat, "cid": cid, "text": text, "reply_to": reply_to,
                "at": _now_ms()}
+        if reply_to and quote:
+            msg["quote"] = quote
         self.state.pending.setdefault(chat, []).append(self._pending_of(msg))
         self.protocol.queue(msg)
         self._save_outbox()
         self.tell("pending", {"chat": chat, "cid": cid})
         return cid
+
+    # ---------------------------------------------------------------- several at once (2026-12-25)
+    def forward(self, to, chat, ids):
+        """Messages of `chat` into the chat `to`, each naming who wrote it; kept until the
+        server has them, so they go when the link is back."""
+        self._need()
+        ids = list(ids)
+        for i in range(0, len(ids), BATCH):
+            self.protocol.queue({"type": "forward", "chat": to, "from": chat,
+                                 "cid": uuid.uuid4().hex, "ids": ids[i:i + BATCH]})
+        self._save_outbox()
+        return bool(ids)
+
+    def pinned(self, chat, message_id):
+        pins = (self.state.chats.get(chat) or {}).get("pins") or []
+        return any(m["id"] == message_id for m in pins)
+
+    def pin(self, chat, message_id, on):
+        """Pinned for everybody in the chat, or taken off; False offline."""
+        self._need()
+        return self.protocol.push({"type": "pin", "chat": chat, "id": message_id, "on": bool(on)})
+
+    def hide(self, chat, ids):
+        """Deleted for me alone; False offline."""
+        self._need()
+        ids = list(ids)
+        return all([self.protocol.push({"type": "hide", "chat": chat, "ids": ids[i:i + BATCH]})
+                    for i in range(0, len(ids), BATCH)])
 
     # ---------------------------------------------------------------- files (2026-10-22)
     def add_upload(self, chat, cid, text, f, local):
@@ -635,6 +710,8 @@ class Session(object):
     def _frame(self, p):
         msg = {"type": "send", "chat": p["chat"], "cid": p["cid"], "text": p["text"],
                "reply_to": p["reply_to"], "at": p["at"]}
+        if p.get("reply_to") and p.get("quote"):
+            msg["quote"] = p["quote"]
         if p.get("file") and p["file"].get("id"):
             msg["file"] = p["file"]["id"]
             msg["file_meta"] = dict(p["file"])

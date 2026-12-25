@@ -99,7 +99,16 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS calls_chat ON calls (chat, state)`,
   `CREATE TABLE IF NOT EXISTS call_members (call TEXT NOT NULL, uid TEXT NOT NULL, joined_at INTEGER NOT NULL,
      left_at INTEGER, gone_at INTEGER, declined INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (call, uid))`,
+  `CREATE TABLE IF NOT EXISTS pins (chat TEXT NOT NULL, msg TEXT NOT NULL, by TEXT NOT NULL, at INTEGER NOT NULL,
+     PRIMARY KEY (chat, msg))`,
+  // Messages somebody deleted for themselves only.
+  `CREATE TABLE IF NOT EXISTS hidden (uid TEXT NOT NULL, msg TEXT NOT NULL, chat TEXT NOT NULL, PRIMARY KEY (uid, msg))`,
+  `CREATE INDEX IF NOT EXISTS hidden_chat ON hidden (chat)`,
 ];
+const PINS_MAX = 100;
+const AT_ONCE = 100;                    // messages forwarded or hidden by one frame
+const QUOTE_MAX = 1000;
+const VISIBLE = "id NOT IN (SELECT msg FROM hidden WHERE uid = ?)";
 const REACTIONS_EACH = 8;
 // An emoji: 1-16 UTF-16 units, no ASCII letter, digit or space.
 const EMOJI = /^[^A-Za-z0-9\s]{1,16}$/u;
@@ -114,6 +123,12 @@ export class Studio extends DurableObject {
     for (const column of ["thumb BLOB", "thumb_type TEXT", "thumb_v INTEGER NOT NULL DEFAULT 0", "sheet TEXT"]) {
       try { this.sql.exec("ALTER TABLE files ADD COLUMN " + column); } catch { /* there already */ }
     }
+    // fwd: who wrote a forwarded message, {id, name}. quote: the part of the message replied to.
+    for (const column of ["fwd TEXT", "quote TEXT"]) {
+      try { this.sql.exec("ALTER TABLE messages ADD COLUMN " + column); } catch { /* there already */ }
+    }
+    // A forwarded file is a row of its own over the same object: object is the id it was uploaded under.
+    try { this.sql.exec("ALTER TABLE files ADD COLUMN object TEXT"); } catch { /* there already */ }
     this.hits = new Map();
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong"));
     ctx.blockConcurrencyWhile(async () => {
@@ -248,22 +263,25 @@ export class Studio extends DurableObject {
 
   // The object (or the unfinished upload) and the row gone; never fails.
   async dropFile(row) {
-    try {
-      const bucket = this.bucket();
-      if (row.upload && row.state === "uploading") {
-        await bucket.resumeMultipartUpload("f/" + row.id, row.upload).abort();
-      } else {
-        await bucket.delete("f/" + row.id);
-      }
-    } catch { /* already gone */ }
     this.sql.exec("DELETE FROM files WHERE id = ?", row.id);
+    if (!(row.upload && row.state === "uploading")) return this.release(row);
+    try { await this.bucket().resumeMultipartUpload("f/" + row.id, row.upload).abort(); } catch { /* already gone */ }
+  }
+
+  objectOf(row) { return row.object || row.id; }
+
+  // The object goes with the last row that still needs it: forwarded messages share one.
+  async release(row) {
+    const object = this.objectOf(row);
+    if (this.sql.exec("SELECT 1 FROM files WHERE COALESCE(object, id) = ? AND state != 'expired'", object).toArray().length) return;
+    try { await this.bucket().delete("f/" + object); } catch { /* already gone */ }
   }
 
   async sweepFiles(now) {
     if (!this.env || !this.env.FILES) return;
     for (const row of this.sql.exec("SELECT * FROM files WHERE state = 'attached' AND at < ?", now - FILE_KEEP).toArray()) {
-      try { await this.env.FILES.delete("f/" + row.id); } catch { /* gone */ }
       this.sql.exec("UPDATE files SET state = 'expired' WHERE id = ?", row.id);
+      await this.release(row);
     }
     const doomed = this.sql.exec(
       `SELECT * FROM files WHERE (state IN ('uploading', 'ready') AND at < ?)
@@ -387,7 +405,7 @@ export class Studio extends DurableObject {
     if (row.state === "expired") refuse("expired", "This file has expired", 410);
     if (row.state !== "attached" && row.uid !== me.id) refuse("no_file", "No such file", 404);
     if (row.state === "uploading") refuse("not_ready", "The file is still uploading", 409);
-    const object = await bucket.get("f/" + row.id);
+    const object = await bucket.get("f/" + this.objectOf(row));
     if (!object) refuse("expired", "This file has expired", 410);
     return new Response(object.body, { headers: {
       "content-type": "application/zip", "content-length": String(object.size),
@@ -430,6 +448,7 @@ export class Studio extends DurableObject {
     for (const r of this.sql.exec("SELECT chat FROM members WHERE uid = ?", uid).toArray()) this.leave(r.chat, uid);
     this.sql.exec("DELETE FROM friends WHERE a = ? OR b = ?", uid, uid);
     this.sql.exec("DELETE FROM reactions WHERE uid = ?", uid);
+    this.sql.exec("DELETE FROM hidden WHERE uid = ?", uid);
     this.sql.exec("DELETE FROM requests WHERE from_id = ? OR to_id = ?", uid, uid);
     this.sql.exec("DELETE FROM users WHERE id = ?", uid);
     this.emit({ kind: "user_gone", payload: { user_id: uid } });
@@ -538,7 +557,8 @@ export class Studio extends DurableObject {
                          JOIN members it ON it.chat = m.chat AND it.uid = ?
                          JOIN chats c ON c.id = m.chat
         WHERE m.from_id IN (?, ?) AND m.deleted = 0 AND m.file IS NOT NULL AND m.at < ?
-        ORDER BY m.at DESC LIMIT ?`, me.id, who.id, me.id, who.id, until, FILES_LIST).toArray();
+          AND m.id NOT IN (SELECT msg FROM hidden WHERE uid = ?)
+        ORDER BY m.at DESC LIMIT ?`, me.id, who.id, me.id, who.id, until, me.id, FILES_LIST).toArray();
     const files = [];
     for (const r of rows) {
       const file = this.fileView(r.file);
@@ -623,7 +643,8 @@ export class Studio extends DurableObject {
     const out = { id: r.id, chat: r.chat, seq: r.seq, from_id: r.from_id, cid: r.cid,
                   text: r.deleted ? "" : r.text, reply_to: r.reply_to, at: r.at, edited_at: r.edited_at,
                   deleted: !!r.deleted, file: r.file && !r.deleted ? this.fileView(r.file) : null,
-                  call: r.call ? JSON.parse(r.call) : null };
+                  call: r.call ? JSON.parse(r.call) : null,
+                  fwd: r.fwd && !r.deleted ? JSON.parse(r.fwd) : null, quote: r.deleted ? null : r.quote ?? null };
     out.reactions = reactions ? (reactions.get(r.id) || {}) : this.reactionsOf([r.id]).get(r.id) || {};
     return out;
   }
@@ -654,13 +675,22 @@ export class Studio extends DurableObject {
     return { id: row.id, kind: row.kind, name: row.name, admin: row.admin, avatar_v: row.avatar_v, members };
   }
 
-  view(chat, uid) {
+  // What one person sees of a chat's end: what they deleted for themselves is not there.
+  tail(chat, uid) {
     const mine = this.member(chat, uid);
-    const last = this.sql.exec("SELECT * FROM messages WHERE chat = ? ORDER BY seq DESC LIMIT 1", chat).toArray()[0];
+    const last = this.sql.exec(`SELECT * FROM messages WHERE chat = ? AND ${VISIBLE} ORDER BY seq DESC LIMIT 1`, chat, uid).toArray()[0];
     const unread = this.sql.exec(
-      "SELECT COUNT(*) AS n FROM messages WHERE chat = ? AND seq > ? AND from_id != ? AND deleted = 0",
-      chat, mine.read_upto, uid).one().n;
-    return { ...this.shared(chat), last: last ? this.messageView(last) : null, unread, read_upto: mine.read_upto };
+      `SELECT COUNT(*) AS n FROM messages WHERE chat = ? AND seq > ? AND from_id != ? AND deleted = 0 AND ${VISIBLE}`,
+      chat, mine.read_upto, uid, uid).one().n;
+    return { last: last ? this.messageView(last) : null, unread, read_upto: mine.read_upto };
+  }
+
+  view(chat, uid) {
+    const pins = this.sql.exec(
+      `SELECT * FROM messages WHERE id IN (SELECT msg FROM pins WHERE chat = ?) AND deleted = 0 AND ${VISIBLE} ORDER BY seq`,
+      chat, uid).toArray();
+    const reactions = this.reactionsOf(pins.map((r) => r.id));
+    return { ...this.shared(chat), ...this.tail(chat, uid), pins: pins.map((r) => this.messageView(r, reactions)) };
   }
 
   chats({ me }) {
@@ -757,6 +787,8 @@ export class Studio extends DurableObject {
     if (!this.memberIds(chat).length) {
       this.sql.exec("DELETE FROM messages WHERE chat = ?", chat);
       this.sql.exec("DELETE FROM reactions WHERE chat = ?", chat);
+      this.sql.exec("DELETE FROM pins WHERE chat = ?", chat);
+      this.sql.exec("DELETE FROM hidden WHERE chat = ?", chat);
       this.sql.exec("DELETE FROM chats WHERE id = ?", chat);
     }
   }
@@ -776,8 +808,8 @@ export class Studio extends DurableObject {
     this.member(params[0], me.id);
     const before = Number(url.searchParams.get("before")) || Number.MAX_SAFE_INTEGER;
     const limit = Math.max(1, Math.min(100, Number(url.searchParams.get("limit")) || 50));
-    const rows = this.sql.exec("SELECT * FROM messages WHERE chat = ? AND seq < ? ORDER BY seq DESC LIMIT ?",
-      params[0], before, limit).toArray();
+    const rows = this.sql.exec(`SELECT * FROM messages WHERE chat = ? AND seq < ? AND ${VISIBLE} ORDER BY seq DESC LIMIT ?`,
+      params[0], before, me.id, limit).toArray();
     const reactions = this.reactionsOf(rows.map((r) => r.id));
     return json({ messages: rows.reverse().map((r) => this.messageView(r, reactions)) });
   }
@@ -814,6 +846,7 @@ export class Studio extends DurableObject {
       const me = this.userById(uid);
       const handler = { hello: this.onHello, send: this.onSend, edit: this.onEdit, delete: this.onDelete,
                         read: this.onRead, typing: this.onTyping, react: this.onReact,
+                        forward: this.onForward, pin: this.onPin, hide: this.onHide,
                         call_start: this.onCallStart, call_join: this.onCallJoin, call_leave: this.onCallLeave,
                         call_decline: this.onCallDecline, call_signal: this.onCallSignal }[msg.type];
       if (!handler) refuse("bad_request", "Unknown message " + msg.type);
@@ -902,19 +935,108 @@ export class Studio extends DurableObject {
     }
     const text = fileId ? this.caption(msg.text) : this.text(msg.text);
     let reply = msg.reply_to ? String(msg.reply_to) : null;
-    if (reply && !this.sql.exec("SELECT 1 FROM messages WHERE chat = ? AND id = ?", chat, reply).toArray().length) reply = null;
+    const of = reply ? this.sql.exec("SELECT text FROM messages WHERE chat = ? AND id = ?", chat, reply).toArray()[0] : null;
+    if (!of) reply = null;
+    const part = of ? clean(msg.quote, QUOTE_MAX) : "";
+    const quote = part && of.text.includes(part) ? part : null;
     const message = this.ctx.storage.transactionSync(() => {
       const seq = this.sql.exec("UPDATE chats SET last_seq = last_seq + 1 WHERE id = ? RETURNING last_seq", chat).one().last_seq;
       const id = randomHex(8);
       const at = Date.now();
-      this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        chat, seq, id, me.id, cid, text, reply, at, fileId);
+      this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file, quote) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        chat, seq, id, me.id, cid, text, reply, at, fileId, quote);
       if (fileId) this.sql.exec("UPDATE files SET state = 'attached', msg = ?, at = ? WHERE id = ?", id, at, fileId);
       this.sql.exec("UPDATE members SET read_upto = ? WHERE chat = ? AND uid = ?", seq, chat, me.id);
       return this.messageView(this.sql.exec("SELECT * FROM messages WHERE id = ?", id).one());
     });
     this.emit({ chat, kind: "message", payload: { message } });
     ws.send(JSON.stringify({ kind: "ack", cid, id: message.id, seq: message.seq }));
+  }
+
+  ids(raw) {
+    const ids = [...new Set((Array.isArray(raw) ? raw : []).map(String))];
+    if (!ids.length) refuse("bad_request", "No messages");
+    if (ids.length > AT_ONCE) refuse("too_many", "At most " + AT_ONCE + " messages at once");
+    return ids;
+  }
+
+  // These messages of a chat as this person sees them, oldest first.
+  seen(chat, ids, uid) {
+    return ids.map((id) => this.sql.exec(`SELECT * FROM messages WHERE chat = ? AND id = ? AND deleted = 0 AND ${VISIBLE}`,
+      chat, id, uid).toArray()[0]).filter(Boolean).sort((a, b) => a.seq - b.seq);
+  }
+
+  // {chat: to, from: the chat they are in, ids, cid}: each becomes a message of mine that names its author.
+  onForward(ws, me, msg) {
+    const cid = String(msg.cid ?? "");
+    if (!cid || cid.length > 60) refuse("bad_request", "A message needs its cid");
+    const chat = String(msg.chat ?? "");
+    const from = String(msg.from ?? "");
+    const known = this.sql.exec("SELECT id, seq FROM messages WHERE from_id = ? AND cid = ?", me.id, cid + ":0").toArray()[0];
+    if (known) { ws.send(JSON.stringify({ kind: "ack", cid, id: known.id, seq: known.seq })); return; }
+    this.limit(me.id + ":forward", 10);
+    this.member(from, me.id);
+    this.writable(chat, me);
+    const rows = this.seen(from, this.ids(msg.ids), me.id).filter((r) => !r.call);
+    if (!rows.length) refuse("no_message", "No such message", 404);
+    const messages = this.ctx.storage.transactionSync(() => rows.map((r, i) => {
+      const seq = this.sql.exec("UPDATE chats SET last_seq = last_seq + 1 WHERE id = ? RETURNING last_seq", chat).one().last_seq;
+      const id = randomHex(8);
+      const at = Date.now();
+      const file = r.file && this.sql.exec("SELECT 1 FROM files WHERE id = ?", r.file).toArray().length ? randomHex(8) : null;
+      if (file) {
+        this.sql.exec(`INSERT INTO files (id, chat, uid, name, kind, bytes, zip, fps, range, state, msg, at,
+                                          thumb, thumb_type, thumb_v, sheet, object)
+                       SELECT ?, ?, ?, name, kind, bytes, zip, fps, range, state, ?, ?,
+                              thumb, thumb_type, thumb_v, sheet, COALESCE(object, id) FROM files WHERE id = ?`,
+          file, chat, me.id, id, at, r.file);
+      }
+      const author = r.fwd || JSON.stringify({ id: r.from_id, name: this.shownName(r.from_id) });
+      this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file, fwd) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)",
+        chat, seq, id, me.id, cid + ":" + i, r.text, at, file, author);
+      this.sql.exec("UPDATE members SET read_upto = ? WHERE chat = ? AND uid = ?", seq, chat, me.id);
+      return this.messageView(this.sql.exec("SELECT * FROM messages WHERE id = ?", id).one());
+    }));
+    for (const message of messages) this.emit({ chat, kind: "message", payload: { message } });
+    ws.send(JSON.stringify({ kind: "ack", cid, id: messages[0].id, seq: messages[0].seq }));
+  }
+
+  shownName(uid) {
+    const u = this.sql.exec("SELECT name, nick FROM users WHERE id = ?", uid).toArray()[0];
+    return u ? u.name || "@" + u.nick : "";
+  }
+
+  // Anybody in the chat pins for everybody in it.
+  onPin(ws, me, msg) {
+    const chat = String(msg.chat ?? "");
+    this.writable(chat, me);
+    this.limit(me.id + ":pin", 20);
+    const row = this.seen(chat, [String(msg.id ?? "")], me.id)[0];
+    if (!row || row.call) refuse("no_message", "No such message", 404);
+    const on = msg.on !== false;
+    const had = this.sql.exec("SELECT 1 FROM pins WHERE chat = ? AND msg = ?", chat, row.id).toArray().length > 0;
+    if (on === had) return;
+    if (on) {
+      const n = this.sql.exec("SELECT COUNT(*) AS n FROM pins WHERE chat = ?", chat).one().n;
+      if (n >= PINS_MAX) refuse("too_many", "At most " + PINS_MAX + " pinned messages in a chat");
+      this.sql.exec("INSERT INTO pins (chat, msg, by, at) VALUES (?, ?, ?, ?)", chat, row.id, me.id, Date.now());
+    } else {
+      this.sql.exec("DELETE FROM pins WHERE chat = ? AND msg = ?", chat, row.id);
+    }
+    this.emit({ chat, kind: "pinned", payload: { chat_id: chat, id: row.id, user_id: me.id, on,
+                                                message: on ? this.messageView(row) : null } });
+  }
+
+  // Deleted for me only: my other clients hear it, nobody else does.
+  onHide(ws, me, msg) {
+    const chat = String(msg.chat ?? "");
+    this.member(chat, me.id);
+    this.limit(me.id + ":hide", 20);
+    const ids = this.seen(chat, this.ids(msg.ids), me.id).map((r) => r.id);
+    if (!ids.length) return;
+    for (const id of ids) this.sql.exec("INSERT OR IGNORE INTO hidden (uid, msg, chat) VALUES (?, ?, ?)", me.id, id, chat);
+    const { last, unread } = this.tail(chat, me.id);
+    this.emit({ uid: me.id, kind: "hidden", payload: { chat_id: chat, ids, last, unread } });
   }
 
   own(chat, id, me) {
@@ -929,6 +1051,7 @@ export class Studio extends DurableObject {
     const chat = String(msg.chat ?? "");
     const row = this.own(chat, msg.id, me);
     if (row.call) refuse("bad_request", "A call's line cannot be edited");
+    if (row.fwd) refuse("bad_request", "A forwarded message cannot be edited");
     const text = row.file ? this.caption(msg.text) : this.text(msg.text);
     const at = Date.now();
     this.sql.exec("UPDATE messages SET text = ?, edited_at = ? WHERE id = ?", text, at, row.id);
@@ -940,6 +1063,7 @@ export class Studio extends DurableObject {
     const row = this.own(chat, msg.id, me);
     this.sql.exec("UPDATE messages SET deleted = 1, text = '' WHERE id = ?", row.id);
     this.sql.exec("DELETE FROM reactions WHERE msg = ?", row.id);
+    this.sql.exec("DELETE FROM pins WHERE chat = ? AND msg = ?", chat, row.id);
     this.emit({ chat, kind: "deleted", payload: { chat_id: chat, id: row.id } });
     const file = row.file ? this.sql.exec("SELECT * FROM files WHERE id = ?", row.file).toArray()[0] : null;
     if (file) await this.dropFile(file);

@@ -12,7 +12,8 @@ TRAILING = ".,;:!?)]}'\""
 # Events that carry a global seq, and the ones that never do.
 SEQ_KINDS = ("message", "edited", "deleted", "read", "chat", "member_added", "member_removed",
              "friend_request", "request_sent", "friend_added", "friend_removed",
-             "request_cancelled", "user", "user_gone", "reaction", "call")
+             "request_cancelled", "user", "user_gone", "reaction", "call",
+             "pinned", "hidden")
 LIVE_KINDS = ("typing", "presence", "ack", "error", "resync", "caught_up", "call_signal")
 CALL_STATES = ("ringing", "live", "ended")
 CALL_KINDS = ("audio", "video")
@@ -157,6 +158,14 @@ def call_note(value):
             "seconds": value["seconds"]}
 
 
+def forwarded(value):
+    """Who wrote a forwarded message first, {id, name}, or None."""
+    if not isinstance(value, dict) or not isinstance(value.get("name"), str) or not value["name"]:
+        return None
+    uid = value.get("id")
+    return {"id": uid if isinstance(uid, str) else "", "name": value["name"]}
+
+
 def message(d):
     d = _dict(d)
     edited = d.get("edited_at")
@@ -168,7 +177,8 @@ def message(d):
             "reply_to": _opt_str(d, "reply_to"), "at": _int(d, "at"),
             "edited_at": edited, "deleted": bool(d.get("deleted")),
             "reactions": reactions(d.get("reactions")), "file": file(d.get("file")),
-            "call": call_note(d.get("call"))}
+            "call": call_note(d.get("call")), "fwd": forwarded(d.get("fwd")),
+            "quote": _opt_str(d, "quote")}
 
 
 def chat(d):
@@ -188,6 +198,8 @@ def chat(d):
         out["unread"] = _int(d, "unread")
     if "read_upto" in d:
         out["read_upto"] = _int(d, "read_upto")
+    if isinstance(d.get("pins"), list):
+        out["pins"] = merge([], [message(m) for m in d["pins"]])
     return out
 
 
@@ -228,6 +240,14 @@ def event(d):
             out.update(chat_id=_str(d, "chat_id", False), id=_str(d, "id", False),
                        user_id=_str(d, "user_id", False), emoji=_str(d, "emoji", False),
                        on=bool(d.get("on", True)))
+        elif kind == "pinned":
+            out.update(chat_id=_str(d, "chat_id", False), id=_str(d, "id", False),
+                       user_id=_opt_str(d, "user_id"), on=bool(d.get("on")),
+                       message=message(d["message"]) if d.get("message") else None)
+        elif kind == "hidden":
+            out.update(chat_id=_str(d, "chat_id", False), ids=_uids(d.get("ids")),
+                       last=message(d["last"]) if d.get("last") else None,
+                       unread=_int(d, "unread", 0))
         elif kind == "call":
             out["call"] = call(d.get("call"))
         elif kind == "call_signal":

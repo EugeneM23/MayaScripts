@@ -537,6 +537,105 @@ def phase_person():
     wa.close()
 
 
+def phase_forward():
+    """Forwarded, pinned, deleted for oneself, a part quoted."""
+    A, B, C = Users.make("fwa"), Users.make("fwb"), Users.make("fwc")
+    ab = jcall("POST", "/v1/chats", A[0], {"kind": "dm", "with": B[1]["id"]})[1]["id"]
+    bc = jcall("POST", "/v1/chats", B[0], {"kind": "dm", "with": C[1]["id"]})[1]["id"]
+    wa, wb, wc = ws(A[0]), ws(B[0]), ws(C[0])
+    for w, t in ((wa, A[0]), (wb, B[0]), (wc, C[0])):
+        _hello(w, t)
+
+    def history(token, chat):
+        return jcall("GET", "/v1/chats/%s/messages" % chat, token)[1]["messages"]
+
+    def view(token, chat):
+        return [c for c in jcall("GET", "/v1/chats", token)[1]["chats"] if c["id"] == chat][0]
+
+    def say(w, chat, text, **more):
+        cid = os.urandom(6).hex()
+        w.send(dict({"type": "send", "chat": chat, "cid": cid, "text": text}, **more))
+        return w.until(lambda e: e.get("cid") == cid and e["kind"] in ("ack", "error"))[0].get("id")
+
+    one, two = say(wa, ab, "first thought"), say(wa, ab, "second thought, a longer one")
+    data = os.urandom(5000)
+    f = jcall("POST", "/v1/files", A[0], {"chat": ab, "name": "take.fbx", "kind": "fbx", "bytes": 5000, "zip": 5000})[1]
+    jcall("PUT", "/v1/files/%s/parts/1" % f["id"], A[0], raw=data, ctype="application/octet-stream")
+    jcall("POST", "/v1/files/%s/complete" % f["id"], A[0])
+    three = say(wa, ab, "the file", file=f["id"])
+
+    # out of order on purpose: they arrive in the order they were written
+    wb.send({"type": "forward", "chat": bc, "from": ab, "ids": [three, one], "cid": "fw1"})
+    ack, _ = wb.until(lambda e: e["kind"] == "ack" and e["cid"] == "fw1")
+    got = [wc.until(lambda e: e["kind"] == "message")[0]["message"] for _ in range(2)]
+    gate("two messages forwarded, in their order", [m["text"] for m in got] == ["first thought", "the file"], got)
+    gate("sent by B, the author named", all(m["from_id"] == B[1]["id"] and m["fwd"] and m["fwd"]["id"] == A[1]["id"]
+                                            and m["fwd"]["name"] for m in got), got)
+    wb.send({"type": "forward", "chat": bc, "from": ab, "ids": [three, one], "cid": "fw1"})
+    wb.until(lambda e: e["kind"] == "ack" and e["cid"] == "fw1")
+    gate("sent twice, forwarded once", len(history(C[0], bc)) == 2, len(history(C[0], bc)))
+    copy = got[1]["file"]
+    status, body, _ = call("GET", "/v1/files/%s" % copy["id"], C[0])
+    gate("a file forwarded is downloaded by one who never saw the first chat", status == 200 and body == data and copy["id"] != f["id"],
+         (status, copy))
+    status, _, _ = call("GET", "/v1/files/%s" % f["id"], C[0])
+    gate("the first chat's own file stays closed to them", status == 403, status)
+    wa.send({"type": "delete", "chat": ab, "id": three})
+    wa.until(lambda e: e["kind"] == "deleted")
+    time.sleep(1)
+    status, body, _ = call("GET", "/v1/files/%s" % copy["id"], C[0])
+    gate("the copy outlives the message it came from", status == 200 and body == data, status)
+    wb.send({"type": "edit", "chat": bc, "id": got[0]["id"], "text": "my words"})
+    err = _error(wb)
+    gate("a forwarded message is not edited", err and err["code"] == "bad_request", err)
+    wc.send({"type": "forward", "chat": bc, "from": ab, "ids": [one], "cid": "fw2"})
+    err = _error(wc)
+    gate("nothing is forwarded out of a chat one is not in", err and err["code"] == "not_member", err)
+    ca = jcall("POST", "/v1/chats", C[0], {"kind": "dm", "with": A[1]["id"]})[1]["id"]
+    wc.send({"type": "forward", "chat": ca, "from": bc, "ids": [got[0]["id"]], "cid": "fw3"})
+    ev, _ = wa.until(lambda e: e["kind"] == "message" and e["message"]["chat"] == ca)
+    gate("forwarded on, the first author stays", ev and ev["message"]["fwd"]["id"] == A[1]["id"], ev)
+
+    # pins
+    for w, m in ((wa, two), (wb, one)):
+        w.send({"type": "pin", "chat": ab, "id": m, "on": True})
+        ev, _ = wa.until(lambda e: e["kind"] == "pinned")
+    gate("a pin is heard with its message", ev and ev["on"] and ev["id"] == one and ev["message"]["text"] == "first thought"
+         and ev["user_id"] == B[1]["id"], ev)
+    gate("the pinned stand in the chat's view, oldest first", [m["id"] for m in view(B[0], ab)["pins"]] == [one, two], view(B[0], ab).get("pins"))
+    wa.send({"type": "pin", "chat": ab, "id": one, "on": False})
+    ev, _ = wa.until(lambda e: e["kind"] == "pinned")
+    gate("unpinned", ev and not ev["on"] and [m["id"] for m in view(B[0], ab)["pins"]] == [two], ev)
+    wc.send({"type": "pin", "chat": ab, "id": one, "on": True})
+    err = _error(wc)
+    gate("a stranger pins nothing", err and err["code"] == "not_member", err)
+
+    # a part quoted
+    r = say(wb, ab, "about that", reply_to=two, quote="a longer one")
+    say(wb, ab, "made up", reply_to=two, quote="never said")
+    last = history(A[0], ab)[-2:]
+    gate("a part of a message is quoted", last[0]["id"] == r and last[0]["quote"] == "a longer one" and last[0]["reply_to"] == two, last)
+    gate("words that were not said are not", last[1]["quote"] is None and last[1]["reply_to"] == two, last[1])
+
+    # deleted for oneself
+    ids = [m["id"] for m in last]
+    unread = view(A[0], ab)["unread"]
+    wa.send({"type": "hide", "chat": ab, "ids": ids})
+    ev, _ = wa.until(lambda e: e["kind"] == "hidden")
+    gate("deleted for oneself", ev and sorted(ev["ids"]) == sorted(ids) and unread == 2 and ev["unread"] == 0
+         and ev["last"]["id"] not in ids, ev)
+    gate("gone from one's own history, not from the other's", not set(ids) & {m["id"] for m in history(A[0], ab)}
+         and set(ids) <= {m["id"] for m in history(B[0], ab)}, None)
+    gate("the other's list ends where it did", view(B[0], ab)["last"]["id"] == ids[1] and view(A[0], ab)["last"]["id"] not in ids, None)
+    heard, _ = wb.until(lambda e: e["kind"] == "hidden", 2)
+    gate("the other hears nothing of it", heard is None, heard)
+    wa.send({"type": "delete", "chat": ab, "id": two})
+    wa.until(lambda e: e["kind"] == "deleted")
+    gate("deleted for everybody, a pinned message is unpinned", view(B[0], ab)["pins"] == [], view(B[0], ab)["pins"])
+    for w in (wa, wb, wc):
+        w.close()
+
+
 def _hello(w, token):
     """Say hello at the newest seq and wait for caught_up (as phase_react does)."""
     w.send({"type": "hello", "since": jcall("GET", "/v1/chats", token)[1]["seq"]})
@@ -738,7 +837,7 @@ PHASES = {"signin": phase_signin, "profile": phase_profile, "friends": phase_fri
           "chats": phase_chats, "live": phase_live, "presence": phase_presence,
           "people": phase_people, "react": phase_react, "newcomer": phase_newcomer,
           "files": phase_files, "previews": phase_previews,
-          "person": phase_person, "calls": phase_calls, "turn": phase_turn}
+          "person": phase_person, "forward": phase_forward, "calls": phase_calls, "turn": phase_turn}
 
 
 def main(argv):

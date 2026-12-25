@@ -652,7 +652,7 @@ class Menus(Base):
         rows[u"Изменить"]()
         self.assertEqual(self.win.editing, "m2")
         self.win.cancel_bar()
-        rows[u"Удалить"]()
+        rows[u"Удалить у всех"]()
         self.assertEqual(self.ses.calls[-1], ("delete", "dm", "m2"))
         self.assertEqual(self.sounds, ["deleted"])
 
@@ -1335,7 +1335,7 @@ class Scroll(Base):
 
     def test_scroll_to_a_message_and_one_older_than_the_history(self):
         self.assertFalse(self.win.scroll_to_message("nope"))
-        self.assertIn(u"старше", self.win.line.text())
+        self.assertIn(u"больше нет", self.win.line.text())
         self.assertTrue(self.win.scroll_to_message("h05"))
         self.assertLess(self.bar.value(), self.bar.maximum())
 

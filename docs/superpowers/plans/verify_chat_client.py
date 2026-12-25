@@ -163,6 +163,31 @@ def main():
             again_path = []
             gate("a second press uses the copy on disk", F.fetch(b, f, again_path.append) and again_path == landed)
 
+        # 5d. several at once (2026-12-25): pinned, a part quoted, forwarded, deleted for one
+        body = [x for x in a.state.messages[dm] if x["cid"] == cid2][0]
+        a.pin(dm, body["id"], True)
+        gate("B sees it pinned", wait(lambda: b.pinned(dm, body["id"])) is not None)
+        a.pin(dm, body["id"], False)
+        gate("B sees it taken off", wait(lambda: not b.pinned(dm, body["id"])) is not None)
+        qcid = b.send(dm, "about this", reply_to=body["id"], quote=body["text"][:3])
+        gate("A sees the part quoted", wait(lambda: has(a, dm, lambda m: m["cid"] == qcid
+                                                        and m["quote"] == body["text"][:3])) is not None)
+        group = a.api.group("verify", [mb["id"]])["id"]
+        wait(lambda: group in b.state.chats and group in a.state.chats)
+        ids = [body["id"]] + ([msg[0]["id"]] if os.environ.get("CHAT_FILES", "1") != "0" and msg else [])
+        b.forward(group, dm, ids)
+        got = wait(lambda: len([m for m in a.state.messages.get(group, []) if m.get("fwd")]) == len(ids))
+        gate("A gets them forwarded, their writer named", got is not None
+             and all(m["fwd"]["id"] == ma["id"] and m["from_id"] == mb["id"]
+                     for m in a.state.messages[group]), "%.2f s" % (got or -1))
+        gate("the forward left the outbox", b.store.outbox() == [] and not b.state.pending.get(group))
+        b.hide(dm, [body["id"]])
+        gone = wait(lambda: not has(b, dm, lambda m: m["id"] == body["id"]))
+        gate("B deletes one for itself, A keeps it", gone is not None
+             and has(a, dm, lambda m: m["id"] == body["id"]))
+        b.resync()
+        gate("a fresh read does not bring it back", not has(b, dm, lambda m: m["id"] == body["id"]))
+
         # 6. a refusal: too long
         cid4 = a.send(dm, "x" * 5000)
         gate("a refused send is failed", wait(lambda: any(p["cid"] == cid4 and p["state"] == "failed"
