@@ -177,6 +177,8 @@ class TabsHover(Base):
         self.win.set_tab("groups")
         self.assertEqual(self.win.empty_list_text(), u"Групп пока нет - ✎ создаст")
         self.win.search.setText("zzz")
+        self.assertEqual(self.win.empty_list_text(), u"Ищу…")
+        self.win.finder.list.stop()
         self.assertEqual(self.win.empty_list_text(), u"Ничего не найдено")
         self.win.search.setText("")
         self.win.set_tab("all")

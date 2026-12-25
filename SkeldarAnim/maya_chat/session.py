@@ -15,7 +15,7 @@ import time
 import uuid
 
 from . import api as _api
-from . import records
+from . import markup, records
 from . import store as _store
 
 TYPING_S = 3     # at most one typing frame a chat this often
@@ -308,8 +308,14 @@ class Session(object):
             c["read_upto"] = max(c.get("read_upto", 0), m["seq"])
         elif not known:
             c["unread"] = c.get("unread", 0) + 1
+            if self.calls_me(m):
+                c["mentions"] = c.get("mentions", 0) + 1
         self.state.typing.get(chat, {}).pop(m["from_id"], None)
         self._save_chats()
+
+    def calls_me(self, message):
+        """Whether the message names me, @nick."""
+        return markup.names(message.get("text"), (self.state.me or {}).get("nick"))
 
     def _change(self, chat, mid, **fields):
         msgs = self.state.messages.get(chat, [])
@@ -348,7 +354,7 @@ class Session(object):
         c = st.chats.get(chat)
         if c is None:
             return
-        c["last"], c["unread"] = e["last"], e["unread"]
+        c["last"], c["unread"], c["mentions"] = e["last"], e["unread"], e["mentions"]
         if "pins" in c:
             c["pins"] = [m for m in c["pins"] if m["id"] not in gone]
         self._save_chats()
@@ -415,12 +421,14 @@ class Session(object):
         if c is not None and st.me is not None and e["user_id"] == st.me["id"]:
             c["read_upto"] = max(c.get("read_upto", 0), e["upto"])
             c["unread"] = records.unread(c, st.messages.get(chat, []), st.me["id"])
+            c["mentions"] = sum(1 for m in st.messages.get(chat, []) if m["seq"] > c["read_upto"]
+                                and m["from_id"] != st.me["id"] and self.calls_me(m))
             self._save_chats()
 
     def _on_chat(self, e):
         c = e["chat"]
         old = self.state.chats.get(c["id"], {})
-        for key in ("last", "unread", "read_upto", "pins", "prefs", "draft"):
+        for key in ("last", "unread", "mentions", "read_upto", "pins", "prefs", "draft"):
             if key not in c and key in old:
                 c[key] = old[key]
         c.setdefault("unread", 0)
@@ -824,7 +832,7 @@ class Session(object):
         if not self.protocol.push({"type": "read", "chat": chat, "upto": upto}):
             return False
         c["read_upto"] = upto
-        c["unread"] = 0
+        c["unread"] = c["mentions"] = 0
         if marked:
             c["prefs"] = dict(c["prefs"], unread=False)
         self._save_chats()
@@ -841,14 +849,55 @@ class Session(object):
             return True
         return False
 
+    def open_saved(self):
+        """«Избранное», the chat with myself, made on the first asking."""
+        self._need()
+        cid = records.SAVED + self.state.me["id"]
+        return cid if cid in self.state.chats else self._opened(self.api.saved())
+
     def open_dm(self, user_id):
         self._need()
-        c = records.chat(self.api.dm(user_id))
+        return self._opened(self.api.dm(user_id))
+
+    def _opened(self, raw):
+        c = records.chat(raw)
         self.state.chats[c["id"]] = dict(self.state.chats.get(c["id"], {}), **c)
         self.state.messages.setdefault(c["id"], [])
         self._save_chats()
         self.tell("chat", {"chat": c})
         return c["id"]
+
+    def search(self, query, chat=None, before=None):
+        """(messages, how many in all, whether there are more): in one chat or in all of them,
+        the newest first. Touches nothing here, so a thread may ask."""
+        api = self.api
+        if api is None:
+            raise _api.ChatError("signed_out", "Sign in first")
+        answer = api.search(query, chat, before)
+        found = []
+        for raw in answer.get("messages") or []:
+            try:
+                found.append(records.message(raw))
+            except records.Bad:
+                continue
+        return found, int(answer.get("total") or 0), bool(answer.get("more"))
+
+    def load_to(self, chat, seq):
+        """Everything from the message number `seq` on held, however far back it is."""
+        self._need()
+        for _turn in range(20):
+            msgs = self.state.messages.get(chat, [])
+            if msgs and msgs[0]["seq"] <= seq:
+                break
+            before = msgs[0]["seq"] if msgs else None
+            older = [records.message(m) for m in self.api.history(
+                chat, before=before, limit=1000, since=max(1, seq - 20))]
+            if not older:
+                break
+            self.state.messages[chat] = records.merge(msgs, older)
+            if older[0]["seq"] <= seq or len(older) < 100:
+                break
+        self.store.set_messages(chat, self.state.messages.get(chat, []))
 
     def load_history(self, chat):
         """Older messages before the oldest held; how many came."""

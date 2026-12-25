@@ -27,6 +27,9 @@ from . import records
 from . import calls as _calls
 from . import several
 from . import chatlist
+from . import dressing
+from . import markup
+from . import searching
 
 POS_VAR = "skeldarChatWindowPos"
 SIZE_VAR = "skeldarChatWindowSize"
@@ -162,7 +165,15 @@ def paint_avatar(p, rect, user, scale, online=None, ring="panel"):
     p.setRenderHint(q.QtGui.QPainter.SmoothPixmapTransform)
     p.setPen(q.QtCore.Qt.NoPen)
     picture = _picture(user, rect)
-    if picture is not None:
+    if look.is_saved(user):
+        p.setBrush(_colour("accent"))
+        p.drawEllipse(rect)
+        side = int(rect.width() * 0.56)
+        pic = hubqt.pixmap("bookmark", "#ffffff", side)
+        c = rect.center()
+        p.drawPixmap(q.QtCore.QRectF(c.x() - side / 2.0, c.y() - side / 2.0, side, side), pic,
+                     q.QtCore.QRectF(pic.rect()))
+    elif picture is not None:
         p.drawPixmap(rect, picture, q.QtCore.QRectF(picture.rect()))
     else:
         p.setBrush(q.QtGui.QColor(look.user_colour((user or {}).get("id"))))
@@ -292,11 +303,11 @@ def _font(base, px_size, bold=False):
     return f
 
 
-def rich(text, px=None):
+def rich(text, px=None, **dress):
     """A message's text as HTML: escaped, links as anchors, emoji as pictures `px` square
     (the line's height when None), new lines kept."""
     from . import emojiart
-    return emojiart.rich(text, px or 16)
+    return emojiart.rich(text, px or 16, **dress)
 
 
 # ------------------------------------------------------------------ the list
@@ -314,6 +325,7 @@ def list_class():
                 self.win = win
                 self.rows = []            # dicts: id, chat, title, preview, time, unread, user, typing
                 self.selected = None
+                self.marked = None        # the found message the feed was sent to
                 self.hovered = None
                 self.setMouseTracking(True)
                 self.setObjectName("skeldarChatList")
@@ -321,7 +333,7 @@ def list_class():
             def row_h(self, row=None):
                 if row is not None and row.get("kind") == "head":
                     return hubstyle.px(26, self.win.scale)
-                if row is not None and row.get("kind") == "archive":
+                if row is not None and row.get("kind") in ("archive", "more"):
                     return hubstyle.px(36, self.win.scale)
                 return hubstyle.px(58, self.win.scale)
 
@@ -375,6 +387,12 @@ def list_class():
                     if row.get("kind") == "archive":
                         self.win.show_archive(row["into"])
                         return
+                    if row.get("kind") == "more":
+                        self.win.finder.list.go(more=True)
+                        return
+                    if row.get("kind") == "found":
+                        self.win.go_to(row["message"])
+                        return
                     person = row.get("kind") == "person" or (row.get("chat") or {}).get("kind") == "dm"
                     if person and self.avatar_rect(i).contains(pos) \
                             and self.win.show_profile(row.get("user")):
@@ -413,7 +431,7 @@ def list_class():
                         p.drawLine(QtCore.QPointF(px(14), top + px(4)),
                                    QtCore.QPointF(w - px(14), top + px(4)))
                         continue
-                    if r.get("kind") == "archive":
+                    if r.get("kind") in ("archive", "more"):
                         rect = QtCore.QRectF(px(6), top + px(1), w - px(12), h - px(2))
                         if r["id"] == self.hovered:
                             p.setPen(QtCore.Qt.NoPen)
@@ -421,7 +439,8 @@ def list_class():
                             p.drawRoundedRect(rect, px(8), px(8))
                         side = px(17)
                         p.drawPixmap(QtCore.QPointF(px(27), top + (h - side) / 2.0),
-                                     hubqt.pixmap("archive" if r["into"] else "arrow-left",
+                                     hubqt.pixmap("arrow-down" if r["kind"] == "more" else
+                                                  "archive" if r["into"] else "arrow-left",
                                                   hubstyle.TOKENS["muted"], side))
                         p.setFont(_font(self.font(), px(11.5), True))
                         p.setPen(_colour("text2"))
@@ -436,7 +455,7 @@ def list_class():
                     #  `card_active` in a 1.5 px accent outline; the row under the mouse `card`
                     rect = QtCore.QRectF(px(6), top + px(1), w - px(12), h - px(2))
                     ring = "panel"
-                    if r["id"] == self.selected:
+                    if r["id"] == self.selected or r["id"] == self.marked:
                         ring = "card_active"
                         p.setPen(QtCore.Qt.NoPen)
                         p.setBrush(_colour("card_active"))
@@ -503,6 +522,18 @@ def list_class():
                                               hubstyle.TOKENS.get("on_accent", "#1b1c1f")))
                         p.drawText(badge, QtCore.Qt.AlignCenter, text)
                         p.setFont(body)
+                        if r.get("mentions"):
+                            side = px(20)
+                            called = QtCore.QRectF(badge.left() - side - px(4), badge.top(), side, side)
+                            p.setPen(QtCore.Qt.NoPen)
+                            p.setBrush(_colour("accent"))
+                            p.drawEllipse(called)
+                            p.setFont(bf)
+                            p.setPen(_colour("on_accent"))
+                            p.drawText(called.adjusted(0, -px(1), 0, -px(1)),
+                                       QtCore.Qt.AlignCenter, "@")
+                            p.setFont(body)
+                            badge_w += side + px(4)
                     elif r.get("pinned"):
                         badge_w = px(14)
                         p.drawPixmap(QtCore.QPointF(right - badge_w, line_y - px(11)),
@@ -719,6 +750,10 @@ class Box(object):
         self.fwd_at = None       # (point, text): «Переслано от: …» (2026-12-25)
 
 
+def key_of(item):
+    return item.message.get("id") if item.kind == "msg" else None
+
+
 def feed_class():
     """Feed(window): the chat's bubbles, painted."""
     if "feed" not in _CLASSES:
@@ -736,6 +771,8 @@ def feed_class():
                 self.docs = {}            # (key, text, width) -> QTextDocument
                 self._laid_w = -1
                 self._press = None        # (point, item) on a file card, before a drag starts
+                self.marked = None        # the message a search or a reply led to: its row tinted
+                self.opened = {}          # {message id: the spoilers uncovered in it}
                 self._dragging = False
                 self._hover_button = None
                 self.playing = None       # (message key, started ms): an animation preview playing
@@ -789,8 +826,21 @@ def feed_class():
                 parts = [p for _k, p in _emoji.tokens("".join(item.text.split()))]
                 return parts if all(emojiart._known(p) for p in parts) else []
 
+            def members(self):
+                return (self.ctx.get("chat") or {}).get("members") or []
+
+            def mark(self, message_id):
+                if message_id != self.marked:
+                    self.marked = message_id
+                    self.update()
+
+            def uncover(self, item, n):
+                self.opened[item.key()] = self.opened.get(item.key(), frozenset()) | {n}
+                self.relayout()
+
             def _doc(self, item, width):
-                key = (item.key(), item.text, int(width))
+                opened = self.opened.get(item.key(), frozenset())
+                key = (item.key(), item.text, int(width), opened, self.ctx.get("nicks"))
                 doc = self.docs.get(key)
                 if doc is None:
                     from . import emoji as _emoji
@@ -806,12 +856,14 @@ def feed_class():
                     doc.setDefaultStyleSheet("a {{ color: {0}; }}".format(
                         hubstyle.TOKENS["accent_text"]))
                     doc.setHtml('<span style="color:{0}">{1}</span>'.format(
-                        hubstyle.TOKENS["text"], rich(item.text, side)))
+                        hubstyle.TOKENS["text"], rich(item.text, side, nicks=self.ctx.get("nicks") or (),
+                                                       me=self.ctx.get("my_nick") or "",
+                                                       opened=opened)))
                     doc.setTextWidth(width)
                     ideal = doc.idealWidth()
                     if ideal + 1 < width:
                         doc.setTextWidth(ideal + 1)
-                    if len(self.docs) > 400:
+                    if len(self.docs) > max(400, 2 * len(self.items)):
                         self.docs.clear()
                     self.docs[key] = doc
                 return doc
@@ -1274,6 +1326,8 @@ def feed_class():
                         continue
                     if self.picks and not item.pending:
                         self._paint_pick(p, box)
+                    elif self.marked and key_of(item) == self.marked:
+                        p.fillRect(box.rect, _colour("accent", 0.16))
                     p.save()
                     key = item.key()
                     bubble = box.bubble
@@ -1644,6 +1698,7 @@ def feed_class():
                     if several:
                         return              # a click toggles (on the release), a drag sweeps
                 box, where = self.box_at(pos)
+                self.mark(None)
                 if box is None:
                     return
                 if where != "bubble":
@@ -1696,6 +1751,8 @@ def feed_class():
                     href = box.doc.documentLayout().anchorAt(local)
                     if href:
                         self._sweep = None
+                        if dressing.press(self.win, box.item, href):
+                            return
                         QtGui.QDesktopServices.openUrl(QtCore.QUrl(href))
 
             def mouseMoveEvent(self, event):              # noqa: N802
@@ -2169,11 +2226,40 @@ def composer_class():
 
             def focusOutEvent(self, event):                # noqa: N802
                 super(Composer, self).focusOutEvent(event)
+                if self.win.root is not None:
+                    self.win.names.hide()
                 self.win._field_lit(False)
+
+            def event(self, event):
+                #  the marks' keys and Ctrl+F are the field's while it is written in, not Maya's
+                if event.type() == QtCore.QEvent.ShortcutOverride and (
+                        dressing.token_of(event) or self._finds(event)):
+                    event.accept()
+                    return True
+                return super(Composer, self).event(event)
+
+            def _finds(self, event):
+                return event.key() == QtCore.Qt.Key_F \
+                    and event.modifiers() == QtCore.Qt.ControlModifier
+
+            def contextMenuEvent(self, event):             # noqa: N802
+                menu = self.createStandardContextMenu()
+                dressing.fill_menu(self, menu)
+                self.win._menu = menu
+                menu.popup(event.globalPos())
 
             def keyPressEvent(self, event):                # noqa: N802
                 key = event.key()
                 mods = event.modifiers()
+                if self.win.names.key(event):
+                    return
+                token = dressing.token_of(event)
+                if token:
+                    dressing.dress(self, token)
+                    return
+                if self._finds(event):
+                    self.win.finder.open()
+                    return
                 if key in (QtCore.Qt.Key_Return, QtCore.Qt.Key_Enter) \
                         and not mods & QtCore.Qt.ShiftModifier:
                     self.win.send_now()
@@ -2182,7 +2268,7 @@ def composer_class():
                     if self.win.edit_last():
                         return
                 if key == QtCore.Qt.Key_Escape:
-                    if self.win.unpick() or self.win.cancel_bar():
+                    if self.win.unpick() or self.win.finder.close() or self.win.cancel_bar():
                         return
                 if self.win.feed.picks:
                     if key == QtCore.Qt.Key_C and mods & QtCore.Qt.ControlModifier \
@@ -2247,7 +2333,7 @@ MENU_ICONS = {u"Переслать…": "arrow-forward-up", u"Закрепить
               u"Без звука": "bell-off", u"Включить звук": "bell", u"В архив": "archive",
               u"Вернуть из архива": "archive", u"В папку": "folder", u"Удалить папку": "trash",
               u"Отметить прочитанным": "check", u"Отметить непрочитанным": "message-circle",
-              u"Профиль и файлы": "user", u"Переименовать…": "pencil"}
+              u"Профиль и файлы": "user", u"В Избранное": "bookmark", u"Переименовать…": "pencil"}
 
 
 def _menu_icon(action, label, scale):
@@ -2273,11 +2359,11 @@ def look_a_sheet(scale):
         " #skeldarChatViewport { background: transparent; }",
         "#skeldarChatLeft, #skeldarChatRight { background: %s; }" % t["panel"],
         "#skeldarChatSplit { background: %s; }" % hubwindow.EDGE,
-        "QLineEdit#skeldarChatSearch { background: %s; color: %s; border: 1px solid %s;"
+        "QLineEdit#skeldarChatSearch, QLineEdit#skeldarChatFindField { background: %s; color: %s; border: 1px solid %s;"
         " border-radius: %dpx; padding: 0 %dpx 0 %dpx; min-height: %dpx; }"
         % (t["field"], t["text"], t["track_edge"], px(15), px(10), px(2), px(28)),
-        "QLineEdit#skeldarChatSearch:focus { border: 1px solid %s; }" % lit,
-        "#skeldarChatHead { background: %s; border: none; border-bottom: 1px solid %s; }"
+        "QLineEdit#skeldarChatSearch:focus, QLineEdit#skeldarChatFindField:focus { border: 1px solid %s; }" % lit,
+        "#skeldarChatHead, #skeldarChatFindBar { background: %s; border: none; border-bottom: 1px solid %s; }"
         % (t["panel"], t["track_edge"]),
         "#skeldarChatCompose { background: %s; border: none; border-top: 1px solid %s; }"
         % (t["panel"], t["track_edge"]),
@@ -2336,6 +2422,8 @@ class ChatWindow(object):
         self.editing = None          # a message id
         self.query = ""
         self.history_done = set()
+        self.finder = searching.Finder(self)
+        self.testing = False         # tests: the names' list shows with no focus
         self.unseen = 0              # messages that came while scrolled up
         self.unread_from = None      # (chat, message id): where the unread band stands
         self._dirty = False
@@ -2417,6 +2505,8 @@ class ChatWindow(object):
         card.setStyleSheet("#skeldarChatCard {{ background: transparent;"
                            " border-top: 1px solid {0}; }}".format(hubstyle.TOKENS["track_edge"]))
         self.root = root
+        self.names = dressing.names_class()(self)
+        self.composer.cursorPositionChanged.connect(self.names.follow)
         self.slow = q.QtCore.QTimer(root)
         self.slow.setInterval(1000)
         self.slow.timeout.connect(self._each_second)
@@ -2532,6 +2622,8 @@ class ChatWindow(object):
         self.search = w.QLineEdit()
         self.search.setObjectName("skeldarChatSearch")
         self.search.setPlaceholderText("Поиск")
+        self.search.setToolTip("Чаты, люди и сообщения")
+        self.search.setClearButtonEnabled(True)
         self.search.setFont(_font(self.search.font(), px(11)))
         self.search.addAction(hubqt.icon("search", hubstyle.TOKENS["muted"], px(14)),
                               w.QLineEdit.LeadingPosition)
@@ -2631,6 +2723,10 @@ class ChatWindow(object):
         texts.addWidget(self.chat_title)
         texts.addWidget(self.chat_sub)
         head.addLayout(texts, 1)
+        self.find_button = _button("", "tool", "search", "skeldarChatFind", self.scale,
+                                   "Поиск в чате (Ctrl+F)")
+        self.find_button.clicked.connect(lambda *_a: self.finder.open())
+        head.addWidget(self.find_button)
         self.members_button = _button("", "tool", "users", "skeldarChatMembers", self.scale,
                                       "Участники")
         self.members_button.clicked.connect(lambda *_a: self.show_pane("members"))
@@ -2651,6 +2747,7 @@ class ChatWindow(object):
         head.addWidget(self.call_join)
         lay.addWidget(head_w)
         self.head = head_w
+        lay.addWidget(self.finder.build())
         self.picks_head = several.picks_head(self)
         lay.addWidget(self.picks_head)
         self.pins_bar = several.pins_bar(self)
@@ -2873,7 +2970,7 @@ class ChatWindow(object):
         running = _calls.of_chat(getattr(self.session.state, "calls", {}), chat) if chat else None
         joinable = running if running and _calls.can_join(running, me) else None
         self.call_join.setVisible(bool(joinable))
-        free = chat is not None and running is None
+        free = chat is not None and running is None and not look.is_saved(chat)
         self.call_voice.setVisible(free)
         self.call_video.setVisible(free)
         self._joinable = joinable
@@ -2967,7 +3064,8 @@ class ChatWindow(object):
                          "unread": chatlist.unread(c), "draft": draft,
                          "mark": not int(c.get("unread") or 0),
                          "pinned": chatlist.pinned(c), "muted": chatlist.muted(c),
-                         "user": look.other(c, me["id"]) or {"id": c["id"], "name": c.get("name")},
+                         "mentions": int(c.get("mentions") or 0),
+                         "user": look.chat_face(c, me["id"]),
                          "typing": bool(look.typers(st.typing, c["id"], me["id"], now))})
         if tab not in ("all", "dm"):
             persons = []
@@ -2978,6 +3076,7 @@ class ChatWindow(object):
             rows.append({"id": "person:" + u["id"], "kind": "person", "user": u,
                          "title": look.display_name(u), "preview": u["line"], "time": "",
                          "unread": 0, "typing": False, "online": u["online"]})
+        rows += self.finder.rows()
         self.tabs.set_counts(dict((key, look.tab_count(self.chats(), key, folders))
                                   for key, _label in self.tab_list()))
         self.tabs.update()
@@ -3026,7 +3125,7 @@ class ChatWindow(object):
         me_id = self.me_id()
         self.chat_title.setText(look.chat_title(c, me_id))
         partner = look.other(c, me_id)
-        self.chat_avatar.set_user(partner or {"id": c["id"], "name": c.get("name")},
+        self.chat_avatar.set_user(look.chat_face(c, me_id),
                                   dot=partner is not None)
         self.chat_sub.setText(look.presence(c, me_id, st.online, st.typing, time.monotonic(),
                                             _now_ms()))
@@ -3045,7 +3144,8 @@ class ChatWindow(object):
         mark = self.unread_from
         if mark and mark[0] == self.chat and mark[1]:
             items = look.mark_unread(items, mark[1])
-        ctx = {"chat": c, "messages": messages, "user_of": user_of,
+        ctx = {"my_nick": (st.me or {}).get("nick"),
+               "nicks": frozenset(u.get("nick") for u in c.get("members", [])), "chat": c, "messages": messages, "user_of": user_of,
                "file_state": self.file_state,
                "name_of": lambda uid: look.display_name(user_of(uid)),
                "deleted": set(m["id"] for m in messages if m.get("deleted"))}
@@ -3131,8 +3231,29 @@ class ChatWindow(object):
         self.refresh()
         return came
 
+    def go_to(self, message):
+        """The feed to a message of any chat, its row tinted; one far back is fetched at once."""
+        chat, seq = message["chat"], message["seq"]
+        if chat not in self.session.state.chats:
+            return False
+        if chat != self.chat or self.pane != "chat":
+            self.open_chat(chat)
+        self.single = "right"
+        self.list.marked = "found:" + message["id"]
+        held = self.session.state.messages.get(chat, [])
+        if not held or held[0]["seq"] > seq:
+            try:
+                self.session.load_to(chat, seq)
+            except Exception as exc:                         # noqa: BLE001
+                self.say(getattr(exc, "text", str(exc)))
+                return False
+            self._pending_scroll = None
+        self.refresh()
+        return self.scroll_to_message(message["id"])
+
     def scroll_to_message(self, message_id):
         """The feed to a message; one further up is fetched, page by page."""
+        self.feed.mark(message_id)
         y = self.feed.top_of(message_id)
         for _page in range(PAGES):
             if y is not None or self.chat in self.history_done or not self.load_history():
@@ -3168,6 +3289,9 @@ class ChatWindow(object):
     def open_chat(self, chat_id):
         if chat_id != self.chat:
             self.keep_draft()
+            self.finder.close()
+            self.feed.mark(None)
+            self.list.marked = None
             self.reply_to = self.editing = self.quote = None
             self.pin_at = None
             self.feed.set_picks(())
@@ -3293,16 +3417,14 @@ class ChatWindow(object):
         if self.editing:
             m = look.find(messages, self.editing) or {}
             icon_name, title = "pencil", "Изменение сообщения"
-            text = " ".join(str(m.get("text") or "").split())
+            text = " ".join(markup.plain(m.get("text")).split())
         elif self.reply_to:
             m = look.find(messages, self.reply_to) or {}
             c = self.session.state.chats.get(self.chat) or {}
             who = next((u for u in c.get("members", []) if u.get("id") == m.get("from_id")),
                        {"nick": "?"})
             icon_name, title = "corner-up-left", "Ответ " + look.display_name(who)
-            text = look.message_text(m) if (m.get("call") or m.get("file")) else \
-                " ".join(str(m.get("text") or "").split())
-            text = " ".join((self.quote or "").split()) or text
+            text = " ".join((self.quote or "").split()) or look.message_text(m)
             if m.get("from_id"):
                 colour = _q().QtGui.QColor(look.user_colour(m.get("from_id"))).lighter(135).name()
         else:
@@ -3380,10 +3502,12 @@ class ChatWindow(object):
         call = bool(m.get("call"))      # a call's line: its text is for older clients only
         if m.get("text") and not call:
             rows.append(("Ответить на часть…", lambda: self.quote_part(m)))
-            rows.append(("Скопировать", lambda: self.copy_text(m.get("text") or "")))
+            rows.append(("Скопировать", lambda: self.copy_text(markup.plain(m["text"], True))))
         if not call:
             on = self.is_pinned(m)
             rows.append(("Переслать…", lambda: self.forward([m])))
+            if not look.is_saved(self.chat):
+                rows.append(("В Избранное", lambda: self.save_messages([m])))
             rows.append(("Открепить" if on else "Закрепить", lambda: self.pin(m["id"], not on)))
             rows.append(("Выбрать", lambda: self.feed.pick(m["id"])))
             if item.mine and not m.get("fwd"):
@@ -3408,10 +3532,13 @@ class ChatWindow(object):
         n = len(self.feed.picks)
         self.picks_label.setText("Выбрано: %d" % n)
         self.picks_head.setVisible(bool(n))
-        self.head.setVisible(not n)
+        self.finder.bar.setVisible(self.finder.is_open() and not n)
+        self.head.setVisible(not n and not self.finder.is_open())
 
     def _name_of(self, uid):
-        c = self.session.state.chats.get(self.chat) or {}
+        return self.name_in(self.session.state.chats.get(self.chat) or {}, uid)
+
+    def name_in(self, c, uid):
         return look.display_name(next((u for u in c.get("members", []) if u.get("id") == uid),
                                       {"id": uid, "nick": uid}))
 
@@ -3510,6 +3637,20 @@ class ChatWindow(object):
         self.say("", self.forward_line)
         self.show_pane("forward")
 
+    def open_saved(self):
+        """«Избранное»: the chat with myself."""
+        chat = self._call(self.session.open_saved, self.line)
+        if chat:
+            self.open_chat(chat)
+        return chat
+
+    def save_messages(self, messages):
+        chat = self._call(self.session.open_saved, self.line)
+        if chat and self._asked(lambda: self.session.forward(
+                chat, self.chat, [m["id"] for m in messages])):
+            self.unpick()
+            self.say("Сохранено в Избранном")
+
     def forward_now(self):
         """To everyone ticked: my word first, then the messages. One chat opens; several stay."""
         if not self.forward_to:
@@ -3520,7 +3661,11 @@ class ChatWindow(object):
         sent = []
         for key in sorted(self.forward_to):
             to = key
-            if key.startswith("person:"):
+            if key == look.records.SAVED:
+                to = self._call(self.session.open_saved, self.forward_line)
+                if not to:
+                    return False
+            elif key.startswith("person:"):
                 to = self._call(lambda u=key[len("person:"):]: self.session.open_dm(u),
                                 self.forward_line)
                 if not to:
@@ -4029,9 +4174,12 @@ class ChatWindow(object):
 
     def _searched(self, text):
         self.query = text
+        self.finder.typed(text)
         self.refresh()
 
     def empty_list_text(self):
+        if self.query and self.finder.list.busy:
+            return "Ищу…"
         if self.query:
             return "Ничего не найдено"
         if self.tab == "groups":
@@ -4052,13 +4200,14 @@ class ChatWindow(object):
     def row_menu(self, row, point):
         """A row's right button."""
         rows = []
-        if row.get("chat"):
+        if row.get("kind") == "chat":
             rows = chatlist.chat_rows(self, row["id"])
             for i, r in enumerate(rows):
                 if r and r[0] == u"Отметить непрочитанным":
                     rows[i] = (r[0], lambda fn=r[1], cid=row["id"]: self._mark(cid, fn))
         user = row.get("user") if row.get("kind") == "person" \
-            or (row.get("chat") or {}).get("kind") == "dm" else None
+            or (row.get("chat") or {}).get("kind") == "dm" \
+            and not look.is_saved(row["chat"]) else None
         if user:
             rows += [None] if rows else []
             rows.append((u"Профиль и файлы", lambda: self.show_profile(user)))
@@ -4119,6 +4268,7 @@ class ChatWindow(object):
     def me_rows(self):
         """≡'s rows (look A, 2026-10-22): what the list's foot held."""
         return [(u"Мой профиль", "user", lambda: self.show_profile(self.session.state.me)),
+                (look.SAVED_NAME, "bookmark", self.open_saved),
                 (u"Новый чат или группа", "pencil", lambda: self.show_pane("new")),
                 (u"Настройки", "settings", lambda: self.show_pane("settings"))]
 

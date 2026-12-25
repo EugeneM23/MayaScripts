@@ -5,7 +5,7 @@ Stdlib only. Times are milliseconds since the epoch (the server's `at`), read in
 import time
 import zlib
 
-from . import records, chatlist
+from . import records, chatlist, markup
 
 DEFAULT_SIZE = (760, 520)
 LEAST_SIZE = (520, 360)
@@ -125,7 +125,22 @@ def other(chat, me_id):
     return None
 
 
+SAVED_NAME = u"Избранное"
+
+
+def is_saved(chat):
+    """«Избранное», the chat with myself (its id will do too)."""
+    return str((chat or {}).get("id") if isinstance(chat, dict) else chat or "").startswith(records.SAVED)
+
+
+def chat_face(chat, me_id):
+    """Whose picture stands for a chat: the other person, else the chat itself."""
+    return other(chat, me_id) or {"id": chat.get("id"), "name": chat.get("name")}
+
+
 def chat_title(chat, me_id):
+    if is_saved(chat):
+        return SAVED_NAME
     if chat.get("kind") == "group":
         return chat.get("name") or "Группа"
     return display_name(other(chat, me_id))
@@ -146,6 +161,8 @@ def _member(chat, uid):
 
 def presence(chat, me_id, online, typing, now, now_ms):
     """The chat header's second line."""
+    if is_saved(chat):
+        return "видите только вы"
     typing_ids = typers(typing, chat["id"], me_id, now)
     if chat.get("kind") == "dm":
         if typing_ids:
@@ -173,7 +190,7 @@ def message_text(message):
     if note:
         from . import calls
         return calls.ICON + " " + calls.note_text(note)
-    text = " ".join(str((message or {}).get("text") or "").split())
+    text = " ".join(markup.plain((message or {}).get("text")).split())
     f = (message or {}).get("file")
     if f and f.get("name"):
         return CLIP + " " + f["name"] + ((" - " + text) if text else "")
@@ -440,7 +457,7 @@ def quote_text(message, original):
         return message.get("quote") or "сообщение"
     if original.get("deleted"):
         return "сообщение удалено"
-    return " ".join((message.get("quote") or "").split()) or message_text(original)
+    return " ".join(markup.plain(message.get("quote")).split()) or message_text(original)
 
 
 def pin_shown(pins, at):
@@ -460,7 +477,7 @@ def pin_strips(count, at, most=6):
 def transcript(messages, name_of):
     """Messages as text for the clipboard: one alone is its words, several carry who and when."""
     def words(m):
-        f, text = m.get("file"), m.get("text") or ""
+        f, text = m.get("file"), markup.plain(m.get("text"), True)
         return "\n".join(x for x in ((f or {}).get("name"), text) if x)
     if len(messages) == 1:
         return words(messages[0])
@@ -486,8 +503,9 @@ def find(messages, message_id):
 
 
 def total_unread(chats, now=None):
-    """The icon's number: the muted and the archived do not count."""
-    return sum(chatlist.unread(c) for c in chats if chatlist.loud(c, now))
+    """The icon's number: the muted and the archived count only for what calls me."""
+    return sum(chatlist.unread(c) if chatlist.loud(c, now) else int(c.get("mentions") or 0)
+               for c in chats)
 
 
 def relation(user_id, friends):

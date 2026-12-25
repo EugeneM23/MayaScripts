@@ -15,6 +15,7 @@ SEQ_KINDS = ("message", "edited", "deleted", "read", "chat", "member_added", "me
              "request_cancelled", "user", "user_gone", "reaction", "call",
              "pinned", "hidden", "prefs", "draft", "folders")
 LIVE_KINDS = ("typing", "presence", "ack", "error", "resync", "caught_up", "call_signal")
+SAVED = "saved_"          # the chat with oneself: this and the person's id
 CALL_STATES = ("ringing", "live", "ended")
 CALL_KINDS = ("audio", "video")
 
@@ -196,6 +197,8 @@ def chat(d):
         out["last"] = message(d["last"]) if d["last"] is not None else None
     if "unread" in d:
         out["unread"] = _int(d, "unread")
+    if "mentions" in d:
+        out["mentions"] = _int(d, "mentions")       # of the unread, those that call me
     if "read_upto" in d:
         out["read_upto"] = _int(d, "read_upto")
     if isinstance(d.get("pins"), list):
@@ -276,7 +279,7 @@ def event(d):
         elif kind == "hidden":
             out.update(chat_id=_str(d, "chat_id", False), ids=_uids(d.get("ids")),
                        last=message(d["last"]) if d.get("last") else None,
-                       unread=_int(d, "unread", 0))
+                       unread=_int(d, "unread", 0), mentions=_int(d, "mentions", 0))
         elif kind == "prefs":
             out.update(chat_id=_str(d, "chat_id", False), prefs=prefs(d.get("prefs")))
         elif kind == "draft":

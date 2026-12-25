@@ -112,6 +112,19 @@ const SCHEMA = [
   // One person's folders, whole: [{id, name, chats: [chat id, ...]}, ...]
   `CREATE TABLE IF NOT EXISTS folders (uid TEXT PRIMARY KEY, list TEXT NOT NULL)`,
 ];
+// The words of every message and its file's name, for the search; a row is the message's rowid.
+const WORDS = (text) => `replace(replace(${text}, 'ё', 'е'), 'Ё', 'Е')`;
+const FILE_OF = (id) => `COALESCE((SELECT ${WORDS("name")} FROM files WHERE id = ${id}), '')`;
+const SEARCH = [
+  `CREATE VIRTUAL TABLE IF NOT EXISTS words USING fts5(text, file, tokenize = 'unicode61 remove_diacritics 2')`,
+  `CREATE TRIGGER IF NOT EXISTS words_in AFTER INSERT ON messages WHEN new.call IS NULL BEGIN
+     INSERT INTO words (rowid, text, file) VALUES (new.rowid, ${WORDS("new.text")}, ${FILE_OF("new.file")}); END`,
+  `CREATE TRIGGER IF NOT EXISTS words_up AFTER UPDATE OF text ON messages BEGIN
+     UPDATE words SET text = ${WORDS("new.text")}, file = CASE WHEN new.deleted THEN '' ELSE file END WHERE rowid = new.rowid; END`,
+  `CREATE TRIGGER IF NOT EXISTS words_out AFTER DELETE ON messages BEGIN DELETE FROM words WHERE rowid = old.rowid; END`,
+];
+const FOUND_PAGE = 50;
+const SAVED = "saved_";                 // a chat with oneself: this and the person's id
 const CHAT_PINS = 10;
 const FOLDERS_MAX = 20;
 const FOLDER_NAME = 24;
@@ -140,6 +153,11 @@ export class Studio extends DurableObject {
     }
     // A forwarded file is a row of its own over the same object: object is the id it was uploaded under.
     try { this.sql.exec("ALTER TABLE files ADD COLUMN object TEXT"); } catch { /* there already */ }
+    for (const statement of SEARCH) this.sql.exec(statement);
+    if (!this.sql.exec("SELECT rowid FROM words LIMIT 1").toArray().length) {
+      this.sql.exec(`INSERT INTO words (rowid, text, file) SELECT rowid, ${WORDS("text")}, ${FILE_OF("messages.file")}
+                     FROM messages WHERE call IS NULL AND deleted = 0`);
+    }
     this.hits = new Map();
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong"));
     ctx.blockConcurrencyWhile(async () => {
@@ -695,7 +713,18 @@ export class Studio extends DurableObject {
     const unread = this.sql.exec(
       `SELECT COUNT(*) AS n FROM messages WHERE chat = ? AND seq > ? AND from_id != ? AND deleted = 0 AND ${VISIBLE}`,
       chat, mine.read_upto, uid, uid).one().n;
-    return { last: last ? this.messageView(last) : null, unread, read_upto: mine.read_upto };
+    return { last: last ? this.messageView(last) : null, unread, read_upto: mine.read_upto,
+             mentions: unread ? this.mentions(chat, uid, mine.read_upto) : 0 };
+  }
+
+  // How many of the unread name this person: @nick.
+  mentions(chat, uid, after) {
+    const nick = this.sql.exec("SELECT nick FROM users WHERE id = ?", uid).toArray()[0]?.nick;
+    if (!nick) return 0;
+    const at = new RegExp("(^|[^\\w@])@" + nick + "(?!\\w)", "i");
+    return this.sql.exec(
+      `SELECT text FROM messages WHERE chat = ? AND seq > ? AND from_id != ? AND deleted = 0 AND text LIKE '%@%' AND ${VISIBLE}`,
+      chat, after, uid, uid).toArray().filter((r) => at.test(r.text)).length;
   }
 
   view(chat, uid) {
@@ -816,6 +845,15 @@ export class Studio extends DurableObject {
 
   async createChat({ request, me }) {
     const b = await this.body(request);
+    if (b.kind === "saved") {
+      const id = SAVED + me.id;
+      if (!this.sql.exec("SELECT 1 FROM chats WHERE id = ?", id).toArray().length) {
+        this.sql.exec("INSERT INTO chats (id, kind, name, created) VALUES (?, 'dm', 'Избранное', ?)", id, Date.now());
+        this.addMember(id, me.id);
+        this.emit({ chat: id, kind: "chat", payload: { chat: this.shared(id) } });
+      }
+      return json(this.view(id, me.id));
+    }
     if (b.kind === "dm") {
       const other = this.userById(String(b.with ?? ""));
       if (other.id === me.id) refuse("self", "That is you");
@@ -919,11 +957,36 @@ export class Studio extends DurableObject {
   history({ url, me, params }) {
     this.member(params[0], me.id);
     const before = Number(url.searchParams.get("before")) || Number.MAX_SAFE_INTEGER;
-    const limit = Math.max(1, Math.min(100, Number(url.searchParams.get("limit")) || 50));
-    const rows = this.sql.exec(`SELECT * FROM messages WHERE chat = ? AND seq < ? AND ${VISIBLE} ORDER BY seq DESC LIMIT ?`,
-      params[0], before, me.id, limit).toArray();
+    // since: down to this one, many at once - to a message found far back.
+    const since = Number(url.searchParams.get("since")) || 0;
+    const limit = Math.max(1, Math.min(since ? 1000 : 100, Number(url.searchParams.get("limit")) || 50));
+    const rows = this.sql.exec(`SELECT * FROM messages WHERE chat = ? AND seq < ? AND seq >= ? AND ${VISIBLE} ORDER BY seq DESC LIMIT ?`,
+      params[0], before, since, me.id, limit).toArray();
     const reactions = this.reactionsOf(rows.map((r) => r.id));
     return json({ messages: rows.reverse().map((r) => this.messageView(r, reactions)) });
+  }
+
+  // ?q=words[&chat=][&from=who wrote][&before=at of the last one got]: every word begins a word of the
+  // message or of its file's name; the newest first. {messages, total, more}
+  search({ url, me }) {
+    this.limit(me.id + ":search", 30);
+    const q = url.searchParams;
+    const words = String(q.get("q") ?? "").slice(0, 200).replace(/ё/g, "е").replace(/Ё/g, "Е").match(/[\p{L}\p{N}\p{M}]+/gu) || [];
+    if (!words.length) return json({ messages: [], total: 0, more: false });
+    const chat = q.get("chat"), from = q.get("from"), before = Number(q.get("before")) || 0;
+    if (chat) this.member(chat, me.id);
+    let where = `FROM words w JOIN messages m ON m.rowid = w.rowid JOIN members mine ON mine.chat = m.chat AND mine.uid = ?
+                 WHERE words MATCH ? AND m.deleted = 0 AND m.id NOT IN (SELECT msg FROM hidden WHERE uid = ?)`;
+    const args = [me.id, words.slice(0, 12).map((w) => '"' + w + '"*').join(" "), me.id];
+    if (chat) { where += " AND m.chat = ?"; args.push(chat); }
+    if (from) { where += " AND m.from_id = ?"; args.push(from); }
+    const total = this.sql.exec("SELECT COUNT(*) AS n " + where, ...args).one().n;
+    if (before) { where += " AND m.at < ?"; args.push(before); }
+    const rows = this.sql.exec(`SELECT m.* ${where} ORDER BY m.at DESC, m.seq DESC LIMIT ?`, ...args, FOUND_PAGE + 1).toArray();
+    const more = rows.length > FOUND_PAGE;
+    if (more) rows.pop();
+    const reactions = this.reactionsOf(rows.map((r) => r.id));
+    return json({ messages: rows.map((r) => this.messageView(r, reactions)), total, more });
   }
 
   // ---------------------------------------------------------------- the live connection
@@ -1012,7 +1075,7 @@ export class Studio extends DurableObject {
   writable(chat, me) {
     const row = this.chatRow(chat);
     this.member(chat, me.id);
-    if (row.kind === "dm" && !this.memberIds(chat).some((id) => id !== me.id)) {
+    if (row.kind === "dm" && !chat.startsWith(SAVED) && !this.memberIds(chat).some((id) => id !== me.id)) {
       refuse("no_user", "The other person has left", 403);
     }
     return row;
@@ -1051,7 +1114,9 @@ export class Studio extends DurableObject {
     const of = reply ? this.sql.exec("SELECT text FROM messages WHERE chat = ? AND id = ?", chat, reply).toArray()[0] : null;
     if (!of) reply = null;
     const part = of ? clean(msg.quote, QUOTE_MAX) : "";
-    const quote = part && of.text.includes(part) ? part : null;
+    // The part is chosen in the text as it is shown: without the marks of bold, code and the rest.
+    const bare = (t) => t.replace(/```|`|\*\*|__|~~|\|\|/g, "");
+    const quote = part && bare(of.text).includes(bare(part)) ? part : null;
     const message = this.ctx.storage.transactionSync(() => {
       const seq = this.sql.exec("UPDATE chats SET last_seq = last_seq + 1 WHERE id = ? RETURNING last_seq", chat).one().last_seq;
       const id = randomHex(8);
@@ -1150,8 +1215,8 @@ export class Studio extends DurableObject {
     const ids = this.seen(chat, this.ids(msg.ids), me.id).map((r) => r.id);
     if (!ids.length) return;
     for (const id of ids) this.sql.exec("INSERT OR IGNORE INTO hidden (uid, msg, chat) VALUES (?, ?, ?)", me.id, id, chat);
-    const { last, unread } = this.tail(chat, me.id);
-    this.emit({ uid: me.id, kind: "hidden", payload: { chat_id: chat, ids, last, unread } });
+    const { last, unread, mentions } = this.tail(chat, me.id);
+    this.emit({ uid: me.id, kind: "hidden", payload: { chat_id: chat, ids, last, unread, mentions } });
   }
 
   own(chat, id, me) {
@@ -1247,6 +1312,7 @@ export class Studio extends DurableObject {
     const kind = msg.kind === "video" || msg.kind === "audio" ? msg.kind : refuse("bad_request", "A call is audio or video");
     const cid = String(msg.cid ?? "").slice(0, 64);
     this.writable(chat, me);
+    if (chat.startsWith(SAVED)) refuse("self", "That is you");
     if (this.sql.exec("SELECT 1 FROM calls WHERE chat = ? AND state != 'ended'", chat).toArray().length) {
       refuse("call_exists", "This chat already has a call - join it");
     }
@@ -1413,6 +1479,7 @@ const ROUTES = [
   ["POST", /^\/v1\/chats\/([\w]+)\/members$/, "postMember"],
   ["DELETE", /^\/v1\/chats\/([\w]+)\/members\/([0-9a-f]{16})$/, "deleteMember"],
   ["GET", /^\/v1\/chats\/([\w]+)\/messages$/, "history"],
+  ["GET", /^\/v1\/search$/, "search"],
   ["GET", /^\/v1\/ws$/, "connect"],
   ["POST", /^\/v1\/files$/, "fileStart"],
   ["PUT", /^\/v1\/files\/([0-9a-f]{16})\/parts\/(\d{1,5})$/, "filePart"],

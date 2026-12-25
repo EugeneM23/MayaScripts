@@ -287,7 +287,7 @@ class Window(T.Base):
         self.assertIn("2", self.win.forward_title.text())
         boxes = dict((b.property("skTo"), b) for b in
                      self.win.right.findChildren(QtWidgets.QCheckBox, "skeldarChatForwardTo"))
-        self.assertEqual(set(boxes), {"dm", "dm2", "person:carl"})
+        self.assertEqual(set(boxes), {"saved_", "dm", "dm2", "person:carl"})
         self.assertFalse(self.win.forward_now())
         self.assertIn("кому", self.win.forward_line.text())
         boxes["dm2"].setChecked(True)

@@ -149,6 +149,19 @@ class Api(object):
     def dm(self, user_id):
         return self.call("POST", "/v1/chats", {"kind": "dm", "with": user_id})
 
+    def saved(self):
+        """The chat with myself, made on the first asking."""
+        return self.call("POST", "/v1/chats", {"kind": "saved"})
+
+    def search(self, q, chat=None, before=None):
+        """{messages, total, more}: the newest first; `before` - the time of the last one got."""
+        query = {"q": q}
+        if chat:
+            query["chat"] = chat
+        if before:
+            query["before"] = int(before)
+        return self.call("GET", "/v1/search?" + urllib.parse.urlencode(query))
+
     def group(self, name, members):
         return self.call("POST", "/v1/chats", {"kind": "group", "name": name, "members": list(members)})
 
@@ -161,8 +174,10 @@ class Api(object):
     def remove_member(self, chat_id, user_id):
         return self.call("DELETE", "/v1/chats/%s/members/%s" % (chat_id, user_id))
 
-    def history(self, chat_id, before=None, limit=50):
+    def history(self, chat_id, before=None, limit=50, since=None):
         query = {"limit": limit}
+        if since is not None:
+            query["since"] = since
         if before is not None:
             query["before"] = before
         return self.call("GET", "/v1/chats/%s/messages?%s" % (chat_id, urllib.parse.urlencode(query)))["messages"]

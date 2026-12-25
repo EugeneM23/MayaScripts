@@ -5,7 +5,7 @@ Listens to the session (one listener a Maya, kept on sys - trap 111).
 import sys
 import traceback
 
-from . import chatlist, look
+from . import chatlist, look, markup
 
 OPTIONS = {"viewport": ("skeldarChatNotifyViewport", True),
            "sound": ("skeldarChatNotifySound", True)}
@@ -346,7 +346,8 @@ def heard(session, kind, data, out=None):
     m = data.get("message") or {}
     me = (session.state.me or {}).get("id")
     if m.get("from_id") == me or _seen(m.get("chat")) \
-            or not chatlist.loud(session.state.chats.get(m.get("chat"))):
+            or not (chatlist.loud(session.state.chats.get(m.get("chat"))) or markup.names(
+                m.get("text"), (session.state.me or {}).get("nick"))):
         return done
     head, text = message_text(session, m)
     if option("viewport") and say(head, text, m, sender(session, m)):

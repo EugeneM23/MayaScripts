@@ -98,23 +98,70 @@ def _known(part):
     return held
 
 
-def rich(text, px):
-    """The message's text as HTML: escaped, links as anchors, known emoji as images `px`
-    square, new lines kept."""
-    from . import records
+COVER = "#77736f"            # a spoiler not opened yet: words and their ground of one colour
+CODE_INK, CODE_BG = "#ffd7a8", "#141517"
+MONO = "Consolas"
+
+
+def _words(text, px):
+    """Text escaped, its known emoji as images `px` square, new lines kept."""
     out = []
-    for kind, piece in records.runs(text or ""):
-        if kind == "link":
-            out.append('<a href="{0}">{1}</a>'.format(html.escape(piece, quote=True),
-                                                      html.escape(piece)))
-            continue
-        for part_kind, part in emoji.tokens(piece):
-            if part_kind == "emoji" and _known(part):
-                out.append('<img src="{0}" width="{1}" height="{1}" '
-                           'style="vertical-align: middle">'.format(url(part), int(px)))
-            else:
-                out.append(html.escape(part))
+    for kind, part in emoji.tokens(text):
+        if kind == "emoji" and _known(part):
+            out.append('<img src="{0}" width="{1}" height="{1}" '
+                       'style="vertical-align: middle">'.format(url(part), int(px)))
+        else:
+            out.append(html.escape(part))
     return "".join(out).replace("\n", "<br>")
+
+
+def rich(text, px, nicks=(), me="", opened=()):
+    """The message's text as HTML by its marks (markup.py). Links, the names of `nicks` (mine
+    stands out), code and spoilers are anchors: nick:<nick>, code:<n>, spoiler:<n>; the
+    spoilers in `opened` are uncovered."""
+    from . import markup
+    out, after = [], False
+    found = markup.pieces(text)
+    for n, p in enumerate(found):
+        words = p.text
+        if p.kind == "text":
+            if after and words.startswith("\n"):
+                words = words[1:]
+            if n + 1 < len(found) and found[n + 1].kind == "block" and words.endswith("\n"):
+                words = words[:-1]
+        after = p.kind == "block"
+        if p.spoiler is not None and p.spoiler not in opened:
+            covered = "".join(part if kind != "emoji" else markup.HIDDEN * 2
+                              for kind, part in emoji.tokens(words))
+            out.append('<a href="spoiler:{0}" style="color:{1}; background-color:{1}; '
+                       'text-decoration:none">{2}</a>'.format(
+                           p.spoiler, COVER, html.escape(covered).replace("\n", "<br>")))
+            continue
+        if p.kind == "link":
+            body = '<a href="{0}">{1}</a>'.format(html.escape(words, quote=True), html.escape(words))
+        elif p.kind == "nick" and words[1:].lower() in nicks:
+            low = words[1:].lower()
+            body = '<a href="nick:{0}" style="text-decoration:none{1}">{2}</a>'.format(
+                low, "; font-weight:600; background-color:#6b4526" if low == me else "",
+                html.escape(words))
+        elif p.kind == "code":
+            body = ('<a href="code:{0}" style="color:{1}; background-color:{2}; '
+                    'text-decoration:none; font-family:{3}">{4}</a>'.format(
+                        n, CODE_INK, CODE_BG, MONO, html.escape(words)))
+        elif p.kind == "block":
+            body = ('<table cellspacing="0" cellpadding="6" style="background-color:{1}"><tr><td>'
+                    '<p style="white-space:pre-wrap; margin:0"><a href="code:{0}" style="color:{2}; '
+                    'text-decoration:none; font-family:{3}">{4}</a></p></td></tr></table>'.format(
+                        n, CODE_BG, CODE_INK, MONO, html.escape(words).replace("\n", "<br>")))
+        else:
+            body = _words(words, px)
+        for mark, tag in (("b", "b"), ("i", "i"), ("s", "s")):
+            if mark in p.marks:
+                body = "<{0}>{1}</{0}>".format(tag, body)
+        if p.spoiler is not None:
+            body = '<span style="background-color:#3d3a38">{0}</span>'.format(body)
+        out.append(body)
+    return "".join(out)
 
 
 def register(doc, text, px):

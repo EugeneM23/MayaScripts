@@ -222,6 +222,24 @@ def main():
         finally:
             a2.stop()
 
+        # 5e. found, kept for oneself, called by name (2026-12-25)
+        a.read(dm)
+        ccid = b.send(dm, "Поправь **плечо** у Крипа, @" + ma["nick"])
+        gate("A is called by name", wait(lambda: has(a, dm, lambda m: m["cid"] == ccid)
+                                         and a.state.chats[dm].get("mentions") == 1) is not None)
+        gate("found in every chat and in this one", [
+            [m["cid"] for m in a.search("плеч крип", where)[0]] for where in (None, dm)] == [[ccid], [ccid]])
+        a.read(dm)
+        gate("read, nobody calls", a.state.chats[dm].get("mentions") == 0)
+        first = a.state.messages[dm][0]
+        a.state.messages[dm] = a.state.messages[dm][-1:]
+        a.load_to(dm, first["seq"])
+        gate("fetched down to an old one", a.state.messages[dm][0]["seq"] <= first["seq"])
+        mine = a.open_saved()
+        a.forward(mine, dm, [m["id"] for m in a.state.messages[dm] if m["cid"] == ccid])
+        gate("kept in one's own chat", wait(lambda: len(a.state.messages.get(mine, [])) == 1) is not None
+             and mine not in b.state.chats)
+
         # 6. a refusal: too long
         cid4 = a.send(dm, "x" * 5000)
         gate("a refused send is failed", wait(lambda: any(p["cid"] == cid4 and p["state"] == "failed"

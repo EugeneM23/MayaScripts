@@ -5,7 +5,7 @@ what the feed picks is `feed.picks`.
 import maya_hubqt as hubqt
 import maya_hubstyle as hubstyle
 
-from . import look
+from . import look, markup
 
 _CLASSES = {}
 
@@ -178,7 +178,10 @@ def fill_forward(win):
     chats, people = look.directory(win.chats(), getattr(st, "people", []), me, st.online,
                                    win.forward_search.text(), W._now_ms())
     rows = [(c["id"], look.chat_title(c, me),
-             look.other(c, me) or {"id": c["id"], "name": c.get("name")}) for c in chats]
+             look.chat_face(c, me)) for c in chats if not look.is_saved(c)]
+    #  «Избранное» stands first, whether it was ever opened or not
+    if win.forward_search.text().strip().lower() in look.SAVED_NAME.lower():
+        rows.insert(0, (look.records.SAVED, look.SAVED_NAME, {"id": look.records.SAVED}))
     rows += [("person:" + u["id"], look.display_name(u), u) for u in people]
     if not rows:
         win.forward_rows.addWidget(W._label("Никого не нашлось", "note"))
@@ -214,13 +217,13 @@ def quote_part(win, message, point):
     lay.setContentsMargins(px(10), px(8), px(10), px(10))
     lay.setSpacing(px(6))
     lay.addWidget(W._label("Выделите часть сообщения", None))
-    text = w.QPlainTextEdit(message.get("text") or "")
+    words = markup.plain(message.get("text"), True)
+    text = w.QPlainTextEdit(words)
     text.setObjectName("skeldarChatPartText")
     text.setReadOnly(True)
     text.setTextInteractionFlags(Qt.TextSelectableByMouse | Qt.TextSelectableByKeyboard)
     text.setFont(W._font(text.font(), px(11.5)))
-    lines = min(12, max(3, (message.get("text") or "").count("\n") + 1
-                        + len(message.get("text") or "") // 48))
+    lines = min(12, max(3, words.count("\n") + 1 + len(words) // 48))
     text.setFixedHeight(lines * text.fontMetrics().lineSpacing() + px(14))
     lay.addWidget(text)
 

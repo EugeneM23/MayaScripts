@@ -833,6 +833,78 @@ def phase_calls():
             print("  (close: %s)" % exc)
 
 
+def phase_search():
+    """The search, the chat with oneself, mentions counted, a page from a message far back."""
+    from urllib.parse import quote
+    A, B, C = Users.make("sea"), Users.make("seb"), Users.make("sec")
+    ab = jcall("POST", "/v1/chats", A[0], {"kind": "dm", "with": B[1]["id"]})[1]["id"]
+    g = jcall("POST", "/v1/chats", A[0], {"kind": "group", "name": "Shot 10", "members": [B[1]["id"]]})[1]["id"]
+    wa, wb = ws(A[0]), ws(B[0])
+    _hello(wa, A[0]), _hello(wb, B[0])
+
+    def say(w, chat, text, **more):
+        cid = os.urandom(6).hex()
+        w.send(dict({"type": "send", "chat": chat, "cid": cid, "text": text}, **more))
+        return w.until(lambda e: e["kind"] == "ack" and e["cid"] == cid)[0]["id"]
+
+    def find(token, q, **more):
+        path = "/v1/search?q=" + quote(q) + "".join("&%s=%s" % x for x in more.items())
+        return jcall("GET", path, token)
+
+    one = say(wa, ab, "Захват поправлю Завтра, ещё не Готов")
+    two = say(wb, ab, "**Захваты** из Combo_L_04.ma готовы")
+    three = say(wa, g, "захват руки")
+    ids = lambda doc: [m["id"] for m in doc["messages"]]  # noqa: E731
+    st, doc = find(A[0], "ЗАХВАТ")
+    gate("found in every chat, the newest first, any case, a word's beginning", st == 200 and ids(doc) == [three, two, one]
+         and doc["total"] == 3 and doc["more"] is False, doc)
+    gate("in one chat", ids(find(A[0], "захват", chat=ab)[1]) == [two, one], None)
+    gate("of one person", ids(find(A[0], "захват", **{"from": B[1]["id"]})[1]) == [two], None)
+    gate("every word is asked for", ids(find(A[0], "захв зав")[1]) == [one], None)
+    gate("a part of a file name; е is ё", ids(find(A[0], "combo 04")[1]) == [two] and ids(find(A[0], "еще")[1]) == [one], None)
+    gate("nothing for a word's middle, nor for signs", ids(find(A[0], "хват")[1]) == [] and ids(find(A[0], '"* -')[1]) == [], None)
+    gate("a stranger finds nothing, and asks no foreign chat", ids(find(C[0], "захват")[1]) == []
+         and find(C[0], "захват", chat=ab)[0] == 403, None)
+    wb.send({"type": "edit", "chat": ab, "id": two, "text": "Ретаргет"})
+    wa.until(lambda e: e["kind"] == "edited")
+    wa.send({"type": "delete", "chat": ab, "id": one})
+    wa.until(lambda e: e["kind"] == "deleted")
+    wb.send({"type": "hide", "chat": g, "ids": [three]})
+    wb.until(lambda e: e["kind"] == "hidden")
+    gate("an edit, a delete and what I hid are followed", ids(find(A[0], "захват")[1]) == [three]
+         and ids(find(B[0], "захват")[1]) == [] and ids(find(A[0], "ретаргет")[1]) == [two], None)
+
+    st, mine = jcall("POST", "/v1/chats", A[0], {"kind": "saved"})
+    gate("the chat with myself", st == 200 and mine["id"] == "saved_" + A[1]["id"] and len(mine["members"]) == 1, mine)
+    gate("one only", jcall("POST", "/v1/chats", A[0], {"kind": "saved"})[1]["id"] == mine["id"], None)
+    kept = say(wa, mine["id"], "на потом")
+    cid = os.urandom(6).hex()
+    wa.send({"type": "forward", "chat": mine["id"], "from": ab, "ids": [two], "cid": cid})
+    got, _ = wa.until(lambda e: e["kind"] == "message" and e["message"]["chat"] == mine["id"] and e["message"]["fwd"])
+    gate("written and forwarded into, its writer named", got and got["message"]["fwd"]["id"] == B[1]["id"], got)
+    chats = {c["id"]: c for c in jcall("GET", "/v1/chats", A[0])[1]["chats"]}
+    gate("nothing there is unread, nobody else has it", chats[mine["id"]]["unread"] == 0 and kept
+         and mine["id"] not in [c["id"] for c in jcall("GET", "/v1/chats", B[0])[1]["chats"]], None)
+    wa.send({"type": "call_start", "chat": mine["id"], "kind": "audio", "cid": "x"})
+    err = _error(wa)
+    gate("no call to myself", err and err["code"] == "self", err)
+
+    nick = B[1]["nick"]
+    say(wa, g, "@%s глянь" % nick), say(wa, g, "почта a@%s не в счёт, @%sx тоже" % (nick, nick)), say(wa, g, "и всё")
+    view = {c["id"]: c for c in jcall("GET", "/v1/chats", B[0])[1]["chats"]}[g]
+    gate("unread mentions are counted", view["unread"] == 3 and view["mentions"] == 1, (view["unread"], view.get("mentions")))
+
+    base = say(wa, g, "**жирное** и `код`")
+    cid = os.urandom(6).hex()
+    wb.send({"type": "send", "chat": g, "cid": cid, "text": "да", "reply_to": base, "quote": "жирное и код"})
+    got, _ = wa.until(lambda e: e["kind"] == "message" and e["message"]["cid"] == cid)
+    gate("a quoted part is taken as it is shown, without the marks", got and got["message"]["quote"] == "жирное и код", got)
+    doc = jcall("GET", "/v1/chats/%s/messages?since=3&before=5&limit=500" % g, A[0])[1]
+    gate("history from a message on", [m["seq"] for m in doc["messages"]] == [3, 4], doc)
+    for w in (wa, wb):
+        w.close()
+
+
 def phase_list():
     """The list of chats: pinned, muted, archived, marked unread, drafts, folders."""
     A, B = Users.make("lsa"), Users.make("lsb")
@@ -921,7 +993,7 @@ PHASES = {"signin": phase_signin, "profile": phase_profile, "friends": phase_fri
           "chats": phase_chats, "live": phase_live, "presence": phase_presence,
           "people": phase_people, "react": phase_react, "newcomer": phase_newcomer,
           "files": phase_files, "previews": phase_previews,
-          "person": phase_person, "forward": phase_forward, "list": phase_list, "calls": phase_calls, "turn": phase_turn}
+          "person": phase_person, "forward": phase_forward, "list": phase_list, "search": phase_search, "calls": phase_calls, "turn": phase_turn}
 
 
 def main(argv):
