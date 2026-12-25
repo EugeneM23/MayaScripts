@@ -86,7 +86,7 @@ def reactions(value):
     return out
 
 
-FILE_KINDS = ("scene", "fbx", "pose", "anim", "image")
+FILE_KINDS = ("scene", "fbx", "pose", "anim", "image", "unreal")
 
 
 def file(value):

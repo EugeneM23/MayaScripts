@@ -181,9 +181,9 @@ def message_text(message):
 
 
 FILE_TAGS = {".ma": "MA", ".mb": "MB", ".fbx": "FBX", ".pose": "POSE", ".anim": "ANIM",
-             ".png": "PNG", ".jpg": "JPG", ".jpeg": "JPG"}
+             ".png": "PNG", ".jpg": "JPG", ".jpeg": "JPG", ".ustash": "UE"}
 KIND_WORDS = {"scene": u"сцена", "fbx": "fbx", "pose": u"поза", "anim": u"анимация",
-              "image": u"картинка"}
+              "image": u"картинка", "unreal": u"ассеты Unreal"}
 PREVIEW_H = 132       # logical px: a file's preview over its card (2026-10-22)
 PICTURE_H = 220       # ... a picture's
 

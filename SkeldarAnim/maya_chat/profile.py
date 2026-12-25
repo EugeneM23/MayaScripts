@@ -437,7 +437,7 @@ class Profile(object):
         from . import files
         f = e.get("file") or {}
         rows = [(u"Показать в чате", lambda: self.open_entry(e))]
-        if f.get("expired"):
+        if f.get("expired") or files.is_unreal(f):
             return rows
         if files.is_image(f):
             rows += [(u"Открыть", lambda: self.act(e, "view")), (u"Сохранить как…", lambda: self.act(e, "save"))]

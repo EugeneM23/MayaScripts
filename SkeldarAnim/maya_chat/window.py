@@ -36,9 +36,10 @@ FILE_WIDTH = 250      # the least a file bubble takes
 FILE_ACTIONS = {"ready": (("open", "Open"), ("import", "Import"), ("more", u"\u22ef")),
                 "upload": (("cancel", u"Отмена"),),
                 "failed": (("cancel", u"Отмена"),),
-                "download": (), "expired": (), "card": (),
+                "download": (), "expired": (), "card": (), "unreal": (),
                 "image": (("view", u"Открыть"), ("save", u"Сохранить как…"))}
 CARD_HINT = u"Перетащите в сцену или нажмите ПКМ"
+UNREAL_HINT = u"Открывается в чате внутри Unreal"
 FILE_FILTER = "Maya scenes, FBX and pictures (*.ma *.mb *.fbx *.png *.jpg *.jpeg)"
 PLAY_MS = 33          # an animation preview's frame while it plays under the mouse
 BIG_EMOJI = 64        # an emoji sent alone (1-3 of them), logical px (2026-10-22)
@@ -946,7 +947,7 @@ def feed_class():
                 mode, progress, text = state
                 box.fbuttons = []
                 actions = FILE_ACTIONS.get(mode, ())
-                if mode in ("upload", "download", "expired", "failed", "card"):
+                if mode in ("upload", "download", "expired", "failed", "card", "unreal"):
                     tail = px(74) if actions else 0
                     box.fbar = (QtCore.QRectF(row.left(), row.top(), row.width() - tail, row.height()),
                                 progress, text)
@@ -3080,7 +3081,7 @@ class ChatWindow(object):
         elif _files.is_card(m.get("file")) and not m["file"].get("expired"):
             rows.append(("Применить к выделению", lambda: self.file_action(item, "selection")))
             rows.append(("В библиотеку поз", lambda: self.file_action(item, "library")))
-        elif m.get("file") and not m["file"].get("expired"):
+        elif m.get("file") and not m["file"].get("expired") and not _files.is_unreal(m["file"]):
             for action, label in FILE_MENU:
                 rows.append((label, lambda a=action: self.file_action(item, a)))
         rows.append(("Реакция…", lambda: self.pick_emoji(m)))
@@ -3223,6 +3224,8 @@ class ChatWindow(object):
         from . import files
         if files.is_card(f):
             return "card", None, CARD_HINT
+        if files.is_unreal(f):
+            return "unreal", None, UNREAL_HINT
         if files.is_image(f):
             return "image", None, ""
         return "ready", None, ""
@@ -3296,7 +3299,7 @@ class ChatWindow(object):
         import maya_hubqt
         from . import files as _files
         f = item.message.get("file") or {}
-        if not f.get("id") or f.get("expired") or _files.is_image(f):
+        if not f.get("id") or f.get("expired") or _files.is_image(f) or _files.is_unreal(f):
             return False
         q = _q()
         size = int(self.px(40))

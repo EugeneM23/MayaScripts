@@ -50,6 +50,11 @@ def is_card(f):
     return (f or {}).get("kind") in ("pose", "anim")
 
 
+def is_unreal(f):
+    """Unreal's assets, sent from the editor's own chat (2026-12-25): opened there, not here."""
+    return (f or {}).get("kind") == "unreal"
+
+
 def is_image(f):
     return (f or {}).get("kind") == "image"
 

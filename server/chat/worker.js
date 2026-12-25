@@ -26,8 +26,8 @@ const FILE_MAX = 1024 * 1024 * 1024;
 const FILE_KEEP = 30 * DAY;
 const UPLOADS_EACH = 4;
 // A scene, an fbx, a Pose Library card (a .pose / .anim folder, zipped), or a picture - 2026-10-22.
-const FILE_NAME = /^[^\\/:*?"<>|\x00-\x1f.][^\\/:*?"<>|\x00-\x1f]{0,115}\.(ma|mb|fbx|pose|anim|png|jpe?g)$/i;
-const FILE_KINDS = new Set(["scene", "fbx", "pose", "anim", "image"]);
+const FILE_NAME = /^[^\\/:*?"<>|\x00-\x1f.][^\\/:*?"<>|\x00-\x1f]{0,115}\.(ma|mb|fbx|pose|anim|png|jpe?g|ustash)$/i;
+const FILE_KINDS = new Set(["scene", "fbx", "pose", "anim", "image", "unreal"]);
 // A file's preview (the card's still, a viewport snapshot, a picture shrunk): a JPEG/PNG in SQLite.
 const THUMB_STATES = new Set(["uploading", "ready"]);
 const FILES_LIST = 300;   // a person's files, a page
@@ -279,9 +279,9 @@ export class Studio extends DurableObject {
     const chat = String(b.chat ?? "");
     this.writable(chat, me);
     const name = String(b.name ?? "").trim();
-    if (!FILE_NAME.test(name)) refuse("bad_name", "A file is a .ma, .mb, .fbx, a pose card or a picture with a plain name");
+    if (!FILE_NAME.test(name)) refuse("bad_name", "A file is a .ma, .mb, .fbx, a pose card, a picture or Unreal assets with a plain name");
     const kind = String(b.kind ?? "");
-    if (!FILE_KINDS.has(kind)) refuse("bad_request", "A file is a scene, an fbx, a pose card or a picture");
+    if (!FILE_KINDS.has(kind)) refuse("bad_request", "A file is a scene, an fbx, a pose card, a picture or Unreal assets");
     const zip = Number(b.zip);
     const bytes = Number(b.bytes);
     if (!Number.isInteger(zip) || zip < 1) refuse("bad_request", "The zip's size is missing");
