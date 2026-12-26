@@ -228,7 +228,7 @@ class Viewer(unittest.TestCase):
 
     def test_the_chat_opens_pictures_in_it(self):
         seen = []
-        with mock.patch.object(profile, "view_picture", lambda path, scale=1.0: seen.append(path)):
+        with mock.patch.object(profile, "view_picture", lambda path, scale=1.0, turn=None: seen.append(path)):
             files.show_picture(self.path)
         self.assertEqual(seen, [self.path])
 

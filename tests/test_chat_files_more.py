@@ -350,7 +350,7 @@ class Verbs(Swaps, unittest.TestCase):
     def test_a_picture_opens_in_our_viewer(self):
         seen = []
         self.swap(files, "VIEWER", None)
-        self.swap(profile, "view_picture", lambda path, scale=1.0: seen.append((path, scale)))
+        self.swap(profile, "view_picture", lambda path, scale=1.0, turn=None: seen.append((path, scale)))
         self.assertEqual(files.show_picture("C:/d/ref.png", {}, 1.5), u"ref.png открыта")
         self.assertEqual(seen, [("C:/d/ref.png", 1.5)])
         self.swap(files, "VIEWER", seen.append)

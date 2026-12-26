@@ -29,7 +29,9 @@ from . import several
 from . import chatlist
 from . import dressing
 from . import markup
+from . import pictures
 from . import searching
+from . import voicebar
 
 POS_VAR = "skeldarChatWindowPos"
 SIZE_VAR = "skeldarChatWindowSize"
@@ -42,10 +44,13 @@ FILE_ACTIONS = {"ready": (("open", "Open"), ("import", "Import"), ("more", u"\u2
                 "upload": (("cancel", u"Отмена"),),
                 "failed": (("cancel", u"Отмена"),),
                 "download": (), "expired": (), "card": (), "unreal": (),
-                "image": (("view", u"Открыть"), ("save", u"Сохранить как…"))}
+                "image": (("view", u"Открыть"), ("save", u"Сохранить как…")),
+                "video": (("system", u"Открыть в проигрывателе"), ("save", u"Сохранить как…")),
+                "voice": (("save", u"Сохранить как…"),)}
 CARD_HINT = u"Перетащите в сцену или нажмите ПКМ"
 UNREAL_HINT = u"Открывается в чате внутри Unreal"
-FILE_FILTER = "Maya scenes, FBX and pictures (*.ma *.mb *.fbx *.png *.jpg *.jpeg)"
+FILE_FILTER = (u"Сцены, FBX, картинки, видео (*.ma *.mb *.fbx *.png *.jpg *.jpeg *.mp4 *.m4v *.mov"
+               u" *.mkv *.webm *.avi *.wmv)")
 PAGES = 40            # the most pages of history fetched to reach one message
 PLAY_MS = 33          # an animation preview's frame while it plays under the mouse
 BIG_EMOJI = 64        # an emoji sent alone (1-3 of them), logical px (2026-10-22)
@@ -721,7 +726,7 @@ class Box(object):
     __slots__ = ("item", "rect", "bubble", "doc", "doc_at", "name_at", "quote", "meta",
                  "meta_at", "failed_rect", "height", "pills", "card", "fbuttons", "fbar",
                  "thumb", "avatar", "bigs", "callpill", "bare", "tail", "meta_pill", "band",
-                 "fwd_at")
+                 "fwd_at", "tiles", "voice")
 
     def __init__(self, item):
         self.item = item
@@ -748,6 +753,8 @@ class Box(object):
         self.meta_pill = None    # emoji alone: the time in a dark pill under them
         self.band = None         # «Непрочитанные сообщения»
         self.fwd_at = None       # (point, text): «Переслано от: …» (2026-12-25)
+        self.tiles = []          # [(rect, message)]: pictures and videos (2026-12-26)
+        self.voice = None        # a voice message's parts by name
 
 
 def key_of(item):
@@ -798,8 +805,7 @@ def feed_class():
                 self.items = items
                 self.ctx = ctx
                 if self.picks:
-                    self.picks &= set(i.message["id"] for i in items
-                                      if i.kind == "msg" and not i.pending)
+                    self.picks &= set(one for i in items for one in look.ids_of(i))
                 if self.playing is not None and not any(
                         i.kind == "msg" and i.key() == self.playing[0] for i in items):
                     self._play(None)              # the card it played left the feed
@@ -939,6 +945,13 @@ def feed_class():
                 msg = item.message
                 inner = max(px(40), max_w - 2 * pad_x)
                 f = msg.get("file")
+                shown = look.media_of(item)
+                voice = bool(f) and f.get("kind") == "voice"
+                rim = px(pictures.EDGE)
+                if shown:
+                    rects, grid_w, grid_h = pictures.grid_of(
+                        self, shown, min(max_w - 2 * rim, px(look.MEDIA_W)))
+                    inner = max(px(40), grid_w + 2 * rim - 2 * pad_x)
                 fwd = look.fwd_text(msg)
                 bigs = [] if f or fwd else self._big(item)
                 box.meta = ("изм. " if msg.get("edited_at") else "") + \
@@ -981,7 +994,15 @@ def feed_class():
                 file_h = (px(FILE_CARD) + px(4) + px(FILE_ROW) + px(4)
                           + (px(ph_file) + px(4) if ph_file else 0)) if f else 0
                 content_w = doc_w
-                if f:
+                #  a picture (or a voice) with nothing under it carries its time itself
+                over = bool(shown or voice) and doc is None and not rows
+                if shown:
+                    file_h = grid_h + (0 if over else px(5))
+                    content_w = inner
+                elif voice:
+                    file_h = px(pictures.VOICE_H)
+                    content_w = max(content_w, min(inner, px(pictures.VOICE_W)))
+                elif f:
                     content_w = max(content_w, min(inner, px(FILE_WIDTH)))
                 name_h = 0
                 if group and not item.mine and item.first:
@@ -1006,6 +1027,8 @@ def feed_class():
                 meta_h = 0
                 if inline:
                     content_w = max(content_w, last_w + meta_gap + meta_w)
+                elif over:
+                    pass
                 elif rows and rows[-1][0] + meta_gap + meta_w <= inner:
                     on_pills = True
                     content_w = max(content_w, pills_w, rows[-1][0] + meta_gap + meta_w)
@@ -1015,7 +1038,8 @@ def feed_class():
                 content_w = min(max(content_w, px(24)), inner)
                 bw = content_w + 2 * pad_x
                 body = name_h + fwd_h + quote_h + file_h + doc_h
-                bh = pad_y + body + pills_h + meta_h + pad_y
+                top = rim if shown and not (name_h or fwd_h or quote_h) else pad_y
+                bh = top + body + pills_h + meta_h + (rim if shown and over else pad_y)
                 if item.mine:
                     x = width - side - bw
                 else:
@@ -1024,7 +1048,7 @@ def feed_class():
                 if group and not item.mine and item.last:
                     box.avatar = QtCore.QRectF(side, y + bh - px(30), px(30), px(30))
                 cx = x + pad_x
-                cy = y + pad_y
+                cy = y + top
                 if name_h:
                     box.name_at = QtCore.QPointF(cx, cy + nfm.ascent())
                     cy += name_h
@@ -1043,7 +1067,23 @@ def feed_class():
                     box.quote = (qrect, reply, qname, qtext,
                                  look.user_colour(quid) if quid else hubstyle.TOKENS["accent"])
                     cy += quote_h
-                if f:
+                if shown:
+                    box.tiles = [(QtCore.QRectF(x + rim + tx, cy + ty, tw, th), m)
+                                 for (tx, ty, tw, th), m in zip(rects, shown)]
+                    if over:
+                        mw = meta_w + px(12)
+                        box.meta_pill = QtCore.QRectF(x + bw - rim - px(6) - mw,
+                                                      cy + grid_h - px(6) - px(17), mw, px(17))
+                        box.meta_at = QtCore.QPointF(
+                            box.meta_pill.left() + px(6),
+                            box.meta_pill.center().y() + (sfm.ascent() - sfm.descent()) / 2.0)
+                    cy += file_h
+                elif voice:
+                    pictures.lay_voice(self, box, cx, cy, bw - 2 * pad_x)
+                    if over:
+                        box.meta_at = QtCore.QPointF(x + bw - pad_x - meta_w, box.voice["text"].y())
+                    cy += file_h
+                elif f:
                     self._lay_file(box, cx, cy, bw - 2 * pad_x)
                     cy += file_h
                 box.doc_at = QtCore.QPointF(cx, cy)
@@ -1326,7 +1366,7 @@ def feed_class():
                         continue
                     if self.picks and not item.pending:
                         self._paint_pick(p, box)
-                    elif self.marked and key_of(item) == self.marked:
+                    elif self.marked and self.marked in look.ids_of(item):
                         p.fillRect(box.rect, _colour("accent", 0.16))
                     p.save()
                     key = item.key()
@@ -1382,6 +1422,11 @@ def feed_class():
                     if box.card is not None:
                         p.save()
                         self._paint_file(p, box)
+                        p.restore()
+                        p.setFont(small)
+                    if box.tiles or box.voice is not None:
+                        p.save()
+                        (pictures.paint_tiles if box.tiles else pictures.paint_voice)(self, p, box)
                         p.restore()
                         p.setFont(small)
                     if box.doc is not None:
@@ -1466,11 +1511,16 @@ def feed_class():
 
             def picked(self):
                 """The picked messages, oldest first."""
-                return [b.item.message for b in self.boxes if b.item.kind == "msg"
-                        and not b.item.pending and b.item.message.get("id") in self.picks]
+                return [m for b in self.boxes if b.item.kind == "msg"
+                        for m in b.item.album or [b.item.message]
+                        if m.get("seq") and m.get("id") in self.picks]
 
             def pick(self, message_id):
-                self.set_picks(self.picks ^ {message_id})
+                """A message in or out of the picked; an album goes whole."""
+                whole = next((set(look.ids_of(b.item)) for b in self.boxes
+                              if message_id in look.ids_of(b.item)), {message_id})
+                self.set_picks(self.picks - whole if message_id in self.picks
+                               else self.picks | whole)
 
             def set_picks(self, ids):
                 ids = set(ids)
@@ -1481,8 +1531,8 @@ def feed_class():
 
             def _between(self, y0, y1):
                 lo, hi = min(y0, y1), max(y0, y1)
-                return set(b.item.message["id"] for b in self.boxes if b.item.kind == "msg"
-                           and not b.item.pending and b.rect.bottom() > lo and b.rect.top() <= hi)
+                return set(one for b in self.boxes if b.rect.bottom() > lo and b.rect.top() <= hi
+                           for one in look.ids_of(b.item))
 
             def _sweep_on(self):
                 """The sweep to where the hand is; near the feed's edge it scrolls."""
@@ -1667,6 +1717,9 @@ def feed_class():
                     for rect, action, _label in box.fbuttons:
                         if rect.contains(point):
                             return box, "file:" + action
+                    part = pictures.at(self, box, point)
+                    if part:
+                        return box, part
                     if box.thumb is not None and box.thumb.contains(point):
                         return box, "thumb"
                     if box.card is not None and box.card.contains(point):
@@ -1714,7 +1767,7 @@ def feed_class():
                                             box.item.message.get("chat"))
                     return
                 if event.button() == QtCore.Qt.RightButton:
-                    self.win.message_menu(box.item, gp)
+                    self.win.message_menu(box.item, gp, pictures.message_at(box, where))
                     return
                 if event.button() != QtCore.Qt.LeftButton:
                     return
@@ -1727,13 +1780,10 @@ def feed_class():
                 if where.startswith("file:"):
                     self.win.file_action(box.item, where[5:], gp)
                     return
+                if where.startswith(("tile:", "voice:")):
+                    pictures.press(self, box, where, pos)
+                    return
                 if where in ("card", "thumb") and not box.item.pending:
-                    from . import files as _files
-                    f = box.item.message.get("file") or {}
-                    if _files.is_image(f):
-                        if where == "thumb":
-                            self.win.file_action(box.item, "view", gp)
-                        return
                     self._press = (QtCore.QPointF(pos), box.item)
                     return
                 if where == "failed":
@@ -1789,7 +1839,7 @@ def feed_class():
                 if hover != self._hover_button:
                     self._hover_button = hover
                     self.update()
-                link = _where.startswith("pill:") or _where.startswith("file:")
+                link = _where.startswith(("pill:", "file:", "tile:", "voice:"))
                 if box is not None and box.doc is not None and not link:
                     link = bool(box.doc.documentLayout().anchorAt(pos - box.doc_at))
                     link = link or (box.quote is not None and box.quote[0].contains(pos))
@@ -1858,7 +1908,7 @@ def feed_class():
 
             def top_of(self, message_id):
                 for box in self.boxes:
-                    if box.item.kind == "msg" and box.item.message.get("id") == message_id:
+                    if box.item.kind == "msg" and message_id in look.ids_of(box.item):
                         return box.rect.top()
                 return None
 
@@ -2329,7 +2379,7 @@ MENU_ICONS = {u"Переслать…": "arrow-forward-up", u"Закрепить
               "Open": "folder", "Import": "download", u"Открыть": "folder",
               u"Сохранить как…": "device-floppy", u"В Stash": "archive",
               u"Отправить сцену": "upload", u"Отправить выделенное (FBX)": "focus-2",
-              u"Отправить файл…": "paperclip",
+              u"Отправить файл…": "paperclip", u"Открыть в проигрывателе": "video",
               u"Без звука": "bell-off", u"Включить звук": "bell", u"В архив": "archive",
               u"Вернуть из архива": "archive", u"В папку": "folder", u"Удалить папку": "trash",
               u"Отметить прочитанным": "check", u"Отметить непрочитанным": "message-circle",
@@ -2361,7 +2411,7 @@ def look_a_sheet(scale):
         "#skeldarChatSplit { background: %s; }" % hubwindow.EDGE,
         "QLineEdit#skeldarChatSearch, QLineEdit#skeldarChatFindField { background: %s; color: %s; border: 1px solid %s;"
         " border-radius: %dpx; padding: 0 %dpx 0 %dpx; min-height: %dpx; }"
-        % (t["field"], t["text"], t["track_edge"], px(15), px(10), px(2), px(28)),
+        % (t["field"], t["text"], t["track_edge"], px(28) // 2, px(10), px(2), px(28)),
         "QLineEdit#skeldarChatSearch:focus, QLineEdit#skeldarChatFindField:focus { border: 1px solid %s; }" % lit,
         "#skeldarChatHead, #skeldarChatFindBar { background: %s; border: none; border-bottom: 1px solid %s; }"
         % (t["panel"], t["track_edge"]),
@@ -2378,7 +2428,7 @@ def look_a_sheet(scale):
         "QPushButton#skeldarChatEmoji:hover { background: %s; }" % t["hover"],
         "QPushButton#skeldarChatSend { background: #2c2e33; border: none; border-radius: %dpx;"
         " min-width: %dpx; max-width: %dpx; min-height: %dpx; max-height: %dpx; padding: 0; }"
-        % (px(17), px(34), px(34), px(34), px(34)),
+        % (px(34) // 2, px(34), px(34), px(34), px(34)),
         "QPushButton#skeldarChatSend[skState=\"ready\"] { background: %s; }" % t["accent"],
         "QPushButton#skeldarChatSend[skState=\"ready\"]:hover { background: %s;"
         " border: 1px solid %s; }" % (t["accent_hover"], hubstyle.TOKENS.get("rim", "#fff1e2")),
@@ -2405,7 +2455,7 @@ def _label(text="", role=None, name=None, wrap=False):
     return lab
 
 
-class ChatWindow(object):
+class ChatWindow(pictures.Playing):
     """The messenger's window over one session."""
 
     def __init__(self, session, scale=None):
@@ -2818,10 +2868,15 @@ class ChatWindow(object):
         self.emoji_button.clicked.connect(lambda *_a: self.pick_emoji())
         fl.addWidget(self.emoji_button, 0, Qt.AlignBottom)
         row.addWidget(self.field, 1)
+        self.voice = voicebar.Voice(self)
+        row.addWidget(self.voice.strip, 1)
         self.send_button = _button("", None, None, "skeldarChatSend", self.scale,
                                    "Отправить (Enter)")
         self.send_button.setIconSize(q.QtCore.QSize(px(17), px(17)))
-        self.send_button.clicked.connect(lambda *_a: self.send_now())
+        self.send_button.pressed.connect(self.voice.pressed)
+        self.send_button.released.connect(lambda: self.voice.released(
+            self.send_button.rect().contains(self.send_button.mapFromGlobal(q.QtGui.QCursor.pos()))))
+        self.send_button.clicked.connect(lambda *_a: self.voice.clicked() or self.send_now())
         row.addWidget(self.send_button, 0, Qt.AlignBottom)
         cv.addLayout(row)
         self.line = _label("", "status", "skeldarChatLine", wrap=True)
@@ -2834,13 +2889,19 @@ class ChatWindow(object):
     def _paint_send(self):
         """The round send button (look A): grey while there is nothing to send, the accent
         with the arrow in `on_accent` once there is."""
-        ready = bool(self.composer.toPlainText().strip())
+        mic = self.voice.ready()
+        ready = self.voice.on() or bool(self.composer.toPlainText().strip())
         button = self.send_button
-        if button.property("skState") == ("ready" if ready else "") and button.icon().cacheKey():
+        face = "microphone" if mic else "send"
+        if button.property("skState") == ("ready" if ready else "") \
+                and button.property("skFace") == face:
             return
+        button.setProperty("skFace", face)
+        button.setToolTip(u"Удерживайте и говорите; короткое нажатие - запись до следующего нажатия"
+                          if mic else u"Отправить (Enter)")
         button.setProperty("skState", "ready" if ready else "")
-        colour = hubstyle.TOKENS["on_accent"] if ready else hubstyle.TOKENS["faint"]
-        button.setIcon(hubqt.icon("send", colour, self.px(17)))
+        colour = hubstyle.TOKENS["on_accent" if ready else "text2" if mic else "faint"]
+        button.setIcon(hubqt.icon(face, colour, self.px(17)))
         style = button.style()
         style.unpolish(button)
         style.polish(button)
@@ -3273,7 +3334,7 @@ class ChatWindow(object):
         return True
 
     def _read_if_seen(self):
-        if self.chat is None or not self.root.isVisible() or not self.at_bottom():
+        if self.chat is None or self.root is None or not self.root.isVisible() or not self.at_bottom():
             return
         c = self.session.state.chats.get(self.chat)
         if c is None or not chatlist.unread(c):
@@ -3410,6 +3471,10 @@ class ChatWindow(object):
         return True
 
     def _paint_bar(self):
+        self._paint_send()
+        self._show_bar()
+
+    def _show_bar(self):
         """The reply / edit bar (look A): its icon, a quote whose bar and title take the
         replied sender's colour, the text under."""
         messages = self.session.state.messages.get(self.chat, [])
@@ -3451,9 +3516,9 @@ class ChatWindow(object):
             self.session.retry(cid)
             self.refresh()
 
-    def message_menu(self, item, global_point):
+    def message_menu(self, item, global_point, part=None):
         """The right button on a message: Reply, Copy, Edit and Delete for one's own."""
-        rows = self.menu_rows(item)
+        rows = self.menu_rows(item, part)
         if not rows:
             return
         q = _q()
@@ -3474,8 +3539,12 @@ class ChatWindow(object):
         """The message is one of several picked: the menu is theirs."""
         return not item.pending and item.message.get("id") in self.feed.picks
 
-    def menu_rows(self, item):
+    def menu_rows(self, item, part=None):
+        """`part`: the picture of an album the press was on - it is opened, saved and answered;
+        the rest is about the whole album."""
         m = item.message
+        one = pictures.part_of(item, part) if part is not None else item
+        whole = [x for x in item.album or [m] if x.get("seq") or len(item.album or ()) < 2]
         rows = []
         if self._several(item):
             count = " (%d)" % len(self.feed.picks)
@@ -3483,14 +3552,16 @@ class ChatWindow(object):
                     ("Скопировать" + count, self.copy_picks),
                     ("Удалить…" + count, lambda: self.delete_menu(self.chosen_messages())),
                     ("Снять выделение", self.unpick)]
-        if item.pending:
-            rows.append(("Повторить", lambda: self.retry(item)))
-            rows.append(("Удалить", lambda: (self.session.discard(m.get("cid")), self.refresh())))
+        if one.pending:
+            rows.append(("Повторить", lambda: self.retry(one)))
+            rows.append(("Удалить", lambda: (self.session.discard(one.message.get("cid")),
+                                             self.refresh())))
             return rows
         from . import files as _files
-        if m.get("file") and not m["file"].get("expired") and _files.is_image(m["file"]):
-            for action, label in FILE_ACTIONS["image"]:
-                rows.append((label, lambda a=action: self.file_action(item, a)))
+        f = one.message.get("file") or {}
+        if f.get("kind") in ("image", "video", "voice"):
+            for action, label in () if f.get("expired") else FILE_ACTIONS[f["kind"]]:
+                rows.append((label, lambda a=action: self.file_action(one, a)))
         elif _files.is_card(m.get("file")) and not m["file"].get("expired"):
             rows.append(("Применить к выделению", lambda: self.file_action(item, "selection")))
             rows.append(("В библиотеку поз", lambda: self.file_action(item, "library")))
@@ -3498,23 +3569,24 @@ class ChatWindow(object):
             for action, label in FILE_MENU:
                 rows.append((label, lambda a=action: self.file_action(item, a)))
         rows.append(("Реакция…", lambda: self.pick_emoji(m)))
-        rows.append(("Ответить", lambda: self.start_reply(m)))
+        rows.append(("Ответить", lambda: self.start_reply(one.message)))
         call = bool(m.get("call"))      # a call's line: its text is for older clients only
         if m.get("text") and not call:
             rows.append(("Ответить на часть…", lambda: self.quote_part(m)))
             rows.append(("Скопировать", lambda: self.copy_text(markup.plain(m["text"], True))))
         if not call:
             on = self.is_pinned(m)
-            rows.append(("Переслать…", lambda: self.forward([m])))
+            rows.append(("Переслать…", lambda: self.forward(whole)))
             if not look.is_saved(self.chat):
-                rows.append(("В Избранное", lambda: self.save_messages([m])))
+                rows.append(("В Избранное", lambda: self.save_messages(whole)))
             rows.append(("Открепить" if on else "Закрепить", lambda: self.pin(m["id"], not on)))
             rows.append(("Выбрать", lambda: self.feed.pick(m["id"])))
             if item.mine and not m.get("fwd"):
                 rows.append(("Изменить", lambda: self.start_edit(m)))
-            rows.append(("Удалить у себя", lambda: self.hide_messages([m])))
+            rows.append(("Удалить у себя", lambda: self.hide_messages(whole)))
             if item.mine:
-                rows.append(("Удалить у всех", lambda: self.delete_message(m)))
+                rows.append(("Удалить у всех", lambda: self.delete_message(m) if len(whole) < 2
+                             else self.delete_all(whole)))
         return rows
 
     # ---------------------------------------------------------- several at once (2026-12-25)
@@ -3784,9 +3856,9 @@ class ChatWindow(object):
 
     def send_file_dialog(self):
         q = _q()
-        path, _filter = q.QtWidgets.QFileDialog.getOpenFileName(
-            self.root, u"Отправить файл в чат", "", FILE_FILTER)
-        return self.send_path(path) if path else None
+        paths, _filter = q.QtWidgets.QFileDialog.getOpenFileNames(
+            self.root, u"Отправить в чат", "", FILE_FILTER)
+        return (self.send_path(paths[0]) if len(paths) == 1 else self.send_paths(paths)) if paths else None
 
     def send_path(self, path):
         from . import files
@@ -3817,8 +3889,8 @@ class ChatWindow(object):
             return "card", None, CARD_HINT
         if files.is_unreal(f):
             return "unreal", None, UNREAL_HINT
-        if files.is_image(f):
-            return "image", None, ""
+        if f.get("kind") in ("image", "video", "voice"):
+            return f["kind"], None, ""
         return "ready", None, ""
 
     def _sender(self, m):
@@ -3863,6 +3935,7 @@ class ChatWindow(object):
                 "stash": lambda path: files.to_stash(path, f),
                 "share": lambda path: files.to_share(path, f),
                 "view": lambda path: files.show_picture(path, f, self.scale),
+                "system": lambda path: files.show_in_system(path),
                 "library": lambda path: files.to_library(path, (target or {}).get("folder")),
                 "apply": lambda path: files.apply_card(path, target or {})}.get(action)
         if verb is None:
@@ -3890,7 +3963,8 @@ class ChatWindow(object):
         import maya_hubqt
         from . import files as _files
         f = item.message.get("file") or {}
-        if not f.get("id") or f.get("expired") or _files.is_image(f) or _files.is_unreal(f):
+        if not f.get("id") or f.get("expired") or _files.is_unreal(f) \
+                or f.get("kind") in ("image", "video", "voice"):
             return False
         q = _q()
         size = int(self.px(40))
@@ -4013,14 +4087,11 @@ class ChatWindow(object):
         good = [path for path in paths if files.kind_of(path)]
         bad = [path for path in paths if not files.kind_of(path)]
         if not good:
-            self.say(u"В чат можно отправить только .ma, .mb, .fbx и картинки (.png, .jpg).")
+            self.say(files.SENDABLE)
             return 0
-        sent = 0
-        for path in good:
-            if self.send_path(path):
-                sent += 1
+        sent = self.send_paths(good)
         if bad and sent:
-            self.say(u"Не отправлено (не сцена, не fbx и не картинка): %s" % ", ".join(
+            self.say(u"Не отправлено (таких файлов чат не берёт): %s" % ", ".join(
                 os.path.basename(b) for b in bad[:3]))
         return sent
 
@@ -4547,7 +4618,7 @@ class ChatWindow(object):
             from . import thumbs
             held = thumbs.cache(self.session)
             if held is not None and held.take_changed():
-                self.feed.update()
+                self.refresh()              # an old picture's shape is known by its preview
         except Exception:                                    # noqa: BLE001
             pass
 
@@ -4611,6 +4682,8 @@ class ChatWindow(object):
             done()
 
     def _gone(self):
+        self.voice.cancel()
+        self.stop_playing()
         try:
             self.session.unlisten(self._heard)
         except Exception:                                    # noqa: BLE001
@@ -4620,6 +4693,9 @@ class ChatWindow(object):
     def destroy(self):
         if self.root is not None and hubqt._valid(self.root):
             self.keep_draft()
+            self.voice.cancel()
+            self.stop_playing()
+        self.player = None
         self.session.unlisten(self._heard)
         if getattr(self, "profile", None) is not None:
             try:

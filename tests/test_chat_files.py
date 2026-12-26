@@ -118,7 +118,7 @@ class FileApi(object):
         self.cancelled = []
         self.started = []
 
-    def file_start(self, chat, name, kind, size, zip_size, fps=None, frame_range=None):
+    def file_start(self, chat, name, kind, size, zip_size, fps=None, frame_range=None, media=None):
         fid = "%016x" % (len(self.started) + 1)
         self.started.append((chat, name, kind, size, zip_size, fps, frame_range))
         self.parts[fid] = {}

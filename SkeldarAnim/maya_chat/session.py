@@ -165,6 +165,7 @@ class Session(object):
                 "at": msg.get("at") or _now_ms(),
                 "from_id": (self.state.me or {}).get("id"), "state": "sending", "error": None,
                 "file": records.file(msg.get("file_meta")) if msg.get("file") else None,
+                "album": msg.get("album"),
                 "upload": None}
 
     def _save_chats(self):
@@ -729,12 +730,12 @@ class Session(object):
                     for i in range(0, len(ids), BATCH)])
 
     # ---------------------------------------------------------------- files (2026-10-22)
-    def add_upload(self, chat, cid, text, f, local):
+    def add_upload(self, chat, cid, text, f, local, album=None, reply_to=None):
         """A file message pending while its file uploads (files.py drives it)."""
         self._need()
-        p = {"cid": cid, "chat": chat, "text": str(text or "").strip(), "reply_to": None,
+        p = {"cid": cid, "chat": chat, "text": str(text or "").strip(), "reply_to": reply_to,
              "at": _now_ms(), "from_id": (self.state.me or {}).get("id"), "state": "sending",
-             "error": None, "file": f,
+             "error": None, "file": f, "album": album,
              "upload": {"local": local, "id": None, "phase": "zip", "progress": 0.0,
                         "cancelled": False}}
         self.state.pending.setdefault(chat, []).append(p)
@@ -777,6 +778,8 @@ class Session(object):
         if p.get("file") and p["file"].get("id"):
             msg["file"] = p["file"]["id"]
             msg["file_meta"] = dict(p["file"])
+            if p.get("album"):
+                msg["album"] = p["album"]
         return msg
 
     def retry(self, cid):

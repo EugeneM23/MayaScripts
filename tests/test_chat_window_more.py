@@ -289,7 +289,7 @@ class FeedMouse(Base):
 
     def test_a_right_press_opens_the_message_menu(self):
         shown = []
-        self.win.message_menu = lambda item, gp: shown.append(item.message["id"])
+        self.win.message_menu = lambda item, gp, _part=None: shown.append(item.message["id"])
         self.win.feed.mousePressEvent(mouse(QtCore.QEvent.MouseButtonPress,
                                             self.box("m1").bubble.center(),
                                             QtCore.Qt.RightButton))
@@ -775,10 +775,10 @@ class Sending(Base):
 
     def test_the_file_dialog_sends_what_was_picked(self):
         self.swap(files, "send_path", self.sender("send_path"))
-        with mock.patch.object(QtWidgets.QFileDialog, "getOpenFileName",
-                               return_value=("C:/x/Run.fbx", "")):
+        with mock.patch.object(QtWidgets.QFileDialog, "getOpenFileNames",
+                               return_value=(["C:/x/Run.fbx"], "")):
             self.assertEqual(self.win.send_file_dialog(), "cid-send_path")
-        with mock.patch.object(QtWidgets.QFileDialog, "getOpenFileName", return_value=("", "")):
+        with mock.patch.object(QtWidgets.QFileDialog, "getOpenFileNames", return_value=([], "")):
             self.assertIsNone(self.win.send_file_dialog())
         self.assertEqual(self.got, [("send_path", "dm", "C:/x/Run.fbx", "")])
 

@@ -26,8 +26,14 @@ const FILE_MAX = 1024 * 1024 * 1024;
 const FILE_KEEP = 30 * DAY;
 const UPLOADS_EACH = 4;
 // A scene, an fbx, a Pose Library card (a .pose / .anim folder, zipped), or a picture - 2026-10-22.
-const FILE_NAME = /^[^\\/:*?"<>|\x00-\x1f.][^\\/:*?"<>|\x00-\x1f]{0,115}\.(ma|mb|fbx|pose|anim|png|jpe?g|ustash)$/i;
-const FILE_KINDS = new Set(["scene", "fbx", "pose", "anim", "image", "unreal"]);
+const FILE_NAME = /^[^\\/:*?"<>|\x00-\x1f.][^\\/:*?"<>|\x00-\x1f]{0,115}\.(ma|mb|fbx|pose|anim|png|jpe?g|ustash|mp4|m4v|mov|mkv|webm|avi|wmv|wav)$/i;
+const FILE_KINDS = new Set(["scene", "fbx", "pose", "anim", "image", "unreal", "video", "voice"]);
+// What a kind may be called, where it matters to whoever plays it.
+const KIND_NAMES = { video: /\.(mp4|m4v|mov|mkv|webm|avi|wmv)$/i, voice: /\.wav$/i };
+const WAVE_MAX = 128;       // a voice message's bars, each 0..31
+const ALBUM = /^[0-9a-f]{8,32}$/;       // pictures and videos sent together carry one mark
+const ALBUM_KINDS = new Set(["image", "video"]);
+const ALBUM_MOST = 10;
 // A file's preview (the card's still, a viewport snapshot, a picture shrunk): a JPEG/PNG in SQLite.
 const THUMB_STATES = new Set(["uploading", "ready"]);
 const FILES_LIST = 300;   // a person's files, a page
@@ -153,6 +159,9 @@ export class Studio extends DurableObject {
     }
     // A forwarded file is a row of its own over the same object: object is the id it was uploaded under.
     try { this.sql.exec("ALTER TABLE files ADD COLUMN object TEXT"); } catch { /* there already */ }
+    // media: {seconds, size: [w, h], wave: [...]} of a picture, a video, a voice message.
+    try { this.sql.exec("ALTER TABLE files ADD COLUMN media TEXT"); } catch { /* there already */ }
+    try { this.sql.exec("ALTER TABLE messages ADD COLUMN album TEXT"); } catch { /* there already */ }
     for (const statement of SEARCH) this.sql.exec(statement);
     if (!this.sql.exec("SELECT rowid FROM words LIMIT 1").toArray().length) {
       this.sql.exec(`INSERT INTO words (rowid, text, file) SELECT rowid, ${WORDS("text")}, ${FILE_OF("messages.file")}
@@ -278,14 +287,27 @@ export class Studio extends DurableObject {
 
   fileView(id) {
     const row = this.sql.exec(
-      "SELECT id, name, kind, bytes, zip, fps, range, state, thumb_v, sheet FROM files WHERE id = ?", id).toArray()[0];
+      "SELECT id, name, kind, bytes, zip, fps, range, state, thumb_v, sheet, media FROM files WHERE id = ?", id).toArray()[0];
     if (!row) return null;
     let range = null;
     try { range = row.range ? JSON.parse(row.range) : null; } catch { range = null; }
     let sheet = null;
     try { sheet = row.sheet ? JSON.parse(row.sheet) : null; } catch { sheet = null; }
     return { id: row.id, name: row.name, kind: row.kind, bytes: row.bytes, zip: row.zip,
-             fps: row.fps, range, expired: row.state === "expired", thumb_v: row.thumb_v || 0, sheet };
+             fps: row.fps, range, expired: row.state === "expired", thumb_v: row.thumb_v || 0, sheet,
+             media: row.media ? JSON.parse(row.media) : null };
+  }
+
+  // How long, how large, how loud: only what is whole; nothing of it is null.
+  media(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const out = {};
+    const seconds = Number(raw.seconds);
+    if (Number.isFinite(seconds) && seconds > 0 && seconds <= DAY / 1000) out.seconds = Math.round(seconds * 1000) / 1000;
+    const whole = (v, most) => Number.isInteger(v) && v >= 0 && v <= most;
+    if (Array.isArray(raw.size) && raw.size.length === 2 && raw.size.every((v) => whole(v, 32768) && v > 0)) out.size = raw.size;
+    if (Array.isArray(raw.wave) && raw.wave.length && raw.wave.length <= WAVE_MAX && raw.wave.every((v) => whole(v, 31))) out.wave = raw.wave;
+    return Object.keys(out).length ? JSON.stringify(out) : null;
   }
 
   partsOf(row) { return Math.max(1, Math.ceil(row.zip / PART)); }
@@ -326,9 +348,10 @@ export class Studio extends DurableObject {
     const chat = String(b.chat ?? "");
     this.writable(chat, me);
     const name = String(b.name ?? "").trim();
-    if (!FILE_NAME.test(name)) refuse("bad_name", "A file is a .ma, .mb, .fbx, a pose card, a picture or Unreal assets with a plain name");
+    if (!FILE_NAME.test(name)) refuse("bad_name", "A file is a .ma, .mb, .fbx, a pose card, a picture, a video, a voice message or Unreal assets with a plain name");
     const kind = String(b.kind ?? "");
-    if (!FILE_KINDS.has(kind)) refuse("bad_request", "A file is a scene, an fbx, a pose card, a picture or Unreal assets");
+    if (!FILE_KINDS.has(kind)) refuse("bad_request", "A file is a scene, an fbx, a pose card, a picture, a video, a voice message or Unreal assets");
+    if (KIND_NAMES[kind] && !KIND_NAMES[kind].test(name)) refuse("bad_name", "That is not a name of a " + kind);
     const zip = Number(b.zip);
     const bytes = Number(b.bytes);
     if (!Number.isInteger(zip) || zip < 1) refuse("bad_request", "The zip's size is missing");
@@ -341,9 +364,9 @@ export class Studio extends DurableObject {
       ? JSON.stringify(b.range.map(Number)) : null;
     const id = randomHex(8);
     const upload = await bucket.createMultipartUpload("f/" + id, { httpMetadata: { contentType: "application/zip" } });
-    this.sql.exec(`INSERT INTO files (id, chat, uid, name, kind, bytes, zip, fps, range, upload, state, at)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'uploading', ?)`,
-      id, chat, me.id, name, kind, bytes, zip, fps, range, upload.uploadId, Date.now());
+    this.sql.exec(`INSERT INTO files (id, chat, uid, name, kind, bytes, zip, fps, range, upload, state, at, media)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'uploading', ?, ?)`,
+      id, chat, me.id, name, kind, bytes, zip, fps, range, upload.uploadId, Date.now(), this.media(b.media));
     return json({ id, part_size: PART, parts: Math.max(1, Math.ceil(zip / PART)) });
   }
 
@@ -675,7 +698,8 @@ export class Studio extends DurableObject {
                   text: r.deleted ? "" : r.text, reply_to: r.reply_to, at: r.at, edited_at: r.edited_at,
                   deleted: !!r.deleted, file: r.file && !r.deleted ? this.fileView(r.file) : null,
                   call: r.call ? JSON.parse(r.call) : null,
-                  fwd: r.fwd && !r.deleted ? JSON.parse(r.fwd) : null, quote: r.deleted ? null : r.quote ?? null };
+                  fwd: r.fwd && !r.deleted ? JSON.parse(r.fwd) : null, quote: r.deleted ? null : r.quote ?? null,
+                  album: r.deleted ? null : r.album ?? null };
     out.reactions = reactions ? (reactions.get(r.id) || {}) : this.reactionsOf([r.id]).get(r.id) || {};
     return out;
   }
@@ -1104,10 +1128,16 @@ export class Studio extends DurableObject {
     this.limit(me.id + ":msg", 20);
     this.writable(chat, me);
     const fileId = msg.file ? String(msg.file) : null;
+    let album = null;
     if (fileId) {
       const f = this.sql.exec("SELECT * FROM files WHERE id = ?", fileId).toArray()[0];
       if (!f || f.uid !== me.id || f.chat !== chat) refuse("no_file", "No such file", 404);
       if (f.state !== "ready") refuse("not_ready", "The file has not finished uploading", 409);
+      if (ALBUM.test(String(msg.album ?? "")) && ALBUM_KINDS.has(f.kind)) {
+        // One person's, in one chat, at most ten: what is over stands by itself.
+        const has = this.sql.exec("SELECT from_id FROM messages WHERE chat = ? AND album = ?", chat, msg.album).toArray();
+        if (has.length < ALBUM_MOST && has.every((r) => r.from_id === me.id)) album = msg.album;
+      }
     }
     const text = fileId ? this.caption(msg.text) : this.text(msg.text);
     let reply = msg.reply_to ? String(msg.reply_to) : null;
@@ -1121,8 +1151,8 @@ export class Studio extends DurableObject {
       const seq = this.sql.exec("UPDATE chats SET last_seq = last_seq + 1 WHERE id = ? RETURNING last_seq", chat).one().last_seq;
       const id = randomHex(8);
       const at = Date.now();
-      this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file, quote) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        chat, seq, id, me.id, cid, text, reply, at, fileId, quote);
+      this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file, quote, album) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        chat, seq, id, me.id, cid, text, reply, at, fileId, quote, album);
       if (fileId) this.sql.exec("UPDATE files SET state = 'attached', msg = ?, at = ? WHERE id = ?", id, at, fileId);
       this.sql.exec("UPDATE members SET read_upto = ? WHERE chat = ? AND uid = ?", seq, chat, me.id);
       return this.messageView(this.sql.exec("SELECT * FROM messages WHERE id = ?", id).one());
@@ -1158,6 +1188,8 @@ export class Studio extends DurableObject {
     this.writable(chat, me);
     const rows = this.seen(from, this.ids(msg.ids), me.id).filter((r) => !r.call);
     if (!rows.length) refuse("no_message", "No such message", 404);
+    const albums = new Map();       // an album goes on as an album, under a mark of its own
+    const albumOf = (r) => { if (!r.album) return null; if (!albums.has(r.album)) albums.set(r.album, randomHex(8)); return albums.get(r.album); };
     const messages = this.ctx.storage.transactionSync(() => rows.map((r, i) => {
       const seq = this.sql.exec("UPDATE chats SET last_seq = last_seq + 1 WHERE id = ? RETURNING last_seq", chat).one().last_seq;
       const id = randomHex(8);
@@ -1165,14 +1197,14 @@ export class Studio extends DurableObject {
       const file = r.file && this.sql.exec("SELECT 1 FROM files WHERE id = ?", r.file).toArray().length ? randomHex(8) : null;
       if (file) {
         this.sql.exec(`INSERT INTO files (id, chat, uid, name, kind, bytes, zip, fps, range, state, msg, at,
-                                          thumb, thumb_type, thumb_v, sheet, object)
+                                          thumb, thumb_type, thumb_v, sheet, media, object)
                        SELECT ?, ?, ?, name, kind, bytes, zip, fps, range, state, ?, ?,
-                              thumb, thumb_type, thumb_v, sheet, COALESCE(object, id) FROM files WHERE id = ?`,
+                              thumb, thumb_type, thumb_v, sheet, media, COALESCE(object, id) FROM files WHERE id = ?`,
           file, chat, me.id, id, at, r.file);
       }
       const author = r.fwd || JSON.stringify({ id: r.from_id, name: this.shownName(r.from_id) });
-      this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file, fwd) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)",
-        chat, seq, id, me.id, cid + ":" + i, r.text, at, file, author);
+      this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file, fwd, album) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?)",
+        chat, seq, id, me.id, cid + ":" + i, r.text, at, file, author, file ? albumOf(r) : null);
       this.sql.exec("UPDATE members SET read_upto = ? WHERE chat = ? AND uid = ?", seq, chat, me.id);
       return this.messageView(this.sql.exec("SELECT * FROM messages WHERE id = ?", id).one());
     }));

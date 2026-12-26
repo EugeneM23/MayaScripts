@@ -833,6 +833,51 @@ def phase_calls():
             print("  (close: %s)" % exc)
 
 
+def phase_media():
+    """Albums, videos and voice messages (2026-12-25)."""
+    A, B = Users.make("ma"), Users.make("mb")
+    dm = jcall("POST", "/v1/chats", A[0], {"kind": "dm", "with": B[1]["id"]})[1]
+    seq = jcall("GET", "/v1/chats", A[0])[1]["seq"]
+    wa, wb = ws(A[0]), ws(B[0])
+    for w in (wa, wb):
+        w.send({"type": "hello", "since": seq})
+        w.until(lambda e: e["kind"] == "caught_up")
+
+    def up(name, kind, media=None):
+        data = os.urandom(300)
+        status, start = jcall("POST", "/v1/files", A[0], {"chat": dm["id"], "name": name, "kind": kind,
+                                                          "bytes": 300, "zip": 300, "media": media})
+        if status != 200:
+            return start
+        call("PUT", "/v1/files/%s/parts/1" % start["id"], A[0], raw=data, ctype="application/octet-stream")
+        jcall("POST", "/v1/files/%s/complete" % start["id"], A[0])
+        return start
+
+    def put(cid, f, album=None, text=""):
+        wa.send({"type": "send", "chat": dm["id"], "cid": cid, "text": text, "file": f["id"], "album": album})
+        return (wb.until(lambda e: e["kind"] == "message")[0] or {}).get("message") or {}
+
+    gate("a voice message is a .wav", up("a.mp4", "voice").get("error") == "bad_name")
+    gate("a video is no .png", up("a.png", "video").get("error") == "bad_name")
+    m = put("v1", up("voice.wav", "voice", {"seconds": 3.25, "wave": [0, 31, 7], "size": "x"}), "ab12cd34ef")
+    gate("a voice message: how long, its wave, no album", m.get("album") is None and (m.get("file") or {}).get("media")
+         == {"seconds": 3.25, "wave": [0, 31, 7]}, m)
+    m = put("v2", up("Ref Идея.mp4", "video", {"seconds": 12, "size": [1920, 1080], "wave": [99]}))
+    gate("a video: how long and how large", (m.get("file") or {}).get("media") == {"seconds": 12, "size": [1920, 1080]}, m)
+    mark = "0123456789abcdef"
+    got = [put("al%d" % i, up("p%d.png" % i, "image", {"size": [640, 360]}), mark, "all of them" if not i else "")
+           for i in range(11)]
+    gate("ten stand in an album, the eleventh by itself", [g.get("album") for g in got] == [mark] * 10 + [None])
+    ids = [g["id"] for g in got[:3]]
+    wa.send({"type": "forward", "chat": dm["id"], "from": dm["id"], "ids": ids, "cid": "fw"})
+    fwd = [(wb.until(lambda e: e["kind"] == "message")[0] or {}).get("message") or {} for _i in ids]
+    marks = set(f.get("album") for f in fwd)
+    gate("forwarded together they are an album of their own", len(marks) == 1 and marks != {mark} and None not in marks
+         and all((f.get("file") or {}).get("media") == {"size": [640, 360]} for f in fwd), fwd)
+    msgs = jcall("GET", "/v1/chats/%s/messages" % dm["id"], B[0])[1]["messages"]
+    gate("history carries the album", [x["album"] for x in msgs if x["id"] in ids] == [mark] * 3)
+
+
 def phase_search():
     """The search, the chat with oneself, mentions counted, a page from a message far back."""
     from urllib.parse import quote
@@ -993,7 +1038,7 @@ PHASES = {"signin": phase_signin, "profile": phase_profile, "friends": phase_fri
           "chats": phase_chats, "live": phase_live, "presence": phase_presence,
           "people": phase_people, "react": phase_react, "newcomer": phase_newcomer,
           "files": phase_files, "previews": phase_previews,
-          "person": phase_person, "forward": phase_forward, "list": phase_list, "search": phase_search, "calls": phase_calls, "turn": phase_turn}
+          "person": phase_person, "forward": phase_forward, "list": phase_list, "search": phase_search, "media": phase_media, "calls": phase_calls, "turn": phase_turn}
 
 
 def main(argv):

@@ -88,7 +88,7 @@ def reactions(value):
     return out
 
 
-FILE_KINDS = ("scene", "fbx", "pose", "anim", "image", "unreal")
+FILE_KINDS = ("scene", "fbx", "pose", "anim", "image", "unreal", "video", "voice")
 
 
 def file(value):
@@ -122,7 +122,26 @@ def file(value):
                 out["sheet"] = grid
         except (KeyError, TypeError, ValueError):
             pass
+    out["media"] = media(value.get("media"))
     return out
+
+
+def media(value):
+    """{seconds, size [w, h], wave [0..31]} of a picture, a video or a voice message: what is whole
+    of it, else None."""
+    if not isinstance(value, dict):
+        return None
+    def whole(v, least, most):
+        return isinstance(v, int) and not isinstance(v, bool) and least <= v <= most
+    out = {}
+    s, size, wave = value.get("seconds"), value.get("size"), value.get("wave")
+    if isinstance(s, (int, float)) and not isinstance(s, bool) and 0 < s <= 86400:
+        out["seconds"] = float(s)
+    if isinstance(size, (list, tuple)) and len(size) == 2 and all(whole(v, 1, 32768) for v in size):
+        out["size"] = list(size)
+    if isinstance(wave, (list, tuple)) and 0 < len(wave) <= 128 and all(whole(v, 0, 31) for v in wave):
+        out["wave"] = list(wave)
+    return out or None
 
 
 def _uids(value):
@@ -179,7 +198,7 @@ def message(d):
             "edited_at": edited, "deleted": bool(d.get("deleted")),
             "reactions": reactions(d.get("reactions")), "file": file(d.get("file")),
             "call": call_note(d.get("call")), "fwd": forwarded(d.get("fwd")),
-            "quote": _opt_str(d, "quote")}
+            "quote": _opt_str(d, "quote"), "album": _opt_str(d, "album")}
 
 
 def chat(d):

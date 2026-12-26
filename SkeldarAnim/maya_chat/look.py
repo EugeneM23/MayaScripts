@@ -192,15 +192,23 @@ def message_text(message):
         return calls.ICON + " " + calls.note_text(note)
     text = " ".join(markup.plain((message or {}).get("text")).split())
     f = (message or {}).get("file")
+    if f and f.get("kind") == "voice":
+        from . import media
+        return u"\U0001f3a4 Голосовое сообщение, " + media.seconds_text((f.get("media") or {}).get("seconds"))
     if f and f.get("name"):
         return CLIP + " " + f["name"] + ((" - " + text) if text else "")
     return text
 
 
 FILE_TAGS = {".ma": "MA", ".mb": "MB", ".fbx": "FBX", ".pose": "POSE", ".anim": "ANIM",
-             ".png": "PNG", ".jpg": "JPG", ".jpeg": "JPG", ".ustash": "UE"}
+             ".png": "PNG", ".jpg": "JPG", ".jpeg": "JPG", ".ustash": "UE", ".mp4": "MP4", ".m4v": "MP4", ".mov": "MOV", ".mkv": "MKV",
+             ".webm": "WEBM", ".avi": "AVI", ".wmv": "WMV", ".wav": "WAV"}
 KIND_WORDS = {"scene": u"сцена", "fbx": "fbx", "pose": u"поза", "anim": u"анимация",
-              "image": u"картинка", "unreal": u"ассеты Unreal"}
+              "image": u"картинка", "unreal": u"ассеты Unreal", "video": u"видео",
+              "voice": u"голосовое"}
+MEDIA = ("image", "video")     # drawn as pictures in the message, alone or as an album
+MEDIA_W = 360         # logical px: the most an album takes across
+MEDIA_H = 420         # ... and down
 PREVIEW_H = 132       # logical px: a file's preview over its card (2026-10-22)
 PICTURE_H = 220       # ... a picture's
 
@@ -311,7 +319,7 @@ def mark_unread(items, message_id):
         return list(items)
     out = []
     for i, item in enumerate(items):
-        if item.kind == "msg" and not item.pending and item.message.get("id") == message_id:
+        if item.kind == "msg" and not item.pending and message_id in ids_of(item):
             if out and out[-1].kind == "msg":
                 out[-1] = _copy(out[-1], last=True)
             out.append(Item("unread", UNREAD_BAND))
@@ -367,13 +375,15 @@ def one_column(width, scale=1.0):
 
 class Item(object):
     """A line of the feed: a day separator or a message."""
-    __slots__ = ("kind", "text", "message", "mine", "first", "last", "tick", "pending", "missed")
+    __slots__ = ("kind", "text", "message", "mine", "first", "last", "tick", "pending", "missed",
+                 "album")
 
     def __init__(self, kind, text="", message=None, mine=False, first=True, last=True,
-                 tick="", pending=False, missed=False):
+                 tick="", pending=False, missed=False, album=None):
         self.kind, self.text, self.message = kind, text, message
         self.mine, self.first, self.last = mine, first, last
         self.tick, self.pending, self.missed = tick, pending, missed
+        self.album = album          # every message of an album, the first among them
 
     def key(self):
         if self.kind in ("day", "unread"):
@@ -384,10 +394,40 @@ class Item(object):
 
 def _copy(item, **changes):
     out = Item(item.kind, item.text, item.message, item.mine, item.first, item.last,
-               item.tick, item.pending, item.missed)
+               item.tick, item.pending, item.missed, item.album)
     for name, value in changes.items():
         setattr(out, name, value)
     return out
+
+
+def is_media(message):
+    """A picture or a video: it is drawn itself, not as a file's card."""
+    return ((message or {}).get("file") or {}).get("kind") in MEDIA
+
+
+def media_of(item):
+    """The pictures and videos a line draws: an album's, or its own one; [] with none."""
+    if item.kind != "msg":
+        return []
+    return item.album or ([item.message] if is_media(item.message) else [])
+
+
+def ids_of(item):
+    """The ids of the sent messages a line stands for."""
+    if item.kind != "msg":
+        return []
+    return [m["id"] for m in item.album or [item.message] if m.get("seq") and m.get("id")]
+
+
+def ratio_of(message, image=None):
+    """A picture's width over its height: what its sender measured, else its preview's own."""
+    f = (message or {}).get("file") or {}
+    size = (f.get("media") or {}).get("size")
+    if size:
+        return size[0] / float(size[1])
+    if image is not None and image.height() > 0:
+        return image.width() / float(image.height())
+    return 16.0 / 9.0 if f.get("kind") == "video" else 4.0 / 3.0
 
 
 def read_by_others(chat, reads, me_id):
@@ -417,8 +457,17 @@ def feed(messages, pending, me_id, chat, reads, now_ms):
     rows += [(p, True) for p in pending or []]
     out = []
     prev = None
+    albums = {}
     for msg, is_pending in rows:
+        mark = msg.get("album") if is_media(msg) else None
         at = msg.get("at") or now_ms
+        if mark in albums:
+            item = albums[mark]
+            item.album = (item.album or [item.message]) + [msg]
+            tick = tick_of(msg, item.mine, is_pending, read_upto, now_ms)
+            item.tick = max(item.tick, tick, key=("", "read", "sent", "clock", "failed").index)
+            prev = msg
+            continue
         if prev is None or _day(prev.get("at") or now_ms) != _day(at):
             out.append(Item("day", day_label(at, now_ms)))
             prev_msg_item = None
@@ -441,6 +490,8 @@ def feed(messages, pending, me_id, chat, reads, now_ms):
                 prev_msg_item.last = False
         out.append(Item("msg", msg.get("text") or "", msg, mine, first, True,
                         tick_of(msg, mine, is_pending, read_upto, now_ms), is_pending))
+        if mark:
+            albums[mark] = out[-1]
         prev = msg
     return out
 
@@ -627,7 +678,7 @@ def everybody(people, me_id, query=""):
 # ---------------------------------------------------------------------- a person's files (2026-10-22)
 
 PROFILE_KINDS = (("all", u"Все"), ("pose", u"Позы"), ("anim", u"Анимации"), ("scene", u"Сцены"),
-                 ("fbx", "FBX"), ("image", u"Картинки"))
+                 ("fbx", "FBX"), ("image", u"Картинки"), ("video", u"Видео"), ("voice", u"Голос"))
 
 
 def profile_counts(entries):

@@ -183,11 +183,13 @@ class Api(object):
         return self.call("GET", "/v1/chats/%s/messages?%s" % (chat_id, urllib.parse.urlencode(query)))["messages"]
 
     # ---------------------------------------------------------------- files (2026-10-22)
-    def file_start(self, chat_id, name, kind, size, zip_size, fps=None, frame_range=None):
+    def file_start(self, chat_id, name, kind, size, zip_size, fps=None, frame_range=None, media=None):
         """An upload begun: {id, part_size, parts}."""
-        return self.call("POST", "/v1/files", {"chat": chat_id, "name": name, "kind": kind,
-                                               "bytes": int(size), "zip": int(zip_size),
-                                               "fps": fps, "range": frame_range})
+        asked = {"chat": chat_id, "name": name, "kind": kind, "bytes": int(size),
+                 "zip": int(zip_size), "fps": fps, "range": frame_range}
+        if media:
+            asked["media"] = media
+        return self.call("POST", "/v1/files", asked)
 
     def file_part(self, file_id, n, data):
         raw = self.raw("PUT", "/v1/files/%s/parts/%d" % (file_id, n), bytes(data), timeout=PART_TIMEOUT)

@@ -286,13 +286,14 @@ class Window(unittest.TestCase):
         self.assertIsNotNone(anim.thumb)
         self.assertLess(anim.thumb.bottom(), anim.card.top())
         self.assertEqual(int(anim.thumb.height()), look.PREVIEW_H)
-        self.assertEqual(int(pic.thumb.height()), look.PICTURE_H)
+        self.assertIsNone(pic.card)             # a picture is itself, no card (2026-12-26)
+        self.assertEqual([m["id"] for _r, m in pic.tiles], ["mp"])
         plain = [b for b in self.win.feed.boxes if b.item.kind == "msg"][0]
         self.assertIsNone(plain.thumb)
 
     def test_a_picture_is_drawn(self):
         image = self.render()
-        rect = self.box("mp").thumb.toRect()
+        rect = self.box("mp").tiles[0][0].toRect()
         c = image.pixelColor(rect.center())
         self.assertEqual((c.red() // 8, c.green() // 8, c.blue() // 8), (0x3a // 8, 0x7b // 8, 0xd5 // 8))
 
@@ -314,16 +315,15 @@ class Window(unittest.TestCase):
 
     def test_a_picture_opens_and_is_not_dragged(self):
         got = []
-        self.win.file_action = lambda item, action, at=None, target=None: got.append(action)
+        self.win.view_picture = lambda m: got.append(m["id"])
         box = self.box("mp")
-        local = box.thumb.center()
+        local = box.tiles[0][0].center()
         gp = self.win.feed.mapToGlobal(local.toPoint())
         event = QtGui.QMouseEvent(QtCore.QEvent.MouseButtonPress, local, QtCore.QPointF(gp),
                                   QtCore.Qt.LeftButton, QtCore.Qt.LeftButton, QtCore.Qt.NoModifier)
         self.win.feed.mousePressEvent(event)
-        self.assertEqual(got, ["view"])
+        self.assertEqual(got, ["mp"])
         self.assertFalse(self.win.start_drag(box.item, QtCore.QPoint(1, 1)))
-        self.assertEqual([a for _r, a, _l in box.fbuttons], ["view", "save"])
         self.assertIn(u"Открыть", dict(self.win.menu_rows(box.item)))
 
     def test_ctrl_v_sends_a_picture_and_files_and_pastes_text(self):

@@ -15,7 +15,7 @@ import uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..", "..", "SkeldarAnim")))
 
-from PySide6 import QtCore  # noqa: E402
+from PySide6 import QtCore, QtGui  # noqa: E402
 
 import maya_chat  # noqa: E402
 from maya_chat import api as A  # noqa: E402
@@ -25,7 +25,7 @@ from maya_chat import session as S  # noqa: E402
 from maya_chat import store as ST  # noqa: E402
 
 SERVER = sys.argv[1] if len(sys.argv) > 1 else maya_chat.SERVER
-APP = QtCore.QCoreApplication.instance() or QtCore.QCoreApplication([])
+APP = QtCore.QCoreApplication.instance() or QtGui.QGuiApplication([])
 RESULTS = []
 DEFERRED = []          # what the file threads hand back to "the main thread"
 F.DEFER = DEFERRED.append
@@ -163,6 +163,35 @@ def main():
             gate("B downloads it byte for byte", same, "%.1f s" % (took or -1))
             again_path = []
             gate("a second press uses the copy on disk", F.fetch(b, f, again_path.append) and again_path == landed)
+
+        # 5c2. an album, a video and a voice message (2026-12-26)
+        from maya_chat import media as MD
+        clip = os.environ.get("CHAT_CLIP", "")
+        shots = []
+        for i, size in enumerate(((160, 90), (90, 160))):
+            im = QtGui.QImage(size[0], size[1], QtGui.QImage.Format_RGB32)
+            im.fill(QtGui.QColor("#e07a36"))
+            shots.append(os.path.join(root, "shot%d.png" % i))
+            im.save(shots[-1])
+        cids = F.send_album(a, dm, shots + ([clip] if clip else []), "two shots")
+        took = wait(lambda: all(has(b, dm, lambda m, c=c: m["cid"] == c) for c in cids), 120)
+        album = [m for m in b.state.messages[dm] if m["cid"] in cids]
+        gate("an album comes in its order under one mark", [m["cid"] for m in album] == cids
+             and len(set(m["album"] for m in album)) == 1 and album[0]["album"], "%.1f s" % (took or -1))
+        gate("its pictures' sizes", [m["file"]["media"]["size"] for m in album][:2] == [[160, 90], [90, 160]])
+        if clip:
+            f = album[-1]["file"]
+            gate("its video: kind, length, size, picture", f["kind"] == "video" and f["thumb_v"] == 1
+                 and f["media"].get("seconds", 0) > 0 and len(f["media"]["size"]) == 2, f["media"])
+        import numpy as np
+        voice = F.send_voice(a, dm, 0.3 * np.sin(np.arange(MD.RATE * 2) * 0.1), None)
+        wait(lambda: has(b, dm, lambda m: m["cid"] == voice), 60)
+        f = [m for m in b.state.messages[dm] if m["cid"] == voice][0]["file"]
+        landed = []
+        F.fetch(b, f, landed.append)
+        wait(lambda: bool(landed), 60)
+        gate("a voice message with its wave, heard whole", f["kind"] == "voice" and len(f["media"]["wave"]) == MD.BARS
+             and len(MD.read_wav(landed[0])[0]) == MD.RATE * 2, f["media"]["seconds"])
 
         # 5d. several at once (2026-12-25): pinned, a part quoted, forwarded, deleted for one
         body = [x for x in a.state.messages[dm] if x["cid"] == cid2][0]

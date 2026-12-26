@@ -441,6 +441,10 @@ class Profile(object):
             return rows
         if files.is_image(f):
             rows += [(u"Открыть", lambda: self.act(e, "view")), (u"Сохранить как…", lambda: self.act(e, "save"))]
+        elif f.get("kind") in ("video", "voice"):
+            if f["kind"] == "video":
+                rows.append((u"Открыть в проигрывателе", lambda: self.act(e, "system")))
+            rows.append((u"Сохранить как…", lambda: self.act(e, "save")))
         elif files.is_card(f):
             rows += [(u"В библиотеку поз", lambda: self.act(e, "library", {"kind": "library", "folder": None}))]
         else:
@@ -528,6 +532,14 @@ def viewer_class():
                 h = min(int(screen.height() * 0.8), max(360, self.image.height() + 80))
                 self.resize(w, h)
                 self.move(screen.center().x() - w // 2, screen.center().y() - h // 2)
+
+            turn = None                     # (viewer, -1 / +1): the chat's next picture
+
+            def show_path(self, path):
+                self.path, self.image = path, QtGui.QImage(path)
+                self.zoom, self.offset = None, QtCore.QPointF(0, 0)
+                self.setWindowTitle(os.path.basename(path))
+                self.update()
 
             def px(self, n):
                 return W.hubstyle.px(n, self.scale)
@@ -633,6 +645,10 @@ def viewer_class():
                 if event.key() == QtCore.Qt.Key_Escape:
                     self.close()
                     return
+                step = {QtCore.Qt.Key_Left: -1, QtCore.Qt.Key_Right: 1}.get(event.key())
+                if step and self.turn is not None:
+                    self.turn(self, step)
+                    return
                 super(Viewer, self).keyPressEvent(event)
 
         _CLASSES["viewer"] = Viewer
@@ -642,13 +658,14 @@ def viewer_class():
 _OPEN = []
 
 
-def view_picture(path, scale=1.0):
+def view_picture(path, scale=1.0, turn=None):
     """A picture opened in our viewer, beside Maya's window (owned by it)."""
     try:
         parent = _w()._main_window()
     except Exception:                                        # noqa: BLE001
         parent = None
     v = viewer_class()(path, scale, parent)
+    v.turn = turn
     _OPEN[:] = [x for x in _OPEN if _w().hubqt._valid(x)] + [v]
     v.show()
     v.raise_()

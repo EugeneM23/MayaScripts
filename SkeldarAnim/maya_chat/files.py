@@ -26,6 +26,10 @@ from . import api as _api
 
 KINDS = {".ma": "scene", ".mb": "scene", ".fbx": "fbx",
          ".png": "image", ".jpg": "image", ".jpeg": "image"}
+VIDEOS = (".mp4", ".m4v", ".mov", ".mkv", ".webm", ".avi", ".wmv")
+KINDS.update((ending, "video") for ending in VIDEOS)
+ALBUM_MOST = 10
+SENDABLE = u"Можно отправить .ma, .mb, .fbx, картинку (.png, .jpg) или видео (.mp4, .mov, .mkv…)"
 IMAGES = (".png", ".jpg", ".jpeg")
 IMAGE_MOST = 50 * 1024 * 1024    # a picture sent into a chat
 CARDS = {".pose": "pose", ".anim": "anim"}      # a Pose Library card: its folder, zipped
@@ -57,6 +61,14 @@ def is_unreal(f):
 
 def is_image(f):
     return (f or {}).get("kind") == "image"
+
+
+def is_video(f):
+    return (f or {}).get("kind") == "video"
+
+
+def is_voice(f):
+    return (f or {}).get("kind") == "voice"
 
 
 def _preview(make):
@@ -151,10 +163,86 @@ def record_of(f, sender=""):
 # -------------------------------------------------------------------- sending
 
 def send_path(session, chat, path, caption="", name=None):
-    """A .ma/.mb/.fbx or a picture from disk into `chat`; the pending cid, or raises ChatError."""
+    """A .ma/.mb/.fbx, a picture or a video from disk into `chat`; the pending cid, or raises
+    ChatError."""
+    cid = _take(session, chat, path, caption, name)
+    _go(session, [cid])
+    return cid
+
+
+def send_album(session, chat, paths, caption=""):
+    """Pictures and videos sent together: tens of them stand as one album each, the words under
+    the first. The pending cids."""
+    out = []
+    for i in range(0, len(paths), ALBUM_MOST):
+        some = paths[i:i + ALBUM_MOST]
+        mark = uuid.uuid4().hex[:16] if len(some) > 1 else None
+        cids = [_take(session, chat, path, caption if not out and not n else "", None, mark)
+                for n, path in enumerate(some)]
+        _go(session, cids)
+        out += cids
+    return out
+
+
+def send_voice(session, chat, samples, reply_to=None):
+    """What the microphone took (media.Recorder.stop) as a voice message; the pending cid."""
+    from . import media
+    cid = uuid.uuid4().hex
+    folder = _root(session, "uploads", cid)
+    os.makedirs(folder, exist_ok=True)
+    local = os.path.join(folder, time.strftime("voice_%Y%m%d_%H%M%S.wav"))
+    media.write_wav(local, samples)
+    meta = {"media": {"seconds": round(max(0.01, len(samples) / float(media.RATE)), 2),
+                      "wave": media.bars(samples)}}
+    return _begin(session, chat, cid, local, "", meta, None, reply_to=reply_to)
+
+
+def _go(session, cids):
+    """These uploads one after another, so they arrive in their order; a video looked at first."""
+    from . import media
+    waiting = []
+    for cid in cids:
+        p = session._find_pending(cid)
+        if p is not None and is_video(p["file"]):
+            waiting.append(cid)
+
+    def look_next():
+        while waiting:
+            p = session._find_pending(waiting.pop(0))
+            if p is None:
+                continue
+            try:
+                PROBE(p["upload"]["local"], lambda image, seconds, size, p=p: seen(p, image, seconds, size))
+                return
+            except Exception:                                # noqa: BLE001 - it goes without its picture
+                traceback.print_exc()
+        run()
+
+    def seen(p, image, seconds, size):
+        found = dict(({"seconds": round(seconds, 2)} if seconds > 0 else {}), **({"size": list(size)} if size else {}))
+        p["file"]["media"] = found or None
+        if image is not None:
+            from . import thumbs
+            made = _preview(lambda: (thumbs.jpeg(thumbs.shrunk(image, thumbs.IMAGE)), None))
+            _still(p, made)
+        session.tell("upload", {"chat": p["chat"], "cid": p["cid"]})
+        look_next()
+
+    def run():
+        held = [p for p in (session._find_pending(cid) for cid in cids) if p is not None and p.get("upload")]
+        spawn(lambda: [_upload_work(session, p["cid"], p) for p in held])
+
+    if waiting:
+        look_next()
+    else:
+        run()
+
+
+def _take(session, chat, path, caption="", name=None, album=None):
+    """A file from disk copied beside the chat's own and pending there; its cid."""
     own = os.path.basename(path or "")
     if kind_of(own) is None:
-        raise _api.ChatError("bad_file", "Only .ma, .mb, .fbx and pictures (.png, .jpg) can be sent")
+        raise _api.ChatError("bad_file", SENDABLE)
     if not os.path.isfile(path):
         raise _api.ChatError("bad_file", "No file at %s" % path)
     if kind_of(own) == "image" and os.path.getsize(path) > IMAGE_MOST:
@@ -168,7 +256,22 @@ def send_path(session, chat, path, caption="", name=None):
     if kind_of(own) == "image":
         from . import thumbs
         thumb = _preview(lambda: thumbs.from_picture(local, thumbs.IMAGE))
-    return _begin(session, chat, cid, local, caption, {}, thumb)
+    return _begin(session, chat, cid, local, caption, _measured(local), thumb, album, go=False)
+
+
+def _measured(path):
+    """A picture's size, for whoever lays it out before it is there."""
+    if kind_of(path) != "image":
+        return {}
+    from PySide6 import QtGui
+    reader = QtGui.QImageReader(path)
+    reader.setAutoTransform(True)
+    size = reader.size()
+    if not size.isValid():
+        return {}
+    turned = reader.transformation() & QtGui.QImageIOHandler.TransformationRotate90
+    w, h = (size.height(), size.width()) if turned else (size.width(), size.height())
+    return {"media": {"size": [w, h]}}
 
 
 def send_image(session, chat, image, caption=""):
@@ -196,7 +299,7 @@ def send_image(session, chat, image, caption=""):
         raise _api.ChatError("too_big", u"Картинка больше 50 MB")
     from . import thumbs
     thumb = _preview(lambda: thumbs.from_picture(local, thumbs.IMAGE))
-    return _begin(session, chat, cid, local, caption, {}, thumb)
+    return _begin(session, chat, cid, local, caption, _measured(local), thumb)
 
 
 def send_scene(session, chat, caption=""):
@@ -262,22 +365,33 @@ def send_card(session, chat, card, caption=""):
     return _begin(session, chat, cid, local, caption, {}, thumb)
 
 
-def _begin(session, chat, cid, local, caption, meta, thumb=None):
+def _begin(session, chat, cid, local, caption, meta, thumb=None, album=None, reply_to=None, go=True):
     """The pending upload. `thumb` = (jpeg bytes, sheet or None): kept beside the upload so my
     card shows it at once, and sent once the server knows the file."""
     name = os.path.basename(local)
-    f = {"id": None, "name": name, "kind": kind_of(name) or card_kind(name), "bytes": _size(local),
+    f = {"id": None, "name": name, "kind": kind_of(name) or card_kind(name) or "voice", "bytes": _size(local),
          "zip": 0, "fps": meta.get("fps"), "range": meta.get("range"), "expired": False,
-         "thumb_v": 0, "sheet": None}
-    p = session.add_upload(chat, cid, caption, f, local)
+         "thumb_v": 0, "sheet": None, "media": meta.get("media")}
+    more = dict(({"album": album} if album else {}), **({"reply_to": reply_to} if reply_to else {}))
+    p = session.add_upload(chat, cid, caption, f, local, **more)
+    _still(p, thumb)
+    if go:
+        start(session, cid)
+    return cid
+
+
+def _still(p, thumb):
     if thumb and thumb[0]:
-        still = os.path.join(os.path.dirname(local), "preview.thumb.jpg")
+        still = os.path.join(os.path.dirname(p["upload"]["local"]), "preview.thumb.jpg")
         with open(still, "wb") as out:
             out.write(thumb[0])
         p["upload"]["thumb"] = still
-        f["sheet"] = thumb[1]
-    start(session, cid)
-    return cid
+        p["file"]["sheet"] = thumb[1]
+
+
+def PROBE(path, then):                                       # noqa: N802 - tests put their own here
+    from . import media
+    media.probe(path, then)
 
 
 def start(session, cid):
@@ -304,7 +418,8 @@ def _upload_work(session, cid, p):
             defer(lambda: session.tell("upload", {"chat": p["chat"], "cid": cid}))
 
     try:
-        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=ZIP_LEVEL) as out:
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED if f["kind"] in ("image", "video")
+                             else zipfile.ZIP_DEFLATED, compresslevel=ZIP_LEVEL) as out:
             if os.path.isdir(up["local"]):
                 for top, _dirs, names in os.walk(up["local"]):
                     for n in sorted(names):
@@ -321,7 +436,8 @@ def _upload_work(session, cid, p):
         told(True)
         api = session.api
         begun = api.file_start(p["chat"], f["name"], f["kind"], f["bytes"], size,
-                               f.get("fps"), f.get("range"))
+                               f.get("fps"), f.get("range"),
+                               **({"media": f["media"]} if f.get("media") else {}))
         up["id"] = begun["id"]
         if up.get("thumb") and os.path.isfile(up["thumb"]):
             try:
@@ -613,14 +729,20 @@ def apply_card(path, aim):
 VIEWER = None             # tests: path -> None
 
 
-def show_picture(path, f=None, scale=1.0):
+def show_in_system(path):
+    """The system's own program for this file."""
+    os.startfile(path)
+    return ""
+
+
+def show_picture(path, f=None, scale=1.0, turn=None):
     """A picture from the chat opened in our own viewer (2026-10-22: «картинки по умолчанию
     открываются в пейнте ... в каком-то просмотрщике»)."""
     if VIEWER is not None:
         VIEWER(path)
     else:
         from . import profile
-        profile.view_picture(path, scale)
+        profile.view_picture(path, scale, turn)
     return u"%s открыта" % os.path.basename(path)
 
 
