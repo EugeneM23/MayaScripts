@@ -127,7 +127,7 @@ class Voice(object):
 
     def ready(self):
         """The button is a microphone: nothing is written, nothing is edited."""
-        return not self.on() and not self.win.editing \
+        return not self.on() and not self.win.editing and not self.win.spot \
             and not self.win.composer.toPlainText().strip()
 
     def _beat(self):

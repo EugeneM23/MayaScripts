@@ -5,7 +5,7 @@ Stdlib only. Times are milliseconds since the epoch (the server's `at`), read in
 import time
 import zlib
 
-from . import records, chatlist, markup
+from . import records, chatlist, markup, spots
 from . import people as _people
 
 DEFAULT_SIZE = (760, 520)
@@ -200,6 +200,8 @@ def message_text(message):
         return calls.ICON + " " + calls.note_text(note)
     text = " ".join(markup.plain((message or {}).get("text")).split())
     f = (message or {}).get("file")
+    if (message or {}).get("spot"):
+        return text or spots.words(message["spot"])
     if f and f.get("kind") == "voice":
         from . import media
         return u"\U0001f3a4 Голосовое сообщение, " + media.seconds_text((f.get("media") or {}).get("seconds"))

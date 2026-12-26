@@ -176,6 +176,16 @@ def from_card(path):
 def from_viewport(longest=STILL):
     """(bytes, None): the viewport the animator looks at, at the current frame, as a small still;
     None in batch, with no model panel, or when the playblast fails."""
+    image = viewport_image(longest * 2)
+    try:
+        return (jpeg(shrunk(image, longest)), None) if image is not None else None
+    except Exception:                                        # noqa: BLE001
+        return None
+
+
+def viewport_image(width, clean=True):
+    """That viewport as a QImage `width` px wide, or None. `clean`: without the controls,
+    joints and grid; else as it is seen."""
     import maya.cmds as cmds
     if cmds.about(batch=True):
         return None
@@ -192,9 +202,8 @@ def from_viewport(longest=STILL):
     shown = {}
     try:
         port = capture._port(panel) or (16, 10)
-        width = longest * 2
         height = max(1, int(round(width * float(port[1]) / max(1, port[0]))))
-        shown = capture.shown_flags(panel)        # the controls, joints and grid out of the picture
+        shown = capture.shown_flags(panel) if clean else {}        # the controls, joints and grid out of the picture
         capture.set_flags(panel, dict((flag, False) for flag in shown))
         now = cmds.currentTime(query=True)
         made = cmds.playblast(frame=[now], format="image", compression="png", viewer=False,
@@ -204,7 +213,8 @@ def from_viewport(longest=STILL):
         path = made if made and os.path.isfile(str(made)) else target
         if not os.path.isfile(path):
             return None
-        return from_picture(path, longest)
+        image = _qt().QtGui.QImage(path)
+        return None if image.isNull() else image.copy()
     except Exception:                                        # noqa: BLE001
         return None
     finally:

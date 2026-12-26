@@ -15,7 +15,7 @@ import time
 import uuid
 
 from . import api as _api
-from . import markup, records
+from . import markup, records, spots
 from . import store as _store
 
 TYPING_S = 3     # at most one typing frame a chat this often
@@ -165,7 +165,7 @@ class Session(object):
                 "at": msg.get("at") or _now_ms(),
                 "from_id": (self.state.me or {}).get("id"), "state": "sending", "error": None,
                 "file": records.file(msg.get("file_meta")) if msg.get("file") else None,
-                "album": msg.get("album"),
+                "album": msg.get("album"), "spot": spots.read(msg.get("spot")),
                 "upload": None}
 
     def _save_chats(self):
@@ -696,11 +696,12 @@ class Session(object):
         if self.protocol is None or self.state.me is None:
             raise _api.ChatError("signed_out", "Sign in first")
 
-    def send(self, chat, text, reply_to=None, quote=None):
+    def send(self, chat, text, reply_to=None, quote=None, spot=None):
         """The message's cid; it shows at once as pending and goes when the link is up.
-        `quote`: the part of the answered message it answers."""
+        `quote`: the part of the answered message it answers; `spot`: the frame it speaks of -
+        with nothing else said, its words are the text."""
         self._need()
-        text = str(text or "").strip()
+        text = str(text or "").strip() or (spots.words(spot) if spot else "")
         if not text:
             return None
         cid = uuid.uuid4().hex
@@ -708,6 +709,8 @@ class Session(object):
                "at": _now_ms()}
         if reply_to and quote:
             msg["quote"] = quote
+        if spot:
+            msg["spot"] = spot
         self.state.pending.setdefault(chat, []).append(self._pending_of(msg))
         self.protocol.queue(msg)
         self._save_outbox()
@@ -743,12 +746,12 @@ class Session(object):
                     for i in range(0, len(ids), BATCH)])
 
     # ---------------------------------------------------------------- files (2026-10-22)
-    def add_upload(self, chat, cid, text, f, local, album=None, reply_to=None):
+    def add_upload(self, chat, cid, text, f, local, album=None, reply_to=None, spot=None):
         """A file message pending while its file uploads (files.py drives it)."""
         self._need()
         p = {"cid": cid, "chat": chat, "text": str(text or "").strip(), "reply_to": reply_to,
              "at": _now_ms(), "from_id": (self.state.me or {}).get("id"), "state": "sending",
-             "error": None, "file": f, "album": album,
+             "error": None, "file": f, "album": album, "spot": spot,
              "upload": {"local": local, "id": None, "phase": "zip", "progress": 0.0,
                         "cancelled": False}}
         self.state.pending.setdefault(chat, []).append(p)
@@ -788,6 +791,8 @@ class Session(object):
                "reply_to": p["reply_to"], "at": p["at"]}
         if p.get("reply_to") and p.get("quote"):
             msg["quote"] = p["quote"]
+        if p.get("spot"):
+            msg["spot"] = p["spot"]
         if p.get("file") and p["file"].get("id"):
             msg["file"] = p["file"]["id"]
             msg["file_meta"] = dict(p["file"])

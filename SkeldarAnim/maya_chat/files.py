@@ -259,6 +259,11 @@ def _take(session, chat, path, caption="", name=None, album=None):
     return _begin(session, chat, cid, local, caption, _measured(local), thumb, album, go=False)
 
 
+def _plain(name):
+    """A name a file may have."""
+    return "".join(c if c.isalnum() or c in "-_. " else "_" for c in name).strip(" .")[:60] or "frame"
+
+
 def _measured(path):
     """A picture's size, for whoever lays it out before it is there."""
     if kind_of(path) != "image":
@@ -274,7 +279,7 @@ def _measured(path):
     return {"media": {"size": [w, h]}}
 
 
-def send_image(session, chat, image, caption=""):
+def send_image(session, chat, image, caption="", spot=None, reply_to=None):
     """A picture (a QImage - the clipboard's) into `chat` as a PNG, a JPEG when that is much
     smaller (a photo); the pending cid. 2026-10-22: «кидать в чат картинки просто через ctrl + v»."""
     if image is None or image.isNull():
@@ -283,6 +288,9 @@ def send_image(session, chat, image, caption=""):
     folder = _root(session, "uploads", cid)
     os.makedirs(folder, exist_ok=True)
     stem = time.strftime("picture_%Y%m%d_%H%M%S")
+    if spot:
+        from . import spots
+        stem = _plain(spots.title(spot)) + "_%d" % spot["frame"]
     png = os.path.join(folder, stem + ".png")
     if not image.save(png, "PNG"):
         _remove(folder)
@@ -299,7 +307,7 @@ def send_image(session, chat, image, caption=""):
         raise _api.ChatError("too_big", u"Картинка больше 50 MB")
     from . import thumbs
     thumb = _preview(lambda: thumbs.from_picture(local, thumbs.IMAGE))
-    return _begin(session, chat, cid, local, caption, _measured(local), thumb)
+    return _begin(session, chat, cid, local, caption, _measured(local), thumb, reply_to=reply_to, spot=spot)
 
 
 def send_scene(session, chat, caption=""):
@@ -365,7 +373,7 @@ def send_card(session, chat, card, caption=""):
     return _begin(session, chat, cid, local, caption, {}, thumb)
 
 
-def _begin(session, chat, cid, local, caption, meta, thumb=None, album=None, reply_to=None, go=True):
+def _begin(session, chat, cid, local, caption, meta, thumb=None, album=None, reply_to=None, go=True, spot=None):
     """The pending upload. `thumb` = (jpeg bytes, sheet or None): kept beside the upload so my
     card shows it at once, and sent once the server knows the file."""
     name = os.path.basename(local)
@@ -373,6 +381,8 @@ def _begin(session, chat, cid, local, caption, meta, thumb=None, album=None, rep
          "zip": 0, "fps": meta.get("fps"), "range": meta.get("range"), "expired": False,
          "thumb_v": 0, "sheet": None, "media": meta.get("media")}
     more = dict(({"album": album} if album else {}), **({"reply_to": reply_to} if reply_to else {}))
+    if spot:
+        more["spot"] = spot
     p = session.add_upload(chat, cid, caption, f, local, **more)
     _still(p, thumb)
     if go:

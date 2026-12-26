@@ -1134,7 +1134,42 @@ def phase_groups():
         w.close()
 
 
-PHASES = {"groups": phase_groups, "signin": phase_signin, "profile": phase_profile, "friends": phase_friends,
+def phase_spot():
+    """A message that points at a frame: kept, shown to both, forwarded, refused politely, gone with it."""
+    A, B = Users.make("spa"), Users.make("spb")
+    ab = jcall("POST", "/v1/chats", A[0], {"kind": "dm", "with": B[1]["id"]})[1]["id"]
+    wa, wb = ws(A[0]), ws(B[0])
+    for w, t in ((wa, A[0]), (wb, B[0])):
+        _hello(w, t)
+
+    def say(spot, text="look here"):
+        wa.send({"type": "send", "chat": ab, "cid": os.urandom(6).hex(), "text": text, "spot": spot})
+        ev, _ = wb.until(lambda e: e["kind"] == "message")
+        return ev and ev["message"]
+
+    whole = {"app": "unreal", "name": "Attack_01", "path": "/Game/Shots/Attack_01", "project": "Atone",
+             "frame": 48.5, "to": 60, "fps": 30}
+    m = say(whole)
+    gate("a frame of a sequence, as it was sent", m and m["spot"] == whole, m)
+    back = jcall("GET", "/v1/chats/%s/messages?limit=5" % ab, B[0])[1]["messages"]
+    gate("and in the history", back[-1]["spot"] == whole, back[-1].get("spot"))
+    maya = say({"app": "maya", "name": "walk.ma", "frame": -3, "fps": 24, "secret": 1, "to": -9})
+    gate("a Maya scene's: only what is known is kept", maya["spot"] == {"app": "maya", "name": "walk.ma", "path": "",
+         "project": "", "frame": -3, "fps": 24}, maya["spot"])
+    bad = [say(s)["spot"] for s in ({"app": "word", "name": "x", "frame": 1, "fps": 30}, {"app": "maya", "name": " ", "frame": 1, "fps": 30},
+                                    {"app": "maya", "name": "x", "frame": "1", "fps": 30}, {"app": "maya", "name": "x", "frame": 1, "fps": 0}, "x", [])]
+    gate("what is no frame is left out, the words go", bad == [None] * 6, bad)
+    gate("a plain message has none", say(None)["spot"] is None)
+    wa.send({"type": "forward", "chat": ab, "from": ab, "ids": [m["id"]], "cid": "sf"})
+    ev, _ = wb.until(lambda e: e["kind"] == "message")
+    gate("forwarded with its frame", ev and ev["message"]["spot"] == whole, ev)
+    wa.send({"type": "edit", "chat": ab, "id": m["id"], "text": "better"})
+    ev, _ = wb.until(lambda e: e["kind"] == "edited")
+    back = {x["id"]: x for x in jcall("GET", "/v1/chats/%s/messages?limit=50" % ab, B[0])[1]["messages"]}
+    gate("the words edited, the frame stays", back[m["id"]]["text"] == "better" and back[m["id"]]["spot"] == whole, back[m["id"]])
+
+
+PHASES = {"spot": phase_spot, "groups": phase_groups, "signin": phase_signin, "profile": phase_profile, "friends": phase_friends,
           "chats": phase_chats, "live": phase_live, "presence": phase_presence,
           "people": phase_people, "react": phase_react, "newcomer": phase_newcomer,
           "files": phase_files, "previews": phase_previews,

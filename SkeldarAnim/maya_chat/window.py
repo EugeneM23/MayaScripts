@@ -31,6 +31,7 @@ from . import dressing
 from . import groups
 from . import markup
 from . import people
+from . import spots
 from . import pictures
 from . import searching
 from . import voicebar
@@ -738,7 +739,7 @@ def tabs_class():
 class Box(object):
     """A laid-out line of the feed."""
     __slots__ = ("item", "rect", "bubble", "doc", "doc_at", "name_at", "quote", "meta",
-                 "meta_at", "failed_rect", "height", "pills", "card", "fbuttons", "fbar",
+                 "spot", "meta_at", "failed_rect", "height", "pills", "card", "fbuttons", "fbar",
                  "thumb", "avatar", "bigs", "callpill", "bare", "tail", "meta_pill", "band",
                  "fwd_at", "tiles", "voice")
 
@@ -756,6 +757,7 @@ class Box(object):
         self.height = 0.0
         self.pills = []          # [(rect, emoji, count, mine)] under the bubble
         self.card = None         # a file message's card (2026-10-22)
+        self.spot = None         # the frame it speaks of: its chip's rect
         self.fbuttons = []       # [(rect, action, label)] under the card
         self.fbar = None         # (rect, progress or None, text): an upload or download
         self.thumb = None        # the file's preview over its card
@@ -967,7 +969,8 @@ def feed_class():
                         self, shown, min(max_w - 2 * rim, px(look.MEDIA_W)))
                     inner = max(px(40), grid_w + 2 * rim - 2 * pad_x)
                 fwd = look.fwd_text(msg)
-                bigs = [] if f or fwd else self._big(item)
+                spot = msg.get("spot")
+                bigs = [] if f or fwd or spot else self._big(item)
                 box.meta = ("изм. " if msg.get("edited_at") else "") + \
                     look.hm(msg.get("at") or _now_ms())
                 meta_w = self._meta_width(box, sfm)
@@ -998,7 +1001,7 @@ def feed_class():
                     if group and not item.mine and item.last:
                         box.avatar = QtCore.QRectF(side, y + side_b - px(30), px(30), px(30))
                     return self._close_box(box, y, h, width, sfm)
-                if f and not item.text:
+                if (f and not item.text) or spots.alone(msg):
                     doc, doc_w, doc_h = None, 0, 0
                 else:
                     doc = self._doc(item, inner)
@@ -1009,7 +1012,14 @@ def feed_class():
                           + (px(ph_file) + px(4) if ph_file else 0)) if f else 0
                 content_w = doc_w
                 #  a picture (or a voice) with nothing under it carries its time itself
-                over = bool(shown or voice) and doc is None and not rows
+                over = bool(shown or voice) and doc is None and not rows and not spot
+                spot_h = 0
+                if spot:
+                    spot_h = px(24) + (px(4) if doc is not None else 0)
+                    if shown:
+                        spot_h += px(1)
+                    sw = min(inner, px(30) + int(QtGui.QFontMetrics(_font(self.font(), px(11), True)).horizontalAdvance(spots.words(spot))))
+                    content_w = max(content_w, sw)
                 if shown:
                     file_h = grid_h + (0 if over else px(5))
                     content_w = inner
@@ -1038,11 +1048,14 @@ def feed_class():
                 inline = doc is not None and not rows and look.meta_fits(
                     last_w, meta_w, inner, meta_gap)
                 on_pills = False
+                on_spot = bool(spot) and doc is None and not rows and sw + meta_gap + meta_w <= inner
                 meta_h = 0
                 if inline:
                     content_w = max(content_w, last_w + meta_gap + meta_w)
                 elif over:
                     pass
+                elif on_spot:
+                    content_w = max(content_w, sw + meta_gap + meta_w)
                 elif rows and rows[-1][0] + meta_gap + meta_w <= inner:
                     on_pills = True
                     content_w = max(content_w, pills_w, rows[-1][0] + meta_gap + meta_w)
@@ -1051,7 +1064,7 @@ def feed_class():
                     meta_h = sfm.height() + px(1)
                 content_w = min(max(content_w, px(24)), inner)
                 bw = content_w + 2 * pad_x
-                body = name_h + fwd_h + quote_h + file_h + doc_h
+                body = name_h + fwd_h + quote_h + file_h + spot_h + doc_h
                 top = rim if shown and not (name_h or fwd_h or quote_h) else pad_y
                 bh = top + body + pills_h + meta_h + (rim if shown and over else pad_y)
                 if item.mine:
@@ -1100,9 +1113,15 @@ def feed_class():
                 elif f:
                     self._lay_file(box, cx, cy, bw - 2 * pad_x)
                     cy += file_h
+                if spot:
+                    box.spot = QtCore.QRectF(cx, cy + (px(1) if shown else 0), sw, px(24))
+                    cy += spot_h
                 box.doc_at = QtCore.QPointF(cx, cy)
                 cy += doc_h
                 right = x + bw - pad_x
+                if on_spot:
+                    box.meta_at = QtCore.QPointF(
+                        right - meta_w, box.spot.center().y() + (sfm.ascent() - sfm.descent()) / 2.0)
                 if inline:
                     box.meta_at = QtCore.QPointF(right - meta_w, box.doc_at.y() + last_base)
                 if rows:
@@ -1223,6 +1242,23 @@ def feed_class():
                     p.drawRoundedRect(br, px(8), px(8))
                     p.setPen(_colour("text"))
                     p.drawText(br, QtCore.Qt.AlignCenter, badge)
+
+            def _paint_spot(self, p, box):
+                """The frame the message speaks of: a press goes there."""
+                px = lambda n: hubstyle.px(n, self.win.scale)      # noqa: E731
+                r = box.spot
+                ink = _colour("#ffd9bd" if box.item.mine else "#8ab8ee")
+                p.setPen(QtCore.Qt.NoPen)
+                p.setBrush(QtGui.QColor(0, 0, 0, 62))
+                p.drawRoundedRect(r, px(5), px(5))
+                side = px(14)
+                p.drawPixmap(QtCore.QPointF(r.left() + px(7), r.center().y() - side / 2.0),
+                             hubqt.pixmap("movie", ink.name(), side))
+                p.setFont(_font(self.font(), px(11), True))
+                p.setPen(ink)
+                fm = QtGui.QFontMetrics(p.font())
+                p.drawText(r.adjusted(px(26), 0, 0, 0), QtCore.Qt.AlignVCenter, fm.elidedText(
+                    spots.words(box.item.message["spot"]), QtCore.Qt.ElideMiddle, int(r.width() - px(28))))
 
             def _paint_file(self, p, box):
                 s = self.win.scale
@@ -1437,6 +1473,9 @@ def feed_class():
                         p.save()
                         self._paint_file(p, box)
                         p.restore()
+                        p.setFont(small)
+                    if box.spot is not None:
+                        self._paint_spot(p, box)
                         p.setFont(small)
                     if box.tiles or box.voice is not None:
                         p.save()
@@ -1734,6 +1773,8 @@ def feed_class():
                     part = pictures.at(self, box, point)
                     if part:
                         return box, part
+                    if box.spot is not None and box.spot.contains(point):
+                        return box, "spot"
                     if box.thumb is not None and box.thumb.contains(point):
                         return box, "thumb"
                     if box.card is not None and box.card.contains(point):
@@ -1791,6 +1832,10 @@ def feed_class():
                     uid = box.item.message.get("from_id")
                     if self.win.show_profile(self.ctx.get("user_of", lambda u: {"id": u})(uid)):
                         return
+                if where == "spot":
+                    self._sweep = None
+                    self.win.go_to_spot(box.item.message["spot"])
+                    return
                 if where.startswith("file:"):
                     self.win.file_action(box.item, where[5:], gp)
                     return
@@ -1857,7 +1902,7 @@ def feed_class():
                 if hover != self._hover_button:
                     self._hover_button = hover
                     self.update()
-                link = _where.startswith(("pill:", "file:", "tile:", "voice:"))
+                link = _where.startswith(("pill:", "file:", "tile:", "voice:", "spot"))
                 if box is not None and box.doc is not None and not link:
                     link = bool(box.doc.documentLayout().anchorAt(pos - box.doc_at))
                     link = link or (box.quote is not None and box.quote[0].contains(pos))
@@ -2336,7 +2381,8 @@ def composer_class():
                     if self.win.edit_last():
                         return
                 if key == QtCore.Qt.Key_Escape:
-                    if self.win.unpick() or self.win.finder.close() or self.win.cancel_bar():
+                    if self.win.unpick() or self.win.finder.close() or self.win.cancel_bar() \
+                            or self.win.drop_spot():
                         return
                 if self.win.feed.picks:
                     if key == QtCore.Qt.Key_C and mods & QtCore.Qt.ControlModifier \
@@ -2388,7 +2434,7 @@ def _button(text, role=None, icon_name=None, name=None, scale=1.0, tip=None):
     return b
 
 
-MENU_ICONS = {u"Переслать…": "arrow-forward-up", u"Закрепить": "pin", u"Открепить": "pinned",
+MENU_ICONS = {u"Этот кадр": "movie", u"Переслать…": "arrow-forward-up", u"Закрепить": "pin", u"Открепить": "pinned",
               u"Открепить это": "pinned", u"Выбрать": "check", u"Снять выделение": "x",
               u"Удалить у себя": "trash", u"Удалить у всех": "trash", u"Удалить…": "trash",
               u"Ответить на часть…": "corner-up-left",
@@ -2461,6 +2507,7 @@ def look_a_sheet(scale):
         "#skeldarChatBarQuote { background: rgba(255,255,255,13); border-radius: %dpx; }"
         % px(6),
         "#skeldarChatBarText { color: #c9cacf; }",
+        "#skeldarChatSpotText {{ color: {0}; }}".format(hubstyle.TOKENS["accent_text"]),
     ])
 
 
@@ -2867,6 +2914,24 @@ class ChatWindow(pictures.Playing):
         bar.addWidget(cancel)
         self.bar.hide()
         cv.addWidget(self.bar)
+        #  the frame that goes with the next message (2026-12-26)
+        self.spot = None                     # (spot, its picture or None)
+        self.spot_bar = w.QWidget()
+        self.spot_bar.setObjectName("skeldarChatSpotBar")
+        sb = w.QHBoxLayout(self.spot_bar)
+        sb.setContentsMargins(px(8), 0, 0, 0)
+        sb.setSpacing(px(8))
+        self.spot_face = w.QLabel()
+        self.spot_face.setObjectName("skeldarChatSpotFace")
+        sb.addWidget(self.spot_face)
+        self.spot_text = _label("", None, "skeldarChatSpotText")
+        self.spot_text.setFont(_font(self.spot_text.font(), px(10.5), True))
+        sb.addWidget(self.spot_text, 1)
+        drop = _button("", "tool", "x", "skeldarChatSpotCancel", self.scale, "Без кадра (Esc)")
+        drop.clicked.connect(lambda *_a: self.drop_spot())
+        sb.addWidget(drop)
+        self.spot_bar.hide()
+        cv.addWidget(self.spot_bar)
 
         row = w.QHBoxLayout()
         row.setSpacing(px(6))
@@ -2919,7 +2984,7 @@ class ChatWindow(pictures.Playing):
         """The round send button (look A): grey while there is nothing to send, the accent
         with the arrow in `on_accent` once there is."""
         mic = self.voice.ready()
-        ready = self.voice.on() or bool(self.composer.toPlainText().strip())
+        ready = self.voice.on() or bool(self.composer.toPlainText().strip() or self.spot)
         button = self.send_button
         face = "microphone" if mic else "send"
         if button.property("skState") == ("ready" if ready else "") \
@@ -3367,6 +3432,7 @@ class ChatWindow(pictures.Playing):
             self.feed.mark(None)
             self.list.marked = None
             self.reply_to = self.editing = self.quote = None
+            self.drop_spot()
             self.pin_at = None
             self.feed.set_picks(())
             self.unseen = 0
@@ -3426,8 +3492,10 @@ class ChatWindow(pictures.Playing):
         if self.chat is None:
             return None
         text = self.composer.toPlainText().strip()
-        if not text:
+        if not text and not self.spot:
             return None
+        if self.spot and not self.editing:
+            return self._send_spot(text)
         try:
             if self.editing:
                 self.session.edit(self.chat, self.editing, text)
@@ -3449,6 +3517,74 @@ class ChatWindow(pictures.Playing):
         self.refresh()
         self.to_bottom()
         return result
+
+    def take_spot(self):
+        """The frame I stand on goes with the next message: a picture of the viewport and
+        where it is."""
+        from . import thumbs
+        try:
+            spot, why = spots.take()
+        except Exception as exc:                             # noqa: BLE001
+            traceback.print_exc()
+            spot, why = None, str(exc)
+        if spot is None:
+            self.say(why)
+            return False
+        self.cancel_edit()
+        self.spot = (spot, thumbs.viewport_image(1280, clean=False))
+        self.say("")
+        self._show_spot()
+        self.composer.setFocus()
+        return True
+
+    def drop_spot(self):
+        if not self.spot:
+            return False
+        self.spot = None
+        self._show_spot()
+        return True
+
+    def _show_spot(self):
+        self._paint_send()
+        self.spot_bar.setVisible(bool(self.spot))
+        if not self.spot:
+            return
+        q = _q()
+        spot, image = self.spot
+        h = self.px(34)
+        self.spot_face.setPixmap(
+            q.QtGui.QPixmap.fromImage(image.scaledToHeight(h, q.QtCore.Qt.SmoothTransformation))
+            if image is not None else hubqt.pixmap("movie", hubstyle.TOKENS["accent_text"], self.px(17)))
+        self.spot_text.setText(spots.words(spot))
+
+    def _send_spot(self, text):
+        spot, image = self.spot
+        reply = self.reply_to
+        if image is not None:
+            from . import files
+            made = self._sent_file(lambda: files.send_image(
+                self.session, self.chat, image, text, spot=spot, reply_to=reply), "image")
+        else:
+            extra = {"quote": self.quote} if self.quote else {}
+            made = self._sent_file(lambda: self.session.send(
+                self.chat, text, reply_to=reply, spot=spot, **extra), "spot")
+        if made:
+            self.composer.clear()
+            self.keep_draft()
+            self.reply_to = self.quote = None
+            self.drop_spot()
+            self._paint_bar()
+        return made
+
+    def go_to_spot(self, spot):
+        """A frame pressed in the feed."""
+        try:
+            line = spots.go(spot)
+        except Exception as exc:                             # noqa: BLE001
+            traceback.print_exc()
+            line = str(exc)
+        self.say(line)
+        return line
 
     def edit_last(self):
         m = look.last_mine(self.session.state.messages.get(self.chat, []), self.me_id())
@@ -3473,6 +3609,9 @@ class ChatWindow(pictures.Playing):
         self.editing = None
         self._paint_bar()
         self.composer.setFocus()
+
+    def cancel_edit(self):
+        return bool(self.editing) and self.cancel_bar()
 
     def cancel_bar(self):
         if not (self.reply_to or self.editing):
@@ -3788,7 +3927,8 @@ class ChatWindow(pictures.Playing):
         self._menu = menu
 
     def clip_rows(self):
-        return [(u"Отправить сцену", self.send_scene),
+        return [(u"Этот кадр", self.take_spot),
+                (u"Отправить сцену", self.send_scene),
                 (u"Отправить выделенное (FBX)", self.send_selection),
                 (u"Отправить файл…", self.send_file_dialog)]
 

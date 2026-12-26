@@ -160,6 +160,17 @@ const REACTIONS_EACH = 8;
 // An emoji: 1-16 UTF-16 units, no ASCII letter, digit or space.
 const EMOJI = /^[^A-Za-z0-9\s]{1,16}$/u;
 
+// A frame a message points at, as it is kept; null when it is not one. The message goes without it.
+function spotOf(raw) {
+  if (!raw || typeof raw !== "object" || !["unreal", "maya"].includes(raw.app)) return null;
+  const name = clean(raw.name, 120);
+  const number = (v) => typeof v === "number" && Number.isFinite(v) && Math.abs(v) < 1e7;
+  if (!name || !number(raw.frame) || !number(raw.fps) || raw.fps <= 0 || raw.fps > 1000) return null;
+  const out = { app: raw.app, name, path: clean(raw.path, 400), project: clean(raw.project, 80), frame: raw.frame, fps: raw.fps };
+  if (number(raw.to) && raw.to > raw.frame) out.to = raw.to;
+  return JSON.stringify(out);
+}
+
 export class Studio extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -179,6 +190,8 @@ export class Studio extends DurableObject {
     // media: {seconds, size: [w, h], wave: [...]} of a picture, a video, a voice message.
     try { this.sql.exec("ALTER TABLE files ADD COLUMN media TEXT"); } catch { /* there already */ }
     try { this.sql.exec("ALTER TABLE messages ADD COLUMN album TEXT"); } catch { /* there already */ }
+    // spot: a frame of somebody's work, {app, name, path, project, frame, to, fps}.
+    try { this.sql.exec("ALTER TABLE messages ADD COLUMN spot TEXT"); } catch { /* there already */ }
     // status: {emoji, text, until}. rights: what differs from RIGHTS. role: "admin" or nothing (the owner is chats.admin).
     for (const column of ["users ADD COLUMN status TEXT", "chats ADD COLUMN about TEXT NOT NULL DEFAULT ''",
                           "chats ADD COLUMN rights TEXT", "chats ADD COLUMN invite TEXT",
@@ -740,7 +753,8 @@ export class Studio extends DurableObject {
                   deleted: !!r.deleted, file: r.file && !r.deleted ? this.fileView(r.file) : null,
                   call: r.call ? JSON.parse(r.call) : null,
                   fwd: r.fwd && !r.deleted ? JSON.parse(r.fwd) : null, quote: r.deleted ? null : r.quote ?? null,
-                  album: r.deleted ? null : r.album ?? null };
+                  album: r.deleted ? null : r.album ?? null,
+                  spot: r.spot && !r.deleted ? JSON.parse(r.spot) : null };
     out.reactions = reactions ? (reactions.get(r.id) || {}) : this.reactionsOf([r.id]).get(r.id) || {};
     return out;
   }
@@ -1293,12 +1307,13 @@ export class Studio extends DurableObject {
     // The part is chosen in the text as it is shown: without the marks of bold, code and the rest.
     const bare = (t) => t.replace(/```|`|\*\*|__|~~|\|\|/g, "");
     const quote = part && bare(of.text).includes(bare(part)) ? part : null;
+    const spot = spotOf(msg.spot);
     const message = this.ctx.storage.transactionSync(() => {
       const seq = this.sql.exec("UPDATE chats SET last_seq = last_seq + 1 WHERE id = ? RETURNING last_seq", chat).one().last_seq;
       const id = randomHex(8);
       const at = Date.now();
-      this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file, quote, album) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        chat, seq, id, me.id, cid, text, reply, at, fileId, quote, album);
+      this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file, quote, album, spot) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        chat, seq, id, me.id, cid, text, reply, at, fileId, quote, album, spot);
       if (fileId) this.sql.exec("UPDATE files SET state = 'attached', msg = ?, at = ? WHERE id = ?", id, at, fileId);
       this.readTo(chat, me.id, seq);
       return this.messageView(this.sql.exec("SELECT * FROM messages WHERE id = ?", id).one());
@@ -1349,8 +1364,8 @@ export class Studio extends DurableObject {
           file, chat, me.id, id, at, r.file);
       }
       const author = r.fwd || JSON.stringify({ id: r.from_id, name: this.shownName(r.from_id) });
-      this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file, fwd, album) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?)",
-        chat, seq, id, me.id, cid + ":" + i, r.text, at, file, author, file ? albumOf(r) : null);
+      this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file, fwd, album, spot) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?)",
+        chat, seq, id, me.id, cid + ":" + i, r.text, at, file, author, file ? albumOf(r) : null, r.spot ?? null);
       this.readTo(chat, me.id, seq);
       return this.messageView(this.sql.exec("SELECT * FROM messages WHERE id = ?", id).one());
     }));

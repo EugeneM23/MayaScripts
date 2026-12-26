@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..", "..", "Skelda
 from PySide6 import QtCore, QtGui  # noqa: E402
 
 import maya_chat  # noqa: E402
+from maya_chat import spots                              # noqa: E402
 from maya_chat import api as A  # noqa: E402
 from maya_chat import chatlist as L  # noqa: E402
 from maya_chat import files as F  # noqa: E402
@@ -203,6 +204,12 @@ def main():
         qcid = b.send(dm, "about this", reply_to=body["id"], quote=body["text"][:3])
         gate("A sees the part quoted", wait(lambda: has(a, dm, lambda m: m["cid"] == qcid
                                                         and m["quote"] == body["text"][:3])) is not None)
+        spot = {"app": "maya", "name": "Combo_L_04.ma", "path": "", "project": "", "frame": 48, "to": 60, "fps": 30}
+        scid = a.send(dm, "", spot=spot)                    # a frame (2026-12-26)
+        got = wait(lambda: [m for m in b.state.messages[dm] if m["cid"] == scid])
+        gate("B gets a frame's address, in words too", got is not None and [
+            (m["spot"], m["text"]) for m in b.state.messages[dm] if m["cid"] == scid] == [(spot, spots.words(spot))],
+            [m["text"] for m in b.state.messages[dm] if m["cid"] == scid])
         group = a.api.group("verify", [mb["id"]])["id"]
         wait(lambda: group in b.state.chats and group in a.state.chats)
         ids = [body["id"]] + ([msg[0]["id"]] if os.environ.get("CHAT_FILES", "1") != "0" and msg else [])

@@ -5,6 +5,8 @@ malformed is refused here, so nothing downstream ever draws a half-read record.
 """
 import re
 
+from . import spots
+
 NICK = re.compile(r"^[a-z0-9_]{3,24}$")
 LINK = re.compile(r"https?://[^\s<>\"']+")
 TRAILING = ".,;:!?)]}'\""
@@ -214,7 +216,8 @@ def message(d):
             "edited_at": edited, "deleted": bool(d.get("deleted")),
             "reactions": reactions(d.get("reactions")), "file": file(d.get("file")),
             "call": call_note(d.get("call")), "fwd": forwarded(d.get("fwd")),
-            "quote": _opt_str(d, "quote"), "album": _opt_str(d, "album")}
+            "quote": _opt_str(d, "quote"), "album": _opt_str(d, "album"),
+            "spot": spots.read(d.get("spot"))}
 
 
 def chat(d):
