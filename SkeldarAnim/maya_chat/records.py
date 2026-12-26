@@ -68,7 +68,23 @@ def user(d):
         out["joined"] = _int(d, "joined", 0)
     if "relation" in d:
         out["relation"] = _opt_str(d, "relation")
+    if "status" in d:
+        out["status"] = status(d["status"])
+    if "role" in d:
+        out["role"] = _opt_str(d, "role") or ""         # in a group: "admin" or nothing
     return out
+
+
+def status(value):
+    """{emoji, text, until (ms, 0 for as long as it stands)}, or None."""
+    if not isinstance(value, dict):
+        return None
+    emoji, text, until = value.get("emoji"), value.get("text"), value.get("until")
+    emoji, text = (x if isinstance(x, str) else "" for x in (emoji, text))
+    if not emoji and not text:
+        return None
+    return {"emoji": emoji, "text": text,
+            "until": until if isinstance(until, int) and not isinstance(until, bool) else 0}
 
 
 def reactions(value):
@@ -212,6 +228,10 @@ def chat(d):
     out = {"id": _str(d, "id", empty=False), "kind": kind, "name": _str(d, "name"),
            "admin": _opt_str(d, "admin"), "avatar_v": _int(d, "avatar_v", 0),
            "members": [user(m) for m in members]}
+    if isinstance(d.get("about"), str):
+        out["about"] = d["about"]
+    if isinstance(d.get("rights"), dict):
+        out["rights"] = dict((k, v) for k, v in d["rights"].items() if isinstance(v, bool))
     if "last" in d:
         out["last"] = message(d["last"]) if d["last"] is not None else None
     if "unread" in d:

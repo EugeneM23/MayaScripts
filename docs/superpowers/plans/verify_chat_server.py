@@ -7,6 +7,7 @@ Every user it makes is named zzt_<hex>_<label> and deleted at the end (DELETE /v
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -56,7 +57,11 @@ class Users(object):
     @classmethod
     def make(cls, label):
         nick = "zzt_%s_%s" % (RUN, label)
-        status, doc = jcall("POST", "/v1/register", body={"nick": nick, "name": label.title()})
+        for _ in range(8):          # the phases run side by side from one address: its limit is waited out
+            status, doc = jcall("POST", "/v1/register", body={"nick": nick, "name": label.title()})
+            if status != 429:
+                break
+            time.sleep(3)
         if status != 200:
             raise RuntimeError("register %s answered %s %s" % (nick, status, doc))
         cls.made.append(doc["token"])
@@ -1034,7 +1039,102 @@ def phase_list():
         w.close()
 
 
-PHASES = {"signin": phase_signin, "profile": phase_profile, "friends": phase_friends,
+def phase_groups():
+    """A status, a group's rights and admins, an invitation, who has read."""
+    A, B, C, D = (Users.make(n) for n in ("gra", "grb", "grc", "grd"))
+    wa, wb, wd = ws(A[0]), ws(B[0]), ws(D[0])
+    for w, u in ((wa, A), (wb, B), (wd, D)):
+        _hello(w, u[0])
+    until = int(time.time() * 1000) + 3000
+    status, me = jcall("PATCH", "/v1/me", A[0], {"status": {"emoji": "\U0001F3AF", "text": "  в   фокусе ", "until": until}})
+    want = {"emoji": "\U0001F3AF", "text": "в фокусе", "until": until}
+    gate("a status is set, the name stays", status == 200 and me.get("status") == want and me["name"] == A[1]["name"], me)
+    ev, _ = wb.until(lambda e: e["kind"] == "user" and e["user"]["id"] == A[1]["id"])
+    gate("everybody hears it", ev and ev["user"]["status"] == want, ev)
+    gate("a status of words for its emoji is refused", jcall("PATCH", "/v1/me", A[0], {"status": {"emoji": "abc"}})[0] == 400)
+    gate("an empty name is still refused", jcall("PATCH", "/v1/me", A[0], {"name": " "})[0] == 400 and jcall("PATCH", "/v1/me", A[0], {})[0] == 400)
+    time.sleep(3.2)
+    gate("it ends by itself", jcall("GET", "/v1/me", A[0])[1]["status"] is None)
+    jcall("PATCH", "/v1/me", A[0], {"status": {"text": "дома", "until": 0}})
+    status, me = jcall("PATCH", "/v1/me", A[0], {"status": None})
+    gate("and is taken off", status == 200 and me["status"] is None, me)
+
+    g = _make_group(A[0], [B[1]["id"], C[1]["id"]])
+    path = "/v1/chats/" + g["id"]
+    ids = lambda c: sorted(m["id"] for m in c["members"])
+    gate("a new group's rights are as they were before rights", g["rights"] == {"write": True, "add": False, "pin": True, "info": False} and g["about"] == "", g.get("rights"))
+
+    def role(c, u):
+        return [m["role"] for m in c["members"] if m["id"] == u[1]["id"]][0]
+
+    def say(w, text):
+        cid = uuid.uuid4().hex[:12]
+        w.send({"type": "send", "cid": cid, "chat": g["id"], "text": text})
+        return w.until(lambda e: e.get("cid") == cid and e["kind"] in ("ack", "error"))[0]
+    gate("a member changes nothing", jcall("PATCH", path, B[0], {"name": "Mine"})[0] == 403 and jcall("PATCH", path, B[0], {"rights": {"write": False}})[0] == 403
+         and jcall("GET", path + "/invite", B[0])[0] == 403 and jcall("PUT", path + "/admins", B[0], {"user": B[1]["id"]})[0] == 403)
+    status, c = jcall("PATCH", path, A[0], {"about": "Бой и анимация", "rights": {"write": False, "pin": False}})
+    gate("a description and rights", status == 200 and c["about"] == "Бой и анимация" and c["name"] == g["name"] and c["rights"] == {"write": False, "add": False, "pin": False, "info": False}, c.get("rights"))
+    ev, _ = wb.until(lambda e: e["kind"] == "chat" and e["chat"].get("about"))
+    gate("everybody in it hears them", ev and ev["chat"]["rights"]["write"] is False, None)
+    first = say(wa, "объявление")
+    err = say(wb, "и я")
+    gate("only the admins write", first["kind"] == "ack" and err["kind"] == "error" and err["code"] == "no_right", err)
+    status, doc = jcall("POST", "/v1/files", B[0], {"chat": g["id"], "name": "a.ma", "kind": "scene", "bytes": 5, "zip": 5})
+    gate("nor does a file go in", status == 403 and doc["error"] == "no_right", doc)
+    wb.send({"type": "pin", "chat": g["id"], "id": first["id"], "on": True})
+    err = _error(wb)
+    gate("only the admins pin", err and err["code"] == "no_right", err)
+    status, c = jcall("PUT", path + "/admins", A[0], {"user": B[1]["id"], "on": True})
+    gate("the owner names an admin", status == 200 and role(c, B) == "admin" and role(c, C) == "" and c["admin"] == A[1]["id"], None)
+    ack = say(wb, "теперь можно")
+    gate("who writes, pins and changes the group", ack["kind"] == "ack" and jcall("PATCH", path, B[0], {"name": "Команда"})[1]["name"] == "Команда"
+         and jcall("PUT", path + "/admins", B[0], {"user": C[1]["id"]})[0] == 403, ack)
+    gate("an admin does not remove the owner", jcall("DELETE", path + "/members/" + A[1]["id"], B[0])[0] == 403)
+    wb.send({"type": "delete", "chat": g["id"], "id": first["id"]})
+    ev, _ = wa.until(lambda e: e["kind"] == "deleted" and e["id"] == first["id"])
+    gate("an admin deletes another's message", ev is not None, ev)
+
+    status, one = jcall("GET", path + "/invite", B[0])
+    again = jcall("GET", path + "/invite", A[0])[1]
+    gate("an invitation, the same for each", status == 200 and re.match(r"^[0-9a-f]{24}$", one["code"]) and again == one, one)
+    status, card = jcall("GET", "/v1/invites/" + one["code"], D[0])
+    gate("it names the group to a stranger", status == 200 and card["name"] == "Команда" and card["people"] == 3 and card["member"] is False and card["about"] == "Бой и анимация", card)
+    status, c = jcall("POST", "/v1/invites/%s/join" % one["code"], D[0])
+    gate("who is in, with nothing unread", status == 200 and D[1]["id"] in ids(c) and c["unread"] == 0, None)
+    ev, _ = wa.until(lambda e: e["kind"] == "member_added" and e["user"]["id"] == D[1]["id"])
+    gate("everybody hears who came", ev is not None, ev)
+    gate("twice is once", len(jcall("POST", "/v1/invites/%s/join" % one["code"], D[0])[1]["members"]) == 4)
+    status, new = jcall("POST", path + "/invite", A[0])
+    gate("a new one ends the old", status == 200 and new["code"] != one["code"] and jcall("GET", "/v1/invites/" + one["code"], D[0])[0] == 404)
+    status, page, _ = call("GET", "/join/" + new["code"])
+    gate("in a browser it says what to do", status == 200 and "Skeldar" in page.decode("utf-8"))
+
+    said = say(wa, "кто прочитал?")
+    seq = said["seq"]
+    before = jcall("GET", "%s/messages/%s/readers" % (path, said["id"]), A[0])[1]["readers"]
+    wd.send({"type": "read", "chat": g["id"], "upto": seq})
+    wa.until(lambda e: e["kind"] == "read" and e["user_id"] == D[1]["id"] and e["upto"] >= seq)
+    time.sleep(.3)
+    wb.send({"type": "read", "chat": g["id"], "upto": seq})
+    wa.until(lambda e: e["kind"] == "read" and e["user_id"] == B[1]["id"] and e["upto"] >= seq)
+    status, doc = jcall("GET", "%s/messages/%s/readers" % (path, said["id"]), A[0])
+    who = doc["readers"]
+    gate("who has read, in their order and when", before == [] and [r["user"] for r in who] == [D[1]["id"], B[1]["id"]] and who[0]["at"] < who[1]["at"], doc)
+    old = jcall("GET", "%s/messages/%s/readers" % (path, ack["id"]), A[0])[1]["readers"]
+    gate("one who came later has not read what was before", D[1]["id"] not in [r["user"] for r in old] and A[1]["id"] in [r["user"] for r in old], old)
+
+    status, c = jcall("PATCH", path, A[0], {"admin": C[1]["id"]})
+    gate("the group is given away, its giver stays an admin", status == 200 and c["admin"] == C[1]["id"] and role(c, A) == "admin" and role(c, C) == "", None)
+    gate("the owner removes an admin", jcall("DELETE", path + "/members/" + B[1]["id"], C[0])[0] == 200)
+    jcall("DELETE", path + "/members/" + C[1]["id"], C[0])
+    c = [x for x in jcall("GET", "/v1/chats", D[0])[1]["chats"] if x["id"] == g["id"]][0]
+    gate("an owner who leaves leaves it to an admin", c["admin"] == A[1]["id"] and ids(c) == sorted([A[1]["id"], D[1]["id"]]), c["admin"])
+    for w in (wa, wb, wd):
+        w.close()
+
+
+PHASES = {"groups": phase_groups, "signin": phase_signin, "profile": phase_profile, "friends": phase_friends,
           "chats": phase_chats, "live": phase_live, "presence": phase_presence,
           "people": phase_people, "react": phase_react, "newcomer": phase_newcomer,
           "files": phase_files, "previews": phase_previews,

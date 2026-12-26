@@ -388,8 +388,10 @@ class Profile(object):
     def paint_head(self):
         W = _w()
         online = W.is_online(self.user, self.win.session.state.online)
-        self.seen.setText(u"в сети" if online else look.last_seen(self.user.get("last_seen"),
-                                                                    W._now_ms()))
+        from . import people
+        status = people.status_text(self.user, W._now_ms())
+        self.seen.setText((u"в сети" if online else look.last_seen(self.user.get("last_seen"), W._now_ms()))
+                          + (u" · " + status if status else ""))
         mine = self.user.get("id") == self.win.me_id()
         self.write.setVisible(not mine)
         counts = look.profile_counts(self.entries)

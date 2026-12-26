@@ -91,7 +91,7 @@ class Presence(unittest.TestCase):
     def test_a_group_counts_who_is_online_and_names_a_typer(self):
         c = group()
         self.assertEqual(look.presence(c, "me", {"bob": {"online": True}, "me": {"online": True}},
-                                       {}, 10.0, NOW), "3 участников, 2 в сети")
+                                       {}, 10.0, NOW), "3 участника, 2 в сети")
         self.assertEqual(look.presence(c, "me", {}, {"g": {"ann": 9.5}}, 10.0, NOW),
                          "Ann печатает…")
 

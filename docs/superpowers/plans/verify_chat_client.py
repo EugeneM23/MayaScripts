@@ -21,6 +21,7 @@ import maya_chat  # noqa: E402
 from maya_chat import api as A  # noqa: E402
 from maya_chat import chatlist as L  # noqa: E402
 from maya_chat import files as F  # noqa: E402
+from maya_chat import people as P  # noqa: E402
 from maya_chat import session as S  # noqa: E402
 from maya_chat import store as ST  # noqa: E402
 
@@ -268,6 +269,37 @@ def main():
         a.forward(mine, dm, [m["id"] for m in a.state.messages[dm] if m["cid"] == ccid])
         gate("kept in one's own chat", wait(lambda: len(a.state.messages.get(mine, [])) == 1) is not None
              and mine not in b.state.chats)
+
+        # 5f. a status, a group's rights and picture, an invitation, who has read (2026-12-26)
+        a.set_status({"emoji": "🎯", "text": "busy", "until": 0})
+        gate("A's status beside the name at B", wait(lambda: P.status_text(
+            b.state.chats[dm]["members"][0] if b.state.chats[dm]["members"][0]["id"] == ma["id"]
+            else b.state.chats[dm]["members"][1]) == "🎯 busy") is not None)
+        a.set_status(None)
+        g = a.api.group("Fights", [])["id"]
+        wait(lambda: g in a.state.chats)
+        code = a.api.invite(g)["code"]
+        link = P.invite_link(SERVER, code)
+        gate("an invitation's address is read back", P.invite_code("come " + link) == code)
+        gate("it says where it leads", b.api.invited(code)["name"] == "Fights")
+        b.take_chat(b.api.join(code))
+        gate("B is in", g in b.state.chats and wait(lambda: P.member(a.state.chats[g], mb["id"])) is not None)
+        a.take_chat(a.api.patch_chat(g, rights={"write": False}, about="Swords"))
+        gate("only admins write", wait(lambda: not P.can(b.state.chats[g], mb["id"], "write")) is not None
+             and P.can(b.state.chats[g], ma["id"], "write") and b.state.chats[g]["about"] == "Swords")
+        a.take_chat(a.api.set_admin(g, mb["id"], True))
+        gate("B is an admin and writes", wait(lambda: P.leads(b.state.chats[g], mb["id"])) is not None)
+        gcid = b.send(g, "hello all")
+        wait(lambda: has(a, g, lambda m: m["cid"] == gcid) and has(b, g, lambda m: m["cid"] == gcid))
+        a.read(g)
+        mid = next(m["id"] for m in b.state.messages[g] if m["cid"] == gcid)
+        gate("B sees that A has read", wait(lambda: [r["user"] for r in b.api.readers(g, mid)["readers"]]
+                                            == [ma["id"]]) is not None)
+        pic = b"\xff\xd8\xff\xe0" + b"0" * 200
+        raw = a.api.put_chat_avatar(g, pic)
+        gate("the group's picture", raw.get("avatar_v") and b.api.avatar(g)[-200:] == pic[-200:])
+        a.api.remove_member(g, mb["id"])
+        a.api.remove_member(g, ma["id"])
 
         # 6. a refusal: too long
         cid4 = a.send(dm, "x" * 5000)

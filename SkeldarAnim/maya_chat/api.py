@@ -99,13 +99,18 @@ class Api(object):
     def rename(self, name):
         return self.call("PATCH", "/v1/me", {"name": name})
 
+    def set_status(self, status):
+        """{emoji, text, until} or None; answers me."""
+        return self.call("PATCH", "/v1/me", {"status": status})
+
     def put_avatar(self, data, content_type="image/jpeg"):
         """My picture (JPEG or PNG, at most 256 KB); answers me."""
         raw = self.raw("PUT", "/v1/me/avatar", bytes(data), content_type)
         return json.loads(raw.decode("utf-8") or "{}")
 
     def avatar(self, user_id):
-        return self.raw("GET", "/v1/avatar/u/" + user_id)
+        """A person's picture, or a group's (its id is g_...)."""
+        return self.raw("GET", "/v1/avatar/%s/%s" % ("c" if user_id.startswith("g_") else "u", user_id))
 
     def delete_me(self):
         return self.call("DELETE", "/v1/me")
@@ -167,6 +172,33 @@ class Api(object):
 
     def rename_chat(self, chat_id, name):
         return self.call("PATCH", "/v1/chats/" + chat_id, {"name": name})
+
+    # ---------------------------------------------------------------- groups (2026-12-26)
+    def patch_chat(self, chat_id, **change):
+        """name, about, rights {write, add, pin, info}, admin (the new owner): what is named changes."""
+        return self.call("PATCH", "/v1/chats/" + chat_id, change)
+
+    def set_admin(self, chat_id, user_id, on):
+        return self.call("PUT", "/v1/chats/%s/admins" % chat_id, {"user": user_id, "on": bool(on)})
+
+    def put_chat_avatar(self, chat_id, data, content_type="image/jpeg"):
+        raw = self.raw("PUT", "/v1/chats/%s/avatar" % chat_id, bytes(data), content_type)
+        return json.loads(raw.decode("utf-8") or "{}")
+
+    def invite(self, chat_id, new=False):
+        """{code} of the group's invitation; `new` ends the one before."""
+        return self.call("POST" if new else "GET", "/v1/chats/%s/invite" % chat_id)
+
+    def invited(self, code):
+        """{chat, name, about, avatar_v, people, member} an invitation leads to."""
+        return self.call("GET", "/v1/invites/" + code)
+
+    def join(self, code):
+        return self.call("POST", "/v1/invites/%s/join" % code)
+
+    def readers(self, chat_id, message_id):
+        """{readers: [{user, at}]}; `at` None when it is not known any more."""
+        return self.call("GET", "/v1/chats/%s/messages/%s/readers" % (chat_id, message_id))
 
     def add_member(self, chat_id, user_id):
         return self.call("POST", "/v1/chats/%s/members" % chat_id, {"user": user_id})

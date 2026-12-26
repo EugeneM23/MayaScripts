@@ -6,6 +6,7 @@ import time
 import zlib
 
 from . import records, chatlist, markup
+from . import people as _people
 
 DEFAULT_SIZE = (760, 520)
 LEAST_SIZE = (520, 360)
@@ -110,6 +111,12 @@ def last_seen(ms, now_ms):
     return "был(а) " + clock(ms, now_ms)
 
 
+def when_read(at, now_ms):
+    """«сегодня в 14:05», «вчера в 9:12», «12.10 в 9:12»."""
+    day = "сегодня" if _day(at) == _day(now_ms) else "вчера" if _yesterday(at, now_ms) else clock(at, now_ms)
+    return "%s в %s" % (day, hm(at))
+
+
 def status_title(status):
     return {"online": "в сети", "connecting": "подключение…",
             "offline": "offline — переподключение…"}.get(status, "")
@@ -135,7 +142,8 @@ def is_saved(chat):
 
 def chat_face(chat, me_id):
     """Whose picture stands for a chat: the other person, else the chat itself."""
-    return other(chat, me_id) or {"id": chat.get("id"), "name": chat.get("name")}
+    return other(chat, me_id) or {"id": chat.get("id"), "name": chat.get("name"),
+                                  "avatar_v": chat.get("avatar_v") or 0}
 
 
 def chat_title(chat, me_id):
@@ -170,15 +178,15 @@ def presence(chat, me_id, online, typing, now, now_ms):
         o = other(chat, me_id) or {}
         seen = (online or {}).get(o.get("id"), {})
         on = seen.get("online", o.get("online"))
-        if on:
-            return "в сети"
-        return last_seen(seen.get("last_seen", o.get("last_seen", 0)), now_ms)
+        said = "в сети" if on else last_seen(seen.get("last_seen", o.get("last_seen", 0)), now_ms)
+        status = _people.status_text(o, now_ms)
+        return said + (" · " + status if status else "")
     if typing_ids:
         return display_name(_member(chat, typing_ids[0])) + " печатает…"
     members = chat.get("members", [])
     count = sum(1 for m in members
                 if (online or {}).get(m.get("id"), {}).get("online", m.get("online")))
-    return "%d участников, %d в сети" % (len(members), count)
+    return "%s, %d в сети" % (_people.people_text(len(members)), count)
 
 
 CLIP = u"\U0001F4CE"
@@ -650,7 +658,8 @@ def person_line(user, online, now_ms):
     seen = (online or {}).get(user.get("id"), {})
     on = bool(seen.get("online", user.get("online")))
     state = "в сети" if on else last_seen(seen.get("last_seen", user.get("last_seen", 0)), now_ms)
-    return "@%s · %s" % (user.get("nick") or "?", state), on
+    status = _people.status_text(user, now_ms)
+    return "@%s · %s" % (user.get("nick") or "?", state) + (" · " + status if status else ""), on
 
 
 def directory(chats, people, me_id, online, query, now_ms):

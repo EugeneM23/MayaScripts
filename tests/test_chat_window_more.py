@@ -1215,15 +1215,16 @@ class Members(Base):
         bob = next(b for text, b in rows if "@bob" in text)
         me = next(b for text, b in rows if "@me" in text)
         carl = next(b for text, b in rows if "@carl" in text)
-        self.assertIn(u"Удалить", bob)
+        self.assertIn(u"⋯", bob, "what may be done with him is in his menu")
         self.assertIn(u"Выйти", me)
-        bob[u"Удалить"].click()
+        bob[u"⋯"].click()
+        next(a for a in self.win._menu.actions() if a.text() == u"Удалить из группы").trigger()
         carl[u"Добавить"].click()
         me[u"Выйти"].click()
         api = [c for c in self.ses.api.calls if c[0] in ("remove_member", "add_member")]
         self.assertEqual(api, [("remove_member", "g1", "bob"), ("add_member", "g1", "carl"),
                                ("remove_member", "g1", "me")])
-        self.assertTrue(self.win.chat_rename.isEnabled())
+        self.assertFalse(self.win.chat_rename.isHidden())
 
     def test_the_rename_button(self):
         self.win.chat_name_field.setText("Fights")
@@ -1241,7 +1242,7 @@ class Members(Base):
         self.ses.state.chats["g1"]["admin"] = "bob"
         self.win.refresh()
         rows = self.rows()
-        self.assertFalse(self.win.chat_rename.isEnabled())
+        self.assertTrue(self.win.chat_rename.isHidden())
         bob = next(b for text, b in rows if "@bob" in text)
         self.assertEqual(bob, {})
         self.assertNotIn(u"Добавить", [text for text, _b in rows])

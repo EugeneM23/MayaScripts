@@ -1173,9 +1173,9 @@ class LookA(Base):
 
     def test_my_menu_holds_my_card_new_chat_and_settings(self):
         self.assertEqual([label for label, _i, _f in self.win.me_rows()],
-                         ["Мой профиль", "Избранное", "Новый чат или группа", "Настройки"])
+                         ["Мой профиль", "Поставить статус", "Избранное", "Новый чат или группа", "Настройки"])
         menu = self.win.me_menu()
-        self.assertEqual(len(menu.actions()), 6)          # me, a line, four rows
+        self.assertEqual(len(menu.actions()), 7)          # me, a line, five rows
         dict((label, fn) for label, _i, fn in self.win.me_rows())["Настройки"]()
         self.assertEqual(self.win.pane, "settings")
         menu.close()

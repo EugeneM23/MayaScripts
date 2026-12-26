@@ -28,7 +28,9 @@ from . import calls as _calls
 from . import several
 from . import chatlist
 from . import dressing
+from . import groups
 from . import markup
+from . import people
 from . import pictures
 from . import searching
 from . import voicebar
@@ -213,12 +215,17 @@ def avatar_widget_class():
                 super(AvatarDot, self).__init__(parent)
                 self.win, self.user, self.dot = win, user, dot
                 self.clickable = True       # a person's avatar opens their card (2026-10-22)
+                self.group = None           # what a press on a group's picture does
                 self.setFixedSize(int(side), int(side))
                 self.setCursor(QtCore.Qt.PointingHandCursor)
 
             def mousePressEvent(self, event):              # noqa: N802
                 if self.clickable and event.button() == QtCore.Qt.LeftButton \
                         and self.win.show_profile(self.user):
+                    return
+                if self.group is not None and event.button() == QtCore.Qt.LeftButton \
+                        and str((self.user or {}).get("id") or "").startswith("g_"):
+                    self.group()
                     return
                 super(AvatarDot, self).mousePressEvent(event)
 
@@ -498,11 +505,18 @@ def list_class():
                     p.setPen(_colour("text"))
                     fm = QtGui.QFontMetrics(p.font())
                     quiet = px(16) if r.get("muted") else 0
+                    face = people.status_emoji(r["user"], _now_ms()) if dot else ""
+                    quiet += px(17) if face else 0
                     title = fm.elidedText(r["title"], QtCore.Qt.ElideRight,
                                           int(right - x0 - tw - kw - px(10) - quiet))
                     p.drawText(QtCore.QPointF(x0, top + px(24)), title)
-                    if quiet:
-                        p.drawPixmap(QtCore.QPointF(x0 + fm.horizontalAdvance(title) + px(4),
+                    if face:
+                        emojiart.draw_line(p, QtCore.QRectF(x0 + fm.horizontalAdvance(title) + px(4),
+                                                            top + px(24) - fm.ascent(), px(16), fm.height()),
+                                           face, _font(self.font(), px(11)), _colour("text"))
+                    if r.get("muted"):
+                        p.drawPixmap(QtCore.QPointF(x0 + fm.horizontalAdvance(title) + px(4)
+                                                    + (px(17) if face else 0),
                                                     top + px(13)),
                                      hubqt.pixmap("bell-off", hubstyle.TOKENS["muted"], px(12)))
                     body = _font(self.font(), px(11))
@@ -1803,6 +1817,10 @@ def feed_class():
                         self._sweep = None
                         if dressing.press(self.win, box.item, href):
                             return
+                        code = people.invite_code(href)
+                        if code:
+                            groups.open_invite(self.win, code)
+                            return
                         QtGui.QDesktopServices.openUrl(QtCore.QUrl(href))
 
             def mouseMoveEvent(self, event):              # noqa: N802
@@ -2383,6 +2401,8 @@ MENU_ICONS = {u"Переслать…": "arrow-forward-up", u"Закрепить
               u"Без звука": "bell-off", u"Включить звук": "bell", u"В архив": "archive",
               u"Вернуть из архива": "archive", u"В папку": "folder", u"Удалить папку": "trash",
               u"Отметить прочитанным": "check", u"Отметить непрочитанным": "message-circle",
+              u"Кто прочитал": "check", u"Сделать админом": "shield", u"Снять с админов": "shield",
+              u"Передать группу": "transfer-in", u"Удалить из группы": "trash", u"Отмена": "x",
               u"Профиль и файлы": "user", u"В Избранное": "bookmark", u"Переименовать…": "pencil"}
 
 
@@ -2761,6 +2781,7 @@ class ChatWindow(pictures.Playing):
         head.addWidget(self.chat_back)
         self.chat_avatar = avatar_widget_class()(self, {}, px(34))
         self.chat_avatar.setObjectName("skeldarChatHeadAvatar")
+        self.chat_avatar.group = lambda: self.show_pane("members")
         head.addWidget(self.chat_avatar)
         texts = w.QVBoxLayout()
         texts.setSpacing(px(1))
@@ -2778,7 +2799,7 @@ class ChatWindow(pictures.Playing):
         self.find_button.clicked.connect(lambda *_a: self.finder.open())
         head.addWidget(self.find_button)
         self.members_button = _button("", "tool", "users", "skeldarChatMembers", self.scale,
-                                      "Участники")
+                                      "Группа: участники, права, приглашение")
         self.members_button.clicked.connect(lambda *_a: self.show_pane("members"))
         head.addWidget(self.members_button)
         self.call_voice = _button("", "tool", "phone", "skeldarChatCallVoice", self.scale,
@@ -2878,7 +2899,15 @@ class ChatWindow(pictures.Playing):
             self.send_button.rect().contains(self.send_button.mapFromGlobal(q.QtGui.QCursor.pos()))))
         self.send_button.clicked.connect(lambda *_a: self.voice.clicked() or self.send_now())
         row.addWidget(self.send_button, 0, Qt.AlignBottom)
-        cv.addLayout(row)
+        self.write_row = w.QWidget()
+        row.setContentsMargins(0, 0, 0, 0)
+        self.write_row.setLayout(row)
+        cv.addWidget(self.write_row)
+        self.no_write = _label("Писать в этой группе могут только админы", "note", "skeldarChatNoWrite")
+        self.no_write.setAlignment(Qt.AlignCenter)
+        self.no_write.setFixedHeight(px(34))
+        self.no_write.hide()
+        cv.addWidget(self.no_write)
         self.line = _label("", "status", "skeldarChatLine", wrap=True)
         self.line.hide()
         cv.addWidget(self.line)
@@ -2970,6 +2999,7 @@ class ChatWindow(pictures.Playing):
         save.clicked.connect(lambda *_a: self.rename_me())
         row.addWidget(save)
         lay.addLayout(row)
+        groups.build_status(self, lay)
         lay.addWidget(_label("Код входа - для другой машины, никому не показывайте", "label",
                              wrap=True))
         code = w.QHBoxLayout()
@@ -3001,27 +3031,7 @@ class ChatWindow(pictures.Playing):
         return page
 
     def _build_members(self):
-        q = _q()
-        w = q.QtWidgets
-        page, lay = self._pane_box("Участники", "skeldarChatMembersPane")
-        row = w.QHBoxLayout()
-        self.chat_name_field = w.QLineEdit()
-        self.chat_name_field.setObjectName("skeldarChatRenameField")
-        row.addWidget(self.chat_name_field, 1)
-        self.chat_rename = _button("Переименовать", None, "pencil", "skeldarChatRename",
-                                   self.scale)
-        self.chat_rename.clicked.connect(lambda *_a: self.rename_chat())
-        row.addWidget(self.chat_rename)
-        lay.addLayout(row)
-        self.members_line = _label("", "status", "skeldarChatMembersLine", wrap=True)
-        lay.addWidget(self.members_line)
-        self.members_body = w.QWidget()
-        self.members_body.setObjectName("skeldarChatMembersBody")
-        self.members_rows = w.QVBoxLayout(self.members_body)
-        self.members_rows.setContentsMargins(0, 0, 0, 0)
-        self.members_rows.setSpacing(self.px(3))
-        lay.addWidget(self._scroll(self.members_body, "skeldarChatMembersArea"), 1)
-        return page
+        return groups.build_members(self)
 
     # ---------------------------------------------------------- session -> picture
     def _paint_call_buttons(self):
@@ -3188,6 +3198,9 @@ class ChatWindow(pictures.Playing):
         partner = look.other(c, me_id)
         self.chat_avatar.set_user(look.chat_face(c, me_id),
                                   dot=partner is not None)
+        may = people.can(c, me_id, "write")
+        self.write_row.setVisible(may)
+        self.no_write.setVisible(not may)
         self.chat_sub.setText(look.presence(c, me_id, st.online, st.typing, time.monotonic(),
                                             _now_ms()))
         typing = bool(look.typers(st.typing, c["id"], me_id, time.monotonic()))
@@ -3574,17 +3587,21 @@ class ChatWindow(pictures.Playing):
         if m.get("text") and not call:
             rows.append(("Ответить на часть…", lambda: self.quote_part(m)))
             rows.append(("Скопировать", lambda: self.copy_text(markup.plain(m["text"], True))))
+        c = self.session.state.chats.get(self.chat) or {}
+        if item.mine and not call and not look.is_saved(self.chat):
+            rows.append(("Кто прочитал", lambda: groups.show_readers(self, m)))
         if not call:
             on = self.is_pinned(m)
             rows.append(("Переслать…", lambda: self.forward(whole)))
             if not look.is_saved(self.chat):
                 rows.append(("В Избранное", lambda: self.save_messages(whole)))
-            rows.append(("Открепить" if on else "Закрепить", lambda: self.pin(m["id"], not on)))
+            if people.can(c, self.me_id(), "pin"):
+                rows.append(("Открепить" if on else "Закрепить", lambda: self.pin(m["id"], not on)))
             rows.append(("Выбрать", lambda: self.feed.pick(m["id"])))
             if item.mine and not m.get("fwd"):
                 rows.append(("Изменить", lambda: self.start_edit(m)))
             rows.append(("Удалить у себя", lambda: self.hide_messages(whole)))
-            if item.mine:
+            if item.mine or people.leads(c, self.me_id()):
                 rows.append(("Удалить у всех", lambda: self.delete_message(m) if len(whole) < 2
                              else self.delete_all(whole)))
         return rows
@@ -3629,7 +3646,8 @@ class ChatWindow(pictures.Playing):
         if not messages:
             return None
         count = " (%d)" % len(messages) if len(messages) > 1 else ""
-        mine = all(m.get("from_id") == self.me_id() for m in messages)
+        mine = people.leads(self.session.state.chats.get(self.chat), self.me_id()) \
+            or all(m.get("from_id") == self.me_id() for m in messages)
         return several.menu(self, [
             ("Удалить у себя" + count, lambda: self.hide_messages(messages), True,
              "Остальные участники чата их видят"),
@@ -4153,11 +4171,14 @@ class ChatWindow(pictures.Playing):
         self.refresh()
         return on
 
-    def pick_emoji(self, message=None, at=None):
-        """The picker: into the composer, or a reaction on `message`."""
+    def pick_emoji(self, message=None, at=None, into=None):
+        """The picker: into the composer, a reaction on `message`, or `into(emoji)`."""
         from . import emoji as _emoji
 
         def picked(e):
+            if into is not None:
+                into(e)
+                return
             if message is not None:
                 self.react(message, e)
                 return
@@ -4338,7 +4359,9 @@ class ChatWindow(pictures.Playing):
 
     def me_rows(self):
         """≡'s rows (look A, 2026-10-22): what the list's foot held."""
+        status = people.status_text(self.session.state.me, _now_ms())
         return [(u"Мой профиль", "user", lambda: self.show_profile(self.session.state.me)),
+                (status or u"Поставить статус", "mood-smile", lambda: self.show_pane("settings")),
                 (look.SAVED_NAME, "bookmark", self.open_saved),
                 (u"Новый чат или группа", "pencil", lambda: self.show_pane("new")),
                 (u"Настройки", "settings", lambda: self.show_pane("settings"))]
@@ -4494,6 +4517,7 @@ class ChatWindow(pictures.Playing):
 
     def rename_chat(self):
         name = self.chat_name_field.text().strip()
+        self.chat_name_field.setModified(False)
         if self._call(lambda: self.session.api.rename_chat(self.chat, name),
                       self.members_line) is not None:
             self._after_people()
@@ -4516,7 +4540,7 @@ class ChatWindow(pictures.Playing):
                 widget.setParent(None)
                 widget.deleteLater()
 
-    def _person_row(self, user, buttons):
+    def _person_row(self, user, buttons, note=""):
         q = _q()
         w = q.QtWidgets
         row = w.QWidget()
@@ -4524,11 +4548,17 @@ class ChatWindow(pictures.Playing):
         lay.setContentsMargins(0, 0, 0, 0)
         online = is_online(user, self.session.state.online)
         lay.addWidget(avatar_widget_class()(self, user, self.px(26)))
-        name = _label(look.display_name(user) + "  @" + str(user.get("nick") or ""), None)
+        status = people.status_text(user, _now_ms())
+        name = _label(look.display_name(user) + "  @" + str(user.get("nick") or "")
+                      + ("  " + people.status_emoji(user, _now_ms()) if status else ""), None)
+        if status:
+            name.setToolTip(status)
         name.setStyleSheet("color: {0};".format(hubstyle.TOKENS["text" if online else "text2"]))
         if not online:
-            name.setToolTip(look.last_seen(user.get("last_seen"), _now_ms()))
+            name.setToolTip("\n".join(x for x in (status, look.last_seen(user.get("last_seen"), _now_ms())) if x))
         lay.addWidget(name, 1)
+        if note:
+            lay.addWidget(_label(note, "note"))
         for text, role, fn in buttons:
             b = _button(text, role, None, None, self.scale)
             b.clicked.connect(lambda *_a, f=fn: f())
@@ -4560,33 +4590,11 @@ class ChatWindow(pictures.Playing):
         self.new_rows.addStretch(1)
 
     def _fill_members(self):
-        self._clear(self.members_rows)
-        c = self.session.state.chats.get(self.chat) or {}
-        admin = c.get("admin") == self.me_id()
-        if not self.chat_name_field.hasFocus():
-            self.chat_name_field.setText(c.get("name") or "")
-        self.chat_name_field.setEnabled(admin)
-        self.chat_rename.setEnabled(admin)
-        ids = set(m.get("id") for m in c.get("members", []))
-        for u in c.get("members", []):
-            buttons = []
-            if admin and u.get("id") != self.me_id():
-                buttons.append(("Удалить", "danger", lambda uid=u["id"]: self.remove_member(uid)))
-            elif u.get("id") == self.me_id():
-                buttons.append(("Выйти", "danger", lambda uid=u["id"]: self.remove_member(uid)))
-            self.members_rows.addWidget(self._person_row(u, buttons))
-        if admin:
-            more = [u for u in look.everybody(getattr(self.session.state, "people", []),
-                                              self.me_id()) if u["id"] not in ids]
-            if more:
-                self.members_rows.addWidget(_label("Добавить", "heading"))
-            for u in more:
-                self.members_rows.addWidget(self._person_row(
-                    u, [("Добавить", "primary", lambda uid=u["id"]: self.add_member(uid))]))
-        self.members_rows.addStretch(1)
+        groups.fill_members(self)
 
     def _fill_settings(self):
         me = self.session.state.me or {}
+        groups.fill_status(self)
         self.settings_avatar.set_user(me, dot=False)
         if not self.name_field.hasFocus():
             self.name_field.setText(me.get("name") or "")

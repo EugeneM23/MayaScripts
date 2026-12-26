@@ -438,6 +438,19 @@ class Session(object):
         self.state.messages.setdefault(c["id"], self.store.messages(c["id"]))
         self._save_chats()
 
+    def take_chat(self, raw):
+        """A chat the server answered a press with, as if its event had come."""
+        c = records.chat(raw)
+        self._on_chat({"chat": c})
+        self.tell("chat", {"chat": self.state.chats[c["id"]]})
+
+    def set_status(self, status):
+        """My status {emoji, text, until}, None takes it off; everybody hears it."""
+        me = records.user(self.api.set_status(status))
+        self._on_user({"user": me})
+        self.tell("user", {"user": me})
+        return me
+
     def _on_member_added(self, e):
         c = self.state.chats.get(e["chat_id"])
         if c is None:

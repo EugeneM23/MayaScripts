@@ -5,6 +5,13 @@ import { DurableObject } from "cloudflare:workers";
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // An invitation opened in a browser: it is the chat that lets in.
+    if (/^\/join\/[0-9a-f]{24}$/.test(url.pathname)) {
+      return new Response(`<!doctype html><meta charset="utf-8"><title>Skeldar</title>
+<body style="background:#1b1c1f;color:#e8e6e3;font:16px 'Segoe UI',sans-serif;display:grid;place-items:center;height:90vh;text-align:center">
+<div><h2>Приглашение в группу</h2><p>Отправьте себе эту ссылку в чат Skeldar (Maya или Unreal), например в «Избранное», и нажмите на неё там.</p></div>`,
+        { headers: { "content-type": "text/html; charset=utf-8" } });
+    }
     if (!url.pathname.startsWith("/v1/")) return json({ error: "not_found", text: "No such address" }, 404);
     const stub = env.STUDIO.get(env.STUDIO.idFromName("studio"));
     return stub.fetch(request);
@@ -19,6 +26,12 @@ const TEXT_MAX = 4000;
 const NAME_MAX = 40;
 const GROUP_NAME_MAX = 60;
 const GROUP_MAX = 50;
+const ABOUT_MAX = 255;
+const STATUS_MAX = 70;
+// What everybody in a group may do; its owner and admins may do all of it. As it was before rights: anybody
+// writes and pins, only the admin adds people and changes the group.
+const RIGHTS = { write: true, add: false, pin: true, info: false };
+const READS_KEEP = 30 * 86400000;       // how long it is known when somebody read a message
 const AVATAR_MAX = 256 * 1024;
 // Files (2026-10-22): one zip a file in R2, uploaded in equal parts, kept 30 days.
 const PART = 16 * 1024 * 1024;
@@ -117,6 +130,9 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS prefs_chat ON prefs (chat)`,
   // One person's folders, whole: [{id, name, chats: [chat id, ...]}, ...]
   `CREATE TABLE IF NOT EXISTS folders (uid TEXT PRIMARY KEY, list TEXT NOT NULL)`,
+  // When somebody read a chat up to a message.
+  `CREATE TABLE IF NOT EXISTS reads (chat TEXT NOT NULL, uid TEXT NOT NULL, upto INTEGER NOT NULL, at INTEGER NOT NULL,
+     PRIMARY KEY (chat, uid, upto))`,
 ];
 // The words of every message and its file's name, for the search; a row is the message's rowid.
 const WORDS = (text) => `replace(replace(${text}, 'ё', 'е'), 'Ё', 'Е')`;
@@ -129,6 +145,7 @@ const SEARCH = [
      UPDATE words SET text = ${WORDS("new.text")}, file = CASE WHEN new.deleted THEN '' ELSE file END WHERE rowid = new.rowid; END`,
   `CREATE TRIGGER IF NOT EXISTS words_out AFTER DELETE ON messages BEGIN DELETE FROM words WHERE rowid = old.rowid; END`,
 ];
+const INVITE = /^[0-9a-f]{24}$/;
 const FOUND_PAGE = 50;
 const SAVED = "saved_";                 // a chat with oneself: this and the person's id
 const CHAT_PINS = 10;
@@ -162,6 +179,12 @@ export class Studio extends DurableObject {
     // media: {seconds, size: [w, h], wave: [...]} of a picture, a video, a voice message.
     try { this.sql.exec("ALTER TABLE files ADD COLUMN media TEXT"); } catch { /* there already */ }
     try { this.sql.exec("ALTER TABLE messages ADD COLUMN album TEXT"); } catch { /* there already */ }
+    // status: {emoji, text, until}. rights: what differs from RIGHTS. role: "admin" or nothing (the owner is chats.admin).
+    for (const column of ["users ADD COLUMN status TEXT", "chats ADD COLUMN about TEXT NOT NULL DEFAULT ''",
+                          "chats ADD COLUMN rights TEXT", "chats ADD COLUMN invite TEXT",
+                          "members ADD COLUMN role TEXT NOT NULL DEFAULT ''"]) {
+      try { this.sql.exec("ALTER TABLE " + column); } catch { /* there already */ }
+    }
     for (const statement of SEARCH) this.sql.exec(statement);
     if (!this.sql.exec("SELECT rowid FROM words LIMIT 1").toArray().length) {
       this.sql.exec(`INSERT INTO words (rowid, text, file) SELECT rowid, ${WORDS("text")}, ${FILE_OF("messages.file")}
@@ -219,7 +242,12 @@ export class Studio extends DurableObject {
     try { return await request.json(); } catch { refuse("bad_request", "The request is not JSON"); }
   }
 
-  user(row) { return { id: row.id, nick: row.nick, name: row.name, avatar_v: row.avatar_v }; }
+  user(row) { return { id: row.id, nick: row.nick, name: row.name, avatar_v: row.avatar_v, status: this.statusOf(row) }; }
+
+  statusOf(row) {
+    const s = row.status ? JSON.parse(row.status) : null;
+    return s && (!s.until || s.until > Date.now()) ? s : null;
+  }
 
   userById(id) {
     const row = this.sql.exec("SELECT * FROM users WHERE id = ?", id).toArray()[0];
@@ -265,6 +293,7 @@ export class Studio extends DurableObject {
     let daily = (await this.ctx.storage.get("daily_at")) ?? 0;
     if (daily <= now) {
       this.sql.exec("DELETE FROM events WHERE at < ?", now - KEEP_EVENTS);
+      this.sql.exec("DELETE FROM reads WHERE at < ?", now - READS_KEEP);
       try { await this.sweepFiles(now); } catch { /* the next alarm tries again */ }
       daily = now + DAY;
       await this.ctx.storage.put("daily_at", daily);
@@ -503,6 +532,7 @@ export class Studio extends DurableObject {
     this.sql.exec("DELETE FROM hidden WHERE uid = ?", uid);
     this.sql.exec("DELETE FROM prefs WHERE uid = ?", uid);
     this.sql.exec("DELETE FROM folders WHERE uid = ?", uid);
+    this.sql.exec("DELETE FROM reads WHERE uid = ?", uid);
     this.sql.exec("DELETE FROM requests WHERE from_id = ? OR to_id = ?", uid, uid);
     this.sql.exec("DELETE FROM users WHERE id = ?", uid);
     this.emit({ kind: "user_gone", payload: { user_id: uid } });
@@ -511,9 +541,20 @@ export class Studio extends DurableObject {
   // ---------------------------------------------------------------- routes: profile
   async patchMe({ request, me }) {
     const b = await this.body(request);
-    const name = clean(b.name, NAME_MAX);
-    if (!name) refuse("bad_name", "A name cannot be empty");
-    this.sql.exec("UPDATE users SET name = ? WHERE id = ?", name, me.id);
+    if (b.name !== undefined || b.status === undefined) {
+      const name = clean(b.name, NAME_MAX);
+      if (!name) refuse("bad_name", "A name cannot be empty");
+      this.sql.exec("UPDATE users SET name = ? WHERE id = ?", name, me.id);
+    }
+    if (b.status !== undefined) {
+      // {emoji, text, until: ms or 0 for as long as it stands}; null or an empty one takes it off.
+      const emoji = String(b.status?.emoji ?? "");
+      if (emoji && !EMOJI.test(emoji)) refuse("bad_status", "A status has one emoji");
+      const text = clean(b.status?.text, STATUS_MAX).replace(/\s+/gu, " ");
+      const until = Number(b.status?.until ?? 0);
+      if (!Number.isSafeInteger(until) || until < 0) refuse("bad_status", "Until when?");
+      this.sql.exec("UPDATE users SET status = ? WHERE id = ?", emoji || text ? JSON.stringify({ emoji, text, until }) : null, me.id);
+    }
     const user = this.user(this.userById(me.id));
     this.emit({ kind: "user", payload: { user } });
     return json(user);
@@ -725,9 +766,10 @@ export class Studio extends DurableObject {
   shared(chat) {
     const row = this.chatRow(chat);
     const members = this.sql.exec(
-      "SELECT u.*, m.joined FROM members m JOIN users u ON u.id = m.uid WHERE m.chat = ? ORDER BY m.joined, u.nick", chat)
-      .toArray().map((r) => ({ ...this.withPresence(r), joined: r.joined }));
-    return { id: row.id, kind: row.kind, name: row.name, admin: row.admin, avatar_v: row.avatar_v, members };
+      "SELECT u.*, m.joined, m.role FROM members m JOIN users u ON u.id = m.uid WHERE m.chat = ? ORDER BY m.joined, u.nick", chat)
+      .toArray().map((r) => ({ ...this.withPresence(r), joined: r.joined, role: r.role }));
+    return { id: row.id, kind: row.kind, name: row.name, admin: row.admin, avatar_v: row.avatar_v, members,
+             about: row.about, rights: this.rightsOf(row) };
   }
 
   // What one person sees of a chat's end: what they deleted for themselves is not there.
@@ -904,25 +946,128 @@ export class Studio extends DurableObject {
     return json(this.view(id, me.id));
   }
 
-  adminOf(chatId, me) {
+  rightsOf(row) { return { ...RIGHTS, ...(row.rights ? JSON.parse(row.rights) : {}) }; }
+
+  leads(row, uid) {
+    return row.admin === uid || this.sql.exec("SELECT 1 FROM members WHERE chat = ? AND uid = ? AND role = 'admin'", row.id, uid).toArray().length > 0;
+  }
+
+  // May this member do that (write, add, pin, info) here? Not in a group: always.
+  can(row, uid, what) { return row.kind !== "group" || this.rightsOf(row)[what] || this.leads(row, uid); }
+
+  // The group, if this person may do that in it; what "lead": is its owner or an admin.
+  groupFor(chatId, me, what) {
     const row = this.chatRow(chatId);
     this.member(chatId, me.id);
-    if (row.kind !== "group") refuse("not_group", "Only a group has an admin");
-    if (row.admin !== me.id) refuse("not_admin", "Only the group's admin can do that", 403);
+    if (row.kind !== "group") refuse("not_group", "Only a group has that");
+    if (what === "lead" ? !this.leads(row, me.id) : !this.can(row, me.id, what)) {
+      refuse("not_admin", "Only the group's admins can do that", 403);
+    }
     return row;
   }
 
   async patchChat({ request, me, params }) {
-    this.adminOf(params[0], me);
-    const name = clean((await this.body(request)).name, GROUP_NAME_MAX);
-    if (!name) refuse("bad_name", "Name the group");
-    this.sql.exec("UPDATE chats SET name = ? WHERE id = ?", name, params[0]);
+    // {name?, about?, rights?: {write, add, pin, info}, admin?: the new owner}: what is named changes.
+    const b = await this.body(request);
+    const row = this.groupFor(params[0], me, b.rights !== undefined || b.admin !== undefined ? "lead" : "info");
+    const change = {};
+    if (b.name !== undefined || (b.about === undefined && b.rights === undefined && b.admin === undefined)) {
+      change.name = clean(b.name, GROUP_NAME_MAX);
+      if (!change.name) refuse("bad_name", "Name the group");
+    }
+    if (b.about !== undefined) change.about = clean(b.about, ABOUT_MAX);
+    if (b.rights !== undefined) {
+      const rights = this.rightsOf(row);
+      for (const key of Object.keys(RIGHTS)) if (typeof b.rights?.[key] === "boolean") rights[key] = b.rights[key];
+      change.rights = JSON.stringify(rights);
+    }
+    if (b.admin !== undefined) {
+      if (row.admin !== me.id) refuse("not_admin", "Only the group's owner can give it away", 403);
+      change.admin = String(b.admin);
+      this.member(row.id, change.admin);
+    }
+    for (const [key, value] of Object.entries(change)) this.sql.exec(`UPDATE chats SET ${key} = ? WHERE id = ?`, value, row.id);
+    // Who gave the group away stays an admin; the owner needs no role.
+    if (change.admin) this.sql.exec("UPDATE members SET role = CASE WHEN uid = ? THEN '' WHEN uid = ? THEN 'admin' ELSE role END WHERE chat = ?", change.admin, me.id, row.id);
     this.emit({ chat: params[0], kind: "chat", payload: { chat: this.shared(params[0]) } });
     return json(this.view(params[0], me.id));
   }
 
+  // {user, on}: the owner makes an admin, or takes it back.
+  async putAdmin({ request, me, params }) {
+    const row = this.groupFor(params[0], me, "lead");
+    if (row.admin !== me.id) refuse("not_admin", "Only the group's owner names its admins", 403);
+    const b = await this.body(request);
+    const uid = String(b.user ?? "");
+    this.member(row.id, uid);
+    if (uid !== me.id) this.sql.exec("UPDATE members SET role = ? WHERE chat = ? AND uid = ?", b.on === false ? "" : "admin", row.id, uid);
+    this.emit({ chat: row.id, kind: "chat", payload: { chat: this.shared(row.id) } });
+    return json(this.view(row.id, me.id));
+  }
+
+  // The group's invitation: a code that lets anybody in. GET makes one if there is none, POST a new one instead.
+  invite({ request, me, params }) {
+    const row = this.groupFor(params[0], me, "add");
+    let code = row.invite;
+    if (!code || request.method === "POST") {
+      code = randomHex(12);
+      this.sql.exec("UPDATE chats SET invite = ? WHERE id = ?", code, row.id);
+    }
+    return json({ code });
+  }
+
+  invited(code) {
+    const row = INVITE.test(code) ? this.sql.exec("SELECT * FROM chats WHERE invite = ?", code).toArray()[0] : null;
+    if (!row) refuse("no_invite", "This invitation is no longer valid", 404);
+    return row;
+  }
+
+  inviteGet({ me, params }) {
+    this.limit(me.id + ":invite", 15);
+    const row = this.invited(params[0]);
+    const ids = this.memberIds(row.id);
+    return json({ chat: row.id, name: row.name, about: row.about, avatar_v: row.avatar_v, people: ids.length, member: ids.includes(me.id) });
+  }
+
+  join({ me, params }) {
+    this.limit(me.id + ":invite", 15);
+    const row = this.invited(params[0]);
+    this.letIn(row.id, me);
+    return json(this.view(row.id, me.id));
+  }
+
+  letIn(chat, user) {
+    const ids = this.memberIds(chat);
+    if (ids.includes(user.id)) return;
+    if (ids.length >= GROUP_MAX) refuse("too_big", "A group holds at most " + GROUP_MAX + " people", 413);
+    this.addMember(chat, user.id);
+    // What was said before them is not unread.
+    this.sql.exec("UPDATE members SET read_upto = (SELECT last_seq FROM chats WHERE id = ?) WHERE chat = ? AND uid = ?", chat, chat, user.id);
+    this.emit({ chat, kind: "member_added", payload: { chat_id: chat, user: this.withPresence(user) } });
+    this.emit({ chat, kind: "chat", payload: { chat: this.shared(chat) } });
+  }
+
+  // Who has read a message, and when as far as it is known: [{user, at}], the first to read first.
+  readers({ me, params }) {
+    const [chat, id] = params;
+    this.member(chat, me.id);
+    const row = this.sql.exec(`SELECT * FROM messages WHERE chat = ? AND id = ? AND deleted = 0 AND ${VISIBLE}`, chat, id, me.id).toArray()[0];
+    if (!row) refuse("no_message", "No such message", 404);
+    const list = this.sql.exec(
+      `SELECT uid, (SELECT MIN(at) FROM reads r WHERE r.chat = m.chat AND r.uid = m.uid AND r.upto >= ?) AS at
+       FROM members m WHERE chat = ? AND read_upto >= ? AND uid != ? AND joined <= ? ORDER BY at IS NULL, at`,
+      row.seq, chat, row.seq, row.from_id, row.at).toArray();
+    return json({ readers: list.map((r) => ({ user: r.uid, at: r.at })) });
+  }
+
+  // Read up to there: who and when.
+  readTo(chat, uid, upto) {
+    this.sql.exec("UPDATE members SET read_upto = ? WHERE chat = ? AND uid = ?", upto, chat, uid);
+    this.sql.exec("INSERT OR IGNORE INTO reads (chat, uid, upto, at) VALUES (?, ?, ?, ?)", chat, uid, upto, Date.now());
+  }
+
   async putChatAvatar({ request, me, params }) {
-    this.adminOf(params[0], me);
+    this.groupFor(params[0], me, "info");
     const { bytes, type } = await this.picture(request);
     this.sql.exec("UPDATE chats SET avatar = ?, avatar_type = ?, avatar_v = avatar_v + 1 WHERE id = ?", bytes, type, params[0]);
     this.emit({ chat: params[0], kind: "chat", payload: { chat: this.shared(params[0]) } });
@@ -937,12 +1082,8 @@ export class Studio extends DurableObject {
 
   async postMember({ request, me, params }) {
     const chat = params[0];
-    this.adminOf(chat, me);
-    const user = this.userById(String((await this.body(request)).user ?? ""));
-    if (this.memberIds(chat).length >= GROUP_MAX) refuse("too_big", "A group holds at most " + GROUP_MAX + " people", 413);
-    this.addMember(chat, user.id);
-    this.emit({ chat, kind: "member_added", payload: { chat_id: chat, user: this.withPresence(user) } });
-    this.emit({ chat, kind: "chat", payload: { chat: this.shared(chat) } });
+    this.groupFor(chat, me, "add");
+    this.letIn(chat, this.userById(String((await this.body(request)).user ?? "")));
     return json(this.view(chat, me.id));
   }
 
@@ -950,7 +1091,7 @@ export class Studio extends DurableObject {
     const row = this.chatRow(chat);
     let admin = row.admin;
     if (admin === uid) {
-      const next = this.sql.exec("SELECT uid FROM members WHERE chat = ? AND uid != ? ORDER BY joined LIMIT 1", chat, uid).toArray()[0];
+      const next = this.sql.exec("SELECT uid FROM members WHERE chat = ? AND uid != ? ORDER BY role DESC, joined LIMIT 1", chat, uid).toArray()[0];
       admin = next ? next.uid : null;
       this.sql.exec("UPDATE chats SET admin = ? WHERE id = ?", admin, chat);
     }
@@ -963,6 +1104,7 @@ export class Studio extends DurableObject {
       this.sql.exec("DELETE FROM reactions WHERE chat = ?", chat);
       this.sql.exec("DELETE FROM pins WHERE chat = ?", chat);
       this.sql.exec("DELETE FROM hidden WHERE chat = ?", chat);
+      this.sql.exec("DELETE FROM reads WHERE chat = ?", chat);
       this.sql.exec("DELETE FROM chats WHERE id = ?", chat);
     }
   }
@@ -972,7 +1114,10 @@ export class Studio extends DurableObject {
     const row = this.chatRow(chat);
     this.member(chat, me.id);
     if (row.kind !== "group") refuse("not_group", "A dm cannot be left");
-    if (uid !== me.id && row.admin !== me.id) refuse("not_admin", "Only the group's admin can do that", 403);
+    // An admin removes members; another admin only the owner.
+    if (uid !== me.id && row.admin !== me.id && !(this.leads(row, me.id) && !this.leads(row, uid))) {
+      refuse("not_admin", "Only the group's admins can do that", 403);
+    }
     this.member(chat, uid);
     this.leave(chat, uid);
     return json({ ok: true });
@@ -1102,6 +1247,7 @@ export class Studio extends DurableObject {
     if (row.kind === "dm" && !chat.startsWith(SAVED) && !this.memberIds(chat).some((id) => id !== me.id)) {
       refuse("no_user", "The other person has left", 403);
     }
+    if (!this.can(row, me.id, "write")) refuse("no_right", "Only the admins write in this group", 403);
     return row;
   }
 
@@ -1154,7 +1300,7 @@ export class Studio extends DurableObject {
       this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file, quote, album) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         chat, seq, id, me.id, cid, text, reply, at, fileId, quote, album);
       if (fileId) this.sql.exec("UPDATE files SET state = 'attached', msg = ?, at = ? WHERE id = ?", id, at, fileId);
-      this.sql.exec("UPDATE members SET read_upto = ? WHERE chat = ? AND uid = ?", seq, chat, me.id);
+      this.readTo(chat, me.id, seq);
       return this.messageView(this.sql.exec("SELECT * FROM messages WHERE id = ?", id).one());
     });
     this.emit({ chat, kind: "message", payload: { message } });
@@ -1205,7 +1351,7 @@ export class Studio extends DurableObject {
       const author = r.fwd || JSON.stringify({ id: r.from_id, name: this.shownName(r.from_id) });
       this.sql.exec("INSERT INTO messages (chat, seq, id, from_id, cid, text, reply_to, at, file, fwd, album) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?)",
         chat, seq, id, me.id, cid + ":" + i, r.text, at, file, author, file ? albumOf(r) : null);
-      this.sql.exec("UPDATE members SET read_upto = ? WHERE chat = ? AND uid = ?", seq, chat, me.id);
+      this.readTo(chat, me.id, seq);
       return this.messageView(this.sql.exec("SELECT * FROM messages WHERE id = ?", id).one());
     }));
     for (const message of messages) this.emit({ chat, kind: "message", payload: { message } });
@@ -1218,10 +1364,11 @@ export class Studio extends DurableObject {
     return u ? u.name || "@" + u.nick : "";
   }
 
-  // Anybody in the chat pins for everybody in it.
+  // Who may pins for everybody in the chat.
   onPin(ws, me, msg) {
     const chat = String(msg.chat ?? "");
-    this.writable(chat, me);
+    this.member(chat, me.id);
+    if (!this.can(this.chatRow(chat), me.id, "pin")) refuse("no_right", "Only the admins pin in this group", 403);
     this.limit(me.id + ":pin", 20);
     const row = this.seen(chat, [String(msg.id ?? "")], me.id)[0];
     if (!row || row.call) refuse("no_message", "No such message", 404);
@@ -1251,11 +1398,12 @@ export class Studio extends DurableObject {
     this.emit({ uid: me.id, kind: "hidden", payload: { chat_id: chat, ids, last, unread, mentions } });
   }
 
-  own(chat, id, me) {
+  // led: an admin of the group may do it with anybody's.
+  own(chat, id, me, led = false) {
     this.member(chat, me.id);
     const row = this.sql.exec("SELECT * FROM messages WHERE chat = ? AND id = ?", chat, String(id ?? "")).toArray()[0];
     if (!row || row.deleted) refuse("no_message", "No such message", 404);
-    if (row.from_id !== me.id) refuse("not_yours", "Only your own messages", 403);
+    if (row.from_id !== me.id && !(led && this.leads(this.chatRow(chat), me.id))) refuse("not_yours", "Only your own messages", 403);
     return row;
   }
 
@@ -1272,7 +1420,7 @@ export class Studio extends DurableObject {
 
   async onDelete(ws, me, msg) {
     const chat = String(msg.chat ?? "");
-    const row = this.own(chat, msg.id, me);
+    const row = this.own(chat, msg.id, me, true);
     this.sql.exec("UPDATE messages SET deleted = 1, text = '' WHERE id = ?", row.id);
     this.sql.exec("DELETE FROM reactions WHERE msg = ?", row.id);
     this.sql.exec("DELETE FROM pins WHERE chat = ? AND msg = ?", chat, row.id);
@@ -1288,7 +1436,7 @@ export class Studio extends DurableObject {
     const last = this.chatRow(chat).last_seq;
     const upto = Math.min(Number(msg.upto) || 0, last);
     if (upto <= mine.read_upto) return;
-    this.sql.exec("UPDATE members SET read_upto = ? WHERE chat = ? AND uid = ?", upto, chat, me.id);
+    this.readTo(chat, me.id, upto);
     this.emit({ chat, kind: "read", payload: { chat_id: chat, user_id: me.id, upto } });
   }
 
@@ -1507,6 +1655,12 @@ const ROUTES = [
   ["POST", /^\/v1\/chats$/, "createChat"],
   ["PATCH", /^\/v1\/chats\/([\w]+)$/, "patchChat"],
   ["PUT", /^\/v1\/chats\/([\w]+)\/avatar$/, "putChatAvatar"],
+  ["PUT", /^\/v1\/chats\/([\w]+)\/admins$/, "putAdmin"],
+  ["GET", /^\/v1\/chats\/([\w]+)\/invite$/, "invite"],
+  ["POST", /^\/v1\/chats\/([\w]+)\/invite$/, "invite"],
+  ["GET", /^\/v1\/chats\/([\w]+)\/messages\/([0-9a-f]{16})\/readers$/, "readers"],
+  ["GET", /^\/v1\/invites\/([0-9a-f]{24})$/, "inviteGet"],
+  ["POST", /^\/v1\/invites\/([0-9a-f]{24})\/join$/, "join"],
   ["GET", /^\/v1\/avatar\/c\/([\w]+)$/, "chatAvatar"],
   ["POST", /^\/v1\/chats\/([\w]+)\/members$/, "postMember"],
   ["DELETE", /^\/v1\/chats\/([\w]+)\/members\/([0-9a-f]{16})$/, "deleteMember"],
